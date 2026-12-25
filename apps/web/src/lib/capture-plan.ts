@@ -17,7 +17,7 @@ export interface CaptureTarget {
 }
 
 /** Variety matters more than count. Shoot the same state these ways. */
-export const variants: readonly string[] = [
+export const cameraVariants: readonly string[] = [
   "bright daylight",
   "dim indoor light",
   "a dark room with a lamp",
@@ -25,6 +25,19 @@ export const variants: readonly string[] = [
   "a pale or cluttered table",
   "held in the hand, slightly tilted",
 ];
+
+export const screenVariants: readonly string[] = [
+  "a full width window",
+  "a narrow window",
+  "zoomed in",
+  "zoomed out so more rows show",
+  "dark mode",
+  "with the formula bar showing",
+];
+
+export function variantsFor(source: "camera" | "screen"): readonly string[] {
+  return source === "camera" ? cameraVariants : screenVariants;
+}
 
 /**
  * Six photos of each right state, and two of each mistake. Six of everything

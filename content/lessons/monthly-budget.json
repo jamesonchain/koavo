@@ -1,0 +1,140 @@
+{
+  "id": "monthly-budget",
+  "title": "A monthly budget in Google Sheets",
+  "field": "work",
+  "source": "screen",
+  "youWillBeAbleTo": "Build a budget that adds itself up, shows what is left, and turns your costs into a chart.",
+  "minutes": 15,
+  "needs": ["A laptop", "A Google account", "Made up numbers, not your real ones"],
+  "steps": [
+    {
+      "id": "headers",
+      "say": "In a new sheet, type two headers in the first row: What I spend on, and How much.",
+      "checks": [
+        { "id": "two-headers", "statement": "Does row 1 hold two header labels, one in column A and one in column B?" },
+        { "id": "headers-are-words", "statement": "Are both headers words rather than numbers?" }
+      ],
+      "mistakes": [
+        { "id": "one-header", "looksLike": "Only one header has been typed. The second column is empty.", "spokenFix": "Add the second header in column B, next to the first." },
+        { "id": "headers-wrong-row", "looksLike": "The headers were typed somewhere below row 1 rather than in the first row.", "spokenFix": "Move the headers up to the very first row." },
+        { "id": "headers-one-cell", "looksLike": "Both headers were typed into a single cell rather than two.", "spokenFix": "Put each header in its own cell, A1 and B1." }
+      ],
+      "viewHint": "Share the browser tab with the sheet in it, and make sure the cells are readable.",
+      "minSeconds": 20,
+      "hints": {
+        "think": "A table needs to say what each column holds before the numbers start.",
+        "whereToLook": "Look at the very first row of the sheet, cells A1 and B1.",
+        "theFix": "Click A1, type what you spend on, press tab, then type how much.",
+        "example": "Any wording works. The sheet does not read them, people do."
+      }
+    },
+    {
+      "id": "five-costs",
+      "say": "Now list five things you spend on, with a made up amount next to each.",
+      "checks": [
+        { "id": "five-rows", "statement": "Are there at least five rows of costs under the headers?" },
+        { "id": "amounts-are-numbers", "statement": "Are the amounts in column B right aligned, which means the sheet is reading them as numbers?" }
+      ],
+      "mistakes": [
+        { "id": "numbers-as-text", "looksLike": "The amounts are left aligned in their cells, which means the sheet is treating them as text rather than numbers.", "spokenFix": "Those are being read as text. Remove any currency symbol or space and type the number on its own.", "slowerFix": "A number that sits on the left of its cell is text to the sheet, and it will not add up. Delete what is there and type only the digits, with no rupee sign and no spaces." },
+        { "id": "too-few-rows", "looksLike": "Fewer than five cost rows have been filled in.", "spokenFix": "Add another row so there are five." },
+        { "id": "gap-in-rows", "looksLike": "There is an empty row in the middle of the costs.", "spokenFix": "Close that gap, so the costs run down without a break." },
+        { "id": "amounts-wrong-column", "looksLike": "The amounts were typed in a column other than B.", "spokenFix": "Move the amounts into column B, next to what they are for." }
+      ],
+      "viewHint": "Keep the whole table in view, with the column letters showing.",
+      "minSeconds": 40,
+      "hints": {
+        "think": "A sheet needs to know a number is a number before it can add it.",
+        "whereToLook": "Look at which side of the cell each amount sits on.",
+        "theFix": "Type each amount as plain digits, with no currency symbol, and let the sheet align it right.",
+        "example": "Rent, travel, food, phone and something you enjoy is a reasonable five."
+      }
+    },
+    {
+      "id": "total",
+      "say": "Under the list, add a total that adds the amounts up for you. Use the SUM function.",
+      "checks": [
+        { "id": "total-exists", "statement": "Is there a total figure under the list of costs?" },
+        { "id": "uses-sum", "statement": "Is the total produced by a formula rather than typed in by hand?" }
+      ],
+      "mistakes": [
+        { "id": "typed-by-hand", "looksLike": "The total is a plain number that was added up by hand rather than by a formula.", "spokenFix": "Type it as a formula instead, so it updates itself when a cost changes.", "slowerFix": "A total typed by hand goes stale the moment you change a cost. Delete it, type equals, then S U M, then in brackets select the amounts." },
+        { "id": "no-equals", "looksLike": "The cell shows the text SUM rather than a number, because the formula does not start with an equals sign.", "spokenFix": "A formula has to start with an equals sign. Add one at the front." },
+        { "id": "wrong-range", "looksLike": "The total is lower or higher than the amounts above it, so the range in the formula misses a row or takes in an extra one.", "spokenFix": "The range is wrong. Check it covers every cost row and nothing else." },
+        { "id": "sum-includes-itself", "looksLike": "The sheet is showing a circular reference warning, because the total includes its own cell.", "spokenFix": "The total is adding itself. Change the range to stop at the row above." }
+      ],
+      "viewHint": "Click the total cell so the formula shows in the bar at the top.",
+      "minSeconds": 40,
+      "hints": {
+        "think": "You could add these up yourself, but what happens when one changes?",
+        "whereToLook": "Look at the cell just under your last cost.",
+        "theFix": "Type equals, then SUM, then in brackets drag over the amount cells, then press enter.",
+        "example": "A formula is a promise to keep the answer right, not a one time sum."
+      }
+    },
+    {
+      "id": "whats-left",
+      "say": "Add your income above, then work out what is left: income minus your total.",
+      "checks": [
+        { "id": "income-present", "statement": "Is there an income figure somewhere on the sheet, labelled as income?" },
+        { "id": "left-is-formula", "statement": "Is there a what is left figure produced by subtracting the total from the income?" }
+      ],
+      "mistakes": [
+        { "id": "left-typed-by-hand", "looksLike": "The what is left figure was typed in rather than worked out by a formula.", "spokenFix": "Make it a formula, so it changes when your costs do." },
+        { "id": "added-not-subtracted", "looksLike": "The figure is larger than the income, so the total was added to it rather than taken away.", "spokenFix": "That added them together. Use a minus sign instead." },
+        { "id": "no-income", "looksLike": "There is no income figure on the sheet at all.", "spokenFix": "Add your income first, with a label beside it." }
+      ],
+      "viewHint": "Click the what is left cell so its formula shows in the bar.",
+      "minSeconds": 40,
+      "hints": {
+        "think": "What is left is one number taken away from another.",
+        "whereToLook": "Look for your income cell and your total cell.",
+        "theFix": "Type equals, click the income cell, type a minus, click the total cell, then press enter.",
+        "example": "If this comes out negative, that is useful to know, not a mistake."
+      }
+    },
+    {
+      "id": "percent",
+      "say": "Add a column that shows each cost as a percent of your income.",
+      "checks": [
+        { "id": "percent-column", "statement": "Is there a third column holding a percentage for each cost?" },
+        { "id": "percent-is-formula", "statement": "Are the percentages produced by formulas rather than typed in?" }
+      ],
+      "mistakes": [
+        { "id": "percent-typed", "looksLike": "The percentages were worked out elsewhere and typed in as plain numbers.", "spokenFix": "Let the sheet work them out. Divide each cost by the income." },
+        { "id": "reference-slides", "looksLike": "Only the first percentage is right and the rest are wrong or show an error, because the income cell was not held fixed when the formula was dragged down.", "spokenFix": "The income reference moved as you dragged. Put dollar signs around it to hold it still.", "slowerFix": "When a formula is dragged down, its references move down too. Your income cell should not move. Put a dollar sign before its letter and before its number, then drag again." },
+        { "id": "divided-wrong-way", "looksLike": "The percentages are enormous, because the income was divided by the cost rather than the other way round.", "spokenFix": "Those are the wrong way round. Divide the cost by the income." },
+        { "id": "not-formatted", "looksLike": "The column shows long decimals such as 0.2143 rather than percentages.", "spokenFix": "Format that column as a percentage, so it reads as a percent." }
+      ],
+      "viewHint": "Show the whole third column, and click one cell so its formula shows.",
+      "minSeconds": 50,
+      "hints": {
+        "think": "A percent is one number divided by another. Which stays the same down the column?",
+        "whereToLook": "Look at what happens to the income reference as the formula goes down.",
+        "theFix": "Divide the cost by the income, with dollar signs around the income cell, then format the column as a percentage.",
+        "example": "This is the step that shows you where the money really goes."
+      }
+    },
+    {
+      "id": "chart",
+      "say": "Finally, turn your costs into a chart, so you can see them rather than read them.",
+      "checks": [
+        { "id": "chart-exists", "statement": "Is there a chart on the sheet?" },
+        { "id": "chart-shows-costs", "statement": "Does the chart show the cost rows, with labels that match them?" }
+      ],
+      "mistakes": [
+        { "id": "chart-wrong-data", "looksLike": "The chart was built from the wrong cells, so its labels do not match the costs.", "spokenFix": "Select just the costs and their amounts, then insert the chart again." },
+        { "id": "chart-includes-total", "looksLike": "The chart includes the total, so one bar or slice dwarfs all the others.", "spokenFix": "Leave the total out of the chart. It is not one of the costs." },
+        { "id": "no-chart", "looksLike": "There is no chart on the sheet.", "spokenFix": "Select the costs and their amounts, then insert a chart." }
+      ],
+      "viewHint": "Make sure the whole chart is in view, not cut off at the edge.",
+      "minSeconds": 40,
+      "hints": {
+        "think": "A chart needs to know which cells it is drawing.",
+        "whereToLook": "Look at what you had selected before you inserted the chart.",
+        "theFix": "Select the cost labels and their amounts, leaving the total out, then choose insert and then chart.",
+        "example": "A pie reads well for where money goes, a bar for comparing amounts."
+      }
+    }
+  ]
+}

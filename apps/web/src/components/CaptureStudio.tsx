@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { LessonJson } from "@koavo/shared";
 import { cameraFrameOptions, captureSharpest, screenFrameOptions, type Frame } from "@/lib/frames";
-import { fileNameFor, planFor, totalWanted, variants } from "@/lib/capture-plan";
+import { fileNameFor, planFor, totalWanted, variantsFor } from "@/lib/capture-plan";
 
 type Source = "camera" | "screen";
 
@@ -204,7 +204,7 @@ export function CaptureStudio({ lessons }: { lessons: readonly LessonJson[] }) {
               </p>
               <p className="mt-2 text-lg font-medium">{target.describe}</p>
               <p className="mt-2 text-sm text-ink-soft">
-                Shot {counted} of {target.wanted}. Try: {variants[counted % variants.length]}.
+                Shot {counted} of {target.wanted}. Try: {variantsFor(source)[counted % variantsFor(source).length]}.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
                 <button
