@@ -1,5 +1,6 @@
 import { readFile, readdir } from "node:fs/promises";
-import { join } from "node:path";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { parseLesson, type LessonJson } from "@koavo/shared";
 import type { Lesson } from "@koavo/coach";
 
@@ -9,8 +10,17 @@ import type { Lesson } from "@koavo/coach";
  */
 let cache: Map<string, LessonJson> | undefined;
 
+/**
+ * Found from this file, not from the working directory, so the lessons load
+ * the same whether the server was started from the repo root, from apps/api,
+ * or by the test runner.
+ */
 function contentDir(): string {
-  return process.env["KOAVO_CONTENT_DIR"] ?? join(process.cwd(), "content", "lessons");
+  const fromEnv = process.env["KOAVO_CONTENT_DIR"];
+  if (fromEnv !== undefined && fromEnv !== "") return fromEnv;
+  // dist/services/lessons.js, so four levels up is the repo root.
+  const here = dirname(fileURLToPath(import.meta.url));
+  return resolve(here, "..", "..", "..", "..", "content", "lessons");
 }
 
 export async function loadLessons(): Promise<Map<string, LessonJson>> {
