@@ -15,7 +15,7 @@ test.describe("the camera lesson", () => {
     await expect(page.getByText("looks at each step and then forgets the picture")).toBeVisible();
     await expect(page.getByText("Keep faces and private papers out of view")).toBeVisible();
     // The camera must not be open before it is asked for.
-    await expect(page.getByText("Watching")).toBeHidden();
+    await expect(page.getByText("Watching", { exact: true })).toBeHidden();
   });
 
   test("offers every language in its own script", async ({ page }) => {
@@ -31,7 +31,7 @@ test.describe("the camera lesson", () => {
     await page.getByRole("button", { name: "Open the camera and start" }).click();
 
     await expect(page.getByText("Fold the sheet in half")).toBeVisible({ timeout: 15_000 });
-    await expect(page.getByText("Watching")).toBeVisible();
+    await expect(page.getByText("Watching", { exact: true })).toBeVisible();
     await expect(page.getByRole("button", { name: "Stop" })).toBeVisible();
     await expect(page.getByText("Step 1 of 8")).toBeVisible();
   });
@@ -40,22 +40,22 @@ test.describe("the camera lesson", () => {
     test.skip(browserName !== "chromium", "The fake camera is a Chrome flag.");
     await page.goto("/coach/paper-boat");
     await page.getByRole("button", { name: "Open the camera and start" }).click();
-    await expect(page.getByText("Watching")).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText("Watching", { exact: true })).toBeVisible({ timeout: 15_000 });
 
     await page.getByRole("button", { name: "Stop" }).click();
-    await expect(page.getByText("Not watching")).toBeVisible();
+    await expect(page.getByText("Not watching", { exact: true })).toBeVisible();
   });
 
   test("pausing stops watching and carrying on starts it again", async ({ page, browserName }) => {
     test.skip(browserName !== "chromium", "The fake camera is a Chrome flag.");
     await page.goto("/coach/paper-boat");
     await page.getByRole("button", { name: "Open the camera and start" }).click();
-    await expect(page.getByText("Watching")).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText("Watching", { exact: true })).toBeVisible({ timeout: 15_000 });
 
     await page.getByRole("button", { name: "Pause" }).click();
-    await expect(page.getByText("Not watching")).toBeVisible();
+    await expect(page.getByText("Not watching", { exact: true })).toBeVisible();
     await page.getByRole("button", { name: "Carry on" }).click();
-    await expect(page.getByText("Watching")).toBeVisible();
+    await expect(page.getByText("Watching", { exact: true })).toBeVisible();
   });
 
   test("with no camera it offers a photo upload instead of giving up", async ({ page }) => {
