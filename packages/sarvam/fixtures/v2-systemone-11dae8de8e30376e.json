@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/systemone",
+  "model": "sarvam-prism",
+  "recordedAt": "2026-12-25T05:32:51.322Z",
+  "note": "sarvam-prism, 2 questions, 0 images",
+  "response": {
+    "model": "sarvam-prism",
+    "answers": {
+      "heading_present": {
+        "type": "noul",
+        "noul": 0.9706173539161682
+      },
+      "closed": {
+        "type": "noul",
+        "noul": 0.5851808190345764
+      }
+    },
+    "usage": {
+      "input_tokens": 89,
+      "output_tokens": 0
+    }
+  }
+}

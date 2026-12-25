@@ -10,7 +10,9 @@
     "apps/api",
     "apps/web"
   ],
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "npm run build --workspaces --if-present",
     "typecheck": "tsc --build --verbose",
@@ -18,5 +20,9 @@
     "lint": "eslint .",
     "dev:api": "npm run dev -w @koavo/api",
     "dev:web": "npm run dev -w @koavo/web"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^5.9.3"
   }
 }
