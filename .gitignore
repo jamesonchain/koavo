@@ -1,0 +1,35 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# deps
+node_modules/
+.pnpm-store/
+
+# builds
+dist/
+build/
+.next/
+out/
+*.tsbuildinfo
+
+# test and tooling
+coverage/
+.turbo/
+playwright-report/
+test-results/
+.vercel/
+
+# os and editor
+.DS_Store
+Thumbs.db
+.idea/
+*.swp
+
+# local scratch
+tmp/
+.cache/
