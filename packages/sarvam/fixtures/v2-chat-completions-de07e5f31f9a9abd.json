@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T05:53:00.964Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_8997384a-f65f-4cfc-bcf2-50d8d6aca59a",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "The `<h1>` tag is missing its closing `</h1>` tag."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 43,
+      "completion_tokens": 15
+    }
+  }
+}

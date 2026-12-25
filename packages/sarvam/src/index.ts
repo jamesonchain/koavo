@@ -4,3 +4,6 @@ export * from "./ledger.js";
 export * from "./replay.js";
 export * from "./transport.js";
 export * from "./decisions.js";
+export * from "./speech.js";
+export * from "./voices.js";
+export * from "./chat.js";

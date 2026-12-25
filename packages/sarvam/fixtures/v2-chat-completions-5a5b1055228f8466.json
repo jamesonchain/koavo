@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "deepseekv4.1-flash-1214",
+  "recordedAt": "2026-12-25T05:53:01.882Z",
+  "note": "deepseekv4.1-flash-1214, 1 turns",
+  "response": {
+    "id": "20261225_c78b2560-a57f-4c21-879b-66a2a61cafed",
+    "model": "deepseekv4.1-flash-1214",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": null
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 45,
+      "completion_tokens": 60
+    }
+  }
+}

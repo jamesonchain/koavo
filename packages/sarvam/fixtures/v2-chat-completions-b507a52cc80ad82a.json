@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "sarvam-105b",
+  "recordedAt": "2026-12-25T05:53:02.551Z",
+  "note": "sarvam-105b, 1 turns",
+  "response": {
+    "id": "20261225_9e24a6df-3546-49ed-9fa1-5eb4f6b39335",
+    "model": "sarvam-105b",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": null
+        },
+        "finish_reason": "length"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 27,
+      "completion_tokens": 80
+    }
+  }
+}

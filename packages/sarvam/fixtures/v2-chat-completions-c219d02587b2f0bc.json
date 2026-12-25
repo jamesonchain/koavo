@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "sarvam-105b",
+  "recordedAt": "2026-12-25T05:53:24.137Z",
+  "note": "sarvam-105b, 1 turns",
+  "response": {
+    "id": "20261225_a4753bde-12eb-4754-8e16-3e1213aeb5f2",
+    "model": "sarvam-105b",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "\nA SUM may show zero if the referenced cells contain no addable numeric values, such as text, errors, or blanks."
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 25,
+      "completion_tokens": 296
+    }
+  }
+}

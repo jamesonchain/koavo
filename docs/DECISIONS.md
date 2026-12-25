@@ -55,3 +55,57 @@ The first live call asked Prism whether every tag in `<h1>My name is Asha</h1>`
 is closed. It answered 0.585, barely above a coin toss, on a question with an
 obvious answer. Code steps are checked by real tests running in the browser.
 No model judges code.
+
+### Text to speech takes `language_code`, not `target_language_code`
+
+The build prompt did not say which. The live endpoint and the package both use
+`language_code`. The older name returns a type error and a 400.
+
+### The v3 short speaker names return 400 on bulbul:v4-flash
+
+`speaker: "ishita"` with `model: "bulbul:v4-flash"` fails with
+`invalid_request_error`, exactly as the prompt warned. The 400 body lists every
+speaker the model accepts, which is the only machine readable copy of that list:
+the docs page renders the catalogue in a web component that cannot be read as
+text. The list was captured on 25 December 2026 into
+`packages/sarvam/src/voices.ts`, which picks an edtech, conversational or
+narration persona for each of the 11 languages.
+
+Tamil has no edtech persona, so it uses `meenakshi_ta_narration`.
+
+### Reasoning models return empty content when max_tokens is small
+
+`deepseekv4.1-flash-1214` and `sarvam-105b` both returned an empty `content`
+with `max_tokens: 60`. The docs say reasoning tokens are billed as output
+tokens, and they are also spent from the same budget, so a short cap leaves
+nothing for the answer. At `max_tokens: 400` both answered correctly and
+finished with `stop`.
+
+This is why `chatJson` retries, and why no live answer path may set a small
+token cap. `gemma4` answered correctly at 60 tokens, which is one more reason
+it leads the Work with me path.
+
+### Measured on 25 December 2026, first live run
+
+Clef's speed and image cost are not published, so these are measured numbers,
+not quotes. One small image with two yes or no questions: 396 ms and 320 input
+tokens, which is ₹0.0064. A real 768 px photo will cost more, and the Gate 1 run
+is what will say how much.
+
+| API | Time | Cost |
+| --- | --- | --- |
+| Sarvam Prism, text, 2 questions | 1,026 ms | ₹0.00047 |
+| Clef, 1 small image, 2 questions | 396 ms | ₹0.0064 |
+| Bulbul v4 Flash, 42 Hindi characters | 1,713 ms | ₹0.084 |
+| Saaras v4, 4 seconds of Hindi | 1,514 ms | ₹0.033 |
+| Gemma 4, short answer | 438 ms | ₹0.0029 |
+| DeepSeek V4.1 Flash 1214, short answer | 917 ms | ₹0.0039 |
+| Sarvam 105B, short answer | 666 ms | ₹0.0023 |
+
+Bulbul and Saaras are the slow pair at about 1.5 to 1.7 seconds each, which is
+why every step line, fix and hint is spoken ahead of time and stored. Only a
+live question pays that cost.
+
+The round trip proves itself: a Hindi correction was spoken by Bulbul, fed
+straight back into Saaras, and came back as the same sentence, character for
+character.

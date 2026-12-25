@@ -1,0 +1,11 @@
+{
+  "endpoint": "speech-to-text",
+  "model": "saaras:v4",
+  "recordedAt": "2026-12-25T05:53:00.523Z",
+  "note": "4.0 seconds, auto",
+  "response": {
+    "transcript": "दोनों ऊपरी कोनों को बीच की लाइन तक मोड़ें।",
+    "language_code": "hi-IN",
+    "request_id": "20261225_b7427ddb-b59e-4a24-8585-e025a9140583"
+  }
+}
