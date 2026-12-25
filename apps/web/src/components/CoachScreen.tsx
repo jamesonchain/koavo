@@ -5,13 +5,14 @@ import type { LessonJson } from "@koavo/shared";
 import { CodeCoach } from "./CodeCoach";
 import { CameraCoach } from "./CameraCoach";
 import { LanguagePicker } from "./LanguagePicker";
+import { useLanguageChoice } from "@/lib/language-choice";
 
 /**
  * One layout per way of seeing the work. The engine underneath is the same,
  * so a rule changed once changes everywhere.
  */
 export function CoachScreen({ lesson }: { lesson: LessonJson }) {
-  const [languageId, setLanguageId] = useState("en");
+  const [languageId, setLanguageId] = useLanguageChoice();
   const [started, setStarted] = useState(lesson.source === "code");
   // A shared window is a laptop thing, which the start screen says.
 
