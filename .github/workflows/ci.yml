@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [dev, main]
+  pull_request:
+    branches: [dev, main]
+
+jobs:
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install gitleaks
+        run: |
+          curl -sSL https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz \
+            | tar -xz -C /usr/local/bin gitleaks
+      - name: Scan the whole history
+        run: gitleaks detect --source . --redact --verbose --no-banner
+      - name: Refuse a tracked env file
+        run: |
+          if git ls-files --error-unmatch .env 2>/dev/null; then
+            echo "The .env file is tracked. Remove it and rewrite the history."
+            exit 1
+          fi
+          echo "No tracked .env file."
+
+  check:
+    name: Types, lint and tests
+    runs-on: ubuntu-latest
+    env:
+      SARVAM_MODE: replay
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - name: Types
+        run: npx tsc -b packages/shared packages/sarvam packages/coach apps/api
+      - name: Lint
+        run: npm run lint --if-present
+      - name: Tests
+        run: npm test --workspaces --if-present

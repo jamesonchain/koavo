@@ -1,0 +1,25 @@
+# Sarvam keys are the one secret this repo must never hold.
+[extend]
+useDefault = true
+
+[[rules]]
+id = "sarvam-api-key"
+description = "Sarvam API subscription key"
+regex = '''sk_[a-z0-9_]{20,}'''
+keywords = ["sk_"]
+
+[[rules]]
+id = "sarvam-key-assignment"
+description = "A Sarvam key written into a file"
+regex = '''(?i)sarvam[_-]?api[_-]?key["'\s:=]+["']?[A-Za-z0-9_\-]{24,}'''
+keywords = ["sarvam_api_key", "SARVAM_API_KEY", "sarvamApiKey"]
+
+[allowlist]
+description = "Files that only name the variable, never its value"
+paths = [
+  '''\.env\.example$''',
+  '''render\.yaml$''',
+  '''\.github/workflows/.*\.yml$''',
+  '''docs/.*\.md$''',
+  '''README\.md$''',
+]
