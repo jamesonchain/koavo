@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { loadAnswerRuns, loadSkillRuns } from "@/lib/results";
+import { byKind, gateRows, loadAnswerRuns, loadSkillRuns } from "@/lib/results";
 
 export const metadata = { title: "Results" };
 export const dynamic = "force-static";
@@ -12,6 +12,10 @@ export default async function ResultsPage() {
   const skills = await loadSkillRuns();
   const answers = await loadAnswerRuns();
   const latestAnswers = answers[0];
+  // Only the gate set is counted. The tune set chose the check wording, so
+  // scoring ourselves on it would mean nothing.
+  const gate = latestAnswers === undefined ? [] : gateRows(latestAnswers);
+  const kinds = latestAnswers === undefined ? [] : byKind(latestAnswers);
 
   return (
     <main className="mx-auto max-w-4xl px-5 py-12">
@@ -105,7 +109,7 @@ export default async function ResultsPage() {
           judgement, so a person grades every one by hand. Nothing here is self scored.
         </p>
 
-        {latestAnswers === undefined ? (
+        {latestAnswers === undefined || gate.length === 0 ? (
           <p className="mt-4 rounded-workbench border border-ink-faint/30 p-5 text-sm text-ink-soft">
             Not measured yet.
           </p>
@@ -114,30 +118,60 @@ export default async function ResultsPage() {
             <dl className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
               <div className="rounded-workbench border border-ink-faint/30 p-4">
                 <dt className="text-sm text-ink-faint">Questions</dt>
-                <dd className="text-2xl font-semibold">{latestAnswers.rows.length}</dd>
+                <dd className="text-2xl font-semibold">{gate.length}</dd>
               </div>
               <div className="rounded-workbench border border-ink-faint/30 p-4">
                 <dt className="text-sm text-ink-faint">Answered rather than declined</dt>
                 <dd className="text-2xl font-semibold">
-                  {percent(latestAnswers.rows.filter((r) => r.trustworthy).length / latestAnswers.rows.length)}
+                  {percent(gate.filter((r) => r.trustworthy).length / gate.length)}
                 </dd>
               </div>
               <div className="rounded-workbench border border-ink-faint/30 p-4">
                 <dt className="text-sm text-ink-faint">Median time</dt>
                 <dd className="text-2xl font-semibold">
-                  {median(latestAnswers.rows.map((r) => r.seconds)).toFixed(1)}s
+                  {median(gate.map((r) => r.seconds)).toFixed(1)}s
                 </dd>
               </div>
               <div className="rounded-workbench border border-ink-faint/30 p-4">
                 <dt className="text-sm text-ink-faint">Graded by hand</dt>
                 <dd className="text-2xl font-semibold">
-                  {latestAnswers.rows.filter((r) => r.grade !== "").length} of {latestAnswers.rows.length}
+                  {gate.filter((r) => r.grade !== "").length} of {gate.length}
                 </dd>
               </div>
             </dl>
+            <h3 className="mt-8 text-lg font-semibold">By kind of work</h3>
+            <p className="mt-1 text-sm text-ink-soft">
+              This is the number that decides what Koavo should promise, so the weak one is here too.
+            </p>
+            <div className="mt-3 overflow-x-auto">
+              <table className="w-full border-collapse text-left text-sm">
+                <thead>
+                  <tr className="border-b border-ink-faint/30">
+                    <th scope="col" className="py-2 pr-4 font-semibold">Kind</th>
+                    <th scope="col" className="py-2 pr-4 font-semibold">Asked</th>
+                    <th scope="col" className="py-2 pr-4 font-semibold">Answered</th>
+                    <th scope="col" className="py-2 font-semibold">Said it was not sure</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {kinds.map((row) => (
+                    <tr key={row.kind} className="border-b border-ink-faint/20">
+                      <th scope="row" className="py-2 pr-4 font-medium capitalize">{row.kind}</th>
+                      <td className="py-2 pr-4">{row.asked}</td>
+                      <td className="py-2 pr-4">{row.answered}</td>
+                      <td className="py-2">{row.declined}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
             <p className="mt-3 text-sm text-ink-soft">
               An answer Koavo would not stand behind is not spoken as fact: it says it is not sure and names what it
               would need. That is counted above as declined, not as a wrong answer.
+            </p>
+            <p className="mt-3 text-sm text-ink-soft">
+              Answered does not mean right. It means Koavo was willing to say it. Whether it was right is the hand
+              grading, and that column is the one to trust.
             </p>
           </>
         )}
@@ -162,7 +196,7 @@ export default async function ResultsPage() {
         <h2 className="text-xl font-semibold">What is not measured</h2>
         <ul className="mt-2 space-y-1 text-sm text-ink-soft">
           <li>· How well the camera check does on a real paper boat, which needs the photos.</li>
-          <li>· Gate 1B at its full size of 60 questions, graded by hand.</li>
+          <li>· Gate 1B graded by hand. The answers are run; the grading column is still empty.</li>
           <li>· How many people finish a lesson without help from us.</li>
         </ul>
       </section>
