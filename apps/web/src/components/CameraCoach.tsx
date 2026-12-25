@@ -19,6 +19,7 @@ import { Speaker } from "@/lib/speaker";
 import { lineIn } from "@/lib/lesson-text";
 import { toEngineLesson } from "@/lib/engine-lesson";
 import { saveFinished, saveStepResult } from "@/lib/record-progress";
+import { useSessionId } from "@/lib/session-id";
 
 type Trouble = "none" | "no-camera" | "paused" | "limit" | "offline" | "error";
 
@@ -56,14 +57,7 @@ export function CameraCoach({
   const stateRef = useRef(state);
   stateRef.current = state;
 
-  const sessionId = useMemo(() => {
-    if (typeof window === "undefined") return "";
-    const existing = window.localStorage.getItem("koavo-session");
-    if (existing !== null) return existing;
-    const fresh = crypto.randomUUID();
-    window.localStorage.setItem("koavo-session", fresh);
-    return fresh;
-  }, []);
+  const sessionId = useSessionId();
 
   const step = lesson.steps[state.stepIndex];
 
