@@ -1,0 +1,213 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { LessonJson } from "@koavo/shared";
+import {
+  decide,
+  initialState,
+  readCodeRun,
+  reduce,
+  type CoachState,
+  type Effect,
+  type Lesson,
+  type StepResult,
+} from "@koavo/coach";
+import { previewDocument, runHtml } from "@/lib/run-html";
+
+const startingHtml = `<!doctype html>
+<html>
+  <head>
+    <title>About me</title>
+  </head>
+  <body>
+    <!-- Write your page here. The coach is watching. -->
+  </body>
+</html>
+`;
+
+function toEngineLesson(lesson: LessonJson): Lesson {
+  return {
+    id: lesson.id,
+    title: lesson.title,
+    source: "code",
+    steps: lesson.steps.map((step) => ({
+      id: step.id,
+      say: step.say,
+      checks: step.checks,
+      mistakes: step.mistakes,
+      viewHint: step.viewHint,
+      minSeconds: step.minSeconds,
+      hints: step.hints,
+      ...(step.referenceImage === undefined ? {} : { referenceImage: step.referenceImage }),
+    })),
+  };
+}
+
+type Mark = { readonly kind: "pass" } | { readonly kind: "again"; readonly text: string } | { readonly kind: "none" };
+
+export function CodeCoach({ lesson }: { lesson: LessonJson }) {
+  const engineLesson = useMemo(() => toEngineLesson(lesson), [lesson]);
+  const [source, setSource] = useState(startingHtml);
+  const [state, setState] = useState<CoachState>(() => initialState());
+  const [spoken, setSpoken] = useState<string>("");
+  const [mark, setMark] = useState<Mark>({ kind: "none" });
+  const [results, setResults] = useState<readonly StepResult[]>([]);
+  const [hintText, setHintText] = useState<string>("");
+  const stepStartedAt = useRef<number>(Date.now());
+
+  const step = lesson.steps[state.stepIndex];
+
+  const apply = useCallback((effects: readonly Effect[]) => {
+    for (const effect of effects) {
+      if (effect.type === "speak") {
+        setSpoken(effect.text);
+        if (effect.kind === "fix") setMark({ kind: "again", text: effect.text });
+        if (effect.kind === "hint") setHintText(effect.text);
+      }
+      if (effect.type === "play_sound" && effect.sound === "pass") setMark({ kind: "pass" });
+      if (effect.type === "record_result") setResults((previous) => [...previous, effect.result]);
+    }
+  }, []);
+
+  // Start the lesson once.
+  useEffect(() => {
+    const first = reduce(engineLesson, initialState(), { type: "start" });
+    setState(first.state);
+    apply(first.effects);
+    stepStartedAt.current = Date.now();
+  }, [engineLesson, apply]);
+
+  // Reset the clock and the marks whenever the step changes.
+  useEffect(() => {
+    stepStartedAt.current = Date.now();
+    setMark({ kind: "none" });
+    setHintText("");
+  }, [state.stepIndex]);
+
+  // Run the tests shortly after typing stops, the way the camera waits for
+  // hands to settle. Running on every keystroke would correct half a tag.
+  useEffect(() => {
+    if (!step) return;
+    const timer = setTimeout(() => {
+      const run = runHtml(step.id, source);
+      const engineStep = engineLesson.steps[state.stepIndex];
+      if (!engineStep) return;
+      const evidence = readCodeRun(engineStep, { ran: run.ran, outcomes: run.outcomes, source: run.source });
+      const secondsOnStep = (Date.now() - stepStartedAt.current) / 1000;
+
+      const verdict = decide({ step: engineStep, evidence, secondsOnStep, seenMistakes: state.seenMistakes });
+      // Nothing to say while the learner is still part way through.
+      if (verdict.kind === "ask_better_view" || verdict.kind === "cannot_tell" || verdict.kind === "too_soon") {
+        setMark({ kind: "none" });
+        return;
+      }
+      const next = reduce(engineLesson, state, { type: "evidence", evidence, secondsOnStep });
+      setState(next.state);
+      apply(next.effects);
+    }, 700);
+    return () => clearTimeout(timer);
+  }, [source, step, state, engineLesson, apply]);
+
+  const askForHint = useCallback(() => {
+    const next = reduce(engineLesson, state, { type: "hint_requested" });
+    setState(next.state);
+    apply(next.effects);
+  }, [engineLesson, state, apply]);
+
+  const outcomes = step ? runHtml(step.id, source).outcomes : [];
+  const finished = state.phase === "finished";
+
+  return (
+    <main className="flex min-h-dvh flex-col lg:flex-row">
+      <section className="flex flex-1 flex-col border-b border-ink-faint/20 lg:border-b-0 lg:border-r">
+        <div className="flex items-center justify-between gap-3 px-4 py-3">
+          <p className="text-xs font-semibold uppercase tracking-widest text-ink-faint">
+            Step {Math.min(state.stepIndex + 1, lesson.steps.length)} of {lesson.steps.length}
+          </p>
+          <span className="text-xs text-ink-faint">{lesson.title}</span>
+        </div>
+        <label className="sr-only" htmlFor="editor">
+          Your HTML
+        </label>
+        <textarea
+          id="editor"
+          value={source}
+          onChange={(event) => setSource(event.target.value)}
+          spellCheck={false}
+          className="h-72 flex-1 resize-none bg-paper-sunk px-4 py-3 font-mono text-sm leading-relaxed outline-none lg:h-auto"
+        />
+      </section>
+
+      <section className="flex flex-1 flex-col">
+        <div className="flex-1 bg-white">
+          <iframe
+            title="Your page"
+            sandbox=""
+            srcDoc={previewDocument(source)}
+            className="h-64 w-full border-0 lg:h-full"
+          />
+        </div>
+
+        <div
+          className={`border-t px-4 py-4 ${
+            mark.kind === "pass"
+              ? "border-pass bg-pass-soft"
+              : mark.kind === "again"
+                ? "border-again bg-again-soft"
+                : "border-ink-faint/20 bg-paper"
+          }`}
+          aria-live="polite"
+        >
+          {finished ? (
+            <div>
+              <p className="text-instruction">You built a web page.</p>
+              <p className="mt-1 text-sm text-ink-soft">
+                {results.filter((r) => r.outcome === "passed").length} of {lesson.steps.length} steps checked by a real
+                test. {results.filter((r) => r.hintsUsed === 0).length} with no help at all.
+              </p>
+            </div>
+          ) : (
+            <>
+              <p className="flex items-start gap-2 text-instruction">
+                {mark.kind === "pass" && <span aria-hidden className="text-pass">✓</span>}
+                {mark.kind === "again" && <span aria-hidden className="text-again">○</span>}
+                <span>{mark.kind === "again" ? mark.text : spoken}</span>
+              </p>
+              {mark.kind === "pass" && <p className="mt-1 text-sm font-medium text-pass">Checked and correct.</p>}
+
+              <ul className="mt-3 space-y-1 text-sm">
+                {step?.checks.map((check) => {
+                  const outcome = outcomes.find((o) => o.checkId === check.id);
+                  const passed = outcome?.passed === true;
+                  return (
+                    <li key={check.id} className="flex items-start gap-2">
+                      <span aria-hidden className={passed ? "text-pass" : "text-ink-faint"}>
+                        {passed ? "✓" : "·"}
+                      </span>
+                      <span className={passed ? "text-pass" : "text-ink-soft"}>
+                        {check.statement}
+                        <span className="sr-only">{passed ? " Passed." : " Not yet."}</span>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              {hintText !== "" && (
+                <p className="mt-3 rounded-workbench bg-chalk-soft px-3 py-2 text-sm text-chalk">{hintText}</p>
+              )}
+
+              <button
+                type="button"
+                onClick={askForHint}
+                className="mt-3 rounded-workbench border border-ink-faint/40 px-4 py-2 text-sm font-medium"
+              >
+                {state.hintsUsed === 0 ? "I am stuck" : "Another hint"}
+              </button>
+            </>
+          )}
+        </div>
+      </section>
+    </main>
+  );
+}
