@@ -15,7 +15,7 @@ export default function SkillsPage() {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-5xl px-5 py-10">
+      <main id="main" className="mx-auto max-w-5xl px-5 py-10">
         <h1 className="text-3xl font-semibold sm:text-4xl">Skills</h1>
         <p className="mt-3 max-w-2xl text-lg text-ink-soft">
           Pick one and start doing it. Koavo watches each step and tells you when it is wrong.

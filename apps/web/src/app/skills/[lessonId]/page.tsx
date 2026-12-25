@@ -31,7 +31,7 @@ export default async function SkillPage({ params }: { params: Promise<{ lessonId
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-3xl px-5 py-10">
+      <main id="main" className="mx-auto max-w-3xl px-5 py-10">
         <p className="text-sm font-medium uppercase tracking-widest text-ink-faint">{skill.fieldLabel}</p>
         <h1 className="mt-2 text-3xl font-semibold sm:text-4xl">{skill.lesson.title}</h1>
 

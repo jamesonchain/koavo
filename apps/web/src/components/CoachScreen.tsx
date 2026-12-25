@@ -21,7 +21,7 @@ export function CoachScreen({ lesson, fromMemory = false }: { lesson: LessonJson
 
   if (!started) {
     return (
-      <main className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center px-5 py-12">
+      <main id="main" className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center px-5 py-12">
         {fromMemory ? (
           <p className="inline-block rounded-workbench bg-chalk-soft px-3 py-1 text-sm font-semibold text-chalk">
             From memory

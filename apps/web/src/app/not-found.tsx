@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-xl px-5 py-20">
+      <main id="main" className="mx-auto max-w-xl px-5 py-20">
         <p className="text-sm font-medium uppercase tracking-widest text-ink-faint">Nothing here</p>
         <h1 className="mt-3 text-3xl font-semibold sm:text-4xl">This page does not exist</h1>
         <p className="mt-3 text-lg text-ink-soft">

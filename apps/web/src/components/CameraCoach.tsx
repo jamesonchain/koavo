@@ -277,7 +277,7 @@ export function CameraCoach({
   const confirmed = results.filter((r) => r.outcome === "passed").length;
 
   return (
-    <main className="relative flex min-h-dvh flex-col bg-ink text-paper">
+    <main id="main" className="relative flex min-h-dvh flex-col bg-ink text-paper">
       <video
         ref={videoRef}
         muted

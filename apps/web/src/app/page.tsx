@@ -37,7 +37,7 @@ export default function Home() {
 
   return (
     <>
-      <main>
+      <main id="main">
         <WakeApi />
 
         <HomeHero />

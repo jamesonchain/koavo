@@ -12,7 +12,7 @@ export default function PrivacyPage() {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-2xl px-5 py-10">
+      <main id="main" className="mx-auto max-w-2xl px-5 py-10">
         <h1 className="text-3xl font-semibold sm:text-4xl">Privacy</h1>
         <p className="mt-3 text-lg text-ink-soft">
           Koavo has to look at your work to check it. Here is exactly what happens to what it sees.

@@ -13,7 +13,7 @@ export default function LearnAnythingPage() {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-2xl px-5 py-10">
+      <main id="main" className="mx-auto max-w-2xl px-5 py-10">
         <p className="inline-block rounded-workbench bg-chalk-soft px-3 py-1 text-sm font-semibold text-chalk">
           Beta
         </p>

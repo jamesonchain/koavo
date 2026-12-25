@@ -204,7 +204,7 @@ export function VoiceCoach({
   if (finished) {
     const confirmed = results.filter((r) => r.outcome === "passed").length;
     return (
-      <main className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center px-5 py-12">
+      <main id="main" className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center px-5 py-12">
         <h1 className="text-3xl font-semibold">That is the whole answer</h1>
         <p className="mt-3 text-lg text-ink-soft">
           {confirmed} of {lesson.steps.length} parts were confirmed from what you said.
@@ -223,7 +223,7 @@ export function VoiceCoach({
   const wordCount = spoken.trim() === "" ? 0 : spoken.trim().split(/\s+/).length;
 
   return (
-    <main className="flex min-h-dvh flex-col px-5 py-6">
+    <main id="main" className="flex min-h-dvh flex-col px-5 py-6">
       <div className="flex items-center justify-between gap-3">
         <p className="text-xs font-semibold uppercase tracking-widest text-ink-faint">
           Part {Math.min(state.stepIndex + 1, lesson.steps.length)} of {lesson.steps.length}

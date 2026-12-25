@@ -18,7 +18,7 @@ export default async function ResultsPage() {
   const kinds = latestAnswers === undefined ? [] : byKind(latestAnswers);
 
   return (
-    <main className="mx-auto max-w-4xl px-5 py-12">
+    <main id="main" className="mx-auto max-w-4xl px-5 py-12">
       <h1 className="text-3xl font-semibold">Results</h1>
       <p className="mt-3 max-w-2xl text-ink-soft">
         How well Koavo actually sees work and answers questions. These numbers come from running the code over

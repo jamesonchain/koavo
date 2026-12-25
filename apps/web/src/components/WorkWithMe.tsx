@@ -227,7 +227,7 @@ export function WorkWithMe() {
   const last = turns[turns.length - 1];
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-8">
+    <main id="main" className="mx-auto max-w-3xl px-4 py-8">
       <h1 className="text-2xl font-semibold">Work with me</h1>
       <p className="mt-1 text-ink-soft">
         Share a window and talk to me while you work. I will look and answer out loud.

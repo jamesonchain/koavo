@@ -123,7 +123,7 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
   }, [finished, lesson.id, lesson.steps.length, state.results, fromMemory]);
 
   return (
-    <main className="flex min-h-dvh flex-col lg:flex-row">
+    <main id="main" className="flex min-h-dvh flex-col lg:flex-row">
       <section className="flex flex-1 flex-col border-b border-ink-faint/20 lg:border-b-0 lg:border-r">
         <div className="flex items-center justify-between gap-3 px-4 py-3">
           <p className="text-xs font-semibold uppercase tracking-widest text-ink-faint">

@@ -12,7 +12,7 @@ export default function TermsPage() {
   return (
     <>
       <SiteHeader />
-      <main className="mx-auto max-w-2xl px-5 py-10">
+      <main id="main" className="mx-auto max-w-2xl px-5 py-10">
         <h1 className="text-3xl font-semibold sm:text-4xl">Terms</h1>
         <p className="mt-3 text-lg text-ink-soft">Short, because there is not much to say.</p>
 

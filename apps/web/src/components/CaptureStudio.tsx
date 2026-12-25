@@ -136,7 +136,7 @@ export function CaptureStudio({ lessons }: { lessons: readonly LessonJson[] }) {
   const wanted = totalWanted(targets);
 
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8">
+    <main id="main" className="mx-auto max-w-5xl px-4 py-8">
       <h1 className="text-2xl font-semibold">Capture studio</h1>
       <p className="mt-1 text-ink-soft">
         Take the reference photos and the mistake photos. Half of each state is held back for testing, so shoot each

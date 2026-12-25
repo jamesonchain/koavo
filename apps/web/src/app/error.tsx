@@ -17,7 +17,7 @@ export default function ErrorPage({
   }, [error]);
 
   return (
-    <main className="mx-auto max-w-xl px-5 py-20">
+    <main id="main" className="mx-auto max-w-xl px-5 py-20">
       <p className="text-sm font-medium uppercase tracking-widest text-again">Something broke</p>
       <h1 className="mt-3 text-3xl font-semibold sm:text-4xl">That did not work</h1>
       <p className="mt-3 text-lg text-ink-soft">
