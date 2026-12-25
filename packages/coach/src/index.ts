@@ -6,4 +6,6 @@ export * from "./spoken-lines.js";
 export * from "./line-keys.js";
 export * from "./adapters/vision.js";
 export * from "./adapters/code.js";
+export * from "./adapters/question-ids.js";
+export * from "./adapters/voice.js";
 export * from "./adapters/html-tests.js";

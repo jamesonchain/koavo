@@ -1,4 +1,5 @@
 import type { Evidence, EvidenceSource, LessonStep } from "../types.js";
+import { checkQuestionId, mistakeQuestionId, noMistakeId, otherMistakeId, usableQuestionId } from "./question-ids.js";
 
 /**
  * The camera and screen adapters. Both send one Clef request per check round:
@@ -9,12 +10,7 @@ import type { Evidence, EvidenceSource, LessonStep } from "../types.js";
  * with network access does the call, so the engine stays testable offline.
  */
 
-export const usableQuestionId = "usable";
-export const mistakeQuestionId = "mistake";
 
-/** Ids Clef may return that are not real mistakes. */
-export const noMistakeId = "none";
-export const otherMistakeId = "other";
 
 export interface VisionQuestion {
   readonly type: "noul" | "choice";
@@ -27,10 +23,6 @@ export interface VisionRequest {
   readonly questions: Record<string, VisionQuestion>;
 }
 
-/** Check ids are prefixed so they can never collide with ours. */
-export function checkQuestionId(checkId: string): string {
-  return `check_${checkId}`;
-}
 
 export function buildVisionRequest(step: LessonStep, source: "camera" | "screen"): VisionRequest {
   if (step.checks.length === 0) throw new Error(`Step ${step.id} has no checks, so it can never be confirmed.`);

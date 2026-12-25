@@ -1,6 +1,7 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
-import { buildVisionRequest, checkQuestionId, readVisionAnswers } from "./vision.js";
+import { buildVisionRequest, readVisionAnswers } from "./vision.js";
+import { checkQuestionId } from "./question-ids.js";
 import type { LessonStep } from "../types.js";
 
 const step: LessonStep = {
