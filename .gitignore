@@ -40,3 +40,6 @@ test-results/
 
 # Prisma generates a client from the schema; it is built, not written.
 apps/api/src/generated/
+
+# Screenshots for looking at, not for committing.
+docs/shots/
