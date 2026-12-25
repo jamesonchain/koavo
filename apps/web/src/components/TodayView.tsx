@@ -74,6 +74,29 @@ export function TodayView() {
         </section>
       )}
 
+      {progress.workSkills.length > 0 ? (
+        <section className="rounded-workbench border border-chalk/30 bg-chalk-soft p-6">
+          <h2 className="text-xl font-semibold text-chalk">From your own work</h2>
+          <p className="mt-2 text-ink-soft">
+            Picked out while Koavo was helping you with something real.
+          </p>
+          <ul className="mt-4 space-y-2">
+            {progress.workSkills.slice(-3).reverse().map((entry) => {
+              const workSkill = skillByLessonId(entry.lessonId);
+              if (!workSkill) return null;
+              return (
+                <li key={`${entry.lessonId}-${entry.day}`}>
+                  <Link href={`/coach/${entry.lessonId}`} className="font-medium underline underline-offset-4">
+                    {workSkill.lesson.title}
+                  </Link>
+                  <span className="text-ink-faint"> added {entry.day}</span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ) : null}
+
       {summary.review.length > 0 ? (
         <section className="rounded-workbench border border-again/40 bg-again-soft p-6">
           <h2 className="text-xl font-semibold text-again">Coming back today</h2>
