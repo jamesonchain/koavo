@@ -51,6 +51,8 @@ export function CodeCoach({ lesson }: { lesson: LessonJson }) {
   const [state, setState] = useState<CoachState>(() => initialState());
   const [spoken, setSpoken] = useState<string>("");
   const [mark, setMark] = useState<Mark>({ kind: "none" });
+  /** Held on screen after a step passes, so the tick does not flash past. */
+  const [passedBanner, setPassedBanner] = useState<string>("");
   const [results, setResults] = useState<readonly StepResult[]>([]);
   const [hintText, setHintText] = useState<string>("");
   const stepStartedAt = useRef<number>(Date.now());
@@ -60,12 +62,16 @@ export function CodeCoach({ lesson }: { lesson: LessonJson }) {
   const apply = useCallback((effects: readonly Effect[]) => {
     for (const effect of effects) {
       if (effect.type === "speak") {
-        setSpoken(effect.text);
+        // The instruction line always holds the step. A hint has its own place,
+        // and a fix replaces the line only while it is being corrected.
+        if (effect.kind === "step") setSpoken(effect.text);
         if (effect.kind === "fix") setMark({ kind: "again", text: effect.text });
         if (effect.kind === "hint") setHintText(effect.text);
       }
-      if (effect.type === "play_sound" && effect.sound === "pass") setMark({ kind: "pass" });
-      if (effect.type === "record_result") setResults((previous) => [...previous, effect.result]);
+      if (effect.type === "record_result") {
+        setResults((previous) => [...previous, effect.result]);
+        if (effect.result.outcome === "passed") setPassedBanner("Checked and correct.");
+      }
     }
   }, []);
 
@@ -83,6 +89,13 @@ export function CodeCoach({ lesson }: { lesson: LessonJson }) {
     setMark({ kind: "none" });
     setHintText("");
   }, [state.stepIndex]);
+
+  // Hold the pass on screen long enough to be read, then clear it.
+  useEffect(() => {
+    if (passedBanner === "") return;
+    const timer = setTimeout(() => setPassedBanner(""), 4000);
+    return () => clearTimeout(timer);
+  }, [passedBanner]);
 
   // Run the tests shortly after typing stops, the way the camera waits for
   // hands to settle. Running on every keystroke would correct half a tag.
@@ -150,7 +163,7 @@ export function CodeCoach({ lesson }: { lesson: LessonJson }) {
 
         <div
           className={`border-t px-4 py-4 ${
-            mark.kind === "pass"
+            passedBanner !== ""
               ? "border-pass bg-pass-soft"
               : mark.kind === "again"
                 ? "border-again bg-again-soft"
@@ -168,12 +181,16 @@ export function CodeCoach({ lesson }: { lesson: LessonJson }) {
             </div>
           ) : (
             <>
+              {passedBanner !== "" && (
+                <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-pass">
+                  <span aria-hidden>✓</span>
+                  {passedBanner}
+                </p>
+              )}
               <p className="flex items-start gap-2 text-instruction">
-                {mark.kind === "pass" && <span aria-hidden className="text-pass">✓</span>}
                 {mark.kind === "again" && <span aria-hidden className="text-again">○</span>}
                 <span>{mark.kind === "again" ? mark.text : spoken}</span>
               </p>
-              {mark.kind === "pass" && <p className="mt-1 text-sm font-medium text-pass">Checked and correct.</p>}
 
               <ul className="mt-3 space-y-1 text-sm">
                 {step?.checks.map((check) => {

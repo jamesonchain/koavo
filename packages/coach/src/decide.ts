@@ -36,10 +36,17 @@ export function decide(input: DecideInput): Verdict {
 
   const allPass = scores.every((v) => v >= t.pass);
   if (allPass) {
-    const short = input.step.minSeconds - input.secondsOnStep;
-    // Nobody folds a boat in two seconds. A pass this early is the camera
-    // still looking at the last step, so keep watching.
-    if (short > 0) return { kind: "too_soon", secondsShort: Math.ceil(short) };
+    // Nobody folds a boat in two seconds. A pass that early is the camera
+    // still looking at the previous step, so keep watching.
+    //
+    // This guards against a stale picture, which only a camera or a shared
+    // screen can produce. A code test is exact: when it passes, it passes,
+    // however fast the learner typed.
+    const watchesPictures = evidence.source === "camera" || evidence.source === "screen";
+    if (watchesPictures) {
+      const short = input.step.minSeconds - input.secondsOnStep;
+      if (short > 0) return { kind: "too_soon", secondsShort: Math.ceil(short) };
+    }
     return { kind: "pass" };
   }
 

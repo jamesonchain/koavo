@@ -40,6 +40,16 @@ test("a poor view is never judged, even when the checks look perfect", () => {
   assert.deepEqual(verdict, { kind: "ask_better_view", reason: "unusable" });
 });
 
+test("a fast code pass is believed, because a test is exact", () => {
+  const verdict = decide({
+    step,
+    evidence: { ...evidence({ source: "code", usable: 1, checks: { folded: 1, crease: 1 } }) },
+    secondsOnStep: 0.4,
+    seenMistakes: [],
+  });
+  assert.equal(verdict.kind, "pass");
+});
+
 test("a pass that arrives too early is not believed", () => {
   const verdict = decide({ step, evidence: evidence(), secondsOnStep: 1, seenMistakes: [] });
   assert.deepEqual(verdict, { kind: "too_soon", secondsShort: 3 });
