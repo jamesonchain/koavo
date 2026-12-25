@@ -1,5 +1,5 @@
 import { chatJson, decide as askClef, type TokenModel } from "@koavo/sarvam";
-import { screenAnswerInstruction, screenAnswerSchema, type ScreenAnswer } from "@koavo/shared";
+import { languageById, languageInstruction, screenAnswerInstruction, screenAnswerSchema, type ScreenAnswer } from "@koavo/shared";
 
 /**
  * Work with me: one turn, from a spoken question to something safe to say.
@@ -21,6 +21,8 @@ export interface AskInput {
   readonly files: readonly { path: string; text: string }[];
   /** teach me, or just tell me. */
   readonly style: "teach" | "tell";
+  /** The language they chose. The answer comes back in it. */
+  readonly languageId?: string;
 }
 
 export interface AskResult {
@@ -66,6 +68,13 @@ export async function askAboutScreen(input: AskInput): Promise<AskResult> {
 
   const context = input.context.trim() === "" ? "" : `\nThey are working on: ${input.context}\n`;
 
+  const language = languageById(input.languageId ?? "en");
+  const speakIn = languageInstruction(
+    language?.id ?? "en",
+    language?.nativeName ?? "English",
+    language?.englishName ?? "English",
+  );
+
   const answer = await chatJson(
     {
       model,
@@ -74,7 +83,7 @@ export async function askAboutScreen(input: AskInput): Promise<AskResult> {
       timeoutMs: 20_000,
       purpose: "work with me: answer",
       messages: [
-        { role: "system", content: `${screenAnswerInstruction}\n\n${style}${context}${filesBlock(input.files)}` },
+        { role: "system", content: `${screenAnswerInstruction}\n\n${speakIn}\n\n${style}${context}${filesBlock(input.files)}` },
         ...input.history.map((turn) => ({ role: turn.role, content: turn.content })),
         {
           role: "user" as const,
@@ -104,8 +113,11 @@ export async function askAboutScreen(input: AskInput): Promise<AskResult> {
         instructions: "Is this answer about what is really visible on this screen, rather than about something not shown?",
       },
       contradicted: {
+        // Asked as one plain question. Both earlier wordings scored around a
+        // coin toss on answers that were correct, so they blocked good ones.
+        // See docs/DECISIONS.md for what each wording measured.
         type: "noul",
-        instructions: "Does the screen contradict this answer?",
+        instructions: "Is this answer factually wrong about what is on this screen?",
       },
     },
     purpose: "work with me: check the answer",
@@ -116,8 +128,9 @@ export async function askAboutScreen(input: AskInput): Promise<AskResult> {
   const contradicted =
     check.value.answers["contradicted"]?.type === "noul" ? check.value.answers["contradicted"].noul : 1;
 
-  // Weak grounding or a contradiction means we do not say it as fact.
-  const trustworthy = grounded >= 0.6 && contradicted <= 0.4 && answer.confidence >= 0.5;
+  // Weak grounding or a clear contradiction means we do not say it as fact.
+  // These numbers are tuned against eval/questions; see docs/DECISIONS.md.
+  const trustworthy = grounded >= 0.6 && contradicted <= 0.5 && answer.confidence >= 0.5;
 
   return {
     answer,

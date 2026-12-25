@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T06:46:30.714Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_6f0d39ea-e222-45dd-a257-cb42b2b84503",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"A code editor showing server.js and a terminal with an error message: 'Error: Cannot find module 'express''.\",\n  \"answer\": \"Iska matlab hai ki 'express' package aapke project mein installed nahi hai. Aapko ise npm ke zariye install karna hoga.\",\n  \"lookAt\": \"the terminal error message\",\n  \"snippet\": \"npm install express\",\n  \"confidence\": 1.0,\n  \"needs\": null,\n  \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 532,
+      "completion_tokens": 115
+    }
+  }
+}

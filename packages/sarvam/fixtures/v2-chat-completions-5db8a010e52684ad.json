@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T06:46:36.700Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_0855fd40-ba8c-4adc-a536-6c27831222d4",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"A terminal showing a rejected git push error: 'Updates were rejected because the remote contains work that you do not have locally.'\",\n  \"answer\": \"Your push is being rejected because there are changes on GitHub that you don't have on your computer yet. You need to fetch and merge those changes first.\",\n  \"lookAt\": \"the terminal error message\",\n  \"snippet\": \"git pull origin main\",\n  \"confidence\": 1.0,\n  \"needs\": null,\n  \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 525,
+      "completion_tokens": 121
+    }
+  }
+}

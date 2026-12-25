@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "deepseekv4.1-flash-1214",
+  "recordedAt": "2026-12-25T06:49:03.929Z",
+  "note": "deepseekv4.1-flash-1214, 2 turns",
+  "response": {
+    "id": "20261225_031ab3bf-e995-4079-91c4-b51d90d8b80a",
+    "model": "deepseekv4.1-flash-1214",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\"sees\":\"An editor showing index.html with a doctype, html, body, a div class=\\\"card\\\", an h1 \\\"About me\\\", and a p tag. No CSS or stylesheet is visible on screen.\",\"answer\":\"I can only see your HTML here, not any CSS, so I can't tell what's making the heading so big. Plain h1 is large by default, but nothing in this file would make it fill the page.\",\"lookAt\":\"Any CSS file or style block that targets h1 or .card\",\"snippet\":\"\",\"confidence\":0.35,\"needs\":\"The CSS or stylesheet that styles h1 or .card, or the browser view showing the rendered page\",\"risky\":false}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 537,
+      "completion_tokens": 276
+    }
+  }
+}

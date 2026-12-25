@@ -109,3 +109,54 @@ live question pays that cost.
 The round trip proves itself: a Hindi correction was spoken by Bulbul, fed
 straight back into Saaras, and came back as the same sentence, character for
 character.
+
+## Tuning the answer check, 25 December 2026
+
+Work with me asks Clef two questions about every answer before it is spoken.
+The wording of those questions turned out to matter more than the thresholds.
+Measured on the same ten questions each time.
+
+| Wording of the second question | What happened |
+| --- | --- |
+| "Does the screen contradict this answer?" | Correct answers scored 0.42 to 0.49. A coin toss, so three good answers were blocked. |
+| "Does this screen clearly show something that makes the answer wrong, such as the code already doing what the answer says to do?" | Worse. The example misled it: a screen showing `await` on another line made it think the fix was already applied. A correct answer scored 0.58. |
+| "Is this answer factually wrong about what is on this screen?" | Correct answers scored 0.10 to 0.46, wrong ones above 0.9. This is the one in use. |
+
+The first question, "Is this answer about what is really visible on this
+screen?", worked from the start: 0.90 to 0.98 for good answers.
+
+Thresholds now: grounded at or above 0.6, factually wrong at or below 0.5, and
+the model's own confidence at or above 0.5. Any of those failing means the
+coach says "I am not sure" and names what it would need, rather than guessing.
+
+### These ten questions are the tune set, not the gate
+
+Gate 1B asks for 60 questions, graded by hand. The ten in `eval/questions` were
+used to choose the wording above, so they can no longer measure it: a set you
+tuned on always flatters you. They are the tune half. The gate needs its own
+questions, written separately and measured once.
+
+What the ten show so far, which is a signal and not a result: eight answers
+trusted and correct, none confidently wrong, median 1.7 seconds.
+
+### The answer was in English when the question was in Hindi
+
+A real defect, found by this run. The model was never told which language to
+answer in, so it followed the screenshot, which was English. A learner who asks
+in Hindi and is answered in English has been told their language did not count.
+
+Fixed by `languageInstruction` in `packages/shared/src/answer-schema.ts`, which
+also says to keep function names, commands and file names in English, because
+that is how people really speak. Hindi answers now come back in Devanagari with
+`push`, `fetch` and `npm` left alone.
+
+### Models send null where the schema expected a missing key
+
+`gemma4` returns `"needs": null` rather than leaving the key out. Zod's
+`.default()` only fills in an absent key, so a perfectly good answer was thrown
+away twice and the whole turn failed. Every optional field now accepts `null`
+and turns it into an empty string.
+
+`gemma4` also wraps its JSON in a markdown fence when not asked for JSON mode,
+so `extractJson` pulls it out either way. `chatJson` now tells the model what
+was wrong with its first try, rather than rolling the dice again.

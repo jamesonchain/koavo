@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T06:49:01.180Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_bc25afbf-87c5-41d0-ab10-ccb8bcc9b42d",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n \"sees\": \"Terminal showing a git push error: '[rejected] main -> main (fetch first)' and a hint that the remote contains work not present locally.\",\n \"answer\": \"आपका push इसलिए reject हो रहा है क्योंकि remote repository में कुछ ऐसे updates हैं जो आपके local computer पर नहीं हैं। आपको पहले fetch या pull करना होगा ताकि आपका local code update हो जाए।\",\n \"lookAt\": \"Terminal error message\",\n \"snippet\": \"git pull origin main\",\n \"confidence\": 1.0,\n \"needs\": null,\n \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 584,
+      "completion_tokens": 123
+    }
+  }
+}

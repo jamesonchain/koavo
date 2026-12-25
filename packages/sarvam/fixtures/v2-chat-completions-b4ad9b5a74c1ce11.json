@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T06:46:29.468Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_4a466eb6-86ca-4f5a-92a5-bcc5df579e67",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"A CSS file named styles.css with a .card class containing flexbox properties.\",\n  \"answer\": \"Aapne 'justify-items' use kiya hai, lekin flexbox mein horizontal centering ke liye 'justify-content' use hota hai. Isse change karke dekhiye.\",\n  \"lookAt\": \"line 4\",\n  \"snippet\": \"justify-content: center;\",\n  \"confidence\": 1.0,\n  \"needs\": null,\n  \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 521,
+      "completion_tokens": 118
+    }
+  }
+}

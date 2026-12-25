@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "deepseekv4.1-flash-1214",
+  "recordedAt": "2026-12-25T06:48:50.226Z",
+  "note": "deepseekv4.1-flash-1214, 2 turns",
+  "response": {
+    "id": "20261225_23e30ee2-109f-4dff-a84f-041ef24042e0",
+    "model": "deepseekv4.1-flash-1214",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\"sees\":\"A Counter.tsx file with a useState counter and an addThree function that calls setCount(count + 1) three times, wired to a button's onClick.\",\"answer\":\"All three calls use the same old count value from that render, so React batches them and the last one wins, giving you just one increment. Use the updater form so each call builds on the previous result.\",\"lookAt\":\"Lines 7-9 in addThree\",\"snippet\":\"function addThree() {\\n  setCount(c => c + 1);\\n  setCount(c => c + 1);\\n  setCount(c => c + 1);\\n}\",\"confidence\":0.95,\"needs\":\"\",\"risky\":false}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 608,
+      "completion_tokens": 232
+    }
+  }
+}

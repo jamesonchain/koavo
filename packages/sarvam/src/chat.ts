@@ -105,16 +105,80 @@ export function textOf(response: ChatResponse): string {
 }
 
 /**
+ * Pulls the JSON out of a reply. Some models wrap it in a markdown fence even
+ * when asked for JSON only, and some add a sentence before it.
+ */
+export function extractJson(text: string): string {
+  const trimmed = text.trim();
+  const fenced = /```(?:json)?\s*([\s\S]*?)```/.exec(trimmed);
+  if (fenced?.[1] !== undefined) return fenced[1].trim();
+  const start = trimmed.indexOf("{");
+  const end = trimmed.lastIndexOf("}");
+  if (start !== -1 && end > start) return trimmed.slice(start, end + 1);
+  return trimmed;
+}
+
+export class ChatJsonError extends Error {
+  constructor(
+    readonly model: string,
+    readonly lastText: string,
+    readonly lastProblem: string,
+  ) {
+    super(`${model} did not return the JSON shape asked for, after two tries: ${lastProblem}`);
+    this.name = "ChatJsonError";
+  }
+}
+
+/**
  * Ask for JSON and check it against a schema. Retries once, because an empty
- * `content` is a documented outcome rather than a bug.
+ * `content` is a documented outcome rather than a bug. The retry is told what
+ * was wrong, so it is a correction rather than the same roll of the dice.
  */
 export async function chatJson<T>(input: ChatInput, schema: ZodType<T, ZodTypeDef, unknown>): Promise<T> {
+  let lastText = "";
+  let lastProblem = "it returned nothing";
+
   for (let attempt = 0; attempt < 2; attempt += 1) {
-    const result = await chat({ ...input, json: true, purpose: `${input.purpose} (try ${attempt + 1})` });
-    const text = textOf(result.value);
-    if (text.trim() === "") continue;
-    const parsed = schema.safeParse(JSON.parse(text));
+    const messages =
+      attempt === 0
+        ? input.messages
+        : [
+            ...input.messages,
+            { role: "assistant" as const, content: lastText.slice(0, 500) },
+            {
+              role: "user" as const,
+              content: `That was not usable: ${lastProblem}. Reply again with JSON only, and nothing else.`,
+            },
+          ];
+
+    const result = await chat({
+      ...input,
+      messages,
+      json: true,
+      purpose: `${input.purpose} (try ${attempt + 1})`,
+    });
+    lastText = textOf(result.value);
+
+    if (lastText.trim() === "") {
+      lastProblem = "it returned nothing";
+      continue;
+    }
+
+    let value: unknown;
+    try {
+      value = JSON.parse(extractJson(lastText));
+    } catch {
+      lastProblem = "it was not valid JSON";
+      continue;
+    }
+
+    const parsed = schema.safeParse(value);
     if (parsed.success) return parsed.data;
+    lastProblem = parsed.error.issues
+      .slice(0, 3)
+      .map((issue) => `${issue.path.join(".") || "the reply"}: ${issue.message}`)
+      .join("; ");
   }
-  throw new Error(`${input.model} did not return the JSON shape asked for, after two tries.`);
+
+  throw new ChatJsonError(String(input.model), lastText, lastProblem);
 }

@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T06:48:57.906Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_bc5e3c87-6cd1-41c9-a4e0-2ce91f4e7e8f",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n \"sees\": \"A code editor showing server.js and a terminal with an error message: 'Error: Cannot find module 'express''\",\n \"answer\": \"इसका मतलब है कि आपके प्रोजेक्ट में 'express' module इंस्टॉल नहीं है। आपको इसे npm के ज़रिए इंस्टॉल करना होगा।\",\n \"lookAt\": \"terminal error message\",\n \"snippet\": \"npm install express\",\n \"confidence\": 1,\n \"needs\": null,\n \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 591,
+      "completion_tokens": 103
+    }
+  }
+}

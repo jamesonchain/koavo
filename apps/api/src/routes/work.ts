@@ -10,6 +10,7 @@ const askBody = z.object({
   frame: z.string().max(9_000_000).refine((v) => v.startsWith("data:image/"), "Frames must be base64 data URIs."),
   context: z.string().max(500).default(""),
   style: z.enum(["teach", "tell"]).default("teach"),
+  languageId: z.string().min(2).max(5).default("en"),
   history: z
     .array(z.object({ role: z.enum(["user", "assistant"]), content: z.string().max(2000) }))
     .max(8)

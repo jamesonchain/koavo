@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T06:45:22.633Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_d538f47c-7603-4457-ad96-dcd8cdfc45d2",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\"sees\": \"The code uses `fetch` on line 2 without the `await` keyword, but then attempts to call `.json()` on the resulting Promise object on line 3 using `await`.\", \"answer\": \"The `fetch` call on line 2 is missing the `await` keyword. Because `fetch` returns a promise, `response` becomes a Promise rather than a Response object, causing `response.json()` on line 3 to fail because `.json()` does not exist on a Promise.\", \"confidence\": 1.0}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 298,
+      "completion_tokens": 116
+    }
+  }
+}

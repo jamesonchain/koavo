@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T06:49:05.585Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_43b4e483-7716-412f-ad64-125a1cb92b3c",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n \"sees\": \"A Python file named notes.py with a function add_note that uses a mutable default argument notes=[].\",\n \"answer\": \"ऐसा इसलिए हो रहा है क्योंकि आपने default argument में एक खाली list का इस्तेमाल किया है। Python में mutable default arguments पूरी program के दौरान याद रखे जाते हैं, इसलिए second call में पहली वाली list ही इस्तेमाल हो रही है।\",\n \"lookAt\": \"line 1\",\n \"snippet\": \"def add_note(note, notes=[]):\",\n \"confidence\": 1,\n \"needs\": null,\n \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 581,
+      "completion_tokens": 128
+    }
+  }
+}

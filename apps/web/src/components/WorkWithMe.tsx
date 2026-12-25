@@ -85,6 +85,7 @@ export function WorkWithMe() {
             frame: frame.dataUrl,
             context,
             style,
+            languageId,
             history: turns.slice(-6).map((t) => ({ role: t.role, content: t.content })),
             files: filesForQuestion(question, files),
           }),

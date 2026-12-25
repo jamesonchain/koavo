@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T06:48:55.420Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_27a29c16-526f-4ea5-b5e6-90d932e6dd47",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n \"sees\": \"A SQL query in a file named report.sql. The query selects customer_id, name, and a sum of total, from the orders table, grouped by customer_id.\",\n \"answer\": \"You are selecting the 'name' column, but it isn't included in your GROUP BY clause. You need to add 'name' to the GROUP BY list for the query to work.\",\n \"lookAt\": \"line 3\",\n \"snippet\": \"GROUP BY customer_id, name;\",\n \"confidence\": 1.0,\n \"needs\": null,\n \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 532,
+      "completion_tokens": 134
+    }
+  }
+}

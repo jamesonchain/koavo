@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "deepseekv4.1-flash-1214",
+  "recordedAt": "2026-12-25T06:46:22.332Z",
+  "note": "deepseekv4.1-flash-1214, 2 turns",
+  "response": {
+    "id": "20261225_2c56f0b8-9e49-4f22-ab98-c1360e46c85b",
+    "model": "deepseekv4.1-flash-1214",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\"sees\": \"A Counter.tsx file in an editor. It has a useState(0) count, and an addThree() function that calls setCount(count + 1) three times in a row, wired to a button's onClick.\", \"answer\": \"All three calls read the same old count value from that render, so each one sets count to the same number and the last one wins. Use the updater form so each call builds on the previous result.\", \"lookAt\": \"Lines 7 to 9, the three setCount(count + 1) calls inside addThree.\", \"snippet\": \"function addThree() {\\n  setCount(c => c + 1);\\n  setCount(c => c + 1);\\n  setCount(c => c + 1);\\n}\", \"confidence\": 0.95, \"needs\": \"\", \"risky\": false}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 598,
+      "completion_tokens": 273
+    }
+  }
+}
