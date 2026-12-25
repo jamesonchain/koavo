@@ -1,6 +1,12 @@
 {
   "extends": "../../tsconfig.base.json",
-  "compilerOptions": { "rootDir": "src", "outDir": "dist" },
+  "compilerOptions": {
+    "rootDir": "src",
+    "outDir": "dist",
+    // DOM types only. The tests read a parsed page; no browser code is emitted,
+    // and the lint rules still forbid fetch and sockets in this package.
+    "lib": ["ES2022", "DOM", "DOM.Iterable"]
+  },
   "include": ["src/**/*.ts"],
   "references": [{ "path": "../shared" }]
 }

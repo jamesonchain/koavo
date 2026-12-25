@@ -31,7 +31,9 @@ export const lessonStepSchema = z.object({
   referenceImage: z.string().optional(),
   checks: z.array(checkSchema).min(1).max(4),
   mistakes: z.array(mistakeSchema).min(1),
-  viewHint: z.string().min(5),
+  /** How to hold the work so it can be seen. Only a camera or screen step
+   * needs one, and the lesson level check below enforces that. */
+  viewHint: z.string().default(""),
   minSeconds: z.number().int().min(0).max(600),
   hints: hintLadderSchema,
 });
@@ -51,8 +53,15 @@ export const lessonSchema = z
     steps: z.array(lessonStepSchema).min(1),
   })
   .superRefine((lesson, ctx) => {
+    const needsViewHint = lesson.source === "camera" || lesson.source === "screen";
     const stepIds = new Set<string>();
     for (const step of lesson.steps) {
+      if (needsViewHint && step.viewHint.trim().length < 5) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: `Step ${step.id} is watched through a ${lesson.source}, so it needs a view hint.`,
+        });
+      }
       if (stepIds.has(step.id)) {
         ctx.addIssue({ code: z.ZodIssueCode.custom, message: `Two steps share the id ${step.id}.` });
       }

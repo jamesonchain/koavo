@@ -1,0 +1,190 @@
+{
+  "id": "first-web-page",
+  "title": "Your first web page",
+  "field": "tech",
+  "source": "code",
+  "youWillBeAbleTo": "Write a real web page about yourself, with a heading, a list, an image, a link and a layout that works on a phone.",
+  "minutes": 20,
+  "needs": ["A laptop", "Nothing to install"],
+  "steps": [
+    {
+      "id": "heading",
+      "say": "Add a heading with your name in it. Use the h1 tag.",
+      "checks": [
+        { "id": "h1-exists", "statement": "Is there an h1 element on the page?" },
+        { "id": "h1-has-text", "statement": "Does the h1 element have some text inside it?" }
+      ],
+      "mistakes": [
+        { "id": "tag-not-closed", "looksLike": "A tag was opened and never closed.", "spokenFix": "You opened a tag but never closed it. Add the closing tag with a slash.", "slowerFix": "Every tag you open needs a matching closing tag. If you wrote an h1 at the start, you need a closing h1 with a slash before the name, at the end." },
+        { "id": "wrong-heading-tag", "looksLike": "A heading was written with h2 or another tag instead of h1.", "spokenFix": "That is a smaller heading. Change the number to one for the main heading." },
+        { "id": "empty-heading", "looksLike": "There is an h1 tag but there is no text between the opening and closing tags.", "spokenFix": "The heading is empty. Type your name between the two tags." }
+      ],
+      "viewHint": "",
+      "minSeconds": 10,
+      "hints": {
+        "think": "A heading tells a reader what the page is about. Which tag is the biggest one?",
+        "whereToLook": "Look at the editor on the left, inside the body.",
+        "theFix": "Write an opening h1 tag in angle brackets, then your name, then a closing h1 tag with a slash.",
+        "example": "A page about a cat might start with a heading that reads Meet Bijli."
+      }
+    },
+    {
+      "id": "paragraph",
+      "say": "Now add a paragraph under the heading. Write one sentence about yourself.",
+      "checks": [
+        { "id": "p-exists", "statement": "Is there a p element on the page?" },
+        { "id": "p-has-text", "statement": "Does the paragraph have at least a few words in it?" },
+        { "id": "p-after-h1", "statement": "Does the paragraph come after the heading?" }
+      ],
+      "mistakes": [
+        { "id": "tag-not-closed", "looksLike": "A tag was opened and never closed.", "spokenFix": "Close the paragraph tag with a slash p." },
+        { "id": "p-inside-h1", "looksLike": "The paragraph was written inside the heading instead of after it.", "spokenFix": "The paragraph is inside the heading. Move it below the closing h1 tag.", "slowerFix": "Find the closing h1 tag. Everything about the paragraph should come after it, not before it." },
+        { "id": "no-text", "looksLike": "There is a p tag but nothing written inside it.", "spokenFix": "The paragraph is empty. Write a sentence between the tags." }
+      ],
+      "viewHint": "",
+      "minSeconds": 10,
+      "hints": {
+        "think": "Headings are for titles. Which tag holds ordinary sentences?",
+        "whereToLook": "Look just below your closing h1 tag.",
+        "theFix": "Write an opening p tag, your sentence, then a closing p tag with a slash.",
+        "example": "A sentence such as I am learning to build web pages works well here."
+      }
+    },
+    {
+      "id": "list",
+      "say": "Add a list of three things you like. Use ul for the list and li for each item.",
+      "checks": [
+        { "id": "ul-exists", "statement": "Is there a ul element on the page?" },
+        { "id": "three-items", "statement": "Does the list hold at least three li items?" },
+        { "id": "items-have-text", "statement": "Does every list item have text in it?" }
+      ],
+      "mistakes": [
+        { "id": "tag-not-closed", "looksLike": "A tag was opened and never closed.", "spokenFix": "Close the list tag with a slash." },
+        { "id": "li-outside-ul", "looksLike": "List items were written outside the ul rather than inside it.", "spokenFix": "The items need to sit inside the list. Move them between the opening and closing ul tags." },
+        { "id": "too-few-items", "looksLike": "The list has fewer than three items.", "spokenFix": "Add another item so there are three." },
+        { "id": "paragraphs-not-list", "looksLike": "Three paragraphs were written instead of a list.", "spokenFix": "Those are paragraphs. Wrap them in a ul and change each p to an li." }
+      ],
+      "viewHint": "",
+      "minSeconds": 20,
+      "hints": {
+        "think": "A list has an outside and an inside. Which tag is which?",
+        "whereToLook": "Look below your paragraph.",
+        "theFix": "Open a ul tag, then put each thing you like in its own li tag, then close the ul.",
+        "example": "A list might hold cricket, mangoes and rain, each in its own item."
+      }
+    },
+    {
+      "id": "image",
+      "say": "Add an image. Give it an alt text that says what the picture shows.",
+      "checks": [
+        { "id": "img-exists", "statement": "Is there an img element on the page?" },
+        { "id": "img-has-src", "statement": "Does the image have a src that is not empty?" },
+        { "id": "img-has-alt", "statement": "Does the image have alt text of at least three characters?" }
+      ],
+      "mistakes": [
+        { "id": "image-with-no-alt", "looksLike": "The image has no alt attribute at all.", "spokenFix": "Add alt text, so someone who cannot see the picture still knows what it shows.", "slowerFix": "Inside the img tag, after the src, add alt equals, then in quotes a few words saying what the picture shows." },
+        { "id": "empty-alt", "looksLike": "The image has an alt attribute but it is empty.", "spokenFix": "The alt text is empty. Write what the picture shows." },
+        { "id": "missing-quote", "looksLike": "An attribute value opens with a quote that is never closed.", "spokenFix": "A quote was opened and never closed. Add the closing quote." },
+        { "id": "img-no-src", "looksLike": "The img tag has no src, so there is no picture to show.", "spokenFix": "Add a src with the address of a picture." }
+      ],
+      "viewHint": "",
+      "minSeconds": 20,
+      "hints": {
+        "think": "Someone using a screen reader cannot see your picture. What would tell them what it is?",
+        "whereToLook": "Look inside the img tag, after the src.",
+        "theFix": "Write an img tag with a src and an alt, both in quotes. The img tag needs no closing tag.",
+        "example": "An image of a sunset might have alt text that reads the sun setting over the sea."
+      }
+    },
+    {
+      "id": "link",
+      "say": "Add a link to a website you like. Use the a tag with an href.",
+      "checks": [
+        { "id": "a-exists", "statement": "Is there an a element on the page?" },
+        { "id": "a-has-href", "statement": "Does the link have an href that is a real address, not empty?" },
+        { "id": "a-has-text", "statement": "Does the link have words a reader can click?" }
+      ],
+      "mistakes": [
+        { "id": "link-with-no-address", "looksLike": "The link has no href, or the href is empty.", "spokenFix": "The link has nowhere to go. Add an href with the full address.", "slowerFix": "Inside the a tag, add href equals, then in quotes the full address, starting with https colon slash slash." },
+        { "id": "tag-not-closed", "looksLike": "A tag was opened and never closed.", "spokenFix": "Close the link with a slash a." },
+        { "id": "click-here", "looksLike": "The link text reads click here rather than saying where it goes.", "spokenFix": "Click here tells a reader nothing. Say where the link goes instead." },
+        { "id": "missing-quote", "looksLike": "An attribute value opens with a quote that is never closed.", "spokenFix": "A quote was opened and never closed. Add the closing quote." }
+      ],
+      "viewHint": "",
+      "minSeconds": 20,
+      "hints": {
+        "think": "A link needs two things: where it goes, and what the reader sees.",
+        "whereToLook": "Look at your a tag. Does it say where it points?",
+        "theFix": "Write an a tag with href equals the address in quotes, then the words to click, then a closing a tag.",
+        "example": "A link to a news site might read the words Read the news rather than click here."
+      }
+    },
+    {
+      "id": "colour-and-font",
+      "say": "Give the page a colour and a font. Add a style tag and set them on the body.",
+      "checks": [
+        { "id": "style-exists", "statement": "Is there a style element with some CSS in it?" },
+        { "id": "body-styled", "statement": "Does the CSS set a colour or a background on the body?" },
+        { "id": "font-set", "statement": "Does the CSS set a font family?" }
+      ],
+      "mistakes": [
+        { "id": "style-on-wrong-element", "looksLike": "The style was set on the html element or on a heading rather than on the body.", "spokenFix": "That styles only part of the page. Put the colour on the body so it covers everything." },
+        { "id": "missing-semicolon", "looksLike": "Two CSS rules run together with no semicolon between them.", "spokenFix": "Each CSS line ends with a semicolon. Add one." },
+        { "id": "missing-braces", "looksLike": "The CSS rule has no curly brackets around it.", "spokenFix": "Wrap the rules in curly brackets after the body selector." },
+        { "id": "tag-not-closed", "looksLike": "A tag was opened and never closed.", "spokenFix": "Close the style tag with a slash style." }
+      ],
+      "viewHint": "",
+      "minSeconds": 30,
+      "hints": {
+        "think": "CSS needs to know what it is styling, and what to change about it.",
+        "whereToLook": "Look at the top of your file, inside the style tag.",
+        "theFix": "Write body, then curly brackets, and inside put background colon a colour semicolon, and font dash family colon a font semicolon.",
+        "example": "A warm page might use a cream background with a dark grey text colour."
+      }
+    },
+    {
+      "id": "card",
+      "say": "Put your picture and your words in a card. Wrap them in a div and give it padding and a border radius.",
+      "checks": [
+        { "id": "div-exists", "statement": "Is there a div that wraps some of the content?" },
+        { "id": "card-styled", "statement": "Does the CSS give that div padding?" },
+        { "id": "rounded", "statement": "Does the CSS give that div a border radius?" }
+      ],
+      "mistakes": [
+        { "id": "div-empty", "looksLike": "There is a div but nothing is inside it.", "spokenFix": "The card is empty. Move your picture and words inside it." },
+        { "id": "no-class", "looksLike": "The div has no class, so the CSS cannot reach it.", "spokenFix": "Give the div a class, then style that class." },
+        { "id": "class-mismatch", "looksLike": "The class on the div and the class in the CSS are spelled differently.", "spokenFix": "The names do not match. Make the CSS name the same as the one on the div." },
+        { "id": "tag-not-closed", "looksLike": "A tag was opened and never closed.", "spokenFix": "Close the div with a slash div." }
+      ],
+      "viewHint": "",
+      "minSeconds": 40,
+      "hints": {
+        "think": "A card is a box around things. How does CSS find one particular box?",
+        "whereToLook": "Look at your div and at the CSS that is meant to style it.",
+        "theFix": "Give the div a class such as card, then in the CSS write a dot and that name, with padding and border dash radius inside the brackets.",
+        "example": "Padding of about sixteen pixels and a radius of about ten reads well."
+      }
+    },
+    {
+      "id": "fits-a-phone",
+      "say": "Make it fit a phone. Add the viewport meta tag and stop the card getting too wide.",
+      "checks": [
+        { "id": "viewport-meta", "statement": "Is there a viewport meta tag with width set to device width?" },
+        { "id": "max-width", "statement": "Does the CSS limit the width of the card or the body?" }
+      ],
+      "mistakes": [
+        { "id": "no-viewport", "looksLike": "There is no viewport meta tag, so a phone will shrink the whole page.", "spokenFix": "Add the viewport meta tag in the head, with width equals device dash width.", "slowerFix": "At the top of your file, inside the head, add a meta tag. Give it name equals viewport and content equals width equals device dash width, comma, initial dash scale equals one." },
+        { "id": "fixed-width", "looksLike": "The width is set to a fixed number of pixels rather than a maximum.", "spokenFix": "A fixed width will not fit a small screen. Use max dash width instead." },
+        { "id": "viewport-in-body", "looksLike": "The meta tag was put in the body instead of the head.", "spokenFix": "The meta tag belongs in the head, not the body." }
+      ],
+      "viewHint": "",
+      "minSeconds": 30,
+      "hints": {
+        "think": "A phone screen is narrow. What tells the browser not to pretend it is wide?",
+        "whereToLook": "Look in the head of your file.",
+        "theFix": "Add the viewport meta tag in the head, and give your card a max dash width rather than a fixed width.",
+        "example": "A card that is at most around forty characters wide reads well on any screen."
+      }
+    }
+  ]
+}
