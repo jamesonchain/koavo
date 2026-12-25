@@ -233,6 +233,18 @@ export function WorkWithMe() {
         Share a window and talk to me while you work. I will look and answer out loud.
       </p>
 
+      {/* Measured, not guessed. The numbers behind this are on /results. */}
+      <p className="mt-3 text-sm text-ink-soft">
+        <span className="font-medium text-ink">Best at code, terminals and design tools.</span> On 50 test
+        questions it answered 20 of 23 code questions, 6 of 7 terminal errors and 9 of 10 design tool
+        questions, but only 4 of 10 spreadsheet questions: on the rest it said it was not sure rather than
+        guess. Spreadsheets are the weak one, and that is measured, not a feeling.{" "}
+        <a href="/results" className="underline underline-offset-4">
+          See the numbers
+        </a>
+        .
+      </p>
+
       <div className="mt-4 rounded-workbench border border-ink-faint/30 bg-paper-sunk p-4 text-sm">
         <p className="font-medium">What I can and cannot do</p>
         <p className="mt-1 text-ink-soft">
