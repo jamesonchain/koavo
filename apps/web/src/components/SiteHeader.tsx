@@ -6,6 +6,7 @@ const links: readonly { href: string; label: string }[] = [
   { href: "/today", label: "Today" },
   { href: "/progress", label: "Progress" },
   { href: "/work", label: "Work with me" },
+  { href: "/learn-anything", label: "Learn anything" },
   { href: "/results", label: "Results" },
 ];
 
