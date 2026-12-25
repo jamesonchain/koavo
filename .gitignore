@@ -35,3 +35,5 @@ tmp/
 .cache/
 next-env.d.ts
 test-results/
+.vercel
+.vercel/
