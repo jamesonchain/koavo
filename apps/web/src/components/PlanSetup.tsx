@@ -8,12 +8,12 @@ const goals: readonly { id: string; label: string; lessonIds: readonly string[] 
   {
     id: "junior-web-job",
     label: "Get ready for a junior web job",
-    lessonIds: ["first-web-page", "monthly-budget"],
+    lessonIds: ["first-web-page", "monthly-budget", "tell-me-about-yourself"],
   },
   {
     id: "interview-ready",
     label: "Be ready to walk into an interview",
-    lessonIds: ["first-web-page", "monthly-budget"],
+    lessonIds: ["tell-me-about-yourself", "first-web-page"],
   },
   {
     id: "make-things-by-hand",

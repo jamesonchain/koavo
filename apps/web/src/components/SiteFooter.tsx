@@ -21,9 +21,7 @@ export function SiteFooter() {
   return (
     <footer className="mt-20 border-t border-paper-edge bg-paper-sunk">
       <div className={`mx-auto max-w-5xl px-5 py-8 text-sm leading-relaxed text-ink-soft ${script}`}>
-        <p className="font-medium text-ink">
-          {brand.name}, {t("home.tagline")}
-        </p>
+        <p className="font-medium text-ink">{t("home.tagline")}</p>
         <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
           {links.map((link) => (
             <li key={link.href}>
