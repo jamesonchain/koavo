@@ -14,11 +14,29 @@ const screens = new URL("./screens/", import.meta.url).pathname;
 const outDir = new URL("../results/", import.meta.url).pathname;
 await mkdir(outDir, { recursive: true });
 
+/**
+ * node run.ts            every case
+ * node run.ts gate       only the gate set, which tuning never looked at
+ * node run.ts tune       only the ten used to choose the check wording
+ * node run.ts <case-id>  one case
+ */
 const only = process.argv[2];
-const chosen = only === undefined ? cases : cases.filter((c) => c.id === only);
+const chosen =
+  only === undefined
+    ? cases
+    : only === "gate" || only === "tune"
+      ? cases.filter((c) => c.split === only)
+      : cases.filter((c) => c.id === only);
+
+if (chosen.length === 0) {
+  console.error(`Nothing matches "${only}". Give gate, tune, or a case id.`);
+  process.exit(1);
+}
+console.log(`${chosen.length} questions to ask.\n`);
 
 interface Row {
   id: string;
+  split: string;
   kind: string;
   language: string;
   asked: string;
@@ -56,6 +74,7 @@ for (const testCase of chosen) {
 
   rows.push({
     id: testCase.id,
+    split: testCase.split,
     kind: testCase.kind,
     language: testCase.language,
     asked: testCase.asked,
