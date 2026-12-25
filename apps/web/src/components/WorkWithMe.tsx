@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { ScreenAnswer } from "@koavo/shared";
 import { filesForQuestion, type ConnectedFile } from "@koavo/shared";
 import { screenFrameOptions } from "@/lib/frames";
@@ -9,6 +9,8 @@ import { Listener } from "@/lib/listening";
 import { canConnectFolder, pickFolder, readFolder } from "@/lib/folder";
 import { LanguagePicker } from "./LanguagePicker";
 import { WorkRecap } from "./WorkRecap";
+import { useSessionId } from "@/lib/session-id";
+import { HeadsUp } from "@/lib/heads-up";
 
 type Style = "teach" | "tell";
 
@@ -36,6 +38,9 @@ export function WorkWithMe() {
   const [muted, setMuted] = useState(false);
   /** Shown after Stop, so helping with work turns into something to practise. */
   const [showRecap, setShowRecap] = useState(false);
+  /** Off by default. Nobody wants a coach that pipes up uninvited. */
+  const [headsUp, setHeadsUp] = useState(false);
+  const [nudge, setNudge] = useState("");
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | undefined>(undefined);
@@ -43,14 +48,29 @@ export function WorkWithMe() {
   const audioRef = useRef<HTMLAudioElement | undefined>(undefined);
   const inFlight = useRef<AbortController | undefined>(undefined);
 
-  const sessionId = useMemo(() => {
-    if (typeof window === "undefined") return "";
-    const existing = window.localStorage.getItem("koavo-session");
-    if (existing !== null) return existing;
-    const fresh = crypto.randomUUID();
-    window.localStorage.setItem("koavo-session", fresh);
-    return fresh;
-  }, []);
+  const sessionId = useSessionId();
+
+  // Heads up watches only while a window is shared and the learner asked for
+  // it. It is torn down the moment either stops being true.
+  const thinkingRef = useRef(thinking);
+  thinkingRef.current = thinking;
+  const partialRef = useRef(partial);
+  partialRef.current = partial;
+
+  useEffect(() => {
+    if (!headsUp || !sharing) return;
+    const video = videoRef.current;
+    if (!video) return;
+    const watcher = new HeadsUp({
+      video,
+      sessionId,
+      // Busy means the learner is talking or the coach already is.
+      isBusy: () => thinkingRef.current || partialRef.current.trim() !== "" || audioRef.current !== undefined,
+      onError: () => setNudge("I can see an error. Want help with it?"),
+    });
+    watcher.start();
+    return () => watcher.stop();
+  }, [headsUp, sharing, sessionId]);
 
   /** Stops the coach talking the instant the learner does. */
   const hush = useCallback(() => {
@@ -289,6 +309,18 @@ export function WorkWithMe() {
                 {files.length > 0 ? `${files.length} files connected` : "Connect my folder"}
               </button>
             )}
+            <label className="flex cursor-pointer items-center gap-2 rounded-workbench border border-ink-faint/40 px-3 py-2 text-sm">
+              <input
+                type="checkbox"
+                checked={headsUp}
+                onChange={(event) => {
+                  setHeadsUp(event.target.checked);
+                  if (!event.target.checked) setNudge("");
+                }}
+                className="accent-chalk"
+              />
+              Watch quietly
+            </label>
             <button
               type="button"
               onClick={() => {
@@ -296,6 +328,7 @@ export function WorkWithMe() {
                 streamRef.current?.getTracks().forEach((t) => t.stop());
                 setSharing(false);
                 setListening(false);
+                setNudge("");
                 // Nothing to recap if nothing was said.
                 if (turns.length > 0) setShowRecap(true);
               }}
@@ -304,6 +337,32 @@ export function WorkWithMe() {
               Stop
             </button>
           </div>
+
+          {nudge !== "" && (
+            <div
+              role="status"
+              className="flex flex-wrap items-center gap-3 rounded-workbench border border-chalk/40 bg-chalk-soft p-3"
+            >
+              <p className="flex-1 font-medium text-chalk">{nudge}</p>
+              <button
+                type="button"
+                onClick={() => {
+                  setNudge("");
+                  void ask("I can see an error on my screen. What is wrong and how do I fix it?");
+                }}
+                className="rounded-workbench bg-ink px-4 py-2 text-sm font-semibold text-paper"
+              >
+                Yes, help
+              </button>
+              <button
+                type="button"
+                onClick={() => setNudge("")}
+                className="rounded-workbench border border-ink-faint/40 px-4 py-2 text-sm font-semibold"
+              >
+                No thanks
+              </button>
+            </div>
+          )}
 
           {skipped.length > 0 && (
             <p className="text-xs text-ink-faint">
