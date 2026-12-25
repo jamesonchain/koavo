@@ -1,0 +1,15 @@
+import { parseLesson, type LessonJson } from "@koavo/shared";
+import paperBoat from "../../../../content/lessons/paper-boat.json";
+
+/**
+ * Lessons are bundled with the web app, so the first step plays from Vercel
+ * even while the API is still waking up on Render. Each one is checked against
+ * the schema at build time, so a broken lesson fails the build, not a learner.
+ */
+const raw: readonly unknown[] = [paperBoat];
+
+export const lessons: readonly LessonJson[] = raw.map((entry) => parseLesson(entry));
+
+export function lessonById(id: string): LessonJson | undefined {
+  return lessons.find((lesson) => lesson.id === id);
+}

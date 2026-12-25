@@ -1,0 +1,284 @@
+{
+  "id": "paper-boat",
+  "title": "Fold a paper boat",
+  "field": "practical",
+  "source": "camera",
+  "youWillBeAbleTo": "Fold a boat from one sheet of paper, from memory, in about two minutes.",
+  "minutes": 8,
+  "needs": ["One A4 sheet of paper", "A flat table", "A phone with a camera"],
+  "steps": [
+    {
+      "id": "fold-in-half",
+      "say": "Fold the sheet in half, short edge to short edge. Keep the fold at the top.",
+      "checks": [
+        { "id": "halved", "statement": "Is the sheet folded into two layers, roughly half its original height?" },
+        { "id": "fold-at-top", "statement": "Is the folded edge along the top, with the open edges at the bottom?" }
+      ],
+      "mistakes": [
+        {
+          "id": "long-edge",
+          "looksLike": "The paper is folded along its long edge, so the shape is tall and narrow rather than wide and short.",
+          "spokenFix": "Turn the paper and fold the two short edges together instead.",
+          "slowerFix": "Open the paper flat. Find the two short edges, the ones at the top and bottom. Bring the top one down to meet the bottom one, and press."
+        },
+        {
+          "id": "fold-at-bottom",
+          "looksLike": "The paper is folded in half, but the folded edge is at the bottom and the loose edges are at the top.",
+          "spokenFix": "Turn it around so the folded edge is at the top."
+        },
+        {
+          "id": "not-pressed",
+          "looksLike": "The paper is bent in half but the fold is loose and rounded, not pressed into a sharp crease.",
+          "spokenFix": "Run your thumb firmly along the fold to make it sharp."
+        }
+      ],
+      "viewHint": "Lay the paper flat on the table and hold your phone straight above it.",
+      "minSeconds": 5,
+      "hints": {
+        "think": "Your sheet has two short edges and two long ones. Which pair makes a wide shape when you bring them together?",
+        "whereToLook": "Look at the top and bottom edges of your sheet. Those are the short ones.",
+        "theFix": "Bring the top short edge down onto the bottom short edge, line up the corners, and press along the fold.",
+        "example": "It is like closing a book that is lying on its side, not standing up."
+      }
+    },
+    {
+      "id": "centre-line",
+      "say": "Now fold it in half again, side to side. Press it, then open that fold back up.",
+      "checks": [
+        { "id": "crease-visible", "statement": "Is there a vertical crease line running down the middle of the folded paper?" },
+        { "id": "lies-open", "statement": "Is the paper lying open and flat again, not still folded in half side to side?" }
+      ],
+      "mistakes": [
+        {
+          "id": "left-folded",
+          "looksLike": "The paper is still folded in half side to side and has not been opened back up.",
+          "spokenFix": "Open it back up. You only needed the line, not the fold.",
+          "slowerFix": "Unfold the side to side fold you just made. The paper should be wide again, with a crease running down its middle. That crease is your guide for the next step."
+        },
+        {
+          "id": "no-crease",
+          "looksLike": "The paper is flat and open but there is no visible crease down the middle.",
+          "spokenFix": "Fold it side to side again and press harder before you open it."
+        },
+        {
+          "id": "crease-off-centre",
+          "looksLike": "There is a crease, but it is clearly off to one side rather than down the middle.",
+          "spokenFix": "Line the two side edges up exactly, then press and open again."
+        }
+      ],
+      "viewHint": "Hold the paper flat under a light so the crease casts a shadow.",
+      "minSeconds": 5,
+      "hints": {
+        "think": "Why would you make a fold and then undo it straight away?",
+        "whereToLook": "Look down the middle of your paper for a faint line.",
+        "theFix": "Fold the left edge over to the right edge, press the fold, then open it flat again.",
+        "example": "A crease can be a guide rather than a fold, like a pencil line you do not rub out."
+      }
+    },
+    {
+      "id": "corners-down",
+      "say": "Bring both top corners down to the centre line, so they meet in the middle.",
+      "checks": [
+        { "id": "both-folded", "statement": "Are both of the top corners folded down into triangles?" },
+        { "id": "meet-centre", "statement": "Do the two folded corners meet neatly at the centre line without overlapping?" },
+        { "id": "strip-left", "statement": "Is there a straight strip of paper left across the bottom, below the triangles?" }
+      ],
+      "mistakes": [
+        {
+          "id": "one-corner",
+          "looksLike": "Only one top corner is folded down. The other is still square.",
+          "spokenFix": "Fold the other top corner down to meet the first one.",
+          "slowerFix": "One corner is done. Take the other top corner, the square one, and bring it down to the centre line so it sits beside the first triangle."
+        },
+        {
+          "id": "corners-overlap",
+          "looksLike": "The two folded corners cross over each other past the centre line.",
+          "spokenFix": "Pull them back a little so their edges just touch, and do not overlap."
+        },
+        {
+          "id": "gap-at-centre",
+          "looksLike": "The two folded corners leave a clear gap between them at the centre.",
+          "spokenFix": "Slide each corner in until their edges meet in the middle."
+        },
+        {
+          "id": "no-strip",
+          "looksLike": "The corners were folded so far down that no straight strip is left along the bottom.",
+          "spokenFix": "Fold the corners less far, so a strip of paper is left at the bottom."
+        }
+      ],
+      "viewHint": "Keep the paper flat on the table and your phone straight above it.",
+      "minSeconds": 8,
+      "hints": {
+        "think": "Where should the point of each triangle land?",
+        "whereToLook": "Look at the crease you made down the middle. That is where the corners are going.",
+        "theFix": "Take the top left corner, fold it down so its edge lies along the centre crease, then do the same with the top right corner.",
+        "example": "It starts to look like the roof of a house."
+      }
+    },
+    {
+      "id": "strips-up",
+      "say": "Fold the strip at the bottom up over the triangles. Turn it over and fold the other strip up too.",
+      "checks": [
+        { "id": "both-strips", "statement": "Is a strip folded up on both the front and the back, so no loose strip is hanging down?" },
+        { "id": "hat-shape", "statement": "Does the whole thing now look like a wide triangular hat with a flat brim?" }
+      ],
+      "mistakes": [
+        {
+          "id": "one-strip-only",
+          "looksLike": "One strip is folded up but the other side still has a loose strip hanging down.",
+          "spokenFix": "Turn it over and fold the strip on the other side up as well.",
+          "slowerFix": "Turn the whole thing over so the back is facing you. There is a strip of paper along the bottom. Fold it up over the triangles, the same as you did on the front."
+        },
+        {
+          "id": "strip-under",
+          "looksLike": "A strip has been tucked underneath the triangles instead of folded up over them.",
+          "spokenFix": "Pull the strip back out and fold it up over the front of the triangles."
+        },
+        {
+          "id": "corners-sticking-out",
+          "looksLike": "The small corners of the strips stick out past the sides of the hat.",
+          "spokenFix": "That is fine for now. You will tuck those in soon."
+        }
+      ],
+      "viewHint": "Hold the hat facing the camera so the brim is across the bottom.",
+      "minSeconds": 8,
+      "hints": {
+        "think": "You have a strip on the front and a strip on the back. What happens to each?",
+        "whereToLook": "Look along the bottom edge for the straight strip of paper.",
+        "theFix": "Fold the front strip up over the triangles, then turn the whole thing over and fold the back strip up the same way.",
+        "example": "It should look like a paper hat a painter might wear."
+      }
+    },
+    {
+      "id": "open-to-diamond",
+      "say": "Open the hat from underneath and flatten it the other way, into a diamond. Tuck the strip corners in.",
+      "checks": [
+        { "id": "is-diamond", "statement": "Is the shape now a flat square standing on one corner, like a diamond, rather than a wide hat?" },
+        { "id": "flat", "statement": "Is it pressed flat rather than still open and rounded?" }
+      ],
+      "mistakes": [
+        {
+          "id": "still-hat",
+          "looksLike": "The shape is still a wide triangular hat and has not been opened and flattened.",
+          "spokenFix": "Put your fingers inside the opening underneath and pull the sides apart, then press it flat.",
+          "slowerFix": "Hold the hat with the opening facing you. Put a thumb inside each side of the opening. Pull your thumbs apart so the hat opens into a round shape, then bring the two outer points together and press the whole thing flat."
+        },
+        {
+          "id": "torn",
+          "looksLike": "The paper has torn along a fold while being opened.",
+          "spokenFix": "A small tear is fine, keep going. If it is a big one, start again with a fresh sheet."
+        },
+        {
+          "id": "not-square",
+          "looksLike": "It has been flattened but the shape is lopsided rather than a neat diamond.",
+          "spokenFix": "Open it slightly and line the folded edges up, then press again."
+        }
+      ],
+      "viewHint": "Lay the diamond flat on the table and shoot straight down.",
+      "minSeconds": 10,
+      "hints": {
+        "think": "The hat has an opening along its bottom edge. What is inside it?",
+        "whereToLook": "Look underneath, at the open edge of the hat.",
+        "theFix": "Open the hat from below, pull the two sides apart, bring the left and right points together, and press flat into a diamond.",
+        "example": "This is the same move you will do once more later, so it is worth getting used to."
+      }
+    },
+    {
+      "id": "point-to-top",
+      "say": "Fold the front bottom point up to the top point. Turn it over and do the same on the back.",
+      "checks": [
+        { "id": "is-triangle", "statement": "Is the shape now a triangle rather than a diamond?" },
+        { "id": "both-sides", "statement": "Has the bottom point been folded up on both the front and the back?" }
+      ],
+      "mistakes": [
+        {
+          "id": "front-only",
+          "looksLike": "The front point is folded up but the back one is still pointing down, so one side is a triangle and the other is not.",
+          "spokenFix": "Turn it over and fold the back point up as well.",
+          "slowerFix": "Turn the whole thing over. There is still a point sticking down at the bottom. Fold that point up to the top, the same as you did on the front."
+        },
+        {
+          "id": "point-short",
+          "looksLike": "The point has been folded up but stops well short of the top point.",
+          "spokenFix": "Bring the point all the way up until it meets the top."
+        },
+        {
+          "id": "folded-sideways",
+          "looksLike": "A side point has been folded in instead of the bottom point being folded up.",
+          "spokenFix": "Open that out and fold the bottom point straight up instead."
+        }
+      ],
+      "viewHint": "Hold the triangle up facing the camera, not flat on the table.",
+      "minSeconds": 8,
+      "hints": {
+        "think": "A diamond has four points. Which one moves?",
+        "whereToLook": "Look at the point nearest you, at the bottom.",
+        "theFix": "Fold the bottom point straight up so it touches the top point, then turn over and repeat.",
+        "example": "You are turning a square standing on its corner into a triangle."
+      }
+    },
+    {
+      "id": "open-again",
+      "say": "Open it from underneath and flatten it into a diamond again, just like before.",
+      "checks": [
+        { "id": "diamond-again", "statement": "Is the shape a flat diamond again rather than a triangle?" },
+        { "id": "pressed", "statement": "Is it pressed flat with sharp edges?" }
+      ],
+      "mistakes": [
+        {
+          "id": "still-triangle",
+          "looksLike": "The shape is still a triangle and has not been opened out.",
+          "spokenFix": "Open it from underneath and press it flat the other way, into a diamond.",
+          "slowerFix": "Hold the triangle with the open edge at the bottom. Put your thumbs inside and pull the sides apart, then bring the left and right points together and press flat."
+        },
+        {
+          "id": "came-apart",
+          "looksLike": "The folds have come undone and the paper is partly unfolded.",
+          "spokenFix": "Fold it back together and press each crease firmly."
+        }
+      ],
+      "viewHint": "Lay it flat on the table and shoot straight down.",
+      "minSeconds": 8,
+      "hints": {
+        "think": "You have done this move once already. What did it do last time?",
+        "whereToLook": "Look at the open edge along the bottom of the triangle.",
+        "theFix": "Open the triangle from below, pull the sides apart, and press flat into a diamond.",
+        "example": "Same move as before. The shape is just smaller now."
+      }
+    },
+    {
+      "id": "pull-open",
+      "say": "Hold the two loose points at the top and pull them apart slowly. The boat opens.",
+      "checks": [
+        { "id": "boat-shape", "statement": "Is there a boat with a pointed hull and a triangular sail standing up in the middle?" },
+        { "id": "stands", "statement": "Does the boat sit upright on the table on its own?" }
+      ],
+      "mistakes": [
+        {
+          "id": "pulled-too-hard",
+          "looksLike": "The paper has torn apart at the top where it was pulled.",
+          "spokenFix": "Pull more gently next time. Start again with a fresh sheet.",
+          "slowerFix": "The paper tore because it was pulled too fast. Take a fresh sheet and go again. On the last step, pull the two points apart slowly, a little at a time, and let the paper open itself."
+        },
+        {
+          "id": "not-opened",
+          "looksLike": "The shape is still a flat diamond and has not been pulled open.",
+          "spokenFix": "Find the two loose points at the top and pull them gently apart."
+        },
+        {
+          "id": "upside-down",
+          "looksLike": "There is a boat shape but it is resting on its sail with the hull in the air.",
+          "spokenFix": "Turn it the other way up so the sail points at the ceiling."
+        }
+      ],
+      "viewHint": "Stand the boat on the table and shoot from the side, level with it.",
+      "minSeconds": 10,
+      "hints": {
+        "think": "A flat diamond has two loose points at the top. What happens if they move apart?",
+        "whereToLook": "Look at the top of the diamond for two separate loose corners.",
+        "theFix": "Take one loose point in each hand and pull them apart slowly until the middle opens out and a sail stands up.",
+        "example": "Go slowly. The paper opens itself if you let it."
+      }
+    }
+  ]
+}
