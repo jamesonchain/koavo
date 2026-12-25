@@ -74,3 +74,44 @@ export async function checkStep(request: CheckRequest): Promise<CheckResult> {
     fromReplay: result.fromReplay,
   };
 }
+
+/**
+ * Heads up mode's one cheap question: is there a clear error on this screen?
+ *
+ * Deliberately one noul and one image, because this runs on its own while the
+ * learner works and must cost almost nothing. It never produces an answer, only
+ * a nudge, and the real answer path runs only if they say yes.
+ */
+export interface GlanceResult {
+  readonly errorVisible: number;
+  readonly milliseconds: number;
+  readonly rupees: number;
+}
+
+export async function glanceForError(frame: string): Promise<GlanceResult> {
+  const started = Date.now();
+  const result = await askClef({
+    model: "clef",
+    state: [
+      "This is one window of a person's screen while they work.",
+      "Look only for an error that is plainly shown: a red error message, a failed command, a stack trace, a broken build, a spreadsheet error such as #REF or #VALUE.",
+      "Work that is simply unfinished is not an error. Neither is ordinary output.",
+    ].join(" "),
+    images: [frame],
+    questions: {
+      error: {
+        type: "noul",
+        instructions: "Is there a clear error message or failure shown on this screen right now?",
+      },
+    },
+    purpose: "heads up: glance",
+    timeoutMs: 12_000,
+  });
+
+  const answer = result.value.answers["error"];
+  return {
+    errorVisible: answer?.type === "noul" ? answer.noul : 0,
+    milliseconds: Date.now() - started,
+    rupees: result.rupees,
+  };
+}
