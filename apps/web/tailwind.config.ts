@@ -10,11 +10,14 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        paper: { DEFAULT: "#FAF7F2", sunk: "#F2EDE4", edge: "#E4DCCE" },
-        ink: { DEFAULT: "#1A1714", soft: "#4A443C", faint: "#7A7268" },
-        chalk: { DEFAULT: "#2F6FB5", soft: "#DCE8F5", bright: "#4A90D9" },
-        pass: { DEFAULT: "#2E7D4F", soft: "#DDEFE2" },
-        again: { DEFAULT: "#9A6212", soft: "#F7EAD2" },
+        // Every text colour here clears 4.5 to 1 against both the paper and
+        // its own soft background, so small print passes AA and not only
+        // headings. The numbers are in docs/ACCESSIBILITY.md.
+        paper: { DEFAULT: "#FAF7F2", sunk: "#F2EDE4", edge: "#E4DCCE", line: "#948F85" },
+        ink: { DEFAULT: "#1A1714", soft: "#4A443C", faint: "#726B61" },
+        chalk: { DEFAULT: "#2C69AB", soft: "#DCE8F5", bright: "#4A90D9" },
+        pass: { DEFAULT: "#2B764B", soft: "#DDEFE2" },
+        again: { DEFAULT: "#955F11", soft: "#F7EAD2" },
       },
       fontFamily: {
         // Anek covers Latin and the Indian scripts in one design, so no
