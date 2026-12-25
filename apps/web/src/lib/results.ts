@@ -32,6 +32,7 @@ export interface AnswerRun {
   readonly at: string;
   readonly rows: readonly {
     readonly id: string;
+    readonly split?: string;
     readonly kind: string;
     readonly language: string;
     readonly trustworthy: boolean;
@@ -76,4 +77,29 @@ export async function loadAnswerRuns(): Promise<AnswerRun[]> {
   } catch {
     return [];
   }
+}
+
+export interface KindNumbers {
+  readonly kind: string;
+  readonly asked: number;
+  readonly answered: number;
+  readonly declined: number;
+}
+
+/**
+ * The gate set only. The ten tune cases chose the check wording, so counting
+ * them here would be marking our own homework.
+ */
+export function byKind(run: AnswerRun): KindNumbers[] {
+  const gate = run.rows.filter((row) => row.split === "gate");
+  const kinds = [...new Set(gate.map((row) => row.kind))].sort();
+  return kinds.map((kind) => {
+    const rows = gate.filter((row) => row.kind === kind);
+    const answered = rows.filter((row) => row.trustworthy).length;
+    return { kind, asked: rows.length, answered, declined: rows.length - answered };
+  });
+}
+
+export function gateRows(run: AnswerRun): AnswerRun["rows"] {
+  return run.rows.filter((row) => row.split === "gate");
 }
