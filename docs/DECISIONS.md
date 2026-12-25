@@ -178,3 +178,47 @@ Validated with `DATABASE_URL=postgresql://v:v@localhost:5432/v npx prisma valida
 which needs no running database. No migration has been run, because there is no
 Neon credential on this machine yet. A guest keeps progress in their own browser,
 so Koavo runs with no database at all.
+
+## Gate 1B, first run on the 50 question gate set
+
+Run live on 25 December with the final check wording. 50 questions, median 1.42s,
+₹0.743 in total. 39 of 50 were trusted and spoken; 11 were replaced with "I am
+not sure", which is the safe failure.
+
+Per kind, trusted out of asked:
+
+| Kind | Asked | Trusted | Declined |
+|---|---|---|---|
+| Code | 23 | 20 | 3 |
+| Terminal | 7 | 6 | 1 |
+| Tool, such as Figma | 10 | 9 | 1 |
+| Spreadsheet | 10 | 4 | 6 |
+
+Two things this run showed, both worth acting on.
+
+**Spreadsheets are the weak kind.** In every one of the six declines, `grounded`
+was high, between 0.82 and 0.97, while `contradicted` landed between 0.57 and
+0.65, just over the 0.5 line. So the answer was about the right screen and was
+thrown away anyway. The check is too twitchy on a grid of numbers.
+
+**One answer was confidently wrong.** `total-typed-by-hand` shows a total that
+was typed rather than calculated. The reply said the total "has actually updated
+correctly", and Clef scored it `contradicted` 0.267, so it was trusted and
+spoken. A spreadsheet picture cannot show whether a cell holds a number or a
+formula unless the formula bar is read, and the model did not read it. This is
+the failure mode that matters most, and it is a spreadsheet one again.
+
+**What is deliberately not being done about it.** The obvious move is to retune
+the threshold until the six declines pass. That would be tuning on the gate set,
+which would stop it being a gate and make every number here meaningless. The
+tune set is the ten cases marked `split: "tune"`, and those are the only ones
+the wording was ever chosen against.
+
+So the honest options are to narrow what we promise, as the brief says, or to
+write fresh spreadsheet cases into the tune set and tune against those. Either
+way the 50 gate questions stay untouched.
+
+On the evidence here, Work with me is strong on code, terminals and design tools,
+and should say plainly that spreadsheets are weaker. Grading by hand is still
+needed: `eval/results/answers-2026-12-25-07-34.md` is the sheet, and "trusted"
+only means Koavo was willing to say it, not that it was right.
