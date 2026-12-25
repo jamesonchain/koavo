@@ -1,0 +1,177 @@
+import Link from "next/link";
+import { loadAnswerRuns, loadSkillRuns } from "@/lib/results";
+
+export const metadata = { title: "Results" };
+export const dynamic = "force-static";
+
+function percent(value: number): string {
+  return `${(value * 100).toFixed(1)}%`;
+}
+
+export default async function ResultsPage() {
+  const skills = await loadSkillRuns();
+  const answers = await loadAnswerRuns();
+  const latestAnswers = answers[0];
+
+  return (
+    <main className="mx-auto max-w-4xl px-5 py-12">
+      <h1 className="text-3xl font-semibold">Results</h1>
+      <p className="mt-3 max-w-2xl text-ink-soft">
+        How well Koavo actually sees work and answers questions. These numbers come from running the code over
+        labelled samples. Weak numbers are published too. Where a thing has not been measured, this page says so
+        rather than guessing.
+      </p>
+
+      <section className="mt-10">
+        <h2 className="text-xl font-semibold">Can it see? Gate 1</h2>
+        <p className="mt-1 text-sm text-ink-soft">
+          Each skill is judged on its own. The bars: at most 5% of wrong work passed, at least 85% of right work
+          passed within two views, and a median check of 2 seconds or less.
+        </p>
+
+        {skills.length === 0 ? (
+          <div className="mt-4 rounded-workbench border border-again/40 bg-again-soft p-5">
+            <p className="font-semibold text-again">Not measured yet.</p>
+            <p className="mt-2 text-sm text-ink-soft">
+              No labelled photos have been taken, so this has not been run. Running it without photos would mean
+              inventing results, and the runner refuses to do that. The capture studio lists every state that needs
+              photographing.
+            </p>
+            <Link href="/studio/capture" className="mt-3 inline-block text-sm font-medium text-chalk underline">
+              Open the capture studio
+            </Link>
+          </div>
+        ) : (
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-ink-faint/30 text-left">
+                  <th className="py-2 pr-4 font-semibold">Skill</th>
+                  <th className="py-2 pr-4 font-semibold">Samples</th>
+                  <th className="py-2 pr-4 font-semibold">Passed wrong work</th>
+                  <th className="py-2 pr-4 font-semibold">Passed right work</th>
+                  <th className="py-2 pr-4 font-semibold">Said cannot tell</th>
+                  <th className="py-2 pr-4 font-semibold">Median</th>
+                  <th className="py-2 pr-4 font-semibold">p95</th>
+                  <th className="py-2 pr-4 font-semibold">Cost a check</th>
+                  <th className="py-2 font-semibold">Gate</th>
+                </tr>
+              </thead>
+              <tbody>
+                {skills.map((run) => (
+                  <tr key={`${run.lessonId}-${run.split}`} className="border-b border-ink-faint/15">
+                    <td className="py-2 pr-4">
+                      {run.lessonId}
+                      <span className="ml-1 text-ink-faint">({run.split})</span>
+                    </td>
+                    <td className="py-2 pr-4">
+                      {run.rightSamples} right, {run.mistakeSamples} wrong
+                    </td>
+                    <td className="py-2 pr-4">
+                      {percent(run.falsePassRate)} <span className="text-ink-faint">({run.falsePasses})</span>
+                    </td>
+                    <td className="py-2 pr-4">{percent(run.passWithinTwoViewsRate)}</td>
+                    <td className="py-2 pr-4">{percent(run.cannotTellRate)}</td>
+                    <td className="py-2 pr-4">{run.medianSeconds.toFixed(2)}s</td>
+                    <td className="py-2 pr-4">{run.p95Seconds.toFixed(2)}s</td>
+                    <td className="py-2 pr-4">₹{run.rupeesPerCheck.toFixed(4)}</td>
+                    <td className="py-2">
+                      <span className={run.gate.passed ? "font-semibold text-pass" : "font-semibold text-again"}>
+                        {run.gate.passed ? "passed" : "failed"}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {skills.some((s) => !s.gate.passed) && (
+              <ul className="mt-3 space-y-1 text-sm text-again">
+                {skills
+                  .filter((s) => !s.gate.passed)
+                  .flatMap((s) => s.gate.reasons.map((reason) => `${s.lessonId}: ${reason}`))
+                  .map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+              </ul>
+            )}
+          </div>
+        )}
+      </section>
+
+      <section className="mt-12">
+        <h2 className="text-xl font-semibold">Does it give right answers? Gate 1B</h2>
+        <p className="mt-1 text-sm text-ink-soft">
+          Questions asked about a screenshot, through the real answer path. Whether an answer is right is a
+          judgement, so a person grades every one by hand. Nothing here is self scored.
+        </p>
+
+        {latestAnswers === undefined ? (
+          <p className="mt-4 rounded-workbench border border-ink-faint/30 p-5 text-sm text-ink-soft">
+            Not measured yet.
+          </p>
+        ) : (
+          <>
+            <dl className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
+              <div className="rounded-workbench border border-ink-faint/30 p-4">
+                <dt className="text-sm text-ink-faint">Questions</dt>
+                <dd className="text-2xl font-semibold">{latestAnswers.rows.length}</dd>
+              </div>
+              <div className="rounded-workbench border border-ink-faint/30 p-4">
+                <dt className="text-sm text-ink-faint">Answered rather than declined</dt>
+                <dd className="text-2xl font-semibold">
+                  {percent(latestAnswers.rows.filter((r) => r.trustworthy).length / latestAnswers.rows.length)}
+                </dd>
+              </div>
+              <div className="rounded-workbench border border-ink-faint/30 p-4">
+                <dt className="text-sm text-ink-faint">Median time</dt>
+                <dd className="text-2xl font-semibold">
+                  {median(latestAnswers.rows.map((r) => r.seconds)).toFixed(1)}s
+                </dd>
+              </div>
+              <div className="rounded-workbench border border-ink-faint/30 p-4">
+                <dt className="text-sm text-ink-faint">Graded by hand</dt>
+                <dd className="text-2xl font-semibold">
+                  {latestAnswers.rows.filter((r) => r.grade !== "").length} of {latestAnswers.rows.length}
+                </dd>
+              </div>
+            </dl>
+            <p className="mt-3 text-sm text-ink-soft">
+              An answer Koavo would not stand behind is not spoken as fact: it says it is not sure and names what it
+              would need. That is counted above as declined, not as a wrong answer.
+            </p>
+          </>
+        )}
+      </section>
+
+      <section className="mt-12">
+        <h2 className="text-xl font-semibold">Where the samples came from</h2>
+        <p className="mt-2 text-sm text-ink-soft">
+          The photos and screenshots for Gate 1 are taken and labelled by the person building Koavo, using the
+          capture studio. Half of every state is held back and only ever measured, never used to tune wording or
+          thresholds.
+        </p>
+        <p className="mt-2 text-sm text-ink-soft">
+          The screenshots for Gate 1B are rendered from real code with real mistakes, by{" "}
+          <code className="font-mono text-xs">eval/questions/make-screens.ts</code>. They are made rather than
+          captured from anyone&apos;s machine, so the set is repeatable. The ten written first were used to choose the
+          wording of the checks, so they are a tune set and cannot also be the gate.
+        </p>
+      </section>
+
+      <section className="mt-12">
+        <h2 className="text-xl font-semibold">What is not measured</h2>
+        <ul className="mt-2 space-y-1 text-sm text-ink-soft">
+          <li>· How well the camera check does on a real paper boat, which needs the photos.</li>
+          <li>· Gate 1B at its full size of 60 questions, graded by hand.</li>
+          <li>· How many people finish a lesson without help from us.</li>
+        </ul>
+      </section>
+    </main>
+  );
+}
+
+function median(values: readonly number[]): number {
+  if (values.length === 0) return 0;
+  const sorted = [...values].sort((a, b) => a - b);
+  return sorted[Math.floor(sorted.length / 2)] ?? 0;
+}
