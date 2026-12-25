@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:34:15.727Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_7f9b381c-41f8-4523-8150-d7bf0ebc38ff",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n \"sees\": \"A Python file named total.py with a function that calculates a sum, but the return statement is indented inside the for loop.\",\n \"answer\": \"Your return statement is inside the loop, so it stops and returns the value after the very first item. You need to move it back one level so it only runs after the loop finishes.\",\n \"lookAt\": \"line 5\",\n \"snippet\": \"    return out\",\n \"confidence\": 1,\n \"needs\": null,\n \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 547,
+      "completion_tokens": 116
+    }
+  }
+}

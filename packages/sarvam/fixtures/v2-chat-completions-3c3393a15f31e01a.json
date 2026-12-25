@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:33:50.402Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_4b00b17a-9869-400c-bec4-d4d0bb3239d3",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n \"sees\": \"A Figma workspace with a layers panel on the left and a properties panel on the right. The 'Card' layer is selected in the layers panel, but the properties panel shows 'Selection: Title (text)' is what is actually being edited.\",\n \"answer\": \"You have the 'Card' layer highlighted in your list, but the properties panel shows you are actually editing the 'Title' text. Click on the 'Card' layer again or the card background itself to change the frame fill.\",\n \"lookAt\": \"The Properties panel on the right side of the screen.\",\n \"snippet\": \"\",\n \"confidence\": 1,\n \"needs\": \"\",\n \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 554,
+      "completion_tokens": 149
+    }
+  }
+}

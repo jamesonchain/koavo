@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:34:24.612Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_1346db40-6f58-4df9-8ca6-7ee5a3b27f50",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n \"sees\": \"save.ts file with a saveAll function using rows.forEach and an async callback.\",\n \"answer\": \"ऐसा इसलिए हो रहा है क्योंकि `forEach` async/await का इंतज़ार नहीं करता है। आपको `forEach` की जगह `for...of` लूप का इस्तेमाल करना चाहिए।\",\n \"lookAt\": \"line 2\",\n \"snippet\": \"for (const row of rows) {\\n  await save(row);\\n}\",\n \"confidence\": 1,\n \"needs\": null,\n \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 589,
+      "completion_tokens": 121
+    }
+  }
+}

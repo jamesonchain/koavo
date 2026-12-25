@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:34:23.372Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_095594b1-e289-4ca1-b53b-b521eb533ffb",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"A TypeScript file named load.ts containing a loadUser function that fetches a user by ID and returns user.name.\",\n  \"answer\": \"The error happens because you're trying to access .name on the user variable without checking if the fetch actually returned a user. If the user doesn't exist, user is likely undefined.\",\n  \"lookAt\": \"line 4\",\n  \"snippet\": \"return user.name;\",\n  \"confidence\": 1.0,\n  \"needs\": null,\n  \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 552,
+      "completion_tokens": 125
+    }
+  }
+}

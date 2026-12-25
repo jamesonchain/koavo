@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:34:32.932Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_b3232bb3-a2f1-4152-b59a-ef17a689507e",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"Express server code in server.ts and a curl command in the terminal showing 'undefined'.\",\n  \"answer\": \"You are missing the middleware to parse JSON bodies. You need to add app.use(express.json()) before your routes.\",\n  \"lookAt\": \"lines 1-6\",\n  \"snippet\": \"app.use(express.json());\",\n  \"confidence\": 1,\n  \"needs\": null,\n  \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 540,
+      "completion_tokens": 111
+    }
+  }
+}

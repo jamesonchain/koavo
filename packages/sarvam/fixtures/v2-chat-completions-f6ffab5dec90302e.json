@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:34:25.863Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_8b1487fe-456d-4e02-831b-471ce8a901a6",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\"sees\": \"A TypeScript file named settings.ts with a defaults object and a function called withOverrides.\", \"answer\": \"That's happening because the spread operator only does a shallow copy. When you change the speed on line 5, you are mutating the nested voice object inside the original defaults.\", \"lookAt\": \"line 4 and 5\", \"snippet\": \"next.voice.speed = 2;\", \"confidence\": 1, \"needs\": null, \"risky\": false}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 560,
+      "completion_tokens": 105
+    }
+  }
+}

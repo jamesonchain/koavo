@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:34:31.712Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_1b26fc8c-5f73-4937-a876-ae08592a0ace",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"dates.ts file with a Date object created from a string and logged using toLocaleDateString().\",\n  \"answer\": \"यह समस्या timezone की वजह से हो रही है। जब आप date string का उपयोग करते हैं, तो JavaScript इसे UTC में मानता है, जिससे local time के हिसाब से तारीख एक दिन पीछे दिख सकती है।\",\n  \"lookAt\": \"line 1\",\n  \"snippet\": \"const day = new Date(\\\"2026-12-25\\\");\",\n  \"confidence\": 1,\n  \"needs\": null,\n  \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 614,
+      "completion_tokens": 138
+    }
+  }
+}

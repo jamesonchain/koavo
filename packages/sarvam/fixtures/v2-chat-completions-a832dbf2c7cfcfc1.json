@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:34:03.543Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_88acb01d-0048-471b-a458-cc03dfd84a43",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"Terminal showing ENOENT error because npm cannot find package.json in /Users/me/, while the project folder seems to be my-project.\",\n  \"answer\": \"ऐसा लग रहा है कि आप गलत फोल्डर में हैं। आप अभी /Users/me/ में हैं, जबकि आपकी package.json फाइल my-project फोल्डर के अंदर होनी चाहिए।\",\n  \"lookAt\": \"npm error path /Users/me/package.json\",\n  \"snippet\": \"cd my-project\",\n  \"confidence\": 1,\n  \"needs\": null,\n  \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 598,
+      "completion_tokens": 136
+    }
+  }
+}

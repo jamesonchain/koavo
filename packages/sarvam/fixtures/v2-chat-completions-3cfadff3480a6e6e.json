@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:34:02.123Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_7b9c24d9-caed-42d8-9130-28bd5f4f49ab",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n \"sees\": \"A code editor showing server.ts and a terminal running node dist/server.js with an error stating SARVAM_API_KEY is not set.\",\n \"answer\": \"I don't see any code in your file that loads the .env file into your environment. You usually need a package like dotenv to make those variables available to process.env.\",\n \"lookAt\": \"lines 1-5\",\n \"snippet\": \"\",\n \"confidence\": 0.9,\n \"needs\": null,\n \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 546,
+      "completion_tokens": 121
+    }
+  }
+}

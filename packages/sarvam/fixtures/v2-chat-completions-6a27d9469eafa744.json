@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:33:48.962Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_83932309-37c9-4bac-b40f-cb299758b323",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n \"sees\": \"Figma interface with a layers panel on the left and properties panel on the right. The 'Price' layer is selected.\",\n \"answer\": \"आपकी 'Price' layer अभी hidden है। Properties panel में 'Visible: no' लिखा है, इसे बदल कर 'yes' कर दीजिए।\",\n \"lookAt\": \"Properties panel on the right side\",\n \"snippet\": \"\",\n \"confidence\": 1,\n \"needs\": \"\",\n \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 603,
+      "completion_tokens": 106
+    }
+  }
+}

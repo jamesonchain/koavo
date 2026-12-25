@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:33:32.523Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_9ae7c637-b0ca-4884-b5d3-ea0e8500ddfc",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n \"sees\": \"A Google Sheet showing daily spending from Monday to Sunday in column B, with a formula in cell B9 calculating the average by dividing the sum of B2:B8 by 7.\",\n \"answer\": \"आपका average कम इसलिए आ रहा है क्योंकि आपने कुल खर्च को 7 से divide किया है, जबकि आपने सिर्फ 5 दिनों का डेटा भरा है। खाली दिनों को भी गिना जा रहा है।\",\n \"lookAt\": \"B9\",\n \"snippet\": \"=AVERAGE(B2:B8)\",\n \"confidence\": 1,\n \"needs\": null,\n \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 611,
+      "completion_tokens": 135
+    }
+  }
+}

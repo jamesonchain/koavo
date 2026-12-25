@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:34:22.142Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_a50af367-421b-4a60-a05e-67d7282e949d",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"form.html file with a form containing email and password fields.\",\n  \"answer\": \"आपकी पहली label में 'for' attribute नहीं है, इसलिए वह input से जुड़ा नहीं है। इसे ठीक करने के लिए label में 'for' और input में 'id' जोड़ें।\",\n  \"lookAt\": \"line 2 and 3\",\n  \"snippet\": \"<label for=\\\"email\\\">Email address</label>\\n<input type=\\\"email\\\" id=\\\"email\\\" name=\\\"email\\\" />\",\n  \"confidence\": 1.0,\n  \"needs\": null,\n  \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 613,
+      "completion_tokens": 141
+    }
+  }
+}

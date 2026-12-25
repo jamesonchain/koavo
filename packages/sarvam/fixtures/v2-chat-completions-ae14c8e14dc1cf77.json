@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:34:09.103Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_c83af881-c8c5-4151-8105-ec77f24f3337",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"A JavaScript file named checkout.js containing a function isFree that uses the loose equality operator == to compare price to the string \\\"0\\\".\",\n  \"answer\": \"You are using the loose equality operator, which performs type coercion. To check specifically for the string \\\"0\\\", you should use the strict equality operator.\",\n  \"lookAt\": \"line 2\",\n  \"snippet\": \"if (price === \\\"0\\\") {\",\n  \"confidence\": 1,\n  \"needs\": null,\n  \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 540,
+      "completion_tokens": 123
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:34:06.313Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_b6420f2f-d8ee-4f61-b343-cf589b0ee498",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n \"sees\": \"Dockerfile with EXPOSE 3000 and a terminal showing 'docker run my-api' without port mapping, resulting in a connection refused error.\",\n \"answer\": \"आपका container चल रहा है, लेकिन आपने host machine के port को container के port से map नहीं किया है। आपको -p flag का इस्तेमाल करना होगा ताकि localhost:3000 काम कर सके।\",\n \"lookAt\": \"terminal\",\n \"snippet\": \"docker run -p 3000:3000 my-api\",\n \"confidence\": 1,\n \"needs\": null,\n \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 593,
+      "completion_tokens": 137
+    }
+  }
+}

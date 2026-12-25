@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:34:19.452Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_016c654b-717e-4a5a-9584-07935a9c3658",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"A CSS file named card.css with styles for .card and .card .badge.\",\n  \"answer\": \"Your badge is absolute, but the card doesn't have a position set. You need to add position: relative to the .card class so the badge stays inside it.\",\n  \"lookAt\": \".card {\",\n  \"snippet\": \"position: relative;\",\n  \"confidence\": 1,\n  \"needs\": null,\n  \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 539,
+      "completion_tokens": 111
+    }
+  }
+}

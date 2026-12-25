@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:33:10.214Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_26eb6ba8-55d4-4a9a-be34-f2e6f7cb2f6c",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n \"sees\": \"Google Sheets screen with a SUM formula in cell B6 and values in B2 to B5.\",\n \"answer\": \"ऐसा इसलिए हो रहा है क्योंकि cell B3 और B4 में numbers के साथ comma (,) लगा है, जिससे Sheets उन्हें text मान रहा है। आप comma हटाकर सिर्फ numbers लिखें, फिर SUM सही काम करेगा।\",\n \"lookAt\": \"B3 and B4 cells\",\n \"snippet\": \"=SUM(B2:B5)\",\n \"confidence\": 1,\n \"needs\": null,\n \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 617,
+      "completion_tokens": 124
+    }
+  }
+}

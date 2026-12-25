@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:33:19.293Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_934871b3-c6fa-44c0-8a64-a48bfcfc9309",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"A Google Sheet where cell B6 contains the text 'SUM(B2:B5)' instead of the calculated total.\",\n  \"answer\": \"You're missing the equals sign at the start of your formula. To make it calculate, you need to put an '=' before the SUM function.\",\n  \"lookAt\": \"cell B6\",\n  \"snippet\": \"=SUM(B2:B5)\",\n  \"confidence\": 1.0,\n  \"needs\": null,\n  \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 563,
+      "completion_tokens": 120
+    }
+  }
+}

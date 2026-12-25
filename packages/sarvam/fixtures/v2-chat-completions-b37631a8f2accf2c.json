@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:34:20.723Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_0be9f556-9e2f-4365-9ba6-f2fe5fd60234",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"A CSS file named buttons.css with two rules: one for #signup .button and one for .button-danger.\",\n  \"answer\": \"The color you used for the danger button is actually a shade of blue, not red. You'll need to change that hex code to a red one.\",\n  \"lookAt\": \"line 6\",\n  \"snippet\": \"background: #B52F2F;\",\n  \"confidence\": 1,\n  \"needs\": null,\n  \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 565,
+      "completion_tokens": 122
+    }
+  }
+}

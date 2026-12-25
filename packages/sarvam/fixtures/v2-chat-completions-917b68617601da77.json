@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:33:13.594Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_70b24be0-5732-4525-80ad-a8442b61b7ce",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n \"sees\": \"A Google Sheet with costs for Rent, Food, Transport, and Phone, and a Total in cell B6.\",\n \"answer\": \"The total in cell B6 is currently 14099, which is the exact sum of the costs listed above it. It looks like the total has actually updated correctly.\",\n \"lookAt\": \"B2 through B6\",\n \"snippet\": \"\",\n \"confidence\": 1.0,\n \"needs\": null,\n \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 566,
+      "completion_tokens": 112
+    }
+  }
+}

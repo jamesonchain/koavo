@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:34:18.232Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_e039090b-4ed1-4e54-a2ed-b8c62d094b90",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n \"sees\": \"A SQL file named report.sql with a query that uses COUNT(*) in a WHERE clause.\",\n \"answer\": \"आप aggregate functions को WHERE clause में इस्तेमाल नहीं कर सकते। इसके लिए आपको WHERE की जगह HAVING clause का उपयोग करना होगा, जिसे GROUP BY के बाद लिखा जाता है।\",\n \"lookAt\": \"line 3\",\n \"snippet\": \"HAVING COUNT(*) > 3\",\n \"confidence\": 1,\n \"needs\": null,\n \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 614,
+      "completion_tokens": 110
+    }
+  }
+}

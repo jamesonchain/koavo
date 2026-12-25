@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:34:38.438Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_0212b207-6a97-4631-8ebb-cde22d24ae5d",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"A TypeScript file named profile.ts containing a greeting function and two console.log calls.\",\n  \"answer\": \"In JavaScript and TypeScript, the string \\\"0\\\" is truthy, but if the code is treating it as falsy, it's because of how the if statement is checking the name. Actually, looking at line 2, if name is \\\"0\\\", it should skip the if block and return the name, but you might be seeing this because of how types are being handled.\",\n  \"lookAt\": \"line 2\",\n  \"snippet\": \"if (!name)\",\n  \"confidence\": 0.9,\n  \"needs\": null,\n  \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 543,
+      "completion_tokens": 157
+    }
+  }
+}

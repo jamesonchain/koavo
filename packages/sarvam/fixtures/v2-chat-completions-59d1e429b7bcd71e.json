@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:34:35.662Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_c4e86738-db39-498d-9f2d-9765a0c5e537",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"A TypeScript file named users.ts containing a function findUser that builds a SQL query using string concatenation with the 'name' variable.\",\n  \"answer\": \"You are concatenating a variable directly into your SQL string. This makes your code vulnerable to SQL injection attacks.\",\n  \"lookAt\": \"line 2\",\n  \"snippet\": \"const sql = \\\"SELECT * FROM users WHERE name = '\\\" + name + \\\"'\\\";\",\n  \"confidence\": 1,\n  \"needs\": null,\n  \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 566,
+      "completion_tokens": 124
+    }
+  }
+}

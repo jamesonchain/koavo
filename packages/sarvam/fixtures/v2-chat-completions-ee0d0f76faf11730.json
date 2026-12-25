@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:34:14.503Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_b0c6b5e6-8d0b-4436-ab10-b40f9038543c",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n \"sees\": \"Python code in average.py using floor division // to calculate average.\",\n \"answer\": \"आप यहाँ floor division operator `//` का इस्तेमाल कर रहे हैं, जो decimal हटाकर सिर्फ integer देता है। सही result के लिए आपको single slash `/` का उपयोग करना चाहिए।\",\n \"lookAt\": \"line 4\",\n \"snippet\": \"return sum(values) / len(values)\",\n \"confidence\": 1.0,\n \"needs\": null,\n \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 614,
+      "completion_tokens": 112
+    }
+  }
+}

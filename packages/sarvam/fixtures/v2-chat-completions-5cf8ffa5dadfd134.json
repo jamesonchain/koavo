@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:33:47.642Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_9993f34a-1c03-403b-b93d-fcc487f7a859",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"The properties panel shows the logo image is being scaled to 400%, which is much larger than its original size of 240 x 80 pixels.\",\n  \"answer\": \"Your logo is blurry because it's being stretched to 400% of its original size. You'll need a higher resolution image to make it look sharp when printed.\",\n  \"lookAt\": \"the Properties panel on the right\",\n  \"snippet\": \"\",\n  \"confidence\": 1.0,\n  \"needs\": null,\n  \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 556,
+      "completion_tokens": 132
+    }
+  }
+}

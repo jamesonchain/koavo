@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:34:34.222Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_83109b00-93e6-4970-b6dd-02d7523b7dd6",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n \"sees\": \"Express.js code in api.ts and a CORS error message in the terminal.\",\n \"answer\": \"आपके Express server में CORS middleware missing है, इसलिए browser request को block कर रहा है। आपको `cors` package install करके उसे use करना होगा।\",\n \"lookAt\": \"lines 1-6\",\n \"snippet\": \"npm install cors\\n\\nconst cors = require('cors');\\napp.use(cors());\",\n \"confidence\": 1,\n \"needs\": null,\n \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 617,
+      "completion_tokens": 121
+    }
+  }
+}

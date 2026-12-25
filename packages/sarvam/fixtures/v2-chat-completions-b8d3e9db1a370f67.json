@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:34:17.013Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_a9f933e4-45a9-4221-a257-5b07e3c3f80b",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"A SQL file named report.sql containing a query that uses a JOIN to count orders per customer.\",\n  \"answer\": \"You are using a JOIN, which only returns customers who have at least one matching order. To include customers with no orders, you should use a LEFT JOIN instead.\",\n  \"lookAt\": \"line 3\",\n  \"snippet\": \"LEFT JOIN orders o ON o.customer_id = c.id\",\n  \"confidence\": 1.0,\n  \"needs\": null,\n  \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 545,
+      "completion_tokens": 125
+    }
+  }
+}

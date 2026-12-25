@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:34:13.214Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_53b989d0-3844-4245-a9bc-b6c84f9e5f01",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"A React component called Clock in Clock.tsx. Inside useEffect, setInterval is called without being cleared.\",\n  \"answer\": \"You're creating a new timer every time the component renders, but you never stop the old ones. This causes multiple timers to run at once, which slows down your page and makes the clock jump.\",\n  \"lookAt\": \"lines 4-6\",\n  \"snippet\": \"setInterval(() => setNow(Date.now()), 1000)\",\n  \"confidence\": 1.0,\n  \"needs\": null,\n  \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 544,
+      "completion_tokens": 136
+    }
+  }
+}

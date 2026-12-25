@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:34:00.553Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_fd3f12e5-6e42-429b-9a65-13118ff60671",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"A package.json file and a terminal error message stating that the node engine is incompatible.\",\n  \"answer\": \"Your project requires Node version 20 or higher, but you are currently using version 18.17.0. You'll need to update your Node.js version to match the requirement in your package.json.\",\n  \"lookAt\": \"The terminal error message at the bottom of the screen.\",\n  \"snippet\": \"\",\n  \"confidence\": 1.0,\n  \"needs\": null,\n  \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 540,
+      "completion_tokens": 129
+    }
+  }
+}

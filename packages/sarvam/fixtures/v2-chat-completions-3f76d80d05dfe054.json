@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:34:27.312Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_1e91ab81-5bf9-4520-97ef-cc28eb739c3a",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"A TypeScript function `priceOf` that uses the non-null assertion operator `!` on the result of `items.find()`.\",\n  \"answer\": \"The crash happens because you're using a non-null assertion on the find method. If no item matches the ID, `item` will be undefined, and trying to access `.price` on line 3 will throw an error.\",\n  \"lookAt\": \"line 2\",\n  \"snippet\": \"const item = items.find((i) => i.id === id)!;\",\n  \"confidence\": 1,\n  \"needs\": null,\n  \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 563,
+      "completion_tokens": 147
+    }
+  }
+}

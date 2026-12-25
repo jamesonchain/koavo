@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:33:25.084Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_541fa2e7-443e-4a47-830e-7256b6c35c72",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"A Google Sheet where cell C2 has 32% and cells C3 and C4 show #DIV/0! errors. The formula bar shows =B4/B9 for cell C3.\",\n  \"answer\": \"The formula is moving down as you drag it, so it's trying to divide by empty cells instead of your income. You need to lock the income cell using dollar signs.\",\n  \"lookAt\": \"C3\",\n  \"snippet\": \"=B4/$B$9\",\n  \"confidence\": 1,\n  \"needs\": null,\n  \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 567,
+      "completion_tokens": 139
+    }
+  }
+}

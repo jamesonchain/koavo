@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "deepseekv4.1-flash-1214",
+  "recordedAt": "2026-12-25T07:33:43.554Z",
+  "note": "deepseekv4.1-flash-1214, 2 turns",
+  "response": {
+    "id": "20261225_bcfe1e94-4faf-49cc-8b65-565ff099c825",
+    "model": "deepseekv4.1-flash-1214",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\"sees\": \"A Figma window titled 'Signup card — Figma'. Layers panel lists Card (selected, highlighted blue), Title, Subtitle, Email field, Button. Canvas shows a white rounded card with 'Create your account' and 'We will never share your email with anyone.' both fitting inside the card. Properties panel reads: Auto layout: vertical, Width: Fixed 320, Height: Hug, Children: Fill container; then a 'Text layer' section: Width: Fill, Height: Hug.\", \"answer\": \"I can't actually see the overflow here — both lines of text sit inside the white card. The panel shows the text layer as Width: Fill and Height: Hug, which is the setting that should make it wrap, so the cause isn't visible in this screenshot. It may be that the panel is showing the Card's properties rather than the text layer's own.\", \"lookAt\": \"The Properties panel on the right, and which layer is actually selected in the Layers list.\", \"snippet\": \"\", \"confidence\": 0.4, \"needs\": \"Select the text layer itself so its own properties show, and a view where the overflow is visible (or the text layer's width setting).\", \"risky\": false}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 859,
+      "completion_tokens": 730
+    }
+  }
+}

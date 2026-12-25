@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:33:44.940Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_1cb2fa9c-1ac8-4ab8-aa30-bebf7a6fd380",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"Figma interface showing a 'Header' frame with a 'Logo' layer. The Properties panel shows Logo Constraints are set to 'Left and Right'.\",\n  \"answer\": \"ऐसा इसलिए हो रहा है क्योंकि आपके Logo के Constraints 'Left and Right' पर सेट हैं। इसे ठीक करने के लिए Constraints को सिर्फ 'Left' पर सेट कर दें।\",\n  \"lookAt\": \"Properties panel under Logo Constraints\",\n  \"snippet\": \"\",\n  \"confidence\": 1,\n  \"needs\": null,\n  \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 605,
+      "completion_tokens": 124
+    }
+  }
+}

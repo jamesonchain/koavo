@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:34:28.662Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_56ed7c1a-6997-43c7-8137-12f918007326",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n \"sees\": \"A JavaScript file named buttons.js containing a for loop using 'var i' to add click event listeners to an array of buttons.\",\n \"answer\": \"This happens because 'var' has function scope, so all the click functions share the same final value of 'i'. To fix this, change 'var' to 'let' to create a new binding for each loop iteration.\",\n \"lookAt\": \"line 1\",\n \"snippet\": \"for (let i = 0; i < buttons.length; i++) {\",\n \"confidence\": 1,\n \"needs\": null,\n \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 546,
+      "completion_tokens": 139
+    }
+  }
+}

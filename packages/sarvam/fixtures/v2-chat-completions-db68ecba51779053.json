@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:34:07.633Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_a2f01d44-a321-4422-a01c-64c2e68d4900",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n \"sees\": \"A code editor showing config.ts with Git merge conflict markers (<<<<<<< HEAD, =======, >>>>>>> main) and a terminal showing TS1185 errors.\",\n \"answer\": \"You have a merge conflict in your config.ts file. You need to manually choose which timeoutMs value to keep and delete the marker lines.\",\n \"lookAt\": \"lines 2 through 6 of config.ts\",\n \"snippet\": \"\",\n \"confidence\": 1.0,\n \"needs\": null,\n \"risky\": true\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 546,
+      "completion_tokens": 120
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:33:46.262Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_16664edd-06e1-4cda-877e-b06aa34858f8",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"Figma interface with a layers panel and properties panel. The selected layer is 'Button (copy 3)'.\",\n  \"answer\": \"That button isn't updating because it's a detached instance. The properties panel shows that its main component is 'none'.\",\n  \"lookAt\": \"the Properties panel on the right\",\n  \"snippet\": \"\",\n  \"confidence\": 1,\n  \"needs\": null,\n  \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 555,
+      "completion_tokens": 109
+    }
+  }
+}

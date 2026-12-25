@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:34:36.981Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_f12be180-427e-42c4-82e5-9d5c76c3139d",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"A React component in Form.tsx where the submit function calls await send() before calling setSending(true).\",\n  \"answer\": \"You are setting the sending state to true after the send function finishes. You should move that line to the top of the submit function so the button disables immediately.\",\n  \"lookAt\": \"lines 5 and 6\",\n  \"snippet\": \"async function submit() {\\n  setSending(true);\\n  await send();\\n}\",\n  \"confidence\": 1,\n  \"needs\": null,\n  \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 538,
+      "completion_tokens": 133
+    }
+  }
+}

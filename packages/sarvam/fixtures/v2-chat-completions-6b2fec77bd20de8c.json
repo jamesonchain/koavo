@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:33:56.102Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_12c36bf1-748d-4da7-8ce3-8031074834bf",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n \"sees\": \"Properties panel showing Slide 7 layout as 'Blank' and other slides layout as 'Title and body'.\",\n \"answer\": \"ऐसा इसलिए है क्योंकि Slide 7 का layout 'Blank' है, जबकि बाकी slides का layout 'Title and body' है। अलग layout की वजह से font और formatting बदल गई है।\",\n \"lookAt\": \"Properties panel on the right side\",\n \"snippet\": \"\",\n \"confidence\": 1,\n \"needs\": \"\",\n \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 608,
+      "completion_tokens": 111
+    }
+  }
+}

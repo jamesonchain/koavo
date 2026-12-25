@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:34:04.882Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_1c8eb0de-e89c-44ee-873d-f910a7252ff3",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"A terminal showing a git commit to a 'detached HEAD' and a subsequent 'git push' resulting in the error 'fatal: You are not currently on a branch.'\",\n  \"answer\": \"You are in a 'detached HEAD' state, which means you aren't on any specific branch. You'll need to create or switch to a branch before you can push your changes.\",\n  \"lookAt\": \"The line saying '[detached HEAD 4f1c2ab] fix the total'\",\n  \"snippet\": \"\",\n  \"confidence\": 1.0,\n  \"needs\": null,\n  \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 549,
+      "completion_tokens": 145
+    }
+  }
+}

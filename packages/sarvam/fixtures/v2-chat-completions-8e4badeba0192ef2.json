@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:33:20.822Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_a05ceeb4-9a87-46b9-849a-da4de0605a22",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n \"sees\": \"Google Sheets screen with a table. Cell C2 has the formula =B2/B6. Cells C2, C3, and C4 show the error #DIV/0!. Cell B6 is currently empty.\",\n \"answer\": \"यह error तब आता है जब आप किसी नंबर को zero से divide करने की कोशिश करते हैं। यहाँ cell B6 खाली है, इसलिए formula इसे zero मान रहा है।\",\n \"lookAt\": \"cell B6\",\n \"snippet\": \"=B2/B6\",\n \"confidence\": 1,\n \"needs\": null,\n \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 613,
+      "completion_tokens": 134
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:33:51.762Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_66219ff1-0674-462e-89e0-ead5c37aae39",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n \"sees\": \"A design software interface showing a 'Flyer' project. The Properties panel shows the Heading position is at x 4 mm, y 6 mm, and the Bleed is 3 mm.\",\n \"answer\": \"Your heading is positioned very close to the edge of the page. You should move it further inward to avoid the printer's cut-off zone.\",\n \"lookAt\": \"the Properties panel on the right\",\n \"snippet\": \"\",\n \"confidence\": 1,\n \"needs\": \"\",\n \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 551,
+      "completion_tokens": 120
+    }
+  }
+}

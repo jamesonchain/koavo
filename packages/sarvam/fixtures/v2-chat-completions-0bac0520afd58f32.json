@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-25T07:34:11.852Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261225_527ee7f2-711c-4a91-a883-f50a81295285",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"A React component TodoList.tsx using .map() to render a list of inputs with key={index}.\",\n  \"answer\": \"You are using the array index as the key, which confuses React when the list order changes. You should use a unique ID from your item instead.\",\n  \"lookAt\": \"line 5\",\n  \"snippet\": \"<li key={item.id}>\",\n  \"confidence\": 1,\n  \"needs\": null,\n  \"risky\": false\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 559,
+      "completion_tokens": 115
+    }
+  }
+}

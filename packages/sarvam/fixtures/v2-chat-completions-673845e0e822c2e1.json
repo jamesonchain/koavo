@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "deepseekv4.1-flash-1214",
+  "recordedAt": "2026-12-25T07:33:08.821Z",
+  "note": "deepseekv4.1-flash-1214, 2 turns",
+  "response": {
+    "id": "20261225_da782a01-40b9-4ccf-a874-53395ecef240",
+    "model": "deepseekv4.1-flash-1214",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\"sees\": \"A Google Sheets budget titled 'December budget'. Column B has costs: Rent 8000, Food 4500, Transport 1200, Phone 399, Books 850. Cell B7 is selected and its formula bar shows =SUM(B2:B5), giving 14099.\", \"answer\": \"Your formula only adds rows 2 through 5, so it stops at Phone and leaves out Books in row 6. That missing 850 is exactly the gap. Change the range to include row 6.\", \"lookAt\": \"The formula bar at the top, which reads =SUM(B2:B5), and cell B6 with Books 850.\", \"snippet\": \"=SUM(B2:B6)\", \"confidence\": 0.95, \"needs\": \"\", \"risky\": false}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 543,
+      "completion_tokens": 244
+    }
+  }
+}

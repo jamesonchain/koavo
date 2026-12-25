@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "deepseekv4.1-flash-1214",
+  "recordedAt": "2026-12-25T07:33:54.652Z",
+  "note": "deepseekv4.1-flash-1214, 2 turns",
+  "response": {
+    "id": "20261225_1fc33037-3f75-40dd-93e9-28e947ac4e53",
+    "model": "deepseekv4.1-flash-1214",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\"sees\": \"A Figma window titled 'Banner — Figma' with layers Banner, Caption, Button. The properties panel shows text fill #9AA3AD, frame fill #FAF7F2, font size 14, and contrast ratio 2.1 to 1. The canvas shows a white card with the text 'Checked against your real work, not a quiz.'\", \"answer\": \"Your properties panel already shows the problem: the caption's contrast ratio is 2.1 to 1. For normal-size text like 14px, accessibility guidelines want at least 4.5 to 1, so the grey text on that light background is too faint.\", \"lookAt\": \"The PROPERTIES panel on the right, especially the 'Contrast ratio: 2.1 to 1' line and the text fill #9AA3AD against frame fill #FAF7F2.\", \"snippet\": \"\", \"confidence\": 0.9, \"needs\": \"\", \"risky\": false}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 860,
+      "completion_tokens": 278
+    }
+  }
+}
