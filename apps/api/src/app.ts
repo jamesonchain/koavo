@@ -6,6 +6,7 @@ import { coachRouter } from "./routes/coach.js";
 import { workRouter } from "./routes/work.js";
 import { speechRouter } from "./routes/speech.js";
 import { draftRouter } from "./routes/draft.js";
+import { recapRouter } from "./routes/recap.js";
 
 export function createApp(config: ApiConfig): Express {
   const app = express();
@@ -31,6 +32,7 @@ export function createApp(config: ApiConfig): Express {
   app.use(workRouter());
   app.use(speechRouter());
   app.use(draftRouter());
+  app.use(recapRouter());
 
   app.use((_request, response) => {
     response.status(404).json({ ok: false, error: "No such route." });
