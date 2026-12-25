@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { LessonJson } from "@koavo/shared";
 import { CodeCoach } from "./CodeCoach";
 import { CameraCoach } from "./CameraCoach";
+import { VoiceCoach } from "./VoiceCoach";
 import { LanguagePicker } from "./LanguagePicker";
 import { useLanguageChoice } from "@/lib/language-choice";
 
@@ -49,12 +50,18 @@ export function CoachScreen({ lesson, fromMemory = false }: { lesson: LessonJson
 
         <div className="mt-8 rounded-workbench border border-ink-faint/30 bg-paper-sunk p-4 text-sm text-ink-soft">
           <p className="font-medium text-ink">
-            {lesson.source === "camera" ? "Before the camera opens" : "Before you share a window"}
+            {lesson.source === "camera"
+              ? "Before the camera opens"
+              : lesson.source === "voice"
+                ? "Before the microphone opens"
+                : "Before you share a window"}
           </p>
           <p className="mt-1">
             {lesson.source === "camera"
               ? "Koavo looks at each step and then forgets the picture. Nothing is saved, written to a log or stored, unless you tap save. Keep faces and private papers out of view."
-              : "Share one window or tab, never your whole screen. Koavo looks at each step and then forgets the picture. Nothing is saved unless you tap save. Use made up numbers, not your real ones."}
+              : lesson.source === "voice"
+                ? "Koavo writes down what you say to check it, then drops both the recording and the words. Nothing is saved. It checks whether each point is there and never judges your accent. Practise in your own language first if you like."
+                : "Share one window or tab, never your whole screen. Koavo looks at each step and then forgets the picture. Nothing is saved unless you tap save. Use made up numbers, not your real ones."}
           </p>
         </div>
 
@@ -63,10 +70,18 @@ export function CoachScreen({ lesson, fromMemory = false }: { lesson: LessonJson
           onClick={() => setStarted(true)}
           className="mt-6 rounded-workbench bg-ink px-6 py-4 text-lg font-semibold text-paper"
         >
-          {lesson.source === "camera" ? "Open the camera and start" : "Share a window and start"}
+          {lesson.source === "camera"
+            ? "Open the camera and start"
+            : lesson.source === "voice"
+              ? "Open the microphone and start"
+              : "Share a window and start"}
         </button>
       </main>
     );
+  }
+
+  if (lesson.source === "voice") {
+    return <VoiceCoach lesson={lesson} languageId={languageId} fromMemory={fromMemory} />;
   }
 
   return (
