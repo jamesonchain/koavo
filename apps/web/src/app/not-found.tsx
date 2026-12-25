@@ -1,0 +1,34 @@
+import Link from "next/link";
+import { SiteHeader } from "@/components/SiteHeader";
+import { SiteFooter } from "@/components/SiteFooter";
+
+export default function NotFound() {
+  return (
+    <>
+      <SiteHeader />
+      <main className="mx-auto max-w-xl px-5 py-20">
+        <p className="text-sm font-medium uppercase tracking-widest text-ink-faint">Nothing here</p>
+        <h1 className="mt-3 text-3xl font-semibold sm:text-4xl">This page does not exist</h1>
+        <p className="mt-3 text-lg text-ink-soft">
+          The link may be old, or the skill may not be live yet. We only list skills that have passed
+          their own accuracy test.
+        </p>
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+          <Link
+            href="/skills"
+            className="rounded-workbench bg-ink px-6 py-4 text-center text-lg font-semibold text-paper transition hover:bg-ink-soft"
+          >
+            See the skills
+          </Link>
+          <Link
+            href="/"
+            className="rounded-workbench border border-ink-faint/40 px-6 py-4 text-center text-lg font-semibold transition hover:border-ink"
+          >
+            Back to the start
+          </Link>
+        </div>
+      </main>
+      <SiteFooter />
+    </>
+  );
+}
