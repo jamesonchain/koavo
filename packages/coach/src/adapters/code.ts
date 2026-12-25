@@ -10,7 +10,7 @@ export interface TestOutcome {
   readonly checkId: string;
   readonly passed: boolean;
   /** What the test saw, shown in the panel but never spoken. */
-  readonly detail?: string;
+  readonly detail?: string | undefined;
 }
 
 export interface CodeRun {

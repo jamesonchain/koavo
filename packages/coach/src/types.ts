@@ -21,7 +21,7 @@ export interface Mistake {
   /** Spoken as written. Written ahead and translated ahead, so it plays at once. */
   readonly spokenFix: string;
   /** A longer, slower version, played when the same mistake happens twice. */
-  readonly slowerFix?: string;
+  readonly slowerFix?: string | undefined;
 }
 
 export interface LessonStep {
@@ -29,7 +29,7 @@ export interface LessonStep {
   /** One or two short spoken sentences. */
   readonly say: string;
   /** A photo of the right result, shown and sent to Clef beside the user's frame. */
-  readonly referenceImage?: string;
+  readonly referenceImage?: string | undefined;
   readonly checks: readonly Check[];
   readonly mistakes: readonly Mistake[];
   /** How to hold the work so it can be seen. Spoken when the view is poor. */

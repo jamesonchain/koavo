@@ -8,7 +8,8 @@
     "packages/sarvam",
     "packages/coach",
     "apps/api",
-    "apps/web"
+    "apps/web",
+    "eval"
   ],
   "engines": {
     "node": ">=20"
