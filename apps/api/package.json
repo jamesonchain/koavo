@@ -8,7 +8,7 @@
     "build": "tsc -b",
     "start": "node dist/server.js",
     "dev": "node --watch --experimental-strip-types src/server.ts",
-    "test": "node --test --experimental-strip-types \"src/**/*.test.ts\""
+    "test": "tsc -b && node --test \"dist/**/*.test.js\""
   },
   "dependencies": {
     "@koavo/sarvam": "*",
