@@ -1,0 +1,70 @@
+"use client";
+
+import { useState } from "react";
+import type { LessonJson } from "@koavo/shared";
+import { CodeCoach } from "./CodeCoach";
+import { CameraCoach } from "./CameraCoach";
+import { LanguagePicker } from "./LanguagePicker";
+
+/**
+ * One layout per way of seeing the work. The engine underneath is the same,
+ * so a rule changed once changes everywhere.
+ */
+export function CoachScreen({ lesson }: { lesson: LessonJson }) {
+  const [languageId, setLanguageId] = useState("en");
+  const [started, setStarted] = useState(lesson.source === "code");
+
+  if (lesson.source === "code") return <CodeCoach lesson={lesson} />;
+
+  if (lesson.source === "screen") {
+    return (
+      <main className="mx-auto max-w-xl px-5 py-20">
+        <h1 className="text-2xl font-semibold">{lesson.title}</h1>
+        <p className="mt-3 text-ink-soft">
+          This lesson watches a window you share. Open it on a laptop, where a browser can share a screen.
+        </p>
+      </main>
+    );
+  }
+
+  if (!started) {
+    return (
+      <main className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center px-5 py-12">
+        <h1 className="text-3xl font-semibold">{lesson.title}</h1>
+        <p className="mt-3 text-lg text-ink-soft">{lesson.youWillBeAbleTo}</p>
+
+        <ul className="mt-6 space-y-1 text-ink-soft">
+          {lesson.needs.map((need) => (
+            <li key={need} className="flex gap-2">
+              <span aria-hidden>·</span>
+              {need}
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-8">
+          <p className="text-sm font-medium">Which language should I speak?</p>
+          <LanguagePicker value={languageId} onChange={setLanguageId} className="mt-2" />
+        </div>
+
+        <div className="mt-8 rounded-workbench border border-ink-faint/30 bg-paper-sunk p-4 text-sm text-ink-soft">
+          <p className="font-medium text-ink">Before the camera opens</p>
+          <p className="mt-1">
+            Koavo looks at each step and then forgets the picture. Nothing is saved, written to a log or stored, unless
+            you tap save. Keep faces and private papers out of view.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => setStarted(true)}
+          className="mt-6 rounded-workbench bg-ink px-6 py-4 text-lg font-semibold text-paper"
+        >
+          Open the camera and start
+        </button>
+      </main>
+    );
+  }
+
+  return <CameraCoach lesson={lesson} languageId={languageId} />;
+}

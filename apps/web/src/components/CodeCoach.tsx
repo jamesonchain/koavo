@@ -9,10 +9,10 @@ import {
   reduce,
   type CoachState,
   type Effect,
-  type Lesson,
   type StepResult,
 } from "@koavo/coach";
 import { previewDocument, runHtml } from "@/lib/run-html";
+import { toEngineLesson } from "@/lib/engine-lesson";
 
 const startingHtml = `<!doctype html>
 <html>
@@ -24,24 +24,6 @@ const startingHtml = `<!doctype html>
   </body>
 </html>
 `;
-
-function toEngineLesson(lesson: LessonJson): Lesson {
-  return {
-    id: lesson.id,
-    title: lesson.title,
-    source: "code",
-    steps: lesson.steps.map((step) => ({
-      id: step.id,
-      say: step.say,
-      checks: step.checks,
-      mistakes: step.mistakes,
-      viewHint: step.viewHint,
-      minSeconds: step.minSeconds,
-      hints: step.hints,
-      ...(step.referenceImage === undefined ? {} : { referenceImage: step.referenceImage }),
-    })),
-  };
-}
 
 type Mark = { readonly kind: "pass" } | { readonly kind: "again"; readonly text: string } | { readonly kind: "none" };
 
