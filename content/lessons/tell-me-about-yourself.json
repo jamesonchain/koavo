@@ -1,0 +1,186 @@
+{
+  "id": "tell-me-about-yourself",
+  "title": "Tell me about yourself",
+  "field": "career",
+  "source": "voice",
+  "youWillBeAbleTo": "Answer the first question in any interview in about two minutes, with a real example and a reason you want that job, without rambling.",
+  "minutes": 15,
+  "needs": [
+    "A microphone, and somewhere you can talk out loud.",
+    "A job you are aiming for, real or made up.",
+    "Practise in your own language first if you like, then in English."
+  ],
+  "steps": [
+    {
+      "id": "opening",
+      "say": "Start with who you are and what you do. Two sentences, no more. Go.",
+      "checks": [
+        { "id": "says-who", "statement": "Did the learner say who they are, by name or by what they do?" },
+        { "id": "stays-short", "statement": "Did the learner keep the opening to roughly two or three sentences, rather than telling their whole story?" }
+      ],
+      "mistakes": [
+        {
+          "id": "starts-mid-story",
+          "looksLike": "They began somewhere in the middle, so you still do not know who is talking or what they do.",
+          "spokenFix": "Start again with one plain sentence. Your name, and what you do. Nothing else yet.",
+          "slowerFix": "Try it like this. My name is, and then what you do. For example, my name is Asha and I build web pages. Say that one sentence, then stop."
+        },
+        {
+          "id": "whole-life-story",
+          "looksLike": "The opening ran on into school, family and everything since, instead of stopping after a couple of sentences.",
+          "spokenFix": "That was the whole story. Cut it to two sentences: who you are, and what you do."
+        },
+        {
+          "id": "only-a-job-title",
+          "looksLike": "They gave a job title and nothing else, so there is no sense of what they actually do.",
+          "spokenFix": "A title on its own says little. Add what you actually do, in your own words."
+        }
+      ],
+      "hints": {
+        "think": "If a stranger had ten seconds to learn who you are, what would they need?",
+        "whereToLook": "Listen to your first sentence again. Does it say who you are and what you do?",
+        "theFix": "Open with your name and what you do. Then stop.",
+        "example": "My name is Priya and I write SQL for a logistics team."
+      },
+      "viewHint": "Speak clearly, and give me at least a couple of sentences so there is something to judge.",
+      "minSeconds": 0
+    },
+    {
+      "id": "one-example",
+      "say": "Now one real thing you have done. One, not a list. Tell me what it was.",
+      "checks": [
+        { "id": "has-example", "statement": "Did the learner describe one specific thing they did, rather than only describing themselves in general?" },
+        { "id": "only-one", "statement": "Did the learner stay with one example, rather than listing several?" }
+      ],
+      "mistakes": [
+        {
+          "id": "no-example",
+          "looksLike": "They described what they are like or what they are good at, but never said one thing they actually did.",
+          "spokenFix": "Hardworking and quick learner tell me nothing. Name one thing you built, fixed or ran.",
+          "slowerFix": "Think of one afternoon where you made something. What was it, and what did you do? Tell me just that."
+        },
+        {
+          "id": "listed-everything",
+          "looksLike": "They listed several projects or jobs instead of going into one.",
+          "spokenFix": "That was a list. Pick the one you are proudest of and tell me only that one."
+        },
+        {
+          "id": "example-too-vague",
+          "looksLike": "They named a project but said nothing about what they themselves did in it.",
+          "spokenFix": "You named the project but not your part in it. What did you do?"
+        }
+      ],
+      "hints": {
+        "think": "Which one thing would you be happy to be asked more questions about?",
+        "whereToLook": "Did you say what you did, or only what you are like?",
+        "theFix": "Name one thing, say what you did in it, and stop there.",
+        "example": "Last month I built a booking page for my uncle's shop, and I did the whole front of it myself."
+      },
+      "viewHint": "Give me a few sentences, so I can hear whether there is a real example in there.",
+      "minSeconds": 0
+    },
+    {
+      "id": "the-result",
+      "say": "What changed because of it? Give me the result, with a number if you have one.",
+      "checks": [
+        { "id": "has-result", "statement": "Did the learner say what changed or what came of the work, rather than only what they did?" }
+      ],
+      "mistakes": [
+        {
+          "id": "no-result",
+          "looksLike": "They described the work but never said what came of it.",
+          "spokenFix": "You told me what you did, not what changed. Who was better off, and how?",
+          "slowerFix": "Finish this sentence out loud. Because I did that, something got better. What was it? Faster, cheaper, easier, more customers?"
+        },
+        {
+          "id": "result-is-a-feeling",
+          "looksLike": "The result given was about how they felt, such as learning a lot, rather than what changed for anyone else.",
+          "spokenFix": "Learning a lot is about you. What changed for the shop, the team or the customer?"
+        },
+        {
+          "id": "invented-number",
+          "looksLike": "A number was given that sounds made up or impossibly round.",
+          "spokenFix": "If you do not know the number, say so plainly. A made up figure falls apart in the next question."
+        }
+      ],
+      "hints": {
+        "think": "If you had not done it, what would be worse today?",
+        "whereToLook": "Does your answer end with what you did, or with what changed?",
+        "theFix": "Add one sentence at the end saying what got better. A number if you have an honest one.",
+        "example": "They used to take bookings on the phone, and now about half come through the page."
+      },
+      "viewHint": "A sentence or two is enough here, but speak it out so I can hear it.",
+      "minSeconds": 0
+    },
+    {
+      "id": "why-this-job",
+      "say": "Last part. Why this job, at this place? Keep it to two sentences.",
+      "checks": [
+        { "id": "says-why", "statement": "Did the learner give a reason for wanting this particular job or this particular employer?" },
+        { "id": "not-generic", "statement": "Is the reason about this job or this employer specifically, rather than something that would fit any job anywhere?" }
+      ],
+      "mistakes": [
+        {
+          "id": "no-reason",
+          "looksLike": "They never said why they want this job.",
+          "spokenFix": "You did not say why this job. Give me one reason that is about them, not about you needing work."
+        },
+        {
+          "id": "generic-reason",
+          "looksLike": "The reason would fit any company, such as wanting to grow or to learn.",
+          "spokenFix": "That fits every company in the world. Name something about this one.",
+          "slowerFix": "What do they build, sell or fix that you actually care about? Say that, and say why it interests you."
+        },
+        {
+          "id": "all-about-me",
+          "looksLike": "The reason was only about what the learner would get out of it.",
+          "spokenFix": "That is all about what you get. Add what you would bring them."
+        }
+      ],
+      "hints": {
+        "think": "Why them and not the company next door?",
+        "whereToLook": "Could your reason be read out at any other company without changing a word?",
+        "theFix": "Name one thing about this employer, and one thing you would bring to it.",
+        "example": "You build tools for small shops, and that is exactly who I have been building for."
+      },
+      "viewHint": "Two sentences out loud is plenty, but do say them.",
+      "minSeconds": 0
+    },
+    {
+      "id": "all-together",
+      "say": "Now the whole answer, start to finish, in about two minutes. Who you are, one example, the result, and why this job.",
+      "checks": [
+        { "id": "opening-present", "statement": "Did the answer open with who the learner is and what they do?" },
+        { "id": "example-present", "statement": "Did the answer include one specific thing the learner did?" },
+        { "id": "result-present", "statement": "Did the answer say what changed because of that work?" },
+        { "id": "why-present", "statement": "Did the answer say why this job or this employer?" }
+      ],
+      "mistakes": [
+        {
+          "id": "missing-a-part",
+          "looksLike": "One of the four parts is missing from the full answer, even though the earlier steps had it.",
+          "spokenFix": "One part dropped out. Run it again and count the four as you go: who, what you did, what changed, why them."
+        },
+        {
+          "id": "ran-too-long",
+          "looksLike": "The answer went well past two minutes and lost its shape.",
+          "spokenFix": "That ran long. Keep each of the four parts to two or three sentences and it will land in two minutes.",
+          "slowerFix": "Say it once more, and this time stop after each part before you move on. Four short blocks, not one long stream."
+        },
+        {
+          "id": "back-to-life-story",
+          "looksLike": "Put together, the answer drifted back into school, family and everything since.",
+          "spokenFix": "You slipped back into the life story. Stay with the four parts you just practised."
+        }
+      ],
+      "hints": {
+        "think": "You have practised all four parts. Which one are you most likely to forget under pressure?",
+        "whereToLook": "Count the four parts in what you just said.",
+        "theFix": "Who you are, one example, what changed, why this job. In that order, two or three sentences each.",
+        "example": "Each part gets two or three sentences. That is about two minutes in total."
+      },
+      "viewHint": "This one needs the whole answer, so give me a minute or two of speech.",
+      "minSeconds": 45
+    }
+  ]
+}
