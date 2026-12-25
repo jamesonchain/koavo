@@ -18,6 +18,7 @@ import { requestCheck } from "@/lib/check-client";
 import { Speaker } from "@/lib/speaker";
 import { lineIn } from "@/lib/lesson-text";
 import { toEngineLesson } from "@/lib/engine-lesson";
+import { saveFinished, saveStepResult } from "@/lib/record-progress";
 
 type Trouble = "none" | "no-camera" | "paused" | "limit" | "offline" | "error";
 
@@ -25,11 +26,14 @@ export function CameraCoach({
   lesson,
   languageId,
   source = "camera",
+  fromMemory = false,
 }: {
   lesson: LessonJson;
   languageId: string;
   /** A camera points at the work; a shared window is the work. */
   source?: "camera" | "screen";
+  /** The coach stays silent and nothing counts unless it is done unaided. */
+  fromMemory?: boolean;
 }) {
   const engineLesson: Lesson = useMemo(() => toEngineLesson(lesson), [lesson]);
   const [state, setState] = useState<CoachState>(() => initialState());
@@ -77,6 +81,10 @@ export function CameraCoach({
     (effects: readonly Effect[]) => {
       for (const effect of effects) {
         if (effect.type === "speak") {
+          // From memory means from memory. A fix or a hint would hand the
+          // answer over, so neither is spoken nor shown. The task itself is
+          // still read out, because otherwise there is nothing to do.
+          if (fromMemory && effect.kind !== "step") continue;
           if (effect.kind === "fix") setTone("again");
           if (effect.kind === "step") setTone("neutral");
           const key =
@@ -88,10 +96,13 @@ export function CameraCoach({
           setCaption(text);
         }
         if (effect.type === "play_sound") setTone(effect.sound === "pass" ? "pass" : "again");
-        if (effect.type === "show_reference") setShowReference(true);
+        if (effect.type === "show_reference" && !fromMemory) setShowReference(true);
         if (effect.type === "start_watching") setWatching(true);
         if (effect.type === "stop_watching") setWatching(false);
-        if (effect.type === "record_result") setResults((previous) => [...previous, effect.result]);
+        if (effect.type === "record_result") {
+          setResults((previous) => [...previous, effect.result]);
+          saveStepResult(lesson.id, effect.result);
+        }
         if (effect.type === "preload_step_audio") {
           const next = lesson.steps.find((s) => s.id === effect.stepId);
           if (next) {
@@ -107,7 +118,7 @@ export function CameraCoach({
         }
       }
     },
-    [languageId, lesson.id, lesson.steps],
+    [languageId, lesson.id, lesson.steps, fromMemory],
   );
 
   const send = useCallback(
@@ -165,6 +176,19 @@ export function CameraCoach({
     [lesson.id, lesson.steps, sessionId, send],
   );
 
+  /**
+   * The camera opens once and must keep running, but these two change identity
+   * whenever the lesson or the engine state changes. Held in refs, the watcher
+   * always calls the current one instead of a stale copy, which would check a
+   * frame against a step the learner has already left.
+   */
+  const onFrameRef = useRef(onFrame);
+  const sendRef = useRef(send);
+  useEffect(() => {
+    onFrameRef.current = onFrame;
+    sendRef.current = send;
+  }, [onFrame, send]);
+
   // Open the camera and start watching.
   useEffect(() => {
     let cancelled = false;
@@ -195,13 +219,13 @@ export function CameraCoach({
           video,
           // A shared window goes at a larger size, so small text stays readable.
           frameOptions: source === "camera" ? cameraFrameOptions : screenFrameOptions,
-          onReady: (frame) => void onFrame(frame.dataUrl),
+          onReady: (frame) => void onFrameRef.current(frame.dataUrl),
           // A screen only changes when the learner types, so it settles sooner.
           ...(source === "screen" ? { settleMs: 1000, stillThreshold: 0.6 } : {}),
         });
         watcherRef.current = watcher;
         watcher.start();
-        send({ type: "start" });
+        sendRef.current({ type: "start" });
       } catch {
         // No camera is not the end of the lesson. Photos can be uploaded instead.
         setTrouble("no-camera");
@@ -210,7 +234,7 @@ export function CameraCoach({
             ? "I cannot open the camera. You can upload a photo at each step instead."
             : "Screen sharing did not start. Open this on a laptop, or confirm each step by hand.",
         );
-        send({ type: "start" });
+        sendRef.current({ type: "start" });
       }
     })();
 
@@ -221,9 +245,10 @@ export function CameraCoach({
       speaker.stop();
       streamRef.current?.getTracks().forEach((t) => t.stop());
     };
-    // Runs once on purpose: the lesson does not change under a running camera,
-    // and re-opening the camera would restart the stream mid step.
-  }, []);
+    // Runs once on purpose: re-opening the camera would restart the stream in
+    // the middle of a step. The two callbacks it needs come from refs above,
+    // so running once never means acting on stale ones.
+  }, [source]);
 
   // A new step means a new clock and no held view.
   useEffect(() => {
@@ -247,6 +272,14 @@ export function CameraCoach({
   );
 
   const finished = state.phase === "finished";
+
+  // Written down once, when the lesson is actually over.
+  const savedFinish = useRef(false);
+  useEffect(() => {
+    if (!finished || savedFinish.current) return;
+    savedFinish.current = true;
+    saveFinished(lesson.id, state.results, lesson.steps.length, fromMemory);
+  }, [finished, lesson.id, lesson.steps.length, state.results, fromMemory]);
   const confirmed = results.filter((r) => r.outcome === "passed").length;
 
   return (

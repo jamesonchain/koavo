@@ -13,6 +13,7 @@ import {
 } from "@koavo/coach";
 import { previewDocument, runHtml } from "@/lib/run-html";
 import { toEngineLesson } from "@/lib/engine-lesson";
+import { saveFinished, saveStepResult } from "@/lib/record-progress";
 
 const startingHtml = `<!doctype html>
 <html>
@@ -27,7 +28,7 @@ const startingHtml = `<!doctype html>
 
 type Mark = { readonly kind: "pass" } | { readonly kind: "again"; readonly text: string } | { readonly kind: "none" };
 
-export function CodeCoach({ lesson }: { lesson: LessonJson }) {
+export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; fromMemory?: boolean }) {
   const engineLesson = useMemo(() => toEngineLesson(lesson), [lesson]);
   const [source, setSource] = useState(startingHtml);
   const [state, setState] = useState<CoachState>(() => initialState());
@@ -52,10 +53,11 @@ export function CodeCoach({ lesson }: { lesson: LessonJson }) {
       }
       if (effect.type === "record_result") {
         setResults((previous) => [...previous, effect.result]);
+        saveStepResult(lesson.id, effect.result);
         if (effect.result.outcome === "passed") setPassedBanner("Checked and correct.");
       }
     }
-  }, []);
+  }, [lesson.id]);
 
   // Start the lesson once.
   useEffect(() => {
@@ -111,6 +113,14 @@ export function CodeCoach({ lesson }: { lesson: LessonJson }) {
 
   const outcomes = step ? runHtml(step.id, source).outcomes : [];
   const finished = state.phase === "finished";
+
+  // Written down once, when the lesson is actually over.
+  const savedFinish = useRef(false);
+  useEffect(() => {
+    if (!finished || savedFinish.current) return;
+    savedFinish.current = true;
+    saveFinished(lesson.id, state.results, lesson.steps.length, fromMemory);
+  }, [finished, lesson.id, lesson.steps.length, state.results, fromMemory]);
 
   return (
     <main className="flex min-h-dvh flex-col lg:flex-row">

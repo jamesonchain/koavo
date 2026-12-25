@@ -6,9 +6,16 @@ export function generateStaticParams() {
   return lessons.map((lesson) => ({ lessonId: lesson.id }));
 }
 
-export default async function CoachPage({ params }: { params: Promise<{ lessonId: string }> }) {
+export default async function CoachPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ lessonId: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const { lessonId } = await params;
   const lesson = lessonById(lessonId);
   if (!lesson) notFound();
-  return <CoachScreen lesson={lesson} />;
+  const query = await searchParams;
+  return <CoachScreen lesson={lesson} fromMemory={query.fromMemory === "1"} />;
 }

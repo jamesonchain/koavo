@@ -11,18 +11,27 @@ import { useLanguageChoice } from "@/lib/language-choice";
  * One layout per way of seeing the work. The engine underneath is the same,
  * so a rule changed once changes everywhere.
  */
-export function CoachScreen({ lesson }: { lesson: LessonJson }) {
+export function CoachScreen({ lesson, fromMemory = false }: { lesson: LessonJson; fromMemory?: boolean }) {
   const [languageId, setLanguageId] = useLanguageChoice();
   const [started, setStarted] = useState(lesson.source === "code");
   // A shared window is a laptop thing, which the start screen says.
 
-  if (lesson.source === "code") return <CodeCoach lesson={lesson} />;
+  if (lesson.source === "code") return <CodeCoach lesson={lesson} fromMemory={fromMemory} />;
 
   if (!started) {
     return (
       <main className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center px-5 py-12">
-        <h1 className="text-3xl font-semibold">{lesson.title}</h1>
-        <p className="mt-3 text-lg text-ink-soft">{lesson.youWillBeAbleTo}</p>
+        {fromMemory ? (
+          <p className="inline-block rounded-workbench bg-chalk-soft px-3 py-1 text-sm font-semibold text-chalk">
+            From memory
+          </p>
+        ) : null}
+        <h1 className="mt-3 text-3xl font-semibold">{lesson.title}</h1>
+        <p className="mt-3 text-lg text-ink-soft">
+          {fromMemory
+            ? "This time the coach says nothing. It only watches, and tells you at the end whether every step was right. No hints, no corrections along the way."
+            : lesson.youWillBeAbleTo}
+        </p>
 
         <ul className="mt-6 space-y-1 text-ink-soft">
           {lesson.needs.map((need) => (
@@ -60,5 +69,12 @@ export function CoachScreen({ lesson }: { lesson: LessonJson }) {
     );
   }
 
-  return <CameraCoach lesson={lesson} languageId={languageId} source={lesson.source === "screen" ? "screen" : "camera"} />;
+  return (
+    <CameraCoach
+      lesson={lesson}
+      languageId={languageId}
+      source={lesson.source === "screen" ? "screen" : "camera"}
+      fromMemory={fromMemory}
+    />
+  );
 }
