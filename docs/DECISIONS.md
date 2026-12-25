@@ -160,3 +160,21 @@ and turns it into an empty string.
 `gemma4` also wraps its JSON in a markdown fence when not asked for JSON mode,
 so `extractJson` pulls it out either way. `chatJson` now tells the model what
 was wrong with its first try, rather than rolling the dice again.
+
+## Prisma 7, not 8, and the connection string moved out of the schema
+
+`npm i prisma@latest` installs Prisma 8, which replaced `prisma validate` and the
+generator block with a contract model (`prisma contract emit`) and a different
+schema syntax. The architecture in the build prompt names Prisma with ordinary
+models and migrations, so this repo pins `prisma@7`.
+
+Prisma 7 also no longer accepts `url = env("DATABASE_URL")` inside the schema.
+The connection string now lives in `prisma.config.ts` at the repo root, which
+reads it from `.env`. This is better for us anyway: the schema file holds no
+secret at all, so it is safe to read, paste or publish. The generator is
+`prisma-client` rather than the removed `prisma-client-js`.
+
+Validated with `DATABASE_URL=postgresql://v:v@localhost:5432/v npx prisma validate`,
+which needs no running database. No migration has been run, because there is no
+Neon credential on this machine yet. A guest keeps progress in their own browser,
+so Koavo runs with no database at all.

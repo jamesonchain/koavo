@@ -37,3 +37,6 @@ next-env.d.ts
 test-results/
 .vercel
 .vercel/
+
+# Prisma generates a client from the schema; it is built, not written.
+apps/api/src/generated/

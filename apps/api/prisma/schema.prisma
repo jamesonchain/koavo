@@ -1,0 +1,356 @@
+// The shape of what Koavo keeps. Camera frames, screen frames and connected
+// files are not in here on purpose: they are checked and dropped, and only a
+// photo the learner taps save on becomes a SavedPhoto.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+// The connection string lives in prisma.config.ts, not here, so the schema
+// carries no secret and can be read by anyone.
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id          String   @id @default(cuid())
+  email       String   @unique
+  name        String?
+  languageId  String   @default("en")
+  createdAt   DateTime @default(now())
+
+  sessions     Session[]
+  mistakes     MistakeMemory[]
+  workSessions WorkSession[]
+  plans        Plan[]
+  savedPhotos  SavedPhoto[]
+  voices       VoiceProfile[]
+  drafts       TeacherDraft[]
+  reports      Report[]
+}
+
+model Skill {
+  id        String  @id
+  field     String  // tech, work, career, practical, culture
+  title     String
+  summary   String
+  level     String
+  minutes   Int
+  needs     String
+  published Boolean @default(false)
+
+  lessons Lesson[]
+}
+
+model Lesson {
+  id        String  @id
+  skillId   String
+  source    String  // code, screen, camera, voice
+  title     String
+  summary   String
+  /// AI drafted lessons are marked so a learner always knows.
+  draftedByAi Boolean @default(false)
+  testedOnPhotos Boolean @default(false)
+  published Boolean @default(false)
+  createdAt DateTime @default(now())
+
+  skill       Skill         @relation(fields: [skillId], references: [id], onDelete: Cascade)
+  steps       LessonStep[]
+  texts       LessonText[]
+  sessions    Session[]
+  planDays    PlanDay[]
+
+  @@index([skillId])
+}
+
+model LessonStep {
+  id         String @id @default(cuid())
+  lessonId   String
+  stepId     String
+  position   Int
+  say        String
+  viewHint   String @default("")
+  minSeconds Int    @default(0)
+  referenceImage String?
+
+  lesson   Lesson        @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  checks   StepCheck[]
+  mistakes StepMistake[]
+  results  StepResult[]
+
+  @@unique([lessonId, stepId])
+  @@index([lessonId, position])
+}
+
+model StepCheck {
+  id         String @id @default(cuid())
+  stepRowId  String
+  checkId    String
+  statement  String
+  position   Int
+
+  step LessonStep @relation(fields: [stepRowId], references: [id], onDelete: Cascade)
+
+  @@unique([stepRowId, checkId])
+}
+
+model StepMistake {
+  id        String @id @default(cuid())
+  stepRowId String
+  mistakeId String
+  looksLike String
+  fix       String
+  /// A photo of the mistake, used to test the lesson before it goes live.
+  image     String?
+
+  step LessonStep @relation(fields: [stepRowId], references: [id], onDelete: Cascade)
+
+  @@unique([stepRowId, mistakeId])
+}
+
+model LessonText {
+  id         String  @id @default(cuid())
+  lessonId   String
+  languageId String
+  /// stepId:role:ref, so a fix can be found without guessing.
+  lineKey    String
+  text       String
+  /// Who or what wrote it, and whether a native speaker has read it.
+  source     String  @default("translate")
+  checkedByNative Boolean @default(false)
+
+  lesson Lesson      @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  clips  AudioClip[]
+
+  @@unique([lessonId, languageId, lineKey])
+  @@index([lessonId, languageId])
+}
+
+model AudioClip {
+  id           String @id @default(cuid())
+  lessonTextId String?
+  /// Hash of model, speaker, language and text, so we never pay for the same
+  /// sentence twice.
+  textHash     String @unique
+  languageId   String
+  model        String
+  speaker      String
+  url          String
+  seconds      Float?
+  characters   Int
+  createdAt    DateTime @default(now())
+
+  lessonText LessonText? @relation(fields: [lessonTextId], references: [id], onDelete: SetNull)
+}
+
+model Session {
+  id         String   @id @default(cuid())
+  userId     String?
+  /// A guest session has no user, and its id lives only in their browser.
+  guestKey   String?
+  lessonId   String
+  languageId String
+  startedAt  DateTime @default(now())
+  endedAt    DateTime?
+  /// True only when the coach stayed silent and the task was new.
+  fromMemory Boolean  @default(false)
+
+  user    User?        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson  Lesson       @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  results StepResult[]
+
+  @@index([userId, startedAt])
+  @@index([guestKey])
+}
+
+model StepResult {
+  id        String @id @default(cuid())
+  sessionId String
+  stepRowId String
+  /// passed, not_confirmed, or gave_up. A step we could not confirm is never
+  /// written as passed.
+  outcome   String
+  /// Every probability Clef returned, kept so /results can be recomputed.
+  probabilities Json
+  mistakeId String?
+  views     Int    @default(1)
+  seconds   Float
+  helpUsed  Int    @default(0)
+  at        DateTime @default(now())
+
+  session Session    @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  step    LessonStep @relation(fields: [stepRowId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+  @@index([stepRowId, outcome])
+}
+
+model MistakeMemory {
+  id         String @id @default(cuid())
+  userId     String
+  lessonId   String
+  stepId     String
+  mistakeId  String
+  timesRight Int    @default(0)
+  lastSeen   String
+  dueOn      String
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId, stepId, mistakeId])
+  @@index([userId, dueOn])
+}
+
+model WorkSession {
+  id         String   @id @default(cuid())
+  userId     String?
+  guestKey   String?
+  languageId String
+  mode       String   // teach_me or just_tell_me
+  startedAt  DateTime @default(now())
+  endedAt    DateTime?
+  /// What the learner said they were working on. Never a screen frame.
+  about      String?
+  turns      Int      @default(0)
+
+  user   User?       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  recaps WorkRecap[]
+
+  @@index([userId, startedAt])
+}
+
+model WorkRecap {
+  id            String   @id @default(cuid())
+  workSessionId String
+  /// Text only, and the learner can delete it.
+  wasWrong      String
+  whatFixed     String
+  practiseSkill String?
+  createdAt     DateTime @default(now())
+
+  workSession WorkSession @relation(fields: [workSessionId], references: [id], onDelete: Cascade)
+
+  @@index([workSessionId])
+}
+
+model Plan {
+  id           String   @id @default(cuid())
+  userId       String
+  goal         String
+  minutesADay  Int
+  startedOn    String
+  lengthDays   Int      @default(30)
+  createdAt    DateTime @default(now())
+
+  user User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  days PlanDay[]
+
+  @@index([userId])
+}
+
+model PlanDay {
+  id         String  @id @default(cuid())
+  planId     String
+  day        String
+  position   Int
+  lessonId   String
+  minutes    Int
+  fromMemory Boolean @default(false)
+  doneAt     DateTime?
+
+  plan   Plan   @relation(fields: [planId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([planId, day])
+  @@index([planId, position])
+}
+
+model SavedPhoto {
+  id        String   @id @default(cuid())
+  userId    String
+  lessonId  String
+  stepId    String
+  url       String
+  /// first or latest, for then and now.
+  slot      String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId, stepId, slot])
+}
+
+model VoiceProfile {
+  id          String   @id @default(cuid())
+  userId      String
+  /// The id Sarvam holds, so deleting here deletes there too.
+  sarvamVoiceId String @unique
+  languageId  String
+  consentText String
+  consentAt   DateTime
+  deletedAt   DateTime?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model TeacherDraft {
+  id        String   @id @default(cuid())
+  userId    String
+  skillId   String?
+  source    String
+  /// The whole draft lesson as the teacher is editing it.
+  draft     Json
+  approved  Boolean  @default(false)
+  testedAt  DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Report {
+  id        String   @id @default(cuid())
+  userId    String?
+  about     String
+  reason    String
+  note      String?
+  handledAt DateTime?
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model Job {
+  id         String   @id @default(cuid())
+  kind       String
+  payload    Json
+  /// waiting, running, done or failed.
+  state      String   @default("waiting")
+  runAfter   DateTime @default(now())
+  attempts   Int      @default(0)
+  lastError  String?
+  startedAt  DateTime?
+  finishedAt DateTime?
+
+  @@index([state, runAfter])
+}
+
+model ApiUsage {
+  id         String   @id @default(cuid())
+  day        String
+  product    String
+  model      String
+  units      Float
+  unitKind   String
+  rupees     Float
+  /// live or replay. Replay always costs nothing.
+  mode       String
+  at         DateTime @default(now())
+
+  @@index([day, product])
+}
