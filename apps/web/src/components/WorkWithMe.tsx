@@ -9,6 +9,9 @@ import { Listener } from "@/lib/listening";
 import { canConnectFolder, pickFolder, readFolder } from "@/lib/folder";
 import { LanguagePicker } from "./LanguagePicker";
 import { WorkRecap } from "./WorkRecap";
+import { LivePanel } from "./LivePanel";
+import { FloatingCoach } from "./FloatingCoach";
+import { canFloat } from "@/lib/floating-panel";
 import { useSessionId } from "@/lib/session-id";
 import { HeadsUp } from "@/lib/heads-up";
 
@@ -41,6 +44,10 @@ export function WorkWithMe() {
   /** Off by default. Nobody wants a coach that pipes up uninvited. */
   const [headsUp, setHeadsUp] = useState(false);
   const [nudge, setNudge] = useState("");
+  const [floating, setFloating] = useState(false);
+  /** Checked once in the browser, so the server and the page agree at first paint. */
+  const [floatable, setFloatable] = useState(false);
+  useEffect(() => setFloatable(canFloat()), []);
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | undefined>(undefined);
@@ -71,6 +78,21 @@ export function WorkWithMe() {
     watcher.start();
     return () => watcher.stop();
   }, [headsUp, sharing, sessionId]);
+
+  /** Ends the session. One path, so the floating Stop does exactly the same. */
+  const stopSession = useCallback(() => {
+    listenerRef.current?.stop();
+    streamRef.current?.getTracks().forEach((t) => t.stop());
+    setSharing(false);
+    setListening(false);
+    setNudge("");
+    setFloating(false);
+    setTurns((previous) => {
+      // Nothing to recap if nothing was said.
+      if (previous.length > 0) setShowRecap(true);
+      return previous;
+    });
+  }, []);
 
   /** Stops the coach talking the instant the learner does. */
   const hush = useCallback(() => {
@@ -309,6 +331,15 @@ export function WorkWithMe() {
                 {files.length > 0 ? `${files.length} files connected` : "Connect my folder"}
               </button>
             )}
+            {floatable && (
+              <button
+                type="button"
+                onClick={() => setFloating(true)}
+                className="rounded-workbench border border-ink-faint/40 px-3 py-2 text-sm"
+              >
+                Float the panel
+              </button>
+            )}
             <label className="flex cursor-pointer items-center gap-2 rounded-workbench border border-ink-faint/40 px-3 py-2 text-sm">
               <input
                 type="checkbox"
@@ -323,15 +354,7 @@ export function WorkWithMe() {
             </label>
             <button
               type="button"
-              onClick={() => {
-                listenerRef.current?.stop();
-                streamRef.current?.getTracks().forEach((t) => t.stop());
-                setSharing(false);
-                setListening(false);
-                setNudge("");
-                // Nothing to recap if nothing was said.
-                if (turns.length > 0) setShowRecap(true);
-              }}
+              onClick={stopSession}
               className="rounded-workbench bg-paper-sunk px-3 py-2 text-sm font-semibold"
             >
               Stop
@@ -373,52 +396,24 @@ export function WorkWithMe() {
 
           <video ref={videoRef} muted playsInline className="w-full rounded-workbench border border-ink-faint/30" />
 
-          {trouble !== "" && (
-            <p className="rounded-workbench bg-again-soft px-4 py-2 text-sm text-again">{trouble}</p>
-          )}
+          <LivePanel
+            turns={turns}
+            partial={partial}
+            thinking={thinking}
+            trouble={trouble}
+          />
 
-          {partial !== "" && <p className="text-sm italic text-ink-faint">{partial}</p>}
-
-          <div className="space-y-3" aria-live="polite">
-            {turns.slice(-6).map((turn, index) => (
-              <div
-                key={`${turn.role}-${index}`}
-                className={`rounded-workbench px-4 py-3 ${
-                  turn.role === "user" ? "bg-paper-sunk" : "border border-ink-faint/30"
-                }`}
-              >
-                <p className={turn.role === "assistant" ? "text-lg" : "text-sm text-ink-soft"}>{turn.content}</p>
-                {turn.answer?.lookAt !== undefined && turn.answer.lookAt !== "" && (
-                  <p className="mt-2 text-sm font-medium text-chalk">Look at: {turn.answer.lookAt}</p>
-                )}
-                {turn.answer?.snippet !== undefined && turn.answer.snippet !== "" && (
-                  <div className="mt-2">
-                    <pre className="overflow-x-auto rounded bg-paper-sunk px-3 py-2 font-mono text-xs">
-                      {turn.answer.snippet}
-                    </pre>
-                    <button
-                      type="button"
-                      onClick={() => void navigator.clipboard.writeText(turn.answer?.snippet ?? "")}
-                      className="mt-1 text-xs font-medium text-chalk underline"
-                    >
-                      Copy
-                    </button>
-                  </div>
-                )}
-                {turn.answer?.risky === true && (
-                  <p className="mt-2 rounded bg-again-soft px-3 py-2 text-sm font-medium text-again">
-                    Careful: this changes or removes things. Read it before you run it.
-                  </p>
-                )}
-                {turn.role === "assistant" && turn.trustworthy === false && (
-                  <p className="mt-2 text-sm text-ink-faint">
-                    I could not confirm this against your screen, so treat it as a guess.
-                  </p>
-                )}
-              </div>
-            ))}
-            {thinking && <p className="text-sm text-ink-faint">Looking at your screen…</p>}
-          </div>
+          <FloatingCoach
+            open={floating}
+            onClosed={() => setFloating(false)}
+            turns={turns}
+            partial={partial}
+            thinking={thinking}
+            trouble={trouble}
+            muted={muted}
+            onToggleMute={() => setMuted((previous) => !previous)}
+            onStop={stopSession}
+          />
 
           <form
             onSubmit={(event) => {
