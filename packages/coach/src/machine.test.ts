@@ -224,3 +224,35 @@ test("a pass that arrives before the step could really be done keeps watching qu
   assert.equal(state.phase, "watching");
   assert.equal(effects.filter((e) => e.type === "speak").length, 1, "it says nothing new");
 });
+
+test("a check that lands after stop does not start the camera again", () => {
+  // The learner presses stop while a check is already on its way back.
+  let { state } = reduce(lesson, initialState(), { type: "start" });
+  state = reduce(lesson, state, { type: "step_spoken" }).state;
+
+  const stopped = reduce(lesson, state, { type: "stop" });
+  assert.equal(stopped.state.phase, "finished");
+  assert.ok(stopped.effects.some((e) => e.type === "stop_watching"));
+
+  const late = reduce(lesson, stopped.state, {
+    type: "evidence",
+    evidence: {
+      source: "camera",
+      usable: 0.99,
+      checks: Object.fromEntries((lesson.steps[0]?.checks ?? []).map((c) => [c.id, 0.99])),
+      stepId: lesson.steps[0]?.id ?? "",
+      viewCount: 1,
+    },
+    secondsOnStep: 30,
+  });
+
+  assert.equal(late.state.phase, "finished");
+  assert.deepEqual(late.effects, [], "a late answer must produce no effects at all");
+});
+
+test("stop is still honoured when the lesson has already finished", () => {
+  let { state } = reduce(lesson, initialState(), { type: "start" });
+  state = reduce(lesson, state, { type: "stop" }).state;
+  const again = reduce(lesson, state, { type: "stop" });
+  assert.equal(again.state.phase, "finished");
+});

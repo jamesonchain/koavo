@@ -186,6 +186,13 @@ export function reduce(
 
   if (state.phase === "paused") return { state, effects: [] };
 
+  /**
+   * Once the lesson is over, nothing restarts it. A check can still be in
+   * flight when the learner presses stop, and its answer arriving a moment
+   * later must not start the camera up again.
+   */
+  if (state.phase === "finished" && event.type !== "stop") return { state, effects: [] };
+
   if (event.type === "stop") {
     return {
       state: { ...state, phase: "finished" },
