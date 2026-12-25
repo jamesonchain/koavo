@@ -1,0 +1,22 @@
+{
+  "name": "koavo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "packages/shared",
+    "packages/sarvam",
+    "packages/coach",
+    "apps/api",
+    "apps/web"
+  ],
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "tsc --build --verbose",
+    "test": "npm run test --workspaces --if-present",
+    "lint": "eslint .",
+    "dev:api": "npm run dev -w @koavo/api",
+    "dev:web": "npm run dev -w @koavo/web"
+  }
+}
