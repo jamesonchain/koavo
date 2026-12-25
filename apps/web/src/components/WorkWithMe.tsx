@@ -8,6 +8,7 @@ import { grabFrame } from "@/lib/watcher";
 import { Listener } from "@/lib/listening";
 import { canConnectFolder, pickFolder, readFolder } from "@/lib/folder";
 import { LanguagePicker } from "./LanguagePicker";
+import { WorkRecap } from "./WorkRecap";
 
 type Style = "teach" | "tell";
 
@@ -33,6 +34,8 @@ export function WorkWithMe() {
   const [files, setFiles] = useState<readonly ConnectedFile[]>([]);
   const [skipped, setSkipped] = useState<readonly string[]>([]);
   const [muted, setMuted] = useState(false);
+  /** Shown after Stop, so helping with work turns into something to practise. */
+  const [showRecap, setShowRecap] = useState(false);
 
   const videoRef = useRef<HTMLVideoElement>(null);
   const streamRef = useRef<MediaStream | undefined>(undefined);
@@ -196,6 +199,16 @@ export function WorkWithMe() {
         </p>
       </div>
 
+      {showRecap ? (
+        <div className="mt-6">
+          <WorkRecap
+            turns={turns.map((turn) => ({ role: turn.role, content: turn.content }))}
+            languageId={languageId}
+            onClose={() => setShowRecap(false)}
+          />
+        </div>
+      ) : null}
+
       {!sharing ? (
         <div className="mt-6 space-y-5">
           <div>
@@ -283,6 +296,8 @@ export function WorkWithMe() {
                 streamRef.current?.getTracks().forEach((t) => t.stop());
                 setSharing(false);
                 setListening(false);
+                // Nothing to recap if nothing was said.
+                if (turns.length > 0) setShowRecap(true);
               }}
               className="rounded-workbench bg-paper-sunk px-3 py-2 text-sm font-semibold"
             >
