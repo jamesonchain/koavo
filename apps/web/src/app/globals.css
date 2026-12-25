@@ -13,14 +13,34 @@
   :lang(hi), :lang(mr), :lang(bn), :lang(ta), :lang(te), :lang(kn), :lang(ml), :lang(gu), :lang(pa), :lang(or) {
     line-height: 1.7;
   }
+  /* Thick enough to find on a bright phone screen outdoors. */
   :focus-visible {
     @apply outline-none ring-2 ring-chalk ring-offset-2 ring-offset-paper;
   }
+  /* A form control's edge carries meaning, so it needs 3 to 1, not the soft
+     decorative border a card uses. */
+  input:not([type="checkbox"]):not([type="radio"]), textarea, select {
+    @apply border-paper-line;
+  }
+}
+
+/* Jumps straight to the work, for anyone using a keyboard or a screen reader. */
+.skip-link {
+  @apply sr-only;
+}
+.skip-link:focus {
+  @apply not-sr-only fixed left-4 top-4 z-50 rounded-workbench bg-ink px-4 py-3 font-semibold text-paper;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    /* Without this, a looping animation still loops, just very fast. */
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
