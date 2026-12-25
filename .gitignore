@@ -33,3 +33,4 @@ Thumbs.db
 # local scratch
 tmp/
 .cache/
+next-env.d.ts
