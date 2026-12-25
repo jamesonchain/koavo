@@ -28,6 +28,11 @@ export interface SpeakInput {
   readonly speaker: string;
   readonly purpose: string;
   readonly pace?: number;
+  /**
+   * wav is the default and is large. Stored lesson audio uses mp3, because it
+   * is committed and served from Vercel on every lesson.
+   */
+  readonly codec?: "wav" | "mp3";
 }
 
 /** Always set the model. Leaving it out silently falls back to bulbul:v3. */
@@ -41,6 +46,7 @@ export async function speak(input: SpeakInput): Promise<CallResult<TtsResponse>>
     speaker: input.speaker,
     model: ttsModel,
     ...(input.pace === undefined ? {} : { pace: input.pace }),
+    ...(input.codec === undefined ? {} : { output_audio_codec: input.codec }),
   };
   return callSarvam({
     endpoint: "text-to-speech",
@@ -56,6 +62,7 @@ export async function speak(input: SpeakInput): Promise<CallResult<TtsResponse>>
         speaker: input.speaker as never,
         model: ttsModel as never,
         ...(input.pace === undefined ? {} : { pace: input.pace }),
+        ...(input.codec === undefined ? {} : { output_audio_codec: input.codec as never }),
       }),
     usageOf: () => ({ characters: input.text.length }),
     costOf: (usage) => ttsCostRupees(usage.characters ?? 0),

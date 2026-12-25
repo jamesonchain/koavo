@@ -6,4 +6,6 @@ export * from "./transport.js";
 export * from "./decisions.js";
 export * from "./speech.js";
 export * from "./voices.js";
+export * from "./audio-cache.js";
+export * from "./translate.js";
 export * from "./chat.js";
