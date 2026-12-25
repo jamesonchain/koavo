@@ -1,0 +1,6 @@
+{
+  "buildCommand": "npx tsc -b packages/shared packages/sarvam packages/coach && npm run build -w @koavo/web",
+  "outputDirectory": "apps/web/.next",
+  "installCommand": "npm ci",
+  "framework": "nextjs"
+}
