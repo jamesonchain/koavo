@@ -1,0 +1,56 @@
+import js from "@eslint/js";
+import tseslint from "typescript-eslint";
+
+export default tseslint.config(
+  { ignores: ["**/dist/**", "**/.next/**", "**/node_modules/**", "**/*.d.ts", "eval/samples/**"] },
+  js.configs.recommended,
+  ...tseslint.configs.recommended,
+  {
+    rules: {
+      // Outside data is checked with zod, never trusted as a type.
+      "@typescript-eslint/no-explicit-any": "error",
+      "@typescript-eslint/consistent-type-imports": "error",
+      "@typescript-eslint/no-unused-vars": ["error", { argsIgnorePattern: "^_" }],
+      eqeqeq: ["error", "always", { null: "ignore" }],
+      "no-console": "off",
+    },
+  },
+  {
+    // The Sarvam key lives on the server. Nothing the browser runs may reach it.
+    files: ["apps/web/**/*.{ts,tsx}"],
+    ignores: ["apps/web/**/route.ts", "apps/web/**/*.server.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "@koavo/sarvam",
+              message:
+                "The Sarvam key never reaches the browser. Call the API route instead.",
+            },
+          ],
+        },
+      ],
+    },
+  },
+  {
+    // The coach engine is pure. It must not reach the network or the clock.
+    files: ["packages/coach/**/*.ts"],
+    rules: {
+      "no-restricted-globals": [
+        "error",
+        { name: "fetch", message: "The coach engine is pure. Evidence comes in through an adapter." },
+        { name: "WebSocket", message: "The coach engine is pure. Evidence comes in through an adapter." },
+      ],
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            { group: ["@koavo/sarvam", "node:http*", "node:net"], message: "The coach engine holds no network code." },
+          ],
+        },
+      ],
+    },
+  },
+);
