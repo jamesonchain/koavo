@@ -143,18 +143,11 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
         />
       </section>
 
+      {/* The instruction comes first, above the preview. What to do must be the
+          first thing seen, not something found under an empty white page. */}
       <section className="flex flex-1 flex-col">
-        <div className="flex-1 bg-white">
-          <iframe
-            title="Your page"
-            sandbox=""
-            srcDoc={previewDocument(source)}
-            className="h-64 w-full border-0 lg:h-full"
-          />
-        </div>
-
         <div
-          className={`border-t px-4 py-4 ${
+          className={`border-b px-4 py-4 ${
             passedBanner !== ""
               ? "border-pass bg-pass-soft"
               : mark.kind === "again"
@@ -215,6 +208,16 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
               </button>
             </>
           )}
+        </div>
+
+        <div className="flex-1 bg-white">
+          <iframe
+            title="Your page"
+            sandbox=""
+            srcDoc={previewDocument(source)}
+            className="h-64 w-full border-0 lg:h-full"
+          />
+          <p className="sr-only">A live preview of the page you are writing.</p>
         </div>
       </section>
     </main>
