@@ -1,0 +1,399 @@
+"use client";
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { ScreenAnswer } from "@koavo/shared";
+import { filesForQuestion, type ConnectedFile } from "@koavo/shared";
+import { screenFrameOptions } from "@/lib/frames";
+import { grabFrame } from "@/lib/watcher";
+import { Listener } from "@/lib/listening";
+import { canConnectFolder, pickFolder, readFolder } from "@/lib/folder";
+import { LanguagePicker } from "./LanguagePicker";
+
+type Style = "teach" | "tell";
+
+interface Turn {
+  readonly role: "user" | "assistant";
+  readonly content: string;
+  readonly answer?: ScreenAnswer;
+  readonly trustworthy?: boolean;
+  readonly ms?: number;
+}
+
+export function WorkWithMe() {
+  const [sharing, setSharing] = useState(false);
+  const [listening, setListening] = useState(false);
+  const [languageId, setLanguageId] = useState("en");
+  const [style, setStyle] = useState<Style>("teach");
+  const [context, setContext] = useState("");
+  const [turns, setTurns] = useState<readonly Turn[]>([]);
+  const [partial, setPartial] = useState("");
+  const [typed, setTyped] = useState("");
+  const [thinking, setThinking] = useState(false);
+  const [trouble, setTrouble] = useState("");
+  const [files, setFiles] = useState<readonly ConnectedFile[]>([]);
+  const [skipped, setSkipped] = useState<readonly string[]>([]);
+  const [muted, setMuted] = useState(false);
+
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const streamRef = useRef<MediaStream | undefined>(undefined);
+  const listenerRef = useRef<Listener | undefined>(undefined);
+  const audioRef = useRef<HTMLAudioElement | undefined>(undefined);
+  const inFlight = useRef<AbortController | undefined>(undefined);
+
+  const sessionId = useMemo(() => {
+    if (typeof window === "undefined") return "";
+    const existing = window.localStorage.getItem("koavo-session");
+    if (existing !== null) return existing;
+    const fresh = crypto.randomUUID();
+    window.localStorage.setItem("koavo-session", fresh);
+    return fresh;
+  }, []);
+
+  /** Stops the coach talking the instant the learner does. */
+  const hush = useCallback(() => {
+    audioRef.current?.pause();
+    audioRef.current = undefined;
+  }, []);
+
+  const ask = useCallback(
+    async (question: string) => {
+      if (question.trim() === "") return;
+      hush();
+      setPartial("");
+      setThinking(true);
+      setTurns((previous) => [...previous, { role: "user", content: question }]);
+
+      // A fresh frame, taken now. Never answer from an old picture.
+      const video = videoRef.current;
+      const frame = video ? grabFrame(video, screenFrameOptions) : undefined;
+      if (!frame) {
+        setThinking(false);
+        setTrouble("I cannot see your screen. Share a window first.");
+        return;
+      }
+
+      inFlight.current?.abort();
+      const controller = new AbortController();
+      inFlight.current = controller;
+
+      try {
+        const response = await fetch("/api/work/ask", {
+          method: "POST",
+          headers: { "content-type": "application/json", "x-koavo-session": sessionId },
+          body: JSON.stringify({
+            question,
+            frame: frame.dataUrl,
+            context,
+            style,
+            history: turns.slice(-6).map((t) => ({ role: t.role, content: t.content })),
+            files: filesForQuestion(question, files),
+          }),
+          signal: controller.signal,
+        });
+
+        if (response.status === 429 || response.status === 503) {
+          const data = (await response.json()) as { error?: string };
+          setTrouble(data.error ?? "That is paused for now.");
+          return;
+        }
+        if (!response.ok) {
+          setTrouble("I could not work that out just now.");
+          return;
+        }
+
+        const data = (await response.json()) as {
+          say: string;
+          answer: ScreenAnswer;
+          trustworthy: boolean;
+          milliseconds: number;
+        };
+        setTrouble("");
+        setTurns((previous) => [
+          ...previous,
+          {
+            role: "assistant",
+            content: data.say,
+            answer: data.answer,
+            trustworthy: data.trustworthy,
+            ms: data.milliseconds,
+          },
+        ]);
+        if (!muted) void speakLive(data.say, languageId, audioRef);
+      } catch {
+        if (!controller.signal.aborted) setTrouble("I lost the connection. Try again in a moment.");
+      } finally {
+        setThinking(false);
+      }
+    },
+    [context, files, hush, languageId, muted, sessionId, style, turns],
+  );
+
+  const startSharing = useCallback(async () => {
+    try {
+      const stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 5 }, audio: false });
+      streamRef.current = stream;
+      if (videoRef.current) {
+        videoRef.current.srcObject = stream;
+        await videoRef.current.play();
+      }
+      setSharing(true);
+      setTrouble("");
+      // If they stop sharing from the browser's own bar, follow them.
+      stream.getVideoTracks()[0]?.addEventListener("ended", () => setSharing(false));
+    } catch {
+      setTrouble(
+        "Screen sharing did not start. Phone browsers cannot share a screen, so open this on a laptop, or type your question.",
+      );
+    }
+  }, []);
+
+  const startListening = useCallback(async () => {
+    const listener = new Listener({
+      language: "auto",
+      onFinal: (text) => void ask(text),
+      onPartial: setPartial,
+      onSpeechStart: hush,
+      onTrouble: setTrouble,
+      terms: files.flatMap((f) => f.path.split(/[/.]/)).slice(0, 30),
+    });
+    listenerRef.current = listener;
+    const ok = await listener.start(sessionId);
+    setListening(ok);
+  }, [ask, files, hush, sessionId]);
+
+  const connectFolder = useCallback(async () => {
+    const root = await pickFolder();
+    if (!root) return;
+    const result = await readFolder(root);
+    setFiles(result.files);
+    setSkipped(result.skipped);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      listenerRef.current?.stop();
+      inFlight.current?.abort();
+      streamRef.current?.getTracks().forEach((t) => t.stop());
+      audioRef.current?.pause();
+    };
+  }, []);
+
+  const last = turns[turns.length - 1];
+
+  return (
+    <main className="mx-auto max-w-3xl px-4 py-8">
+      <h1 className="text-2xl font-semibold">Work with me</h1>
+      <p className="mt-1 text-ink-soft">
+        Share a window and talk to me while you work. I will look and answer out loud.
+      </p>
+
+      <div className="mt-4 rounded-workbench border border-ink-faint/30 bg-paper-sunk p-4 text-sm">
+        <p className="font-medium">What I can and cannot do</p>
+        <p className="mt-1 text-ink-soft">
+          I can look at the window you share and talk to you. I cannot click, type or change anything on your computer.
+          Pictures of your screen are looked at and then dropped. Share one window or tab, never your whole screen.
+        </p>
+      </div>
+
+      {!sharing ? (
+        <div className="mt-6 space-y-5">
+          <div>
+            <label htmlFor="context" className="text-sm font-medium">
+              What are you working on? This helps a lot.
+            </label>
+            <input
+              id="context"
+              value={context}
+              onChange={(event) => setContext(event.target.value)}
+              placeholder="A React form that will not submit"
+              className="mt-2 w-full rounded-workbench border border-ink-faint/40 bg-paper px-3 py-2"
+            />
+          </div>
+
+          <div>
+            <p className="text-sm font-medium">How should I help?</p>
+            <div className="mt-2 flex gap-2" role="group" aria-label="How should I help">
+              {(["teach", "tell"] as const).map((value) => (
+                <button
+                  key={value}
+                  type="button"
+                  onClick={() => setStyle(value)}
+                  aria-pressed={style === value}
+                  className={`rounded-workbench border px-4 py-2 ${
+                    style === value ? "border-ink bg-ink text-paper" : "border-ink-faint/40"
+                  }`}
+                >
+                  {value === "teach" ? "Teach me" : "Just tell me"}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <p className="text-sm font-medium">Which language should I speak?</p>
+            <LanguagePicker value={languageId} onChange={setLanguageId} className="mt-2" />
+          </div>
+
+          <button
+            type="button"
+            onClick={() => void startSharing()}
+            className="rounded-workbench bg-ink px-6 py-4 text-lg font-semibold text-paper"
+          >
+            Share a window and start
+          </button>
+        </div>
+      ) : (
+        <div className="mt-6 space-y-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="flex items-center gap-2 text-sm font-medium">
+              <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full bg-chalk-bright" />
+              Watching one window
+            </span>
+            {!listening && (
+              <button
+                type="button"
+                onClick={() => void startListening()}
+                className="rounded-workbench bg-chalk px-4 py-2 text-sm font-semibold text-paper"
+              >
+                Let me talk
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setMuted((m) => !m)}
+              aria-pressed={muted}
+              className="rounded-workbench border border-ink-faint/40 px-3 py-2 text-sm"
+            >
+              {muted ? "Unmute" : "Mute"}
+            </button>
+            {canConnectFolder() && (
+              <button
+                type="button"
+                onClick={() => void connectFolder()}
+                className="rounded-workbench border border-ink-faint/40 px-3 py-2 text-sm"
+              >
+                {files.length > 0 ? `${files.length} files connected` : "Connect my folder"}
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => {
+                listenerRef.current?.stop();
+                streamRef.current?.getTracks().forEach((t) => t.stop());
+                setSharing(false);
+                setListening(false);
+              }}
+              className="rounded-workbench bg-paper-sunk px-3 py-2 text-sm font-semibold"
+            >
+              Stop
+            </button>
+          </div>
+
+          {skipped.length > 0 && (
+            <p className="text-xs text-ink-faint">
+              Left alone on purpose: {skipped.slice(0, 5).join(", ")}
+              {skipped.length > 5 && ` and ${skipped.length - 5} more`}. Keys and ignored files are never read.
+            </p>
+          )}
+
+          <video ref={videoRef} muted playsInline className="w-full rounded-workbench border border-ink-faint/30" />
+
+          {trouble !== "" && (
+            <p className="rounded-workbench bg-again-soft px-4 py-2 text-sm text-again">{trouble}</p>
+          )}
+
+          {partial !== "" && <p className="text-sm italic text-ink-faint">{partial}</p>}
+
+          <div className="space-y-3" aria-live="polite">
+            {turns.slice(-6).map((turn, index) => (
+              <div
+                key={`${turn.role}-${index}`}
+                className={`rounded-workbench px-4 py-3 ${
+                  turn.role === "user" ? "bg-paper-sunk" : "border border-ink-faint/30"
+                }`}
+              >
+                <p className={turn.role === "assistant" ? "text-lg" : "text-sm text-ink-soft"}>{turn.content}</p>
+                {turn.answer?.lookAt !== undefined && turn.answer.lookAt !== "" && (
+                  <p className="mt-2 text-sm font-medium text-chalk">Look at: {turn.answer.lookAt}</p>
+                )}
+                {turn.answer?.snippet !== undefined && turn.answer.snippet !== "" && (
+                  <div className="mt-2">
+                    <pre className="overflow-x-auto rounded bg-paper-sunk px-3 py-2 font-mono text-xs">
+                      {turn.answer.snippet}
+                    </pre>
+                    <button
+                      type="button"
+                      onClick={() => void navigator.clipboard.writeText(turn.answer?.snippet ?? "")}
+                      className="mt-1 text-xs font-medium text-chalk underline"
+                    >
+                      Copy
+                    </button>
+                  </div>
+                )}
+                {turn.answer?.risky === true && (
+                  <p className="mt-2 rounded bg-again-soft px-3 py-2 text-sm font-medium text-again">
+                    Careful: this changes or removes things. Read it before you run it.
+                  </p>
+                )}
+                {turn.role === "assistant" && turn.trustworthy === false && (
+                  <p className="mt-2 text-sm text-ink-faint">
+                    I could not confirm this against your screen, so treat it as a guess.
+                  </p>
+                )}
+              </div>
+            ))}
+            {thinking && <p className="text-sm text-ink-faint">Looking at your screen…</p>}
+          </div>
+
+          <form
+            onSubmit={(event) => {
+              event.preventDefault();
+              void ask(typed);
+              setTyped("");
+            }}
+            className="flex gap-2"
+          >
+            <label className="sr-only" htmlFor="typed">
+              Type a question
+            </label>
+            <input
+              id="typed"
+              value={typed}
+              onChange={(event) => setTyped(event.target.value)}
+              placeholder="Why is this not working?"
+              className="flex-1 rounded-workbench border border-ink-faint/40 bg-paper px-3 py-2"
+            />
+            <button type="submit" className="rounded-workbench bg-ink px-4 py-2 font-semibold text-paper">
+              Ask
+            </button>
+          </form>
+
+          {last?.ms !== undefined && <p className="text-xs text-ink-faint">Answered in {(last.ms / 1000).toFixed(1)}s</p>}
+        </div>
+      )}
+    </main>
+  );
+}
+
+/** Speaks a live answer. Only open questions pay for live speech. */
+async function speakLive(
+  text: string,
+  languageId: string,
+  ref: { current: HTMLAudioElement | undefined },
+): Promise<void> {
+  try {
+    const response = await fetch("/api/speech/say", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ text, languageId }),
+    });
+    if (!response.ok) return;
+    const data = (await response.json()) as { audio?: string };
+    if (data.audio === undefined) return;
+    const audio = new Audio(`data:audio/mp3;base64,${data.audio}`);
+    ref.current = audio;
+    await audio.play();
+  } catch {
+    // The answer is already on screen. Silence is not a failure.
+  }
+}
