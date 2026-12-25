@@ -13,19 +13,9 @@ import { LanguagePicker } from "./LanguagePicker";
 export function CoachScreen({ lesson }: { lesson: LessonJson }) {
   const [languageId, setLanguageId] = useState("en");
   const [started, setStarted] = useState(lesson.source === "code");
+  // A shared window is a laptop thing, which the start screen says.
 
   if (lesson.source === "code") return <CodeCoach lesson={lesson} />;
-
-  if (lesson.source === "screen") {
-    return (
-      <main className="mx-auto max-w-xl px-5 py-20">
-        <h1 className="text-2xl font-semibold">{lesson.title}</h1>
-        <p className="mt-3 text-ink-soft">
-          This lesson watches a window you share. Open it on a laptop, where a browser can share a screen.
-        </p>
-      </main>
-    );
-  }
 
   if (!started) {
     return (
@@ -48,10 +38,13 @@ export function CoachScreen({ lesson }: { lesson: LessonJson }) {
         </div>
 
         <div className="mt-8 rounded-workbench border border-ink-faint/30 bg-paper-sunk p-4 text-sm text-ink-soft">
-          <p className="font-medium text-ink">Before the camera opens</p>
+          <p className="font-medium text-ink">
+            {lesson.source === "camera" ? "Before the camera opens" : "Before you share a window"}
+          </p>
           <p className="mt-1">
-            Koavo looks at each step and then forgets the picture. Nothing is saved, written to a log or stored, unless
-            you tap save. Keep faces and private papers out of view.
+            {lesson.source === "camera"
+              ? "Koavo looks at each step and then forgets the picture. Nothing is saved, written to a log or stored, unless you tap save. Keep faces and private papers out of view."
+              : "Share one window or tab, never your whole screen. Koavo looks at each step and then forgets the picture. Nothing is saved unless you tap save. Use made up numbers, not your real ones."}
           </p>
         </div>
 
@@ -60,11 +53,11 @@ export function CoachScreen({ lesson }: { lesson: LessonJson }) {
           onClick={() => setStarted(true)}
           className="mt-6 rounded-workbench bg-ink px-6 py-4 text-lg font-semibold text-paper"
         >
-          Open the camera and start
+          {lesson.source === "camera" ? "Open the camera and start" : "Share a window and start"}
         </button>
       </main>
     );
   }
 
-  return <CameraCoach lesson={lesson} languageId={languageId} />;
+  return <CameraCoach lesson={lesson} languageId={languageId} source={lesson.source === "screen" ? "screen" : "camera"} />;
 }

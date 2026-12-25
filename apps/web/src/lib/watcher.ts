@@ -20,6 +20,8 @@ export interface WatcherOptions {
   readonly minGapMs?: number;
 }
 
+export type { Frame };
+
 /** Mean absolute difference between two small greyscale frames, 0 to 255. */
 export function movementBetween(a: ImageData, b: ImageData): number {
   if (a.width !== b.width || a.height !== b.height) return 255;

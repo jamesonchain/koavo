@@ -12,7 +12,7 @@ import {
   type Lesson,
   type StepResult,
 } from "@koavo/coach";
-import { cameraFrameOptions } from "@/lib/frames";
+import { cameraFrameOptions, screenFrameOptions } from "@/lib/frames";
 import { Watcher } from "@/lib/watcher";
 import { requestCheck } from "@/lib/check-client";
 import { Speaker } from "@/lib/speaker";
@@ -21,7 +21,16 @@ import { toEngineLesson } from "@/lib/engine-lesson";
 
 type Trouble = "none" | "no-camera" | "paused" | "limit" | "offline" | "error";
 
-export function CameraCoach({ lesson, languageId }: { lesson: LessonJson; languageId: string }) {
+export function CameraCoach({
+  lesson,
+  languageId,
+  source = "camera",
+}: {
+  lesson: LessonJson;
+  languageId: string;
+  /** A camera points at the work; a shared window is the work. */
+  source?: "camera" | "screen";
+}) {
   const engineLesson: Lesson = useMemo(() => toEngineLesson(lesson), [lesson]);
   const [state, setState] = useState<CoachState>(() => initialState());
   const [caption, setCaption] = useState("");
@@ -164,10 +173,14 @@ export function CameraCoach({ lesson, languageId }: { lesson: LessonJson; langua
 
     void (async () => {
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({
-          video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 } },
-          audio: false,
-        });
+        const stream =
+          source === "camera"
+            ? await navigator.mediaDevices.getUserMedia({
+                video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 } },
+                audio: false,
+              })
+            : // One window or tab, chosen by the learner. Never the whole screen.
+              await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 5 }, audio: false });
         if (cancelled) {
           stream.getTracks().forEach((t) => t.stop());
           return;
@@ -180,8 +193,11 @@ export function CameraCoach({ lesson, languageId }: { lesson: LessonJson; langua
 
         const watcher = new Watcher({
           video,
-          frameOptions: cameraFrameOptions,
+          // A shared window goes at a larger size, so small text stays readable.
+          frameOptions: source === "camera" ? cameraFrameOptions : screenFrameOptions,
           onReady: (frame) => void onFrame(frame.dataUrl),
+          // A screen only changes when the learner types, so it settles sooner.
+          ...(source === "screen" ? { settleMs: 1000, stillThreshold: 0.6 } : {}),
         });
         watcherRef.current = watcher;
         watcher.start();
@@ -189,7 +205,11 @@ export function CameraCoach({ lesson, languageId }: { lesson: LessonJson; langua
       } catch {
         // No camera is not the end of the lesson. Photos can be uploaded instead.
         setTrouble("no-camera");
-        setTroubleMessage("I cannot open the camera. You can upload a photo at each step instead.");
+        setTroubleMessage(
+          source === "camera"
+            ? "I cannot open the camera. You can upload a photo at each step instead."
+            : "Screen sharing did not start. Open this on a laptop, or confirm each step by hand.",
+        );
         send({ type: "start" });
       }
     })();
@@ -231,14 +251,19 @@ export function CameraCoach({ lesson, languageId }: { lesson: LessonJson; langua
 
   return (
     <main className="relative flex min-h-dvh flex-col bg-ink text-paper">
-      <video ref={videoRef} muted playsInline className="absolute inset-0 h-full w-full object-cover opacity-90" />
+      <video
+        ref={videoRef}
+        muted
+        playsInline
+        className={`absolute inset-0 h-full w-full opacity-90 ${source === "camera" ? "object-cover" : "object-contain"}`}
+      />
 
       <div className="relative z-10 flex items-center justify-between px-4 py-3">
         <p className="flex items-center gap-2 text-sm font-medium">
           {watching ? (
             <>
               <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full bg-chalk-bright" />
-              Watching
+              {source === "camera" ? "Watching" : "Watching one window"}
             </>
           ) : (
             "Not watching"
@@ -280,9 +305,9 @@ export function CameraCoach({ lesson, languageId }: { lesson: LessonJson; langua
         >
           {finished ? (
             <>
-              <p className="text-instruction-lg">You folded a paper boat.</p>
+              <p className="text-instruction-lg">That is the last step.</p>
               <p className="mt-2 text-base opacity-90">
-                {confirmed} of {lesson.steps.length} steps checked by camera.
+                {confirmed} of {lesson.steps.length} steps checked by {source === "camera" ? "camera" : "looking at your screen"}.
               </p>
             </>
           ) : (
@@ -328,7 +353,7 @@ export function CameraCoach({ lesson, languageId }: { lesson: LessonJson; langua
                     It looks right to me
                   </button>
                 )}
-                {trouble === "no-camera" && (
+                {trouble === "no-camera" && source === "camera" && (
                   <label className="cursor-pointer rounded-workbench bg-paper px-4 py-3 text-base font-semibold text-ink">
                     Upload a photo
                     <input
