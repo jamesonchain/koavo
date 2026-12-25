@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
+import { calendarFileName, reminderCalendar } from "@koavo/shared";
 import { clearPlan, readProgress, summarise, type Progress, type Summary } from "@/lib/progress";
 import { skillByLessonId } from "@/lib/skills";
 import { PlanSetup } from "./PlanSetup";
@@ -10,6 +11,7 @@ export function TodayView() {
   // Progress lives in localStorage, which the server cannot see, so the first
   // paint says loading rather than guessing at an empty day.
   const [state, setState] = useState<{ progress: Progress; summary: Summary } | undefined>();
+  const [hour, setHour] = useState(19);
 
   const refresh = useCallback(() => {
     const progress = readProgress();
@@ -132,6 +134,50 @@ export function TodayView() {
         <div>
           <p className="text-sm text-ink-faint">Days you can miss this week</p>
           <p className="text-2xl font-semibold">{summary.streak.missesLeft}</p>
+        </div>
+      </section>
+
+      <section className="rounded-workbench border border-paper-edge p-5">
+        <h2 className="text-lg font-semibold">Put it in your calendar</h2>
+        <p className="mt-2 text-ink-soft">
+          One repeating reminder, at a time you choose, for the whole 30 days. It goes into your own
+          calendar. We send no email and we have no address to send one to.
+        </p>
+        <div className="mt-4 flex flex-wrap items-end gap-3">
+          <label className="text-sm">
+            <span className="block font-medium">Remind me at</span>
+            <select
+              value={hour}
+              onChange={(event) => setHour(Number(event.target.value))}
+              className="mt-1 rounded-workbench border bg-paper px-3 py-2"
+            >
+              {Array.from({ length: 24 }, (_, h) => (
+                <option key={h} value={h}>
+                  {String(h).padStart(2, "0")}:00
+                </option>
+              ))}
+            </select>
+          </label>
+          <button
+            type="button"
+            onClick={() => {
+              if (!progress.plan) return;
+              const ics = reminderCalendar({
+                plan: progress.plan,
+                hour,
+                url: `${window.location.origin}/today`,
+              });
+              const url = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+              const link = document.createElement("a");
+              link.href = url;
+              link.download = calendarFileName;
+              link.click();
+              URL.revokeObjectURL(url);
+            }}
+            className="rounded-workbench border border-ink-faint/40 px-5 py-2 font-semibold transition hover:border-ink"
+          >
+            Download the reminder
+          </button>
         </div>
       </section>
 
