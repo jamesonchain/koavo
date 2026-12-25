@@ -1,4 +1,4 @@
-import { z, type ZodType } from "zod";
+import { z, type ZodType, type ZodTypeDef } from "zod";
 import { tokenCostRupees, type TokenModel } from "./cost.js";
 import { callSarvam, type CallResult } from "./transport.js";
 
@@ -108,7 +108,7 @@ export function textOf(response: ChatResponse): string {
  * Ask for JSON and check it against a schema. Retries once, because an empty
  * `content` is a documented outcome rather than a bug.
  */
-export async function chatJson<T>(input: ChatInput, schema: ZodType<T>): Promise<T> {
+export async function chatJson<T>(input: ChatInput, schema: ZodType<T, ZodTypeDef, unknown>): Promise<T> {
   for (let attempt = 0; attempt < 2; attempt += 1) {
     const result = await chat({ ...input, json: true, purpose: `${input.purpose} (try ${attempt + 1})` });
     const text = textOf(result.value);

@@ -1,0 +1,139 @@
+import { chatJson, decide as askClef, type TokenModel } from "@koavo/sarvam";
+import { screenAnswerInstruction, screenAnswerSchema, type ScreenAnswer } from "@koavo/shared";
+
+/**
+ * Work with me: one turn, from a spoken question to something safe to say.
+ *
+ * A model reads the screen and answers. Clef then checks that answer against
+ * the same picture before a word is spoken, because a confident wrong answer
+ * is worse than no answer.
+ */
+
+export interface AskInput {
+  readonly question: string;
+  /** A fresh frame of the shared window, taken when the question ended. */
+  readonly frame: string;
+  /** The last few turns, so "and now?" means something. */
+  readonly history: readonly { role: "user" | "assistant"; content: string }[];
+  /** What the learner said they are working on. */
+  readonly context: string;
+  /** Files the learner connected, already filtered. Real code beats a picture of code. */
+  readonly files: readonly { path: string; text: string }[];
+  /** teach me, or just tell me. */
+  readonly style: "teach" | "tell";
+}
+
+export interface AskResult {
+  readonly answer: ScreenAnswer;
+  readonly grounded: number;
+  readonly contradicted: number;
+  /** False when Clef says the answer does not match the screen. */
+  readonly trustworthy: boolean;
+  readonly model: TokenModel;
+  readonly milliseconds: number;
+  readonly rupees: number;
+}
+
+/** Gemma 4 answered fastest and correctly in our own tests, so it leads. */
+export const fastModel: TokenModel = "gemma4";
+/** The harder questions go here, with more room to think. */
+export const carefulModel: TokenModel = "deepseekv4.1-flash-1214";
+
+/**
+ * A question is hard when it is about why something behaves a certain way,
+ * rather than what is on the screen.
+ */
+export function needsCareful(question: string): boolean {
+  return /\b(why|race|async|await|deadlock|memory|performance|slow|leak|architecture|design|refactor|security)\b/i.test(
+    question,
+  );
+}
+
+function filesBlock(files: readonly { path: string; text: string }[]): string {
+  if (files.length === 0) return "";
+  const parts = files.map((file) => `--- ${file.path} ---\n${file.text}`);
+  return `\nThese are the real files they connected, which are more reliable than the picture:\n${parts.join("\n\n")}\n`;
+}
+
+export async function askAboutScreen(input: AskInput): Promise<AskResult> {
+  const started = Date.now();
+  const model = needsCareful(input.question) ? carefulModel : fastModel;
+
+  const style =
+    input.style === "teach"
+      ? "They asked to be taught. Point them at the problem and let them fix it. Do not hand over the finished answer."
+      : "They asked to just be told. Give the answer directly and briefly.";
+
+  const context = input.context.trim() === "" ? "" : `\nThey are working on: ${input.context}\n`;
+
+  const answer = await chatJson(
+    {
+      model,
+      // Reasoning tokens come out of this budget, so it is never small.
+      maxTokens: 900,
+      timeoutMs: 20_000,
+      purpose: "work with me: answer",
+      messages: [
+        { role: "system", content: `${screenAnswerInstruction}\n\n${style}${context}${filesBlock(input.files)}` },
+        ...input.history.map((turn) => ({ role: turn.role, content: turn.content })),
+        {
+          role: "user" as const,
+          content: `This is my screen right now. My question: ${input.question}`,
+          images: [{ dataUrl: input.frame }],
+        },
+      ],
+    },
+    screenAnswerSchema,
+  );
+
+  // Check it against the same picture before anybody hears it.
+  const check = await askClef({
+    model: "clef",
+    state: [
+      "The image is the screen someone is working on.",
+      `Someone answered their question with: ${answer.answer}`,
+      answer.lookAt === "" ? "" : `The answer points at: ${answer.lookAt}`,
+      "Judge only whether the answer matches what is really on the screen.",
+    ]
+      .filter((line) => line !== "")
+      .join(" "),
+    images: [input.frame],
+    questions: {
+      grounded: {
+        type: "noul",
+        instructions: "Is this answer about what is really visible on this screen, rather than about something not shown?",
+      },
+      contradicted: {
+        type: "noul",
+        instructions: "Does the screen contradict this answer?",
+      },
+    },
+    purpose: "work with me: check the answer",
+    timeoutMs: 12_000,
+  });
+
+  const grounded = check.value.answers["grounded"]?.type === "noul" ? check.value.answers["grounded"].noul : 0;
+  const contradicted =
+    check.value.answers["contradicted"]?.type === "noul" ? check.value.answers["contradicted"].noul : 1;
+
+  // Weak grounding or a contradiction means we do not say it as fact.
+  const trustworthy = grounded >= 0.6 && contradicted <= 0.4 && answer.confidence >= 0.5;
+
+  return {
+    answer,
+    grounded,
+    contradicted,
+    trustworthy,
+    model,
+    milliseconds: Date.now() - started,
+    rupees: check.rupees,
+  };
+}
+
+/** What the coach actually says, given how much the check trusted the answer. */
+export function spokenForm(result: AskResult): string {
+  if (result.trustworthy) return result.answer.answer;
+  const needs = result.answer.needs.trim();
+  if (needs !== "") return `I am not sure. ${needs}`;
+  return "I am not sure from what I can see. Try zooming in so the text is bigger, and ask me again.";
+}

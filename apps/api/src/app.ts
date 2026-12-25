@@ -3,6 +3,7 @@ import express, { type Express } from "express";
 import type { ApiConfig } from "./config.js";
 import { healthRouter } from "./routes/health.js";
 import { coachRouter } from "./routes/coach.js";
+import { workRouter } from "./routes/work.js";
 
 export function createApp(config: ApiConfig): Express {
   const app = express();
@@ -25,6 +26,7 @@ export function createApp(config: ApiConfig): Express {
 
   app.use(healthRouter(config));
   app.use(coachRouter());
+  app.use(workRouter());
 
   app.use((_request, response) => {
     response.status(404).json({ ok: false, error: "No such route." });
