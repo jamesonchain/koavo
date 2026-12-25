@@ -1,102 +1,180 @@
 # Koavo
 
-Koavo watches you work and helps you get it right.
+**Koavo watches you work and helps you get it right.**
 
 Pick a skill and start doing it for real. Koavo watches through your camera,
-your screen or your code, and when a step is wrong it says what is wrong and
-how to fix it, out loud, in your language.
+your screen, your code or your voice, and when a step is wrong it says what is
+wrong and how to fix it, out loud, in your language.
 
 AI can do it for you. Koavo teaches you to do it yourself.
 
-Live: https://koavo.vercel.app
+Live: **https://koavo.vercel.app** · Said koh AH voh.
 
 Built for the Sarvam Year End Hackathon, track "Learn a New Skill".
 
-> Day 1 of 5. What works today is listed under State of the build. Nothing in
-> this README is aspirational: if it is not working, it says so.
+> **Demo video:** not recorded yet. It is the last thing to be made, and this
+> line will hold the link. Nothing in this README is aspirational: where
+> something is not done, it says so.
+
+## What makes it different
+
+Several things can already look at a screen and talk. Koavo is not trying to
+win on that. It wins on four things, and each one is in the code:
+
+- **A real lesson with fixed checks.** Every step has its checks written ahead
+  of time, so the coach cannot talk itself into a pass. [`content/lessons/`](content/lessons/)
+- **It will not do the work for you.** A question that makes you think, then
+  where to look, then the fix, then a small example that is not the answer.
+  [`packages/coach/src/machine.ts`](packages/coach/src/machine.ts)
+- **It will not pass a step it cannot confirm.** If it cannot see your work it
+  asks for a better angle, then says it cannot tell. That step is recorded as
+  not confirmed, never as passed. [`packages/coach/src/decide.ts`](packages/coach/src/decide.ts)
+- **It proves you can do it.** The last task is from memory, on something new,
+  with no help at all. One hint and it does not count.
+  [`apps/web/src/lib/record-progress.ts`](apps/web/src/lib/record-progress.ts)
+
+## One engine, four ways to see your work
+
+| Way | Fields | How a step is checked | Where |
+|---|---|---|---|
+| Code | Web pages, SQL, Python | Real tests run in your browser. Exact, not an opinion. | [`adapters/html-tests.ts`](packages/coach/src/adapters/html-tests.ts) |
+| Screen | Spreadsheets, design tools | You share one window. Clef checks a picture of it. | [`adapters/vision.ts`](packages/coach/src/adapters/vision.ts) |
+| Camera | Craft, repair, handwriting | Clef checks a picture of the work. | [`lib/watcher.ts`](apps/web/src/lib/watcher.ts) |
+| Voice | Interviews, speaking | Saaras writes it down. Prism checks each point. | [`adapters/voice.ts`](packages/coach/src/adapters/voice.ts) |
+
+The engine itself has no network code in it at all. Every adapter hands it the
+same shape, so the web app and the server cannot disagree about what a pass
+means. A lint rule stops anyone importing a network client into that package.
 
 ## Where each Sarvam product is used
 
-| What it does | Product | Where |
-| --- | --- | --- |
-| Looks at a photo or a screenshot and judges the step | Clef, `/v2/systemone` | [decisions.ts](packages/sarvam/src/decisions.ts), questions written in [vision.ts](packages/coach/src/adapters/vision.ts) |
-| Understands short spoken commands | Sarvam Prism | [decisions.ts](packages/sarvam/src/decisions.ts) |
-| Speaks every step, fix and hint | Bulbul v4 Flash | [speech.ts](packages/sarvam/src/speech.ts), voices in [voices.ts](packages/sarvam/src/voices.ts) |
-| Hears the learner | Saaras v4 | [speech.ts](packages/sarvam/src/speech.ts) |
-| Answers questions about the learner's own screen | Gemma 4, DeepSeek V4.1 Flash | [chat.ts](packages/sarvam/src/chat.ts) |
-| Drafts new lessons | Sarvam 105B | [chat.ts](packages/sarvam/src/chat.ts) |
+| Job | Product | File |
+|---|---|---|
+| Look at the work | Clef, `/v2/systemone` | [`packages/sarvam/src/decisions.ts`](packages/sarvam/src/decisions.ts) |
+| Check a spoken point, screen a request | `sarvam-prism` | [`packages/sarvam/src/decisions.ts`](packages/sarvam/src/decisions.ts) |
+| Listen, live and mixed language | Saaras `saaras:v4` | [`apps/api/src/routes/voice.ts`](apps/api/src/routes/voice.ts) |
+| Speak | `bulbul:v4-flash` | [`packages/sarvam/src/speech.ts`](packages/sarvam/src/speech.ts) |
+| Read a screen and answer | `gemma4` | [`apps/api/src/services/answer.ts`](apps/api/src/services/answer.ts) |
+| The harder questions | `deepseekv4.1-flash-1214` | [`apps/api/src/services/answer.ts`](apps/api/src/services/answer.ts) |
+| Draft a new lesson, write a recap | `sarvam-105b` | [`apps/api/src/services/draft-lesson.ts`](apps/api/src/services/draft-lesson.ts) |
+| Translate a lesson | Mayura | [`packages/sarvam/src/translate.ts`](packages/sarvam/src/translate.ts) |
 
-Every Sarvam call goes through [transport.ts](packages/sarvam/src/transport.ts),
-which puts a time limit on it, checks the reply with zod, works out the cost in
-rupees and records it. Nothing else in the repo may call Sarvam.
+**The Sarvam key never reaches the browser.** Every call goes through our
+server. The live listening socket is authorised with a single use ticket that
+lasts sixty seconds. A lint rule fails the build if `apps/web` imports the
+Sarvam client.
 
-## How it is put together
+## Architecture
 
 ```
-apps/web       Next.js, the learner's screens              -> Vercel
-apps/api       Express, the voice socket and the key       -> Render
-packages/coach The engine: states, decision rule, adapters -> pure, no network
-packages/sarvam Typed Sarvam clients, cost log, replay mode
-packages/shared Schemas, languages, the product name
-content/       Lessons as reviewed JSON
-eval/          Labelled photos, the runner, saved results
+apps/web        Next.js on Vercel. Lessons are bundled, so the first step
+                plays before the API has even woken up.
+apps/api        Node, Express and ws on Render. Live voice needs a socket
+                that stays open, which a serverless function cannot do.
+packages/coach  The state machine, the decision rule, the hint ladder and
+                the four evidence adapters. Pure. No network, no timers.
+packages/shared Zod schemas, the eleven languages, the 30 day plan, and the
+                list of files we refuse to read.
+packages/sarvam Typed clients, a rupee ledger and a replay mode.
+content/        The lessons, as JSON the build itself validates.
+eval/           Labelled samples, the runners, and the saved results.
 ```
 
-The coach engine is pure TypeScript with no network code, so the same rules run
-in the browser and on the server and can be tested without spending anything.
-The lint rules enforce this.
+```
+  browser                      our server                 Sarvam
+  ────────                     ──────────                 ──────
+  camera / screen ──frame────► /coach/check ────────────► Clef
+  microphone ─────PCM────────► /voice (ws) ─────────────► Saaras
+  question + frame ──────────► /work/ask ──────────────► Gemma 4
+                                   │                      DeepSeek
+                                   └──answer + frame────► Clef (checks it)
+  code ──► runs in the browser. Never sent anywhere.
+```
 
-**The Sarvam key never reaches the browser.** It lives only on the API, and a
-lint rule stops `@koavo/sarvam` being imported from anything the browser runs.
+A frame is checked and dropped. It is never written to a disk, a log or the
+database.
 
-## It will not pass a step it cannot confirm
+## Setup on a clean machine
 
-This is the part worth reading. A step passes only when every check clears the
-bar. Anything else leaves the step open: a poor view asks for a better angle, an
-unclear reading asks once more and then says "I cannot tell from here" and lets
-you decide. A step you confirm by hand is recorded as **not confirmed**, never
-as passed, because we did not see it.
-
-Code is never judged by a model. Real tests run against the page the learner
-built, so any correct way of writing it passes.
-
-## Setup
+Node 20 or newer.
 
 ```bash
-git clone https://github.com/jamesonchain/koavo.git
+git clone https://github.com/jamesonchain/koavo
 cd koavo
 npm install
-cp .env.example .env     # then put your Sarvam key in it
-npm run dev:api          # http://localhost:8080/health
-npm run dev:web          # http://localhost:3000
+cp .env.example .env     # then put your Sarvam key in SARVAM_API_KEY
 ```
 
-Local work and tests run in replay mode against saved real responses, so they
-cost nothing and need no key. Set `SARVAM_MODE=live` only to record new ones.
-Replay mode is refused in production.
+Run it:
 
-## State of the build
+```bash
+npm run dev -w @koavo/api     # http://localhost:8787/health
+npm run dev -w @koavo/web     # http://localhost:3000
+```
 
-Working and proven:
+Everything else works without a key, because `SARVAM_MODE=replay` serves saved
+real responses from `packages/sarvam/fixtures`:
 
-- The coach engine, the decision rule and the hint ladder, with 64 unit tests
-- The web page lesson, step one, live: it passes correct work and refuses an
-  empty or wrongly tagged heading, proven by 6 browser tests against the live site
-- Every Sarvam API smoke tested, with measured time and cost in
-  [DECISIONS.md](docs/DECISIONS.md)
-- The capture studio, which lists every state a lesson needs photographed
-- The Gate 1 runner, which refuses to report numbers without real photos
-- CI: secret scan over the full history, types, lint, unit tests, browser tests
+```bash
+npm test --workspaces         # unit tests, no key and no network
+npx playwright test           # a full lesson in a real browser, fake camera
+npm run lint
+```
 
-Not done yet:
+Production refuses to start in replay mode, so a saved response can never be
+served to a real learner.
 
-- Gate 1 has not run. No photos have been taken, so there are no numbers, and
-  none are invented. The list is `node --experimental-strip-types scripts/capture-list.ts`
-- The API is not deployed. The Render blueprint is in `render.yaml`
-- Spoken audio, the camera lesson, Work with me, the 30 day plan, Teach, and the
-  results page are days 2 to 5
+## Results
+
+Measured, and published weak numbers included, at **[/results](https://koavo.vercel.app/results)**.
+
+**Gate 1B, answering questions about your own screen.** 50 questions, run live
+on 25 December. Median 1.42 seconds, ₹0.74 for the whole run.
+
+| Kind | Asked | Answered | Said it was not sure |
+|---|---|---|---|
+| Code | 23 | 20 | 3 |
+| Terminal | 7 | 6 | 1 |
+| Design tool | 10 | 9 | 1 |
+| Spreadsheet | 10 | 4 | 6 |
+
+Answered means Koavo was willing to say it, not that it was right. The hand
+grading is still to be done, and the sheet for it is in `eval/results/`.
+
+**Limits we know about.** Spreadsheets are the weak kind, and the page says so
+rather than hiding it. One answer in the run was confidently wrong: a total
+that had been typed by hand looked correct in a picture, because a picture
+cannot show whether a cell holds a number or a formula. Both findings, and why
+we are deliberately not retuning the thresholds to make them go away, are
+written up in [`docs/DECISIONS.md`](docs/DECISIONS.md).
+
+**Gate 1, seeing work through a camera, has not run.** It needs labelled
+photos of a real paper boat and real budget sheets, and those have not been
+taken. The runner refuses to produce numbers without them rather than invent
+any, and `/results` says "not measured yet" instead of showing a figure.
+
+## What is not done yet
+
+- Gate 1: no labelled photos, so no camera accuracy numbers.
+- Gate 2 and Gate 3: not run.
+- The API is not deployed. `render.yaml` is ready; the blueprint has not been
+  imported. The web app works without it for code lessons.
+- Google sign in. Everything works as a guest, kept in your own browser.
+- Hindi and Tamil interface text, and the stored audio for every language.
+- Teach on Koavo, and the handwriting skill, both of which wait on gates.
+- The demo video.
+
+## Privacy, briefly
+
+Camera and screen frames are checked and dropped. Screen sharing asks for one
+window, never your whole screen. A connected folder is read only, and
+`.env`, keys, credentials and anything in `.gitignore` are never opened
+([`packages/shared/src/file-safety.ts`](packages/shared/src/file-safety.ts)).
+Koavo cannot click, type or change anything on your computer. The full version
+is at [/privacy](https://koavo.vercel.app/privacy).
 
 ## Prior work
 
-My SkillSwap Backend started my interest in people teaching each other skills.
-No code from it is used here.
+My [SkillSwap Backend](https://github.com/jamesonchain) started my interest in
+people teaching each other skills. No code from it is used here. Koavo is
+written from scratch.
