@@ -5,7 +5,7 @@ useDefault = true
 [[rules]]
 id = "sarvam-api-key"
 description = "Sarvam API subscription key"
-regex = '''sk_[a-z0-9_]{20,}'''
+regex = '''\bsk_[A-Za-z0-9_\-]{24,}\b'''
 keywords = ["sk_"]
 
 [[rules]]
