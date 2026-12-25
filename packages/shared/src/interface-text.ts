@@ -1,0 +1,164 @@
+/**
+ * Interface text in English, Hindi and Tamil.
+ *
+ * Every Hindi and Tamil line here was written by Claude, not by a native
+ * speaker, and none of it has been checked by one. docs/LANGUAGES.md records
+ * that. A language with no line falls back to English rather than showing a
+ * key, because English a learner can read beats a blank they cannot.
+ */
+export type UiLanguage = "en" | "hi" | "ta";
+
+export const uiLanguages: readonly UiLanguage[] = ["en", "hi", "ta"];
+
+export function isUiLanguage(id: string): id is UiLanguage {
+  return (uiLanguages as readonly string[]).includes(id);
+}
+
+type Dictionary = Record<string, string>;
+
+const en: Dictionary = {
+  "nav.skills": "Skills",
+  "nav.today": "Today",
+  "nav.progress": "Progress",
+  "nav.work": "Work with me",
+  "nav.learnAnything": "Learn anything",
+  "nav.results": "Results",
+
+  "home.tagline": "It watches you work and helps you get it right.",
+  "home.secondLine": "AI can do it for you. Koavo teaches you to do it yourself.",
+  "home.buildPage": "Build a web page now",
+  "home.helpWithWork": "Help me with my work",
+  "home.getPaper": "Get a sheet of paper",
+  "home.phoneNote": "One sheet of A4 and your camera. Ten minutes. No sign up.",
+  "home.laptopNote": "Nothing to install, no sign up. On a phone, start with a sheet of paper instead.",
+  "home.whichLanguage": "Which language should I speak?",
+  "home.oneCoach": "One coach, whatever you are doing",
+  "home.oneCoachBody":
+    "The same engine checks a web page, a sheet of paper and a spreadsheet. What changes is how it sees your work.",
+  "home.caught": "Caught:",
+  "home.seeSkill": "See the skill",
+  "home.willNotPass": "It will not pass a step it cannot confirm",
+
+  "way.code": "Code",
+  "way.camera": "Camera",
+  "way.screen": "Screen",
+  "way.voice": "Voice",
+
+  "footer.cannotTouch":
+    "Koavo watches and talks. It cannot click, type or change anything on your computer.",
+  "footer.howItWorks": "How it works",
+  "footer.privacy": "Privacy",
+  "footer.terms": "Terms",
+  "footer.contact": "Contact",
+  "footer.signIn": "Sign in",
+
+  "common.loading": "Loading",
+  "common.start": "Start this skill",
+  "common.steps": "steps",
+  "common.minutes": "minutes",
+  "common.notMeasured": "Not measured yet",
+};
+
+const hi: Dictionary = {
+  "nav.skills": "कौशल",
+  "nav.today": "आज",
+  "nav.progress": "प्रगति",
+  "nav.work": "मेरे काम में मदद",
+  "nav.learnAnything": "कुछ भी सीखें",
+  "nav.results": "नतीजे",
+
+  "home.tagline": "यह आपको काम करते हुए देखता है और सही करना सिखाता है।",
+  "home.secondLine": "AI आपके लिए काम कर सकता है। Koavo आपको खुद करना सिखाता है।",
+  "home.buildPage": "अभी एक वेब पेज बनाएं",
+  "home.helpWithWork": "मेरे काम में मदद करें",
+  "home.getPaper": "एक कागज़ लीजिए",
+  "home.phoneNote": "एक A4 कागज़ और आपका कैमरा। दस मिनट। कोई साइन अप नहीं।",
+  "home.laptopNote": "कुछ इंस्टॉल नहीं करना, कोई साइन अप नहीं। फ़ोन पर कागज़ से शुरू करें।",
+  "home.whichLanguage": "मैं किस भाषा में बोलूं?",
+  "home.oneCoach": "एक ही कोच, आप चाहे कुछ भी कर रहे हों",
+  "home.oneCoachBody":
+    "यही इंजन वेब पेज, कागज़ और स्प्रेडशीट तीनों जांचता है। बस देखने का तरीका बदलता है।",
+  "home.caught": "पकड़ा:",
+  "home.seeSkill": "यह कौशल देखें",
+  "home.willNotPass": "जो कदम यह पक्का नहीं देख पाता, उसे पास नहीं करता",
+
+  "way.code": "कोड",
+  "way.camera": "कैमरा",
+  "way.screen": "स्क्रीन",
+  "way.voice": "आवाज़",
+
+  "footer.cannotTouch":
+    "Koavo देखता है और बोलता है। यह आपके कंप्यूटर पर क्लिक, टाइप या कोई बदलाव नहीं कर सकता।",
+  "footer.howItWorks": "यह कैसे काम करता है",
+  "footer.privacy": "निजता",
+  "footer.terms": "शर्तें",
+  "footer.contact": "संपर्क",
+  "footer.signIn": "साइन इन",
+
+  "common.loading": "लोड हो रहा है",
+  "common.start": "यह कौशल शुरू करें",
+  "common.steps": "कदम",
+  "common.minutes": "मिनट",
+  "common.notMeasured": "अभी मापा नहीं गया",
+};
+
+const ta: Dictionary = {
+  "nav.skills": "திறன்கள்",
+  "nav.today": "இன்று",
+  "nav.progress": "முன்னேற்றம்",
+  "nav.work": "என் வேலையில் உதவு",
+  "nav.learnAnything": "எதையும் கற்றுக்கொள்",
+  "nav.results": "முடிவுகள்",
+
+  "home.tagline": "நீங்கள் வேலை செய்வதைப் பார்த்து சரியாகச் செய்ய உதவுகிறது.",
+  "home.secondLine": "AI உங்களுக்காகச் செய்யும். Koavo நீங்களே செய்யக் கற்றுத் தருகிறது.",
+  "home.buildPage": "இப்போதே ஒரு வலைப்பக்கம் உருவாக்குங்கள்",
+  "home.helpWithWork": "என் வேலையில் உதவுங்கள்",
+  "home.getPaper": "ஒரு தாள் எடுங்கள்",
+  "home.phoneNote": "ஒரு A4 தாள், உங்கள் கேமரா. பத்து நிமிடம். பதிவு தேவையில்லை.",
+  "home.laptopNote": "எதுவும் நிறுவ வேண்டாம், பதிவு வேண்டாம். தொலைபேசியில் தாளில் தொடங்குங்கள்.",
+  "home.whichLanguage": "நான் எந்த மொழியில் பேச வேண்டும்?",
+  "home.oneCoach": "நீங்கள் என்ன செய்தாலும், ஒரே பயிற்சியாளர்",
+  "home.oneCoachBody":
+    "இதே இயந்திரம் வலைப்பக்கத்தையும், தாளையும், விரிதாளையும் சரிபார்க்கிறது. உங்கள் வேலையைப் பார்க்கும் முறை மட்டுமே மாறுகிறது.",
+  "home.caught": "கண்டுபிடித்தது:",
+  "home.seeSkill": "இந்தத் திறனைப் பாருங்கள்",
+  "home.willNotPass": "உறுதியாகப் பார்க்க முடியாத படியை அது சரி எனச் சொல்லாது",
+
+  "way.code": "குறியீடு",
+  "way.camera": "கேமரா",
+  "way.screen": "திரை",
+  "way.voice": "குரல்",
+
+  "footer.cannotTouch":
+    "Koavo பார்க்கும், பேசும். உங்கள் கணினியில் சொடுக்கவோ, தட்டச்சு செய்யவோ, எதையும் மாற்றவோ அதனால் முடியாது.",
+  "footer.howItWorks": "இது எப்படி வேலை செய்கிறது",
+  "footer.privacy": "தனியுரிமை",
+  "footer.terms": "விதிமுறைகள்",
+  "footer.contact": "தொடர்பு",
+  "footer.signIn": "உள்நுழைக",
+
+  "common.loading": "ஏற்றப்படுகிறது",
+  "common.start": "இந்தத் திறனைத் தொடங்குங்கள்",
+  "common.steps": "படிகள்",
+  "common.minutes": "நிமிடங்கள்",
+  "common.notMeasured": "இன்னும் அளக்கப்படவில்லை",
+};
+
+const dictionaries: Record<UiLanguage, Dictionary> = { en, hi, ta };
+
+/** The script a language is written in, so the right font is used. */
+export const uiScript: Record<UiLanguage, string> = {
+  en: "font-sans",
+  hi: "font-devanagari",
+  ta: "font-tamil",
+};
+
+export function textFor(languageId: string): (key: string) => string {
+  const dictionary = isUiLanguage(languageId) ? dictionaries[languageId] : en;
+  return (key: string) => dictionary[key] ?? en[key] ?? key;
+}
+
+/** Every key, so a test can prove nothing is missing. */
+export const uiKeys: readonly string[] = Object.keys(en);
+export { dictionaries };
