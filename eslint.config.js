@@ -6,6 +6,11 @@ export default tseslint.config(
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
+    // Config files and server code run on Node, so Node globals are real there.
+    files: ["**/*.config.{js,mjs,ts}", "apps/api/**/*.ts", "packages/**/*.ts", "scripts/**/*.ts"],
+    languageOptions: { globals: { process: "readonly", console: "readonly", setTimeout: "readonly", clearTimeout: "readonly", NodeJS: "readonly", URL: "readonly", fetch: "readonly", AbortController: "readonly" } },
+  },
+  {
     rules: {
       // Outside data is checked with zod, never trusted as a type.
       "@typescript-eslint/no-explicit-any": "error",
