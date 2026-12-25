@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { brand, textFor, uiScript, isUiLanguage } from "@koavo/shared";
+import { textFor, uiScript, isUiLanguage } from "@koavo/shared";
 import { useLanguageChoice } from "@/lib/language-choice";
 
 const links: readonly { href: string; key: string }[] = [
