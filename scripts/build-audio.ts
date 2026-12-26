@@ -30,7 +30,10 @@ const outDir = new URL("../apps/web/public/audio/", import.meta.url).pathname;
 await mkdir(outDir, { recursive: true });
 const alreadyThere = new Set(await readdir(outDir).catch(() => []));
 
-const ids = lessonIds.length > 0 ? lessonIds : ["first-web-page", "paper-boat", "monthly-budget"];
+const ids =
+  lessonIds.length > 0
+    ? lessonIds
+    : ["first-web-page", "paper-boat", "monthly-budget", "tell-me-about-yourself"];
 
 const textDir = new URL("../content/text/", import.meta.url).pathname;
 
