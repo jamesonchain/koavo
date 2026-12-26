@@ -14,6 +14,10 @@ import {
 import { previewDocument, runHtml } from "@/lib/run-html";
 import { toEngineLesson } from "@/lib/engine-lesson";
 import { saveFinished, saveStepResult } from "@/lib/record-progress";
+import { Speaker } from "@/lib/speaker";
+import { playSound } from "@/lib/sounds";
+import { lineIn } from "@/lib/lesson-text";
+import { useLanguageChoice } from "@/lib/language-choice";
 
 const startingHtml = `<!doctype html>
 <html>
@@ -38,26 +42,69 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
   const [passedBanner, setPassedBanner] = useState<string>("");
   const [results, setResults] = useState<readonly StepResult[]>([]);
   const [hintText, setHintText] = useState<string>("");
+  const [muted, setMuted] = useState(false);
   const stepStartedAt = useRef<number>(Date.now());
+  const speakerRef = useRef<Speaker | undefined>(undefined);
+  const [languageId] = useLanguageChoice();
 
   const step = lesson.steps[state.stepIndex];
 
-  const apply = useCallback((effects: readonly Effect[]) => {
-    for (const effect of effects) {
-      if (effect.type === "speak") {
-        // The instruction line always holds the step. A hint has its own place,
-        // and a fix replaces the line only while it is being corrected.
-        if (effect.kind === "step") setSpoken(effect.text);
-        if (effect.kind === "fix") setMark({ kind: "again", text: effect.text });
-        if (effect.kind === "hint") setHintText(effect.text);
+  // One speaker for the lesson. The clips are already recorded, so a line
+  // starts the instant a test comes back, which is the whole point of a code
+  // lesson: type a broken tag, hear what is wrong before you have looked up.
+  useEffect(() => {
+    const speaker = new Speaker();
+    speakerRef.current = speaker;
+    return () => {
+      speaker.stop();
+      speakerRef.current = undefined;
+    };
+  }, []);
+
+  useEffect(() => {
+    speakerRef.current?.setMuted(muted);
+  }, [muted]);
+
+  const apply = useCallback(
+    (effects: readonly Effect[]) => {
+      for (const effect of effects) {
+        if (effect.type === "speak") {
+          // From memory means from memory: a fix or a hint would hand the
+          // answer over. The task itself is still read out.
+          if (fromMemory && effect.kind !== "step") continue;
+          // The instruction line always holds the step. A hint has its own
+          // place, and a fix replaces the line only while it is being corrected.
+          if (effect.kind === "step") setSpoken(effect.text);
+          if (effect.kind === "fix") setMark({ kind: "again", text: effect.text });
+          if (effect.kind === "hint") setHintText(effect.text);
+          const text = lineIn(languageId, lesson.id, effect.lineKey, effect.text);
+          void speakerRef.current?.say(text, languageId);
+        }
+        if (effect.type === "play_sound") playSound(effect.sound, muted);
+        if (effect.type === "preload_step_audio") {
+          const next = lesson.steps.find((s) => s.id === effect.stepId);
+          if (next) {
+            speakerRef.current?.preload(
+              lineIn(languageId, lesson.id, `${next.id}:step:say`, next.say),
+              languageId,
+            );
+            for (const mistake of next.mistakes) {
+              speakerRef.current?.preload(
+                lineIn(languageId, lesson.id, `${next.id}:fix:${mistake.id}`, mistake.spokenFix),
+                languageId,
+              );
+            }
+          }
+        }
+        if (effect.type === "record_result") {
+          setResults((previous) => [...previous, effect.result]);
+          saveStepResult(lesson.id, effect.result);
+          if (effect.result.outcome === "passed") setPassedBanner("Checked and correct.");
+        }
       }
-      if (effect.type === "record_result") {
-        setResults((previous) => [...previous, effect.result]);
-        saveStepResult(lesson.id, effect.result);
-        if (effect.result.outcome === "passed") setPassedBanner("Checked and correct.");
-      }
-    }
-  }, [lesson.id]);
+    },
+    [lesson.id, lesson.steps, fromMemory, languageId, muted],
+  );
 
   // Start the lesson once.
   useEffect(() => {
@@ -129,7 +176,17 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
           <p className="text-xs font-semibold uppercase tracking-widest text-ink-faint">
             Step {Math.min(state.stepIndex + 1, lesson.steps.length)} of {lesson.steps.length}
           </p>
-          <span className="text-xs text-ink-faint">{lesson.title}</span>
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={() => setMuted((m) => !m)}
+              aria-pressed={muted}
+              className="rounded-workbench border border-paper-line px-3 py-1 text-xs font-medium text-ink-soft"
+            >
+              {muted ? "Sound off" : "Sound on"}
+            </button>
+            <span className="text-xs text-ink-faint">{lesson.title}</span>
+          </div>
         </div>
         <label className="sr-only" htmlFor="editor">
           Your HTML

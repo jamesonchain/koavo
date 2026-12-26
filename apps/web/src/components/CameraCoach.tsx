@@ -16,6 +16,7 @@ import { cameraFrameOptions, screenFrameOptions } from "@/lib/frames";
 import { Watcher } from "@/lib/watcher";
 import { requestCheck } from "@/lib/check-client";
 import { Speaker } from "@/lib/speaker";
+import { playSound } from "@/lib/sounds";
 import { lineIn } from "@/lib/lesson-text";
 import { toEngineLesson } from "@/lib/engine-lesson";
 import { saveFinished, saveStepResult } from "@/lib/record-progress";
@@ -88,7 +89,12 @@ export function CameraCoach({
           void speakerRef.current?.say(text, languageId);
           setCaption(text);
         }
-        if (effect.type === "play_sound") setTone(effect.sound === "pass" ? "pass" : "again");
+        if (effect.type === "play_sound") {
+          setTone(effect.sound === "pass" ? "pass" : "again");
+          // The colour was the only signal until now, which is no use to a
+          // learner whose eyes are on the paper in their hands.
+          playSound(effect.sound, speakerRef.current?.isMuted() ?? false);
+        }
         if (effect.type === "show_reference" && !fromMemory) setShowReference(true);
         if (effect.type === "start_watching") setWatching(true);
         if (effect.type === "stop_watching") setWatching(false);
