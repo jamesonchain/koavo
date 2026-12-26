@@ -19,13 +19,32 @@ export type TranslateResponse = z.infer<typeof translateResponse>;
 /** Sarvam Translate handles longer, more formal text than Mayura. */
 export type TranslateModel = "mayura:v1" | "sarvam-translate:v1";
 
+/**
+ * The modes each model will actually accept, which is not what we assumed.
+ *
+ * sarvam-translate:v1 refuses anything but `formal`: asking it for
+ * `modern-colloquial` comes back 400 with "Supported modes are: formal only".
+ * Mayura takes the colloquial modes.
+ *
+ * We compared the two on four real lesson lines on 26 December 2026 and chose
+ * Sarvam Translate. Mayura leaves English words in Latin script, which Bulbul
+ * reads badly, and in those four lines it mistranslated one outright. See
+ * docs/DECISIONS.md.
+ */
+export function defaultModeFor(model: TranslateModel): "formal" | "modern-colloquial" {
+  return model === "sarvam-translate:v1" ? "formal" : "modern-colloquial";
+}
+
 export interface TranslateInput {
   readonly text: string;
   /** The code translate wants. Odia is od-IN here. */
   readonly targetLanguageCode: string;
   readonly sourceLanguageCode?: string;
   readonly model?: TranslateModel;
-  /** `modern-colloquial` reads like a person talking, which a coach is. */
+  /**
+   * Left out, each model gets the mode it accepts. Sarvam Translate takes only
+   * `formal`; the colloquial modes are Mayura's.
+   */
   readonly mode?: "formal" | "modern-colloquial" | "classic-colloquial" | "code-mixed";
   readonly purpose: string;
 }
@@ -33,7 +52,7 @@ export interface TranslateInput {
 export async function translate(input: TranslateInput): Promise<CallResult<TranslateResponse>> {
   const model = input.model ?? "sarvam-translate:v1";
   const source = input.sourceLanguageCode ?? "en-IN";
-  const mode = input.mode ?? "modern-colloquial";
+  const mode = input.mode ?? defaultModeFor(model);
   const body = {
     input: input.text,
     source_language_code: source,

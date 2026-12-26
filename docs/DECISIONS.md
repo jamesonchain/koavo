@@ -222,3 +222,45 @@ On the evidence here, Work with me is strong on code, terminals and design tools
 and should say plainly that spreadsheets are weaker. Grading by hand is still
 needed: `eval/results/answers-2026-12-25-07-34.md` is the sheet, and "trusted"
 only means Koavo was willing to say it, not that it was right.
+
+## 26 December 2026: Sarvam Translate takes only `formal`
+
+The prompt and our client both assumed `modern-colloquial`, because a coach
+talks like a person. The live API disagrees:
+
+```
+400 Invalid mode ('modern-colloquial') provided for sarvam-translate:v1.
+    Supported modes are: formal only.
+```
+
+Mayura does take the colloquial modes, so the choice was real rather than
+forced. We put the same four lesson lines through both:
+
+| English | Mayura, modern-colloquial | Sarvam Translate, formal |
+|---|---|---|
+| Add a heading with your name in it. Use the h1 tag. | अपने name के साथ एक heading add कीजिए। h1 tag use करो। | अपने नाम के साथ एक शीर्षक जोड़ें। एच1 टैग का उपयोग करें। |
+| You opened a tag but never closed it. | आपने एक tag open किया, लेकिन close नहीं किया। | आपने एक टैग खोला लेकिन उसे कभी बंद नहीं किया। |
+| Fold the A4 sheet in half, short edge to short edge. | A4 sheet को half में fold करो, short edge to short edge. | A4 शीट को बीच से आधा मोड़ें, छोटे किनारे को छोटे किनारे से मिलाएँ। |
+| Hold the paper flatter and show me again. | Paper को flatter की तरह hold करो | कागज़ को और चपटा पकड़ो और मुझे फिर से दिखाओ। |
+
+We kept Sarvam Translate, for three reasons.
+
+1. **Mayura writes English words in Latin script.** Bulbul is given native
+   script text, so "h1 tag use करो" is a pronunciation problem, not a
+   translation. Sarvam Translate wrote एच1 टैग, which Bulbul can say.
+2. **Mayura mistranslated one line in four.** "Hold the paper flatter" became
+   "Paper को flatter की तरह hold करो", which reads as "hold the paper like
+   flatter". On a camera lesson that line is the one that unsticks a learner.
+3. **Mayura switched register inside two sentences**, कीजिए then करो. A coach
+   that cannot keep one voice sounds like two people.
+
+What we gave up is real. Formal mode writes शीर्षक for heading, where a Hindi
+speaking developer would just say heading. For the code lesson that is stiffer
+than it should be.
+
+That is a job for a person, not a model, and it is why the Hindi text goes out
+for review as a side by side file before any of it is recorded. The machine
+gets it correct; a Hindi speaker makes it sound like someone you would learn
+from.
+
+The comparison cost about 1 rupee.
