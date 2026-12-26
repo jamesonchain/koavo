@@ -81,11 +81,10 @@ export function CameraCoach({
           if (fromMemory && effect.kind !== "step") continue;
           if (effect.kind === "fix") setTone("again");
           if (effect.kind === "step") setTone("neutral");
-          const key =
-            effect.kind === "step"
-              ? `${lesson.steps[stateRef.current.stepIndex]?.id ?? ""}:step:say`
-              : `:note:${effect.kind}`;
-          const text = lineIn(languageId, lesson.id, key, effect.text);
+          // The engine names the line, so a fix and a hint find their own
+          // translation. Guessing the key here meant every correction fell
+          // back to English, however well the lesson was translated.
+          const text = lineIn(languageId, lesson.id, effect.lineKey, effect.text);
           void speakerRef.current?.say(text, languageId);
           setCaption(text);
         }

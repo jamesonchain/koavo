@@ -63,11 +63,8 @@ export function VoiceCoach({
         if (effect.type === "speak") {
           // From memory hands nothing over, so only the task is read out.
           if (fromMemory && effect.kind !== "step") continue;
-          const key =
-            effect.kind === "step"
-              ? `${lesson.steps[stateRef.current.stepIndex]?.id ?? ""}:step:say`
-              : `:note:${effect.kind}`;
-          const text = lineIn(languageId, lesson.id, key, effect.text);
+          // The engine names the line, so its translation can be found.
+          const text = lineIn(languageId, lesson.id, effect.lineKey, effect.text);
           void speakerRef.current?.say(text, languageId);
           setCaption(text);
         }
@@ -77,7 +74,7 @@ export function VoiceCoach({
         }
       }
     },
-    [languageId, lesson.id, lesson.steps, fromMemory],
+    [languageId, lesson.id, fromMemory],
   );
 
   const send = useCallback(
