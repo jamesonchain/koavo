@@ -70,3 +70,46 @@ jobs:
           name: playwright-report
           path: test-results/
           retention-days: 7
+
+  deploy-build:
+    name: The build Railway will run
+    runs-on: ubuntu-latest
+    env:
+      # Railway builds and runs in production. The config refuses replay here,
+      # so this job proves the production path boots, not just the test path.
+      NODE_ENV: production
+      SARVAM_MODE: live
+      # Obviously fake, and it is never used: /health must answer without
+      # touching Sarvam. If a real call crept into the boot path, this fails.
+      SARVAM_API_KEY: fake-key-for-the-boot-check-only
+      TICKET_SECRET: fake-ticket-secret-for-the-boot-check
+      PORT: "8080"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      # No npm cache, because the point is a clean clone on a clean machine.
+      # --include=dev because typescript is a dev dependency and NODE_ENV is
+      # production here, which would otherwise skip it and fail the build.
+      - name: Install and build exactly as Railway does
+        run: npm ci --include=dev && npx tsc -b apps/api
+      - name: Start the server and ask it for /health
+        run: |
+          node apps/api/dist/server.js &
+          server=$!
+          trap 'kill $server 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:8080/health -o /tmp/health.json; then
+              echo "Answered after ${i}s:"
+              cat /tmp/health.json
+              # It must say it is live. A production server serving replay data
+              # is the one failure this whole check exists to catch.
+              grep -q '"sarvamMode":"live"' /tmp/health.json
+              grep -q '"ok":true' /tmp/health.json
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "No answer from /health after 30 seconds."
+          exit 1
