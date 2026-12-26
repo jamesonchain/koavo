@@ -17,6 +17,6 @@ export function loadApiConfig(env: NodeJS.ProcessEnv = process.env): ApiConfig {
       .split(",")
       .map((o) => o.trim())
       .filter((o) => o.length > 0),
-    commit: env["RENDER_GIT_COMMIT"] ?? env["VERCEL_GIT_COMMIT_SHA"] ?? "local",
+    commit: env["RAILWAY_GIT_COMMIT_SHA"] ?? env["VERCEL_GIT_COMMIT_SHA"] ?? "local",
   };
 }
