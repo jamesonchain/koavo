@@ -60,7 +60,17 @@ export type CoachEvent =
 export type SpeechKind = "step" | "fix" | "hint" | "view_hint" | "answer" | "note";
 
 export type Effect =
-  | { readonly type: "speak"; readonly text: string; readonly kind: SpeechKind }
+  | {
+      readonly type: "speak";
+      readonly text: string;
+      readonly kind: SpeechKind;
+      /**
+       * Which line this is, as `stepId:role:ref`, the same key the translation
+       * and the stored clip are filed under. Without it the app can only match
+       * on the English text, so a Hindi learner hears English corrections.
+       */
+      readonly lineKey: string;
+    }
   | { readonly type: "play_sound"; readonly sound: "pass" | "look_again" }
   | { readonly type: "show_reference"; readonly full: boolean }
   | { readonly type: "start_watching" }
@@ -106,7 +116,7 @@ function enterStep(lesson: Lesson, state: CoachState): Transition {
     };
   }
   const effects: Effect[] = [
-    { type: "speak", text: step.say, kind: "step" },
+    { type: "speak", text: step.say, kind: "step", lineKey: `${step.id}:step:say` },
     { type: "start_watching" },
   ];
   const next = lesson.steps[state.stepIndex + 1];
@@ -209,14 +219,17 @@ export function reduce(
 
     case "again":
       if (!step) return { state, effects: [] };
-      return { state, effects: [{ type: "speak", text: step.say, kind: "step" }] };
+      return {
+        state,
+        effects: [{ type: "speak", text: step.say, kind: "step", lineKey: `${step.id}:step:say` }],
+      };
 
     case "slower":
       if (!step) return { state, effects: [] };
       return {
         state,
         effects: [
-          { type: "speak", text: step.say, kind: "step" },
+          { type: "speak", text: step.say, kind: "step", lineKey: `${step.id}:step:say` },
           { type: "show_reference", full: true },
         ],
       };
@@ -234,7 +247,9 @@ export function reduce(
       const used = Math.min(state.hintsUsed + 1, hintRungs.length);
       return {
         state: { ...state, hintsUsed: used },
-        effects: [{ type: "speak", text: hintText(step, rung), kind: "hint" }],
+        effects: [
+          { type: "speak", text: hintText(step, rung), kind: "hint", lineKey: `${step.id}:hint:${rung}` },
+        ],
       };
     }
 
@@ -300,7 +315,13 @@ export function reduce(
           const text = verdict.repeated ? (mistake.slowerFix ?? mistake.spokenFix) : mistake.spokenFix;
           const effects: Effect[] = [
             { type: "play_sound", sound: "look_again" },
-            { type: "speak", text, kind: "fix" },
+            {
+              type: "speak",
+              text,
+              kind: "fix",
+              // A repeat plays the slower wording, which is a line of its own.
+              lineKey: `${step.id}:${verdict.repeated && mistake.slowerFix ? "slower_fix" : "fix"}:${mistake.id}`,
+            },
           ];
           // The same mistake twice means words are not landing. Show the photo.
           if (verdict.repeated) effects.push({ type: "show_reference", full: true });
@@ -321,7 +342,9 @@ export function reduce(
         case "ask_better_view":
           return {
             state: { ...state, phase: "asking_better_view", views, heldEvidence: evidence },
-            effects: [{ type: "speak", text: step.viewHint, kind: "view_hint" }],
+            effects: [
+              { type: "speak", text: step.viewHint, kind: "view_hint", lineKey: `${step.id}:view_hint:view` },
+            ],
           };
 
         case "cannot_tell":
@@ -333,6 +356,8 @@ export function reduce(
                 type: "speak",
                 text: "I cannot tell from here. Tap the tick if it looks right to you.",
                 kind: "note",
+                // A common line, so it has no step. See commonLines.
+                lineKey: ":note:cannot-tell",
               },
               { type: "show_reference", full: false },
             ],

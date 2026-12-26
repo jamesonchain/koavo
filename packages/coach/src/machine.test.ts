@@ -2,6 +2,8 @@ import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { initialState, reduce, type CoachEvent, type CoachState, type Effect } from "./machine.js";
 import type { Evidence, Lesson } from "./types.js";
+import { commonLines, spokenLines } from "./spoken-lines.js";
+import { lineKey } from "./line-keys.js";
 
 const lesson: Lesson = {
   id: "paper-boat",
@@ -255,4 +257,74 @@ test("stop is still honoured when the lesson has already finished", () => {
   state = reduce(lesson, state, { type: "stop" }).state;
   const again = reduce(lesson, state, { type: "stop" });
   assert.equal(again.state.phase, "finished");
+});
+
+/**
+ * Every spoken line must be findable by key, or a Hindi learner hears English.
+ *
+ * The web app looks a translation and a stored clip up by `stepId:role:ref`.
+ * If the engine emits a key that was never collected by spokenLines, that
+ * lookup misses, falls back to the English text, and plays the English clip,
+ * confidently and silently. This is the test that stops that happening.
+ */
+test("every line key the engine emits is a line we collected", () => {
+  const wrongFold = evidence({
+    checks: { folded: 0.1 },
+    mistakeId: "long-edge",
+    mistakeProbability: 0.9,
+  });
+  const known = new Set([...spokenLines(lesson), ...commonLines].map((line) => lineKey(line)));
+
+  // Walk the lesson the way a learner does, through every path that speaks.
+  const paths: CoachEvent[][] = [
+    [{ type: "start" }],
+    // A wrong fold, then the same wrong fold again, which plays the slower line.
+    [
+      { type: "start" },
+      { type: "evidence", evidence: wrongFold, secondsOnStep: 9 },
+      { type: "evidence", evidence: wrongFold, secondsOnStep: 14 },
+    ],
+    // All four rungs of the hint ladder.
+    [
+      { type: "start" },
+      { type: "hint_requested" },
+      { type: "hint_requested" },
+      { type: "hint_requested" },
+      { type: "hint_requested" },
+    ],
+    [{ type: "start" }, { type: "again" }],
+    [{ type: "start" }, { type: "slower" }],
+    // A view too poor to judge, which asks for a better angle.
+    [
+      { type: "start" },
+      { type: "evidence", evidence: evidence({ usable: 0.2 }), secondsOnStep: 9 },
+    ],
+    // A score in the uncertain middle, on the last view we allow. It admits it
+    // cannot tell rather than guessing, which is the note line.
+    [
+      { type: "start" },
+      { type: "evidence", evidence: evidence({ checks: { folded: 0.6 }, viewCount: 2 }), secondsOnStep: 9 },
+    ],
+  ];
+
+  const seen = new Set<string>();
+  for (const events of paths) {
+    for (const effect of run(events).effects) {
+      if (effect.type !== "speak") continue;
+      seen.add(effect.lineKey);
+      assert.ok(
+        known.has(effect.lineKey),
+        `the engine said "${effect.text}" under key ${effect.lineKey}, which no lesson line has`,
+      );
+    }
+  }
+
+  // And prove the walk actually exercised each kind, so a passing test is not
+  // a test that spoke nothing.
+  for (const role of ["step", "fix", "slower_fix", "hint", "view_hint", "note"]) {
+    assert.ok(
+      [...seen].some((key) => key.split(":")[1] === role),
+      `no ${role} line was spoken, so this test did not check it`,
+    );
+  }
 });
