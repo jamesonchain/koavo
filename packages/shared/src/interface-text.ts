@@ -57,6 +57,7 @@ const en: Dictionary = {
   "common.steps": "steps",
   "common.minutes": "minutes",
   "common.notMeasured": "Not measured yet",
+  "wake.slow": "Still waking the coach up. Lessons work already.",
 };
 
 const hi: Dictionary = {
@@ -100,6 +101,7 @@ const hi: Dictionary = {
   "common.steps": "कदम",
   "common.minutes": "मिनट",
   "common.notMeasured": "अभी मापा नहीं गया",
+  "wake.slow": "कोच अभी जाग रहा है। पाठ अभी भी चलते हैं।",
 };
 
 const ta: Dictionary = {
@@ -143,6 +145,7 @@ const ta: Dictionary = {
   "common.steps": "படிகள்",
   "common.minutes": "நிமிடங்கள்",
   "common.notMeasured": "இன்னும் அளக்கப்படவில்லை",
+  "wake.slow": "பயிற்சியாளர் இன்னும் விழித்துக்கொண்டிருக்கிறார். பாடங்கள் ஏற்கெனவே வேலை செய்கின்றன.",
 };
 
 const dictionaries: Record<UiLanguage, Dictionary> = { en, hi, ta };
