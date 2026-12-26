@@ -3,7 +3,7 @@ import { sarvamConfig } from "@koavo/sarvam";
 import type { ApiConfig } from "../config.js";
 
 /**
- * Render sleeps on the free plan, so the web app calls this as soon as the home
+ * A cold container takes a moment to answer, so the web app calls this as soon as the home
  * page loads. It must answer without touching the database or Sarvam, so a
  * cold start is the only delay.
  */

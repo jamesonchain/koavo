@@ -67,7 +67,7 @@ export class GuestLimiter {
 
   private names(request: Request): string[] {
     const session = typeof request.headers["x-koavo-session"] === "string" ? request.headers["x-koavo-session"] : "";
-    // Render sits behind a proxy, so the real address is in the forwarded header.
+    // Railway sits behind a proxy, so the real address is in the forwarded header.
     const forwarded = String(request.headers["x-forwarded-for"] ?? "").split(",")[0]?.trim();
     const address = forwarded !== undefined && forwarded !== "" ? forwarded : (request.ip ?? "unknown");
     return [session === "" ? `ip:${address}` : `session:${session}`, `ip:${address}`];

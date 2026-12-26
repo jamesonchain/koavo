@@ -1,7 +1,7 @@
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 
 /**
- * The voice socket goes straight to Render, not through the Next.js rewrite,
+ * The voice socket goes straight to Railway, not through the Next.js rewrite,
  * so it cannot carry our cookie. Instead the browser asks for a ticket over
  * the normal path and spends it on the socket within a minute.
  *
