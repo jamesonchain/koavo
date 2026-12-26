@@ -3,6 +3,7 @@ import { storedLineCount } from "./speaker";
 import firstWebPageHi from "../../../../content/text/first-web-page.hi.json" with { type: "json" };
 import paperBoatHi from "../../../../content/text/paper-boat.hi.json" with { type: "json" };
 import monthlyBudgetHi from "../../../../content/text/monthly-budget.hi.json" with { type: "json" };
+import tellMeAboutYourselfHi from "../../../../content/text/tell-me-about-yourself.hi.json" with { type: "json" };
 
 /**
  * A lesson's lines in the learner's language. English is the written source,
@@ -17,6 +18,7 @@ const texts: Readonly<Record<string, LessonText>> = {
   "first-web-page.hi": firstWebPageHi as LessonText,
   "paper-boat.hi": paperBoatHi as LessonText,
   "monthly-budget.hi": monthlyBudgetHi as LessonText,
+  "tell-me-about-yourself.hi": tellMeAboutYourselfHi as LessonText,
 };
 
 export function lineIn(languageId: string, lessonId: string, key: string, english: string): string {
