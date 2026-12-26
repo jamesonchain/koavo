@@ -15,6 +15,8 @@
     "incremental": true,
     "esModuleInterop": true,
     "resolveJsonModule": true,
+    // So a unit test can import ../speaker.ts the way node needs to resolve it.
+    "allowImportingTsExtensions": true,
     "isolatedModules": true,
     "plugins": [{ "name": "next" }],
     "paths": { "@/*": ["./src/*"] }

@@ -1,4 +1,4 @@
-import manifest from "./audio-manifest.json";
+import manifest from "./audio-manifest.json" with { type: "json" };
 
 /**
  * Plays the coach's voice.
@@ -13,17 +13,29 @@ export interface Clip {
   readonly languageId: string;
   readonly speaker: string;
   readonly key?: string;
-  readonly lesson?: string;
+  readonly stepId?: string;
 }
 
 const clips = manifest.clips as Readonly<Record<string, Clip>>;
 
+/**
+ * Text and language to clip id. Built once.
+ *
+ * It used to be a scan over every clip on each lookup, which is 267 string
+ * comparisons to play one sentence, on every correction, on a cheap phone.
+ */
+const byText = new Map<string, string>(
+  Object.entries(clips).map(([id, clip]) => [`${clip.languageId}\u0000${clip.text}`, id]),
+);
+
 /** Finds the stored clip for a line, by what it says in that language. */
 export function clipIdFor(text: string, languageId: string): string | undefined {
-  for (const [id, clip] of Object.entries(clips)) {
-    if (clip.languageId === languageId && clip.text === text) return id;
-  }
-  return undefined;
+  return byText.get(`${languageId}\u0000${text}`);
+}
+
+/** How many lines we can speak in a language. Used by the page to be honest. */
+export function storedLineCount(languageId: string): number {
+  return Object.values(clips).filter((clip) => clip.languageId === languageId).length;
 }
 
 export function clipUrl(id: string): string {
@@ -43,8 +55,13 @@ export class Speaker {
   private audio: HTMLAudioElement | undefined;
   private readonly preloaded = new Map<string, HTMLAudioElement>();
   private muted = false;
+  // A plain field, not a constructor parameter property, so node can strip the
+  // types off this file and run its unit test without a build step.
+  private readonly options: SpeakerOptions;
 
-  constructor(private readonly options: SpeakerOptions = {}) {}
+  constructor(options: SpeakerOptions = {}) {
+    this.options = options;
+  }
 
   setMuted(muted: boolean): void {
     this.muted = muted;
