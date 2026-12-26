@@ -3,9 +3,10 @@
 Koavo speaks eleven languages. This file records, honestly, which of that text
 a native speaker has actually read.
 
-**Nothing here has been checked by a native speaker yet.** Every line below was
-written by Claude. That is fine for a hackathon build and it is not fine for
-shipping to learners, so it is written down rather than glossed over.
+**Nothing here has been checked by a native speaker yet.** The interface text
+was written by Claude and the lesson text by Sarvam Translate. That is fine for
+a hackathon build and it is not fine for shipping to learners, so it is written
+down rather than glossed over.
 
 ## Interface text
 
@@ -28,24 +29,57 @@ the English one, which is how a forgotten translation usually hides.
 
 ## Lesson text
 
-Source: `content/lessons/*.json`, English. Other languages come from Mayura at
-build time and are stored, so a correction plays as audio with no wait.
+Source: `content/lessons/*.json`, English. Other languages come from Sarvam
+Translate at build time and are stored, so a correction plays with no wait.
 
-| Lesson | English | Hindi | Tamil | Other eight |
-|---|---|---|---|---|
-| Your first web page | yes | **not generated** | **not generated** | **not generated** |
-| A paper boat | yes | **not generated** | **not generated** | **not generated** |
-| A monthly budget | yes | **not generated** | **not generated** | **not generated** |
-| Tell me about yourself | yes | **not generated** | **not generated** | **not generated** |
+Written and recorded are two different things, so they are two columns.
 
-Translating and recording all four lessons into Hindi costs about ₹65 of
-Sarvam credit, so it waits for a decision rather than being spent quietly.
-`scripts/build-translations.ts` and `scripts/build-audio.ts` both print an
-estimate first when given `--estimate`.
+| Lesson | English text | English voice | Hindi text | Hindi voice | Tamil | Other eight |
+|---|---|---|---|---|---|---|
+| Your first web page | yes | yes | yes | **no** | **no** | **no** |
+| A paper boat | yes | yes | yes | **no** | **no** | **no** |
+| A monthly budget | yes | yes | yes | **no** | **no** | **no** |
+| Tell me about yourself | yes | yes | yes | **no** | **no** | **no** |
+
+Done on 26 December 2026: 267 English clips for ₹39.48, and 280 Hindi lines
+translated for ₹40.84.
+
+**Hindi is deliberately not recorded yet.** Recording it costs about ₹42, and
+recording sentences nobody has read would mean paying to say the wrong thing in
+a confident voice. It waits on the review below.
 
 Until a lesson has text in a language, the language picker shows it dimmed with
-"not written in this language yet", rather than selecting it and quietly
-speaking English.
+"not written in this language yet". Where the text exists but the voice does
+not, it is marked "text only", because a learner who picks Hindi expecting to
+be spoken to and gets silence has been misled.
+
+## The Hindi review
+
+`docs/review/koavo-hi-review.csv` is the file to send. 280 rows, one per spoken
+line: the lesson, the step, what the line is for, the English, the machine's
+Hindi, and two empty columns for a correction and a note. It opens in Google
+Sheets or Excel, and it has a byte order mark so Devanagari survives Excel on
+Windows. Rebuild it with:
+
+```
+node --experimental-strip-types scripts/review-sheet.ts --language hi
+```
+
+### Three problems already visible without being a Hindi speaker
+
+These are counted from the files, not guessed, and they are the sort of thing
+that is cheap to fix before recording and expensive after.
+
+1. **The paper boat calls the paper four different things.** चादर in 2 lines,
+   शीट in 4, कागज in 11 and कागज़ in 4. चादर is a bedsheet. One lesson should
+   use one word for the thing in the learner's hands.
+2. **`h1` is written two ways in the web page lesson**, as `h1` in 4 lines and
+   एच1 in 2. Bulbul will say those differently, so the same tag would be
+   pronounced two ways inside one lesson.
+3. **Technical terms were translated rather than kept.** शीर्षक for heading and
+   अनुच्छेद for paragraph are correct Hindi and are not what a Hindi speaking
+   developer says. This is the known cost of `formal` mode, which is the only
+   mode Sarvam Translate accepts. See DECISIONS.md.
 
 ## What a native speaker needs to check
 
