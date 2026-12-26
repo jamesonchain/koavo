@@ -1,1 +1,1875 @@
-{ "generatedAt": "", "model": "bulbul:v4-flash", "clips": {} }
+{
+  "generatedAt": "2026-12-26T06:39:10.646Z",
+  "model": "bulbul:v4-flash",
+  "clips": {
+    "en-7746372b218e64b00c51": {
+      "text": "Add a heading with your name in it. Use the h1 tag.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "heading:step:say",
+      "stepId": "heading"
+    },
+    "en-7586150ad907937a3561": {
+      "text": "You opened a tag but never closed it. Add the closing tag with a slash.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "heading:fix:tag-not-closed",
+      "stepId": "heading"
+    },
+    "en-caee117f05bc8bdd7752": {
+      "text": "Every tag you open needs a matching closing tag. If you wrote an h1 at the start, you need a closing h1 with a slash before the name, at the end.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "heading:slower_fix:tag-not-closed",
+      "stepId": "heading"
+    },
+    "en-1e6de32b4ea97571e612": {
+      "text": "That is a smaller heading. Change the number to one for the main heading.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "heading:fix:wrong-heading-tag",
+      "stepId": "heading"
+    },
+    "en-d5d74111ec08f258fc76": {
+      "text": "The heading is empty. Type your name between the two tags.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "heading:fix:empty-heading",
+      "stepId": "heading"
+    },
+    "en-2d023c31b4da1319a57d": {
+      "text": "A heading tells a reader what the page is about. Which tag is the biggest one?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "heading:hint:think",
+      "stepId": "heading"
+    },
+    "en-e5145cec3b26ce663132": {
+      "text": "Look at the editor on the left, inside the body.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "heading:hint:whereToLook",
+      "stepId": "heading"
+    },
+    "en-31e1f9873d47e82d6139": {
+      "text": "Write an opening h1 tag in angle brackets, then your name, then a closing h1 tag with a slash.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "heading:hint:theFix",
+      "stepId": "heading"
+    },
+    "en-5f7c9d6ef15c21ea05a5": {
+      "text": "A page about a cat might start with a heading that reads Meet Bijli.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "heading:hint:example",
+      "stepId": "heading"
+    },
+    "en-a9e90828c6fd40c2cbd0": {
+      "text": "Now add a paragraph under the heading. Write one sentence about yourself.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "paragraph:step:say",
+      "stepId": "paragraph"
+    },
+    "en-e18112b2c9494569c408": {
+      "text": "Close the paragraph tag with a slash p.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "paragraph:fix:tag-not-closed",
+      "stepId": "paragraph"
+    },
+    "en-239524e3e359ae86cd5b": {
+      "text": "The paragraph is inside the heading. Move it below the closing h1 tag.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "paragraph:fix:p-inside-h1",
+      "stepId": "paragraph"
+    },
+    "en-b158cef4505dee77661e": {
+      "text": "Find the closing h1 tag. Everything about the paragraph should come after it, not before it.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "paragraph:slower_fix:p-inside-h1",
+      "stepId": "paragraph"
+    },
+    "en-a3c0fbb6f36b962584c2": {
+      "text": "The paragraph is empty. Write a sentence between the tags.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "paragraph:fix:no-text",
+      "stepId": "paragraph"
+    },
+    "en-e70e5da93962c38bc1d2": {
+      "text": "Headings are for titles. Which tag holds ordinary sentences?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "paragraph:hint:think",
+      "stepId": "paragraph"
+    },
+    "en-729d7ff9a4352ea12443": {
+      "text": "Look just below your closing h1 tag.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "paragraph:hint:whereToLook",
+      "stepId": "paragraph"
+    },
+    "en-1d2ab6e1245c20f0d6d8": {
+      "text": "Write an opening p tag, your sentence, then a closing p tag with a slash.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "paragraph:hint:theFix",
+      "stepId": "paragraph"
+    },
+    "en-af1ec755c64162b96d74": {
+      "text": "A sentence such as I am learning to build web pages works well here.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "paragraph:hint:example",
+      "stepId": "paragraph"
+    },
+    "en-1ccc8e7835b998f66c3c": {
+      "text": "Add a list of three things you like. Use ul for the list and li for each item.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "list:step:say",
+      "stepId": "list"
+    },
+    "en-e5c3b49076c5058f65e5": {
+      "text": "Close the list tag with a slash.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "list:fix:tag-not-closed",
+      "stepId": "list"
+    },
+    "en-c9ca803ead5a286ea062": {
+      "text": "The items need to sit inside the list. Move them between the opening and closing ul tags.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "list:fix:li-outside-ul",
+      "stepId": "list"
+    },
+    "en-cc2da7d59173c69659a0": {
+      "text": "Add another item so there are three.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "list:fix:too-few-items",
+      "stepId": "list"
+    },
+    "en-476b50564d223b80eeb2": {
+      "text": "Those are paragraphs. Wrap them in a ul and change each p to an li.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "list:fix:paragraphs-not-list",
+      "stepId": "list"
+    },
+    "en-e67aa60f26b3a458a840": {
+      "text": "A list has an outside and an inside. Which tag is which?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "list:hint:think",
+      "stepId": "list"
+    },
+    "en-152ca6d3b08ff0517900": {
+      "text": "Look below your paragraph.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "list:hint:whereToLook",
+      "stepId": "list"
+    },
+    "en-008284d6b034fc2d92e2": {
+      "text": "Open a ul tag, then put each thing you like in its own li tag, then close the ul.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "list:hint:theFix",
+      "stepId": "list"
+    },
+    "en-4c488887635f3ceaba87": {
+      "text": "A list might hold cricket, mangoes and rain, each in its own item.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "list:hint:example",
+      "stepId": "list"
+    },
+    "en-e270a979fb6b8eec1c68": {
+      "text": "Add an image. Give it an alt text that says what the picture shows.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "image:step:say",
+      "stepId": "image"
+    },
+    "en-4f32ee727984091118a6": {
+      "text": "Add alt text, so someone who cannot see the picture still knows what it shows.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "image:fix:image-with-no-alt",
+      "stepId": "image"
+    },
+    "en-c68dab6eb3366b437aa5": {
+      "text": "Inside the img tag, after the src, add alt equals, then in quotes a few words saying what the picture shows.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "image:slower_fix:image-with-no-alt",
+      "stepId": "image"
+    },
+    "en-510d3697ae3cf345f2c7": {
+      "text": "The alt text is empty. Write what the picture shows.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "image:fix:empty-alt",
+      "stepId": "image"
+    },
+    "en-71699d4c0af768bda8ab": {
+      "text": "A quote was opened and never closed. Add the closing quote.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "link:fix:missing-quote",
+      "stepId": "link"
+    },
+    "en-82536206d23ad4439d79": {
+      "text": "Add a src with the address of a picture.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "image:fix:img-no-src",
+      "stepId": "image"
+    },
+    "en-fe071b6b2bea64938a92": {
+      "text": "Someone using a screen reader cannot see your picture. What would tell them what it is?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "image:hint:think",
+      "stepId": "image"
+    },
+    "en-0e10c7bbaef3b213300e": {
+      "text": "Look inside the img tag, after the src.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "image:hint:whereToLook",
+      "stepId": "image"
+    },
+    "en-7000df9349acebb30261": {
+      "text": "Write an img tag with a src and an alt, both in quotes. The img tag needs no closing tag.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "image:hint:theFix",
+      "stepId": "image"
+    },
+    "en-2f2dfaf37f5f5cc1e3fc": {
+      "text": "An image of a sunset might have alt text that reads the sun setting over the sea.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "image:hint:example",
+      "stepId": "image"
+    },
+    "en-8c0a2f9489cc7064782d": {
+      "text": "Add a link to a website you like. Use the a tag with an href.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "link:step:say",
+      "stepId": "link"
+    },
+    "en-d8dfb77899d3c76cabd1": {
+      "text": "The link has nowhere to go. Add an href with the full address.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "link:fix:link-with-no-address",
+      "stepId": "link"
+    },
+    "en-4676e4dc0b5caad6e5df": {
+      "text": "Inside the a tag, add href equals, then in quotes the full address, starting with https colon slash slash.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "link:slower_fix:link-with-no-address",
+      "stepId": "link"
+    },
+    "en-d96d00fb4058b518c1b8": {
+      "text": "Close the link with a slash a.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "link:fix:tag-not-closed",
+      "stepId": "link"
+    },
+    "en-402386f33c8f8a03401d": {
+      "text": "Click here tells a reader nothing. Say where the link goes instead.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "link:fix:click-here",
+      "stepId": "link"
+    },
+    "en-bef69bb2dd3fd0cf3d7a": {
+      "text": "A link needs two things: where it goes, and what the reader sees.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "link:hint:think",
+      "stepId": "link"
+    },
+    "en-c73288bc0f19778d1253": {
+      "text": "Look at your a tag. Does it say where it points?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "link:hint:whereToLook",
+      "stepId": "link"
+    },
+    "en-88460af60ba83e60e049": {
+      "text": "Write an a tag with href equals the address in quotes, then the words to click, then a closing a tag.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "link:hint:theFix",
+      "stepId": "link"
+    },
+    "en-92253256585615a4e4f5": {
+      "text": "A link to a news site might read the words Read the news rather than click here.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "link:hint:example",
+      "stepId": "link"
+    },
+    "en-ccb5b707ab8b9adbf0c6": {
+      "text": "Give the page a colour and a font. Add a style tag and set them on the body.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "colour-and-font:step:say",
+      "stepId": "colour-and-font"
+    },
+    "en-5fa9bfb2ebff18a85664": {
+      "text": "That styles only part of the page. Put the colour on the body so it covers everything.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "colour-and-font:fix:style-on-wrong-element",
+      "stepId": "colour-and-font"
+    },
+    "en-c7d67d206654bd7dfd73": {
+      "text": "Each CSS line ends with a semicolon. Add one.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "colour-and-font:fix:missing-semicolon",
+      "stepId": "colour-and-font"
+    },
+    "en-30d95dd0e0b528bb5f5e": {
+      "text": "Wrap the rules in curly brackets after the body selector.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "colour-and-font:fix:missing-braces",
+      "stepId": "colour-and-font"
+    },
+    "en-dad9a673c3d7163fbb5e": {
+      "text": "Close the style tag with a slash style.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "colour-and-font:fix:tag-not-closed",
+      "stepId": "colour-and-font"
+    },
+    "en-a54043f4c0719ef5768b": {
+      "text": "CSS needs to know what it is styling, and what to change about it.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "colour-and-font:hint:think",
+      "stepId": "colour-and-font"
+    },
+    "en-44d6ff05655cb3f5ebb5": {
+      "text": "Look at the top of your file, inside the style tag.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "colour-and-font:hint:whereToLook",
+      "stepId": "colour-and-font"
+    },
+    "en-08ca8a7c30951eccffbc": {
+      "text": "Write body, then curly brackets, and inside put background colon a colour semicolon, and font dash family colon a font semicolon.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "colour-and-font:hint:theFix",
+      "stepId": "colour-and-font"
+    },
+    "en-d321ff4a8bd392f4f591": {
+      "text": "A warm page might use a cream background with a dark grey text colour.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "colour-and-font:hint:example",
+      "stepId": "colour-and-font"
+    },
+    "en-35f06c6fcbba366a7d61": {
+      "text": "Put your picture and your words in a card. Wrap them in a div and give it padding and a border radius.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "card:step:say",
+      "stepId": "card"
+    },
+    "en-bd175282a47b0972c8d3": {
+      "text": "The card is empty. Move your picture and words inside it.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "card:fix:div-empty",
+      "stepId": "card"
+    },
+    "en-b2a745fa1c9494d26b23": {
+      "text": "Give the div a class, then style that class.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "card:fix:no-class",
+      "stepId": "card"
+    },
+    "en-24575ed311a10ee1892a": {
+      "text": "The names do not match. Make the CSS name the same as the one on the div.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "card:fix:class-mismatch",
+      "stepId": "card"
+    },
+    "en-14e807c32606fe7b11dc": {
+      "text": "Close the div with a slash div.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "card:fix:tag-not-closed",
+      "stepId": "card"
+    },
+    "en-1ca30502c355e95099a7": {
+      "text": "A card is a box around things. How does CSS find one particular box?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "card:hint:think",
+      "stepId": "card"
+    },
+    "en-53876be6ee8cf973b439": {
+      "text": "Look at your div and at the CSS that is meant to style it.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "card:hint:whereToLook",
+      "stepId": "card"
+    },
+    "en-d23523ce121a908ded00": {
+      "text": "Give the div a class such as card, then in the CSS write a dot and that name, with padding and border dash radius inside the brackets.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "card:hint:theFix",
+      "stepId": "card"
+    },
+    "en-9c870d146e0c84b5ad2d": {
+      "text": "Padding of about sixteen pixels and a radius of about ten reads well.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "card:hint:example",
+      "stepId": "card"
+    },
+    "en-c9d5ed272ba4f744ecac": {
+      "text": "Make it fit a phone. Add the viewport meta tag and stop the card getting too wide.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "fits-a-phone:step:say",
+      "stepId": "fits-a-phone"
+    },
+    "en-95b256b92fbd34150b42": {
+      "text": "Add the viewport meta tag in the head, with width equals device dash width.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "fits-a-phone:fix:no-viewport",
+      "stepId": "fits-a-phone"
+    },
+    "en-b34655902270d90b249b": {
+      "text": "At the top of your file, inside the head, add a meta tag. Give it name equals viewport and content equals width equals device dash width, comma, initial dash scale equals one.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "fits-a-phone:slower_fix:no-viewport",
+      "stepId": "fits-a-phone"
+    },
+    "en-51f48e53f38da6ce1c93": {
+      "text": "A fixed width will not fit a small screen. Use max dash width instead.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "fits-a-phone:fix:fixed-width",
+      "stepId": "fits-a-phone"
+    },
+    "en-fcdd11fa92b33948c0c1": {
+      "text": "The meta tag belongs in the head, not the body.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "fits-a-phone:fix:viewport-in-body",
+      "stepId": "fits-a-phone"
+    },
+    "en-4be909a0609c2cd0db62": {
+      "text": "A phone screen is narrow. What tells the browser not to pretend it is wide?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "fits-a-phone:hint:think",
+      "stepId": "fits-a-phone"
+    },
+    "en-3baf15c4f5e7ea0dd22b": {
+      "text": "Look in the head of your file.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "fits-a-phone:hint:whereToLook",
+      "stepId": "fits-a-phone"
+    },
+    "en-a4e93db4872f0901242d": {
+      "text": "Add the viewport meta tag in the head, and give your card a max dash width rather than a fixed width.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "fits-a-phone:hint:theFix",
+      "stepId": "fits-a-phone"
+    },
+    "en-cecb4a99e26a19996063": {
+      "text": "A card that is at most around forty characters wide reads well on any screen.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "fits-a-phone:hint:example",
+      "stepId": "fits-a-phone"
+    },
+    "en-99948e3381c3c465866e": {
+      "text": "I cannot tell from here. Tap the tick if it looks right to you.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": ":note:cannot-tell",
+      "stepId": ""
+    },
+    "en-fc362e22ce2904a5f871": {
+      "text": "Paused. Tap to carry on.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": ":note:paused",
+      "stepId": ""
+    },
+    "en-42e32503b50c77dacc92": {
+      "text": "That is the last step. Well done.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": ":note:finished",
+      "stepId": ""
+    },
+    "en-f9237c594f2f10a714f8": {
+      "text": "I have lost the connection, so I cannot check this step. The lesson will keep playing.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": ":note:offline",
+      "stepId": ""
+    },
+    "en-bd33d454bbb04eb8f457": {
+      "text": "Fold the sheet in half, short edge to short edge. Keep the fold at the top.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "fold-in-half:step:say",
+      "stepId": "fold-in-half"
+    },
+    "en-de110976939169eec39a": {
+      "text": "Lay the paper flat on the table and hold your phone straight above it.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "fold-in-half:view_hint:view",
+      "stepId": "fold-in-half"
+    },
+    "en-0d50e1eda38b58b24707": {
+      "text": "Turn the paper and fold the two short edges together instead.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "fold-in-half:fix:long-edge",
+      "stepId": "fold-in-half"
+    },
+    "en-9fa96f910904e094e4db": {
+      "text": "Open the paper flat. Find the two short edges, the ones at the top and bottom. Bring the top one down to meet the bottom one, and press.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "fold-in-half:slower_fix:long-edge",
+      "stepId": "fold-in-half"
+    },
+    "en-ff9f3954d0b5f54b5e4b": {
+      "text": "Turn it around so the folded edge is at the top.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "fold-in-half:fix:fold-at-bottom",
+      "stepId": "fold-in-half"
+    },
+    "en-b1eeae0f6fa71ecbfed1": {
+      "text": "Run your thumb firmly along the fold to make it sharp.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "fold-in-half:fix:not-pressed",
+      "stepId": "fold-in-half"
+    },
+    "en-502e8ca1dd7eab3cf193": {
+      "text": "Your sheet has two short edges and two long ones. Which pair makes a wide shape when you bring them together?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "fold-in-half:hint:think",
+      "stepId": "fold-in-half"
+    },
+    "en-0f47edce669d561cc728": {
+      "text": "Look at the top and bottom edges of your sheet. Those are the short ones.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "fold-in-half:hint:whereToLook",
+      "stepId": "fold-in-half"
+    },
+    "en-7c8401a896da8596f325": {
+      "text": "Bring the top short edge down onto the bottom short edge, line up the corners, and press along the fold.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "fold-in-half:hint:theFix",
+      "stepId": "fold-in-half"
+    },
+    "en-bac03573fbbd1c07c2ef": {
+      "text": "It is like closing a book that is lying on its side, not standing up.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "fold-in-half:hint:example",
+      "stepId": "fold-in-half"
+    },
+    "en-ca8524dc1b50fb315fa8": {
+      "text": "Now fold it in half again, side to side. Press it, then open that fold back up.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "centre-line:step:say",
+      "stepId": "centre-line"
+    },
+    "en-560067c4963ce50e6680": {
+      "text": "Hold the paper flat under a light so the crease casts a shadow.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "centre-line:view_hint:view",
+      "stepId": "centre-line"
+    },
+    "en-79f34eb95423f89b5852": {
+      "text": "Open it back up. You only needed the line, not the fold.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "centre-line:fix:left-folded",
+      "stepId": "centre-line"
+    },
+    "en-d1effe4ebbae09071a01": {
+      "text": "Unfold the side to side fold you just made. The paper should be wide again, with a crease running down its middle. That crease is your guide for the next step.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "centre-line:slower_fix:left-folded",
+      "stepId": "centre-line"
+    },
+    "en-ef0c6fc945f843030cdc": {
+      "text": "Fold it side to side again and press harder before you open it.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "centre-line:fix:no-crease",
+      "stepId": "centre-line"
+    },
+    "en-1ca4a088f63525c4a97e": {
+      "text": "Line the two side edges up exactly, then press and open again.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "centre-line:fix:crease-off-centre",
+      "stepId": "centre-line"
+    },
+    "en-3a6a120c292ba7114beb": {
+      "text": "Why would you make a fold and then undo it straight away?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "centre-line:hint:think",
+      "stepId": "centre-line"
+    },
+    "en-4d720e25e3fdf2e0b3ca": {
+      "text": "Look down the middle of your paper for a faint line.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "centre-line:hint:whereToLook",
+      "stepId": "centre-line"
+    },
+    "en-4bea0ae2c287716d67ad": {
+      "text": "Fold the left edge over to the right edge, press the fold, then open it flat again.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "centre-line:hint:theFix",
+      "stepId": "centre-line"
+    },
+    "en-3ffb25e02c4c1d37cb91": {
+      "text": "A crease can be a guide rather than a fold, like a pencil line you do not rub out.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "centre-line:hint:example",
+      "stepId": "centre-line"
+    },
+    "en-22271417b4ec70d72fc5": {
+      "text": "Bring both top corners down to the centre line, so they meet in the middle.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "corners-down:step:say",
+      "stepId": "corners-down"
+    },
+    "en-b3eaecba548039a137ce": {
+      "text": "Keep the paper flat on the table and your phone straight above it.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "corners-down:view_hint:view",
+      "stepId": "corners-down"
+    },
+    "en-59277eff869bea8f28f1": {
+      "text": "Fold the other top corner down to meet the first one.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "corners-down:fix:one-corner",
+      "stepId": "corners-down"
+    },
+    "en-f3d5d41cebc4837ad4a2": {
+      "text": "One corner is done. Take the other top corner, the square one, and bring it down to the centre line so it sits beside the first triangle.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "corners-down:slower_fix:one-corner",
+      "stepId": "corners-down"
+    },
+    "en-8e9192eb075c309d2ff7": {
+      "text": "Pull them back a little so their edges just touch, and do not overlap.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "corners-down:fix:corners-overlap",
+      "stepId": "corners-down"
+    },
+    "en-ea792668de7891bedb40": {
+      "text": "Slide each corner in until their edges meet in the middle.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "corners-down:fix:gap-at-centre",
+      "stepId": "corners-down"
+    },
+    "en-284369d89bb3cf7c0b55": {
+      "text": "Fold the corners less far, so a strip of paper is left at the bottom.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "corners-down:fix:no-strip",
+      "stepId": "corners-down"
+    },
+    "en-732012ef99b90290e6c0": {
+      "text": "Where should the point of each triangle land?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "corners-down:hint:think",
+      "stepId": "corners-down"
+    },
+    "en-ccbe4862e7a74fc379ca": {
+      "text": "Look at the crease you made down the middle. That is where the corners are going.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "corners-down:hint:whereToLook",
+      "stepId": "corners-down"
+    },
+    "en-b23e163f381a973aaabc": {
+      "text": "Take the top left corner, fold it down so its edge lies along the centre crease, then do the same with the top right corner.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "corners-down:hint:theFix",
+      "stepId": "corners-down"
+    },
+    "en-f5f5d7b5ceb0681bbb5a": {
+      "text": "It starts to look like the roof of a house.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "corners-down:hint:example",
+      "stepId": "corners-down"
+    },
+    "en-1b72f99f56b6e034ea60": {
+      "text": "Fold the strip at the bottom up over the triangles. Turn it over and fold the other strip up too.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "strips-up:step:say",
+      "stepId": "strips-up"
+    },
+    "en-b2cc14c6c7441b9ab0eb": {
+      "text": "Hold the hat facing the camera so the brim is across the bottom.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "strips-up:view_hint:view",
+      "stepId": "strips-up"
+    },
+    "en-dfdfe9fda794c6003a73": {
+      "text": "Turn it over and fold the strip on the other side up as well.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "strips-up:fix:one-strip-only",
+      "stepId": "strips-up"
+    },
+    "en-582ca4faca0933a75ec8": {
+      "text": "Turn the whole thing over so the back is facing you. There is a strip of paper along the bottom. Fold it up over the triangles, the same as you did on the front.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "strips-up:slower_fix:one-strip-only",
+      "stepId": "strips-up"
+    },
+    "en-63c74ee8684ef0fa685a": {
+      "text": "Pull the strip back out and fold it up over the front of the triangles.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "strips-up:fix:strip-under",
+      "stepId": "strips-up"
+    },
+    "en-426fa30d302f2da9629f": {
+      "text": "That is fine for now. You will tuck those in soon.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "strips-up:fix:corners-sticking-out",
+      "stepId": "strips-up"
+    },
+    "en-5552bb8f4517da6d8b8d": {
+      "text": "You have a strip on the front and a strip on the back. What happens to each?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "strips-up:hint:think",
+      "stepId": "strips-up"
+    },
+    "en-079ff47bd02852764eb4": {
+      "text": "Look along the bottom edge for the straight strip of paper.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "strips-up:hint:whereToLook",
+      "stepId": "strips-up"
+    },
+    "en-dc09f350bc1b7b9e534d": {
+      "text": "Fold the front strip up over the triangles, then turn the whole thing over and fold the back strip up the same way.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "strips-up:hint:theFix",
+      "stepId": "strips-up"
+    },
+    "en-6c2bcfe34bb4b9f4ac59": {
+      "text": "It should look like a paper hat a painter might wear.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "strips-up:hint:example",
+      "stepId": "strips-up"
+    },
+    "en-bac9554ba61448a30e52": {
+      "text": "Open the hat from underneath and flatten it the other way, into a diamond. Tuck the strip corners in.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "open-to-diamond:step:say",
+      "stepId": "open-to-diamond"
+    },
+    "en-d5d084b45de8c400aaad": {
+      "text": "Lay the diamond flat on the table and shoot straight down.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "open-to-diamond:view_hint:view",
+      "stepId": "open-to-diamond"
+    },
+    "en-1b98076c343b963bf4de": {
+      "text": "Put your fingers inside the opening underneath and pull the sides apart, then press it flat.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "open-to-diamond:fix:still-hat",
+      "stepId": "open-to-diamond"
+    },
+    "en-7bd6fa69109b5292ab84": {
+      "text": "Hold the hat with the opening facing you. Put a thumb inside each side of the opening. Pull your thumbs apart so the hat opens into a round shape, then bring the two outer points together and press the whole thing flat.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "open-to-diamond:slower_fix:still-hat",
+      "stepId": "open-to-diamond"
+    },
+    "en-e760ee461c91a7b264ce": {
+      "text": "A small tear is fine, keep going. If it is a big one, start again with a fresh sheet.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "open-to-diamond:fix:torn",
+      "stepId": "open-to-diamond"
+    },
+    "en-82adcb09a0adf4c6f1db": {
+      "text": "Open it slightly and line the folded edges up, then press again.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "open-to-diamond:fix:not-square",
+      "stepId": "open-to-diamond"
+    },
+    "en-2bdeeeb4caf198d57e97": {
+      "text": "The hat has an opening along its bottom edge. What is inside it?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "open-to-diamond:hint:think",
+      "stepId": "open-to-diamond"
+    },
+    "en-f13fe6e0ea4d2cec5702": {
+      "text": "Look underneath, at the open edge of the hat.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "open-to-diamond:hint:whereToLook",
+      "stepId": "open-to-diamond"
+    },
+    "en-49c5b4790560b87419bd": {
+      "text": "Open the hat from below, pull the two sides apart, bring the left and right points together, and press flat into a diamond.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "open-to-diamond:hint:theFix",
+      "stepId": "open-to-diamond"
+    },
+    "en-a4a7a3574a263508f8d3": {
+      "text": "This is the same move you will do once more later, so it is worth getting used to.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "open-to-diamond:hint:example",
+      "stepId": "open-to-diamond"
+    },
+    "en-7762e489c978d0b340a7": {
+      "text": "Fold the front bottom point up to the top point. Turn it over and do the same on the back.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "point-to-top:step:say",
+      "stepId": "point-to-top"
+    },
+    "en-d78c31efe4b03bde2b1a": {
+      "text": "Hold the triangle up facing the camera, not flat on the table.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "point-to-top:view_hint:view",
+      "stepId": "point-to-top"
+    },
+    "en-632f3bceb656e8470165": {
+      "text": "Turn it over and fold the back point up as well.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "point-to-top:fix:front-only",
+      "stepId": "point-to-top"
+    },
+    "en-7c4bba9ecd13f9eb8423": {
+      "text": "Turn the whole thing over. There is still a point sticking down at the bottom. Fold that point up to the top, the same as you did on the front.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "point-to-top:slower_fix:front-only",
+      "stepId": "point-to-top"
+    },
+    "en-2671aa4ca892cf3afbef": {
+      "text": "Bring the point all the way up until it meets the top.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "point-to-top:fix:point-short",
+      "stepId": "point-to-top"
+    },
+    "en-20ef4018a400d98cd00f": {
+      "text": "Open that out and fold the bottom point straight up instead.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "point-to-top:fix:folded-sideways",
+      "stepId": "point-to-top"
+    },
+    "en-b988d97aa120c4ec7752": {
+      "text": "A diamond has four points. Which one moves?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "point-to-top:hint:think",
+      "stepId": "point-to-top"
+    },
+    "en-346062dff879c019ba64": {
+      "text": "Look at the point nearest you, at the bottom.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "point-to-top:hint:whereToLook",
+      "stepId": "point-to-top"
+    },
+    "en-b1a4671bc00d175c8412": {
+      "text": "Fold the bottom point straight up so it touches the top point, then turn over and repeat.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "point-to-top:hint:theFix",
+      "stepId": "point-to-top"
+    },
+    "en-552fbc342cfdc6d2605d": {
+      "text": "You are turning a square standing on its corner into a triangle.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "point-to-top:hint:example",
+      "stepId": "point-to-top"
+    },
+    "en-6523b6657b8262d623da": {
+      "text": "Open it from underneath and flatten it into a diamond again, just like before.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "open-again:step:say",
+      "stepId": "open-again"
+    },
+    "en-319bf9dfb162826a4fb7": {
+      "text": "Lay it flat on the table and shoot straight down.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "open-again:view_hint:view",
+      "stepId": "open-again"
+    },
+    "en-1a584e8d6321618c0083": {
+      "text": "Open it from underneath and press it flat the other way, into a diamond.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "open-again:fix:still-triangle",
+      "stepId": "open-again"
+    },
+    "en-6e4350d3b134e722cb55": {
+      "text": "Hold the triangle with the open edge at the bottom. Put your thumbs inside and pull the sides apart, then bring the left and right points together and press flat.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "open-again:slower_fix:still-triangle",
+      "stepId": "open-again"
+    },
+    "en-dcc0d688cd85be53b4d2": {
+      "text": "Fold it back together and press each crease firmly.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "open-again:fix:came-apart",
+      "stepId": "open-again"
+    },
+    "en-4c160751d11450262e63": {
+      "text": "You have done this move once already. What did it do last time?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "open-again:hint:think",
+      "stepId": "open-again"
+    },
+    "en-b7760b6f924dab339ed0": {
+      "text": "Look at the open edge along the bottom of the triangle.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "open-again:hint:whereToLook",
+      "stepId": "open-again"
+    },
+    "en-d19c6052870637ed7805": {
+      "text": "Open the triangle from below, pull the sides apart, and press flat into a diamond.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "open-again:hint:theFix",
+      "stepId": "open-again"
+    },
+    "en-619fba54b0e457d71a6d": {
+      "text": "Same move as before. The shape is just smaller now.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "open-again:hint:example",
+      "stepId": "open-again"
+    },
+    "en-c80d8bc766e5fd651af3": {
+      "text": "Hold the two loose points at the top and pull them apart slowly. The boat opens.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "pull-open:step:say",
+      "stepId": "pull-open"
+    },
+    "en-55c80fc45192d0407ecd": {
+      "text": "Stand the boat on the table and shoot from the side, level with it.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "pull-open:view_hint:view",
+      "stepId": "pull-open"
+    },
+    "en-d6a508c365d7b94ae270": {
+      "text": "Pull more gently next time. Start again with a fresh sheet.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "pull-open:fix:pulled-too-hard",
+      "stepId": "pull-open"
+    },
+    "en-c2bc8186387029b06f86": {
+      "text": "The paper tore because it was pulled too fast. Take a fresh sheet and go again. On the last step, pull the two points apart slowly, a little at a time, and let the paper open itself.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "pull-open:slower_fix:pulled-too-hard",
+      "stepId": "pull-open"
+    },
+    "en-7c1592a46b73b42bf7cb": {
+      "text": "Find the two loose points at the top and pull them gently apart.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "pull-open:fix:not-opened",
+      "stepId": "pull-open"
+    },
+    "en-40c7a2dd8ddea5af649c": {
+      "text": "Turn it the other way up so the sail points at the ceiling.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "pull-open:fix:upside-down",
+      "stepId": "pull-open"
+    },
+    "en-37ebcf14a6a711a434bf": {
+      "text": "A flat diamond has two loose points at the top. What happens if they move apart?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "pull-open:hint:think",
+      "stepId": "pull-open"
+    },
+    "en-e4249ae385c9137ff185": {
+      "text": "Look at the top of the diamond for two separate loose corners.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "pull-open:hint:whereToLook",
+      "stepId": "pull-open"
+    },
+    "en-1d1ebbea6c1b8bf32967": {
+      "text": "Take one loose point in each hand and pull them apart slowly until the middle opens out and a sail stands up.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "pull-open:hint:theFix",
+      "stepId": "pull-open"
+    },
+    "en-ae8902f18ac6ad07c324": {
+      "text": "Go slowly. The paper opens itself if you let it.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "pull-open:hint:example",
+      "stepId": "pull-open"
+    },
+    "en-c1ba640590b67b26010d": {
+      "text": "In a new sheet, type two headers in the first row: What I spend on, and How much.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "headers:step:say",
+      "stepId": "headers"
+    },
+    "en-4b7d2e2de11c951f3d33": {
+      "text": "Share the browser tab with the sheet in it, and make sure the cells are readable.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "headers:view_hint:view",
+      "stepId": "headers"
+    },
+    "en-6ce7caa2d5cfc8d63121": {
+      "text": "Add the second header in column B, next to the first.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "headers:fix:one-header",
+      "stepId": "headers"
+    },
+    "en-36ad0e00760e6511e9e7": {
+      "text": "Move the headers up to the very first row.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "headers:fix:headers-wrong-row",
+      "stepId": "headers"
+    },
+    "en-74654d32a589056dcef0": {
+      "text": "Put each header in its own cell, A1 and B1.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "headers:fix:headers-one-cell",
+      "stepId": "headers"
+    },
+    "en-e659bf0b71b4c609df13": {
+      "text": "A table needs to say what each column holds before the numbers start.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "headers:hint:think",
+      "stepId": "headers"
+    },
+    "en-ea66e679b3eda8f83595": {
+      "text": "Look at the very first row of the sheet, cells A1 and B1.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "headers:hint:whereToLook",
+      "stepId": "headers"
+    },
+    "en-98a252fbb6d7e6528484": {
+      "text": "Click A1, type what you spend on, press tab, then type how much.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "headers:hint:theFix",
+      "stepId": "headers"
+    },
+    "en-3334f41f0189db501919": {
+      "text": "Any wording works. The sheet does not read them, people do.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "headers:hint:example",
+      "stepId": "headers"
+    },
+    "en-d0dc982d55beea3d9043": {
+      "text": "Now list five things you spend on, with a made up amount next to each.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "five-costs:step:say",
+      "stepId": "five-costs"
+    },
+    "en-1a7b0308843f36530166": {
+      "text": "Keep the whole table in view, with the column letters showing.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "five-costs:view_hint:view",
+      "stepId": "five-costs"
+    },
+    "en-fe936d8e71bcf28be9ae": {
+      "text": "Those are being read as text. Remove any currency symbol or space and type the number on its own.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "five-costs:fix:numbers-as-text",
+      "stepId": "five-costs"
+    },
+    "en-0220e3b6e9614eeb8494": {
+      "text": "A number that sits on the left of its cell is text to the sheet, and it will not add up. Delete what is there and type only the digits, with no rupee sign and no spaces.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "five-costs:slower_fix:numbers-as-text",
+      "stepId": "five-costs"
+    },
+    "en-896608344945966de121": {
+      "text": "Add another row so there are five.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "five-costs:fix:too-few-rows",
+      "stepId": "five-costs"
+    },
+    "en-49f5177e8e0b21973fea": {
+      "text": "Close that gap, so the costs run down without a break.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "five-costs:fix:gap-in-rows",
+      "stepId": "five-costs"
+    },
+    "en-1afbe21beb50939b23f9": {
+      "text": "Move the amounts into column B, next to what they are for.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "five-costs:fix:amounts-wrong-column",
+      "stepId": "five-costs"
+    },
+    "en-665cbb164ca578305e80": {
+      "text": "A sheet needs to know a number is a number before it can add it.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "five-costs:hint:think",
+      "stepId": "five-costs"
+    },
+    "en-1dd592aa7bc4dfeb7788": {
+      "text": "Look at which side of the cell each amount sits on.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "five-costs:hint:whereToLook",
+      "stepId": "five-costs"
+    },
+    "en-3acca19a5ddff63751b8": {
+      "text": "Type each amount as plain digits, with no currency symbol, and let the sheet align it right.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "five-costs:hint:theFix",
+      "stepId": "five-costs"
+    },
+    "en-a6575c40e6c0fd21e76e": {
+      "text": "Rent, travel, food, phone and something you enjoy is a reasonable five.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "five-costs:hint:example",
+      "stepId": "five-costs"
+    },
+    "en-ea33f159d07da36d4245": {
+      "text": "Under the list, add a total that adds the amounts up for you. Use the SUM function.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "total:step:say",
+      "stepId": "total"
+    },
+    "en-04dfd5bec692177a5ad0": {
+      "text": "Click the total cell so the formula shows in the bar at the top.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "total:view_hint:view",
+      "stepId": "total"
+    },
+    "en-5d4493f841649d78da57": {
+      "text": "Type it as a formula instead, so it updates itself when a cost changes.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "total:fix:typed-by-hand",
+      "stepId": "total"
+    },
+    "en-d1066004f60e7ad3c50e": {
+      "text": "A total typed by hand goes stale the moment you change a cost. Delete it, type equals, then S U M, then in brackets select the amounts.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "total:slower_fix:typed-by-hand",
+      "stepId": "total"
+    },
+    "en-2143882933f85bb479e2": {
+      "text": "A formula has to start with an equals sign. Add one at the front.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "total:fix:no-equals",
+      "stepId": "total"
+    },
+    "en-333a7f12b66ec6c6431e": {
+      "text": "The range is wrong. Check it covers every cost row and nothing else.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "total:fix:wrong-range",
+      "stepId": "total"
+    },
+    "en-6158e434a365607bb4ae": {
+      "text": "The total is adding itself. Change the range to stop at the row above.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "total:fix:sum-includes-itself",
+      "stepId": "total"
+    },
+    "en-2ae4687131e8d5d752e2": {
+      "text": "You could add these up yourself, but what happens when one changes?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "total:hint:think",
+      "stepId": "total"
+    },
+    "en-29358336c1793b86ef87": {
+      "text": "Look at the cell just under your last cost.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "total:hint:whereToLook",
+      "stepId": "total"
+    },
+    "en-ca84d6ba096211150315": {
+      "text": "Type equals, then SUM, then in brackets drag over the amount cells, then press enter.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "total:hint:theFix",
+      "stepId": "total"
+    },
+    "en-6179c79e4a6cad87f431": {
+      "text": "A formula is a promise to keep the answer right, not a one time sum.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "total:hint:example",
+      "stepId": "total"
+    },
+    "en-63338a5ff35956704265": {
+      "text": "Add your income above, then work out what is left: income minus your total.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "whats-left:step:say",
+      "stepId": "whats-left"
+    },
+    "en-bb891a72c6b9f029d994": {
+      "text": "Click the what is left cell so its formula shows in the bar.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "whats-left:view_hint:view",
+      "stepId": "whats-left"
+    },
+    "en-5ace70cedef080dc3d04": {
+      "text": "Make it a formula, so it changes when your costs do.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "whats-left:fix:left-typed-by-hand",
+      "stepId": "whats-left"
+    },
+    "en-d074260bb893c1cdf79a": {
+      "text": "That added them together. Use a minus sign instead.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "whats-left:fix:added-not-subtracted",
+      "stepId": "whats-left"
+    },
+    "en-e8f3ffca8382f560e2ee": {
+      "text": "Add your income first, with a label beside it.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "whats-left:fix:no-income",
+      "stepId": "whats-left"
+    },
+    "en-b94911ac412a534792b0": {
+      "text": "What is left is one number taken away from another.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "whats-left:hint:think",
+      "stepId": "whats-left"
+    },
+    "en-7186f9bf57fdc062493d": {
+      "text": "Look for your income cell and your total cell.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "whats-left:hint:whereToLook",
+      "stepId": "whats-left"
+    },
+    "en-4ecde5d6ceedcf0173bb": {
+      "text": "Type equals, click the income cell, type a minus, click the total cell, then press enter.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "whats-left:hint:theFix",
+      "stepId": "whats-left"
+    },
+    "en-8285a161c7618d14c429": {
+      "text": "If this comes out negative, that is useful to know, not a mistake.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "whats-left:hint:example",
+      "stepId": "whats-left"
+    },
+    "en-c0b3d951e6f55014097e": {
+      "text": "Add a column that shows each cost as a percent of your income.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "percent:step:say",
+      "stepId": "percent"
+    },
+    "en-d8ace527d42fbcaf4120": {
+      "text": "Show the whole third column, and click one cell so its formula shows.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "percent:view_hint:view",
+      "stepId": "percent"
+    },
+    "en-375bfca34aafd2b2abb0": {
+      "text": "Let the sheet work them out. Divide each cost by the income.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "percent:fix:percent-typed",
+      "stepId": "percent"
+    },
+    "en-879facb2dc5332274d2a": {
+      "text": "The income reference moved as you dragged. Put dollar signs around it to hold it still.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "percent:fix:reference-slides",
+      "stepId": "percent"
+    },
+    "en-c3db3902b1ce44133a28": {
+      "text": "When a formula is dragged down, its references move down too. Your income cell should not move. Put a dollar sign before its letter and before its number, then drag again.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "percent:slower_fix:reference-slides",
+      "stepId": "percent"
+    },
+    "en-b479f4fafcadf3324d69": {
+      "text": "Those are the wrong way round. Divide the cost by the income.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "percent:fix:divided-wrong-way",
+      "stepId": "percent"
+    },
+    "en-a4abe7839e4d054c752c": {
+      "text": "Format that column as a percentage, so it reads as a percent.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "percent:fix:not-formatted",
+      "stepId": "percent"
+    },
+    "en-e53412c835766d666b79": {
+      "text": "A percent is one number divided by another. Which stays the same down the column?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "percent:hint:think",
+      "stepId": "percent"
+    },
+    "en-8603e91ea326b0bb1048": {
+      "text": "Look at what happens to the income reference as the formula goes down.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "percent:hint:whereToLook",
+      "stepId": "percent"
+    },
+    "en-e1e27ef738153337bd11": {
+      "text": "Divide the cost by the income, with dollar signs around the income cell, then format the column as a percentage.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "percent:hint:theFix",
+      "stepId": "percent"
+    },
+    "en-3872a223f8f66be6cee8": {
+      "text": "This is the step that shows you where the money really goes.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "percent:hint:example",
+      "stepId": "percent"
+    },
+    "en-74d460a8c7d3b2bf99d7": {
+      "text": "Finally, turn your costs into a chart, so you can see them rather than read them.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "chart:step:say",
+      "stepId": "chart"
+    },
+    "en-c6a0b3913d301da7ffd0": {
+      "text": "Make sure the whole chart is in view, not cut off at the edge.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "chart:view_hint:view",
+      "stepId": "chart"
+    },
+    "en-1a681f297ddd9b0978ae": {
+      "text": "Select just the costs and their amounts, then insert the chart again.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "chart:fix:chart-wrong-data",
+      "stepId": "chart"
+    },
+    "en-d91eae93262fa857cd5e": {
+      "text": "Leave the total out of the chart. It is not one of the costs.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "chart:fix:chart-includes-total",
+      "stepId": "chart"
+    },
+    "en-0fe3ae540cb1a90b0c8d": {
+      "text": "Select the costs and their amounts, then insert a chart.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "chart:fix:no-chart",
+      "stepId": "chart"
+    },
+    "en-6e06a6ca707b0a817a1c": {
+      "text": "A chart needs to know which cells it is drawing.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "chart:hint:think",
+      "stepId": "chart"
+    },
+    "en-d223ca88846e1153243f": {
+      "text": "Look at what you had selected before you inserted the chart.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "chart:hint:whereToLook",
+      "stepId": "chart"
+    },
+    "en-dcd39fa39ff5c73f716c": {
+      "text": "Select the cost labels and their amounts, leaving the total out, then choose insert and then chart.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "chart:hint:theFix",
+      "stepId": "chart"
+    },
+    "en-248a77ebd4b40375537d": {
+      "text": "A pie reads well for where money goes, a bar for comparing amounts.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "chart:hint:example",
+      "stepId": "chart"
+    },
+    "en-c50dd3d6daf0759ed90d": {
+      "text": "Start with who you are and what you do. Two sentences, no more. Go.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "opening:step:say",
+      "stepId": "opening"
+    },
+    "en-a4d24c77921a03663020": {
+      "text": "Speak clearly, and give me at least a couple of sentences so there is something to judge.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "opening:view_hint:view",
+      "stepId": "opening"
+    },
+    "en-fd883888e40945a1f38a": {
+      "text": "Start again with one plain sentence. Your name, and what you do. Nothing else yet.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "opening:fix:starts-mid-story",
+      "stepId": "opening"
+    },
+    "en-fb0126c13c36e391a895": {
+      "text": "Try it like this. My name is, and then what you do. For example, my name is Asha and I build web pages. Say that one sentence, then stop.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "opening:slower_fix:starts-mid-story",
+      "stepId": "opening"
+    },
+    "en-030428853e13174073f4": {
+      "text": "That was the whole story. Cut it to two sentences: who you are, and what you do.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "opening:fix:whole-life-story",
+      "stepId": "opening"
+    },
+    "en-2e4f6b63ac9ec4c86ed0": {
+      "text": "A title on its own says little. Add what you actually do, in your own words.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "opening:fix:only-a-job-title",
+      "stepId": "opening"
+    },
+    "en-9df2b71553ac0ad036d1": {
+      "text": "If a stranger had ten seconds to learn who you are, what would they need?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "opening:hint:think",
+      "stepId": "opening"
+    },
+    "en-eb8cc36f422bef9a4151": {
+      "text": "Listen to your first sentence again. Does it say who you are and what you do?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "opening:hint:whereToLook",
+      "stepId": "opening"
+    },
+    "en-f14142c68fe8d5081f40": {
+      "text": "Open with your name and what you do. Then stop.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "opening:hint:theFix",
+      "stepId": "opening"
+    },
+    "en-05079bab1be89e895f2d": {
+      "text": "My name is Priya and I write SQL for a logistics team.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "opening:hint:example",
+      "stepId": "opening"
+    },
+    "en-287ff461837fecc2e7df": {
+      "text": "Now one real thing you have done. One, not a list. Tell me what it was.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "one-example:step:say",
+      "stepId": "one-example"
+    },
+    "en-43006f4ca34214ce44f0": {
+      "text": "Give me a few sentences, so I can hear whether there is a real example in there.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "one-example:view_hint:view",
+      "stepId": "one-example"
+    },
+    "en-4d15c017f340b5e087be": {
+      "text": "Hardworking and quick learner tell me nothing. Name one thing you built, fixed or ran.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "one-example:fix:no-example",
+      "stepId": "one-example"
+    },
+    "en-a90ff779f88dd4e1f5d5": {
+      "text": "Think of one afternoon where you made something. What was it, and what did you do? Tell me just that.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "one-example:slower_fix:no-example",
+      "stepId": "one-example"
+    },
+    "en-767e811fffc5fe9b9634": {
+      "text": "That was a list. Pick the one you are proudest of and tell me only that one.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "one-example:fix:listed-everything",
+      "stepId": "one-example"
+    },
+    "en-7d677d9e30cb68c408da": {
+      "text": "You named the project but not your part in it. What did you do?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "one-example:fix:example-too-vague",
+      "stepId": "one-example"
+    },
+    "en-f5217c206160a7248579": {
+      "text": "Which one thing would you be happy to be asked more questions about?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "one-example:hint:think",
+      "stepId": "one-example"
+    },
+    "en-4c98d7bc955ee7b707ee": {
+      "text": "Did you say what you did, or only what you are like?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "one-example:hint:whereToLook",
+      "stepId": "one-example"
+    },
+    "en-5b64b5946f2fcddb47a8": {
+      "text": "Name one thing, say what you did in it, and stop there.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "one-example:hint:theFix",
+      "stepId": "one-example"
+    },
+    "en-5062d6481f0982de1b50": {
+      "text": "Last month I built a booking page for my uncle's shop, and I did the whole front of it myself.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "one-example:hint:example",
+      "stepId": "one-example"
+    },
+    "en-7490c338b3cb833d8aec": {
+      "text": "What changed because of it? Give me the result, with a number if you have one.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "the-result:step:say",
+      "stepId": "the-result"
+    },
+    "en-a4722ebffbc183200a1b": {
+      "text": "A sentence or two is enough here, but speak it out so I can hear it.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "the-result:view_hint:view",
+      "stepId": "the-result"
+    },
+    "en-33206a8242048d5277aa": {
+      "text": "You told me what you did, not what changed. Who was better off, and how?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "the-result:fix:no-result",
+      "stepId": "the-result"
+    },
+    "en-f7addf944d54b2530fb9": {
+      "text": "Finish this sentence out loud. Because I did that, something got better. What was it? Faster, cheaper, easier, more customers?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "the-result:slower_fix:no-result",
+      "stepId": "the-result"
+    },
+    "en-928b68cd32a71c27669b": {
+      "text": "Learning a lot is about you. What changed for the shop, the team or the customer?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "the-result:fix:result-is-a-feeling",
+      "stepId": "the-result"
+    },
+    "en-862af7fdc1dc8f57cb55": {
+      "text": "If you do not know the number, say so plainly. A made up figure falls apart in the next question.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "the-result:fix:invented-number",
+      "stepId": "the-result"
+    },
+    "en-0f112c0eb5e0881c1cc9": {
+      "text": "If you had not done it, what would be worse today?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "the-result:hint:think",
+      "stepId": "the-result"
+    },
+    "en-5f008d6a811169be7642": {
+      "text": "Does your answer end with what you did, or with what changed?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "the-result:hint:whereToLook",
+      "stepId": "the-result"
+    },
+    "en-5331a8aaa3fda9abd522": {
+      "text": "Add one sentence at the end saying what got better. A number if you have an honest one.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "the-result:hint:theFix",
+      "stepId": "the-result"
+    },
+    "en-ad01318487b3443dfeff": {
+      "text": "They used to take bookings on the phone, and now about half come through the page.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "the-result:hint:example",
+      "stepId": "the-result"
+    },
+    "en-c4ad1aa9492021914461": {
+      "text": "Last part. Why this job, at this place? Keep it to two sentences.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "why-this-job:step:say",
+      "stepId": "why-this-job"
+    },
+    "en-0f5d78a66091731666f6": {
+      "text": "Two sentences out loud is plenty, but do say them.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "why-this-job:view_hint:view",
+      "stepId": "why-this-job"
+    },
+    "en-f3f7038d63a6a2b05486": {
+      "text": "You did not say why this job. Give me one reason that is about them, not about you needing work.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "why-this-job:fix:no-reason",
+      "stepId": "why-this-job"
+    },
+    "en-21349cc945f092785780": {
+      "text": "That fits every company in the world. Name something about this one.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "why-this-job:fix:generic-reason",
+      "stepId": "why-this-job"
+    },
+    "en-9d79ebf35d5352967b52": {
+      "text": "What do they build, sell or fix that you actually care about? Say that, and say why it interests you.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "why-this-job:slower_fix:generic-reason",
+      "stepId": "why-this-job"
+    },
+    "en-24b241a05a47df21efeb": {
+      "text": "That is all about what you get. Add what you would bring them.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "why-this-job:fix:all-about-me",
+      "stepId": "why-this-job"
+    },
+    "en-67e16dd78b11e198fa84": {
+      "text": "Why them and not the company next door?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "why-this-job:hint:think",
+      "stepId": "why-this-job"
+    },
+    "en-a4721ea0585d89420e8f": {
+      "text": "Could your reason be read out at any other company without changing a word?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "why-this-job:hint:whereToLook",
+      "stepId": "why-this-job"
+    },
+    "en-5e4daaddb7103b58e9db": {
+      "text": "Name one thing about this employer, and one thing you would bring to it.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "why-this-job:hint:theFix",
+      "stepId": "why-this-job"
+    },
+    "en-77bd3207d3c966a9e5bf": {
+      "text": "You build tools for small shops, and that is exactly who I have been building for.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "why-this-job:hint:example",
+      "stepId": "why-this-job"
+    },
+    "en-a7ea54088d093ff9df6c": {
+      "text": "Now the whole answer, start to finish, in about two minutes. Who you are, one example, the result, and why this job.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "all-together:step:say",
+      "stepId": "all-together"
+    },
+    "en-6c461523062e440af257": {
+      "text": "This one needs the whole answer, so give me a minute or two of speech.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "all-together:view_hint:view",
+      "stepId": "all-together"
+    },
+    "en-33a1a0de0b02d7cef289": {
+      "text": "One part dropped out. Run it again and count the four as you go: who, what you did, what changed, why them.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "all-together:fix:missing-a-part",
+      "stepId": "all-together"
+    },
+    "en-d07452c7220f6e8a50f5": {
+      "text": "That ran long. Keep each of the four parts to two or three sentences and it will land in two minutes.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "all-together:fix:ran-too-long",
+      "stepId": "all-together"
+    },
+    "en-f50b81dff7439b374dd3": {
+      "text": "Say it once more, and this time stop after each part before you move on. Four short blocks, not one long stream.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "all-together:slower_fix:ran-too-long",
+      "stepId": "all-together"
+    },
+    "en-99f0e3034039cad71e7e": {
+      "text": "You slipped back into the life story. Stay with the four parts you just practised.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "all-together:fix:back-to-life-story",
+      "stepId": "all-together"
+    },
+    "en-988a76eed46792a335a0": {
+      "text": "You have practised all four parts. Which one are you most likely to forget under pressure?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "all-together:hint:think",
+      "stepId": "all-together"
+    },
+    "en-09bacee58dd36b7ab043": {
+      "text": "Count the four parts in what you just said.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "all-together:hint:whereToLook",
+      "stepId": "all-together"
+    },
+    "en-10547326ff0bc8c729ef": {
+      "text": "Who you are, one example, what changed, why this job. In that order, two or three sentences each.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "all-together:hint:theFix",
+      "stepId": "all-together"
+    },
+    "en-e4ba9946e27d37740384": {
+      "text": "Each part gets two or three sentences. That is about two minutes in total.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "all-together:hint:example",
+      "stepId": "all-together"
+    }
+  }
+}
