@@ -11,6 +11,7 @@
     "test": "tsc -b && node --test \"dist/**/*.test.js\""
   },
   "dependencies": {
+    "@koavo/coach": "*",
     "@koavo/sarvam": "*",
     "@koavo/shared": "*",
     "cors": "^2.8.5",
