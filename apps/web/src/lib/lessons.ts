@@ -6,7 +6,7 @@ import tellMeAboutYourself from "../../../../content/lessons/tell-me-about-yours
 
 /**
  * Lessons are bundled with the web app, so the first step plays from Vercel
- * even while the API is still waking up on Render. Each one is checked against
+ * even while the API is still waking up on Railway. Each one is checked against
  * the schema at build time, so a broken lesson fails the build, not a learner.
  */
 const raw: readonly unknown[] = [firstWebPage, paperBoat, monthlyBudget, tellMeAboutYourself];

@@ -150,7 +150,7 @@ export default function HowItWorksPage() {
         <h2 className="mt-10 text-xl font-semibold">What is built on what</h2>
         <ul className="mt-3 space-y-1 text-sm text-ink-soft">
           <li><span className="font-medium text-ink">apps/web</span> Next.js on Vercel, so the first lesson plays before the server is even awake</li>
-          <li><span className="font-medium text-ink">apps/api</span> Node and Express on Render, because live voice needs a socket that stays open</li>
+          <li><span className="font-medium text-ink">apps/api</span> Node and Express on Railway, because live voice needs a socket that stays open</li>
           <li><span className="font-medium text-ink">packages/coach</span> the state machine, the decision rule, the hint ladder and the four adapters</li>
           <li><span className="font-medium text-ink">packages/sarvam</span> typed clients, a cost log and a replay mode</li>
           <li><span className="font-medium text-ink">packages/shared</span> schemas, languages, the plan, and the list of files we refuse to read</li>

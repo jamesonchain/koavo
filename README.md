@@ -69,7 +69,7 @@ Sarvam client.
 ```
 apps/web        Next.js on Vercel. Lessons are bundled, so the first step
                 plays before the API has even woken up.
-apps/api        Node, Express and ws on Render. Live voice needs a socket
+apps/api        Node, Express and ws on Railway. Live voice needs a socket
                 that stays open, which a serverless function cannot do.
 packages/coach  The state machine, the decision rule, the hint ladder and
                 the four evidence adapters. Pure. No network, no timers.
@@ -157,8 +157,8 @@ any, and `/results` says "not measured yet" instead of showing a figure.
 
 - Gate 1: no labelled photos, so no camera accuracy numbers.
 - Gate 2 and Gate 3: not run.
-- The API is not deployed. `render.yaml` is ready; the blueprint has not been
-  imported. The web app works without it for code lessons.
+- The API is not deployed. It is set up in the Railway dashboard, not from a
+  file in this repo. The web app works without it for code lessons.
 - Google sign in. Everything works as a guest, kept in your own browser.
 - Hindi and Tamil interface text, and the stored audio for every language.
 - Teach on Koavo, and the handwriting skill, both of which wait on gates.
