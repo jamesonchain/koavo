@@ -1,11 +1,23 @@
 import type { LessonText } from "@koavo/coach";
+import { storedLineCount } from "./speaker";
+import firstWebPageHi from "../../../../content/text/first-web-page.hi.json" with { type: "json" };
+import paperBoatHi from "../../../../content/text/paper-boat.hi.json" with { type: "json" };
+import monthlyBudgetHi from "../../../../content/text/monthly-budget.hi.json" with { type: "json" };
 
 /**
  * A lesson's lines in the learner's language. English is the written source,
  * so it needs no file. A language with no file falls back to English rather
  * than showing nothing, and the language picker says which are ready.
+ *
+ * The keys are `stepId:role:ref`, the same keys the engine puts on every
+ * spoken effect, so a fix and a hint find their own translation and not just
+ * the step line.
  */
-const texts: Readonly<Record<string, LessonText>> = {};
+const texts: Readonly<Record<string, LessonText>> = {
+  "first-web-page.hi": firstWebPageHi as LessonText,
+  "paper-boat.hi": paperBoatHi as LessonText,
+  "monthly-budget.hi": monthlyBudgetHi as LessonText,
+};
 
 export function lineIn(languageId: string, lessonId: string, key: string, english: string): string {
   if (languageId === "en") return english;
@@ -14,4 +26,17 @@ export function lineIn(languageId: string, lessonId: string, key: string, englis
 
 export function hasTextFor(languageId: string, lessonId: string): boolean {
   return languageId === "en" || texts[`${lessonId}.${languageId}`] !== undefined;
+}
+
+/**
+ * Whether we can actually say the words, as opposed to only showing them.
+ *
+ * These are two different things and conflating them would be a lie. The Hindi
+ * text exists now, but none of it has been recorded, because no Hindi speaker
+ * has read it yet and we are not paying to voice sentences that may be wrong.
+ * So a Hindi learner today gets Hindi on screen and silence in their ears, and
+ * the picker has to say so.
+ */
+export function hasVoiceFor(languageId: string): boolean {
+  return storedLineCount(languageId) > 0;
 }

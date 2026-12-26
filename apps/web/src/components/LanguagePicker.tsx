@@ -1,12 +1,15 @@
 "use client";
 
 import { languages } from "@koavo/shared";
-import { hasTextFor } from "@/lib/lesson-text";
+import { hasTextFor, hasVoiceFor } from "@/lib/lesson-text";
 
 /**
  * Every language is written in its own script, so none of them reads like a
- * translation of the others. A language with no lesson text yet says so
- * rather than quietly speaking English.
+ * translation of the others.
+ *
+ * Three states, not two, because reading and speaking are different things. A
+ * language can have no lesson text, or have the text but no recorded voice, and
+ * saying nothing about the second would promise a voice that is not there.
  */
 export function LanguagePicker({
   value,
@@ -23,7 +26,13 @@ export function LanguagePicker({
     <div className={`flex flex-wrap gap-2 ${className}`} role="group" aria-label="Language">
       {languages.map((language) => {
         const ready = lessonId === undefined || hasTextFor(language.id, lessonId);
+        const voiced = hasVoiceFor(language.id);
         const selected = value === language.id;
+        const note = !ready
+          ? "Not written in this language yet"
+          : !voiced
+            ? "Written, but not recorded yet. You will read it, not hear it."
+            : undefined;
         return (
           <button
             key={language.id}
@@ -34,10 +43,16 @@ export function LanguagePicker({
             className={`rounded-workbench border px-3 py-2 text-base ${
               selected ? "border-ink bg-ink text-paper" : "border-ink-faint/40 hover:border-ink"
             } ${ready ? "" : "opacity-50"}`}
-            title={ready ? undefined : "Not written in this language yet"}
+            title={note}
           >
             {language.nativeName}
+            {ready && !voiced && (
+              <span aria-hidden className="ml-1 text-xs opacity-70">
+                text only
+              </span>
+            )}
             {!ready && <span className="sr-only"> (not ready yet)</span>}
+            {ready && !voiced && <span className="sr-only"> (written, not recorded yet)</span>}
           </button>
         );
       })}
