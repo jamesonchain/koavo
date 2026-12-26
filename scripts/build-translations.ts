@@ -25,7 +25,10 @@ const estimateOnly = args.includes("--estimate");
 const confirmed = args.includes("--yes");
 const languageIds = (flag("languages") ?? "hi").split(",").map((l) => l.trim()).filter(Boolean);
 const lessonIds = args.filter((a) => !a.startsWith("--") && a !== flag("languages"));
-const ids = lessonIds.length > 0 ? lessonIds : ["first-web-page", "paper-boat", "monthly-budget"];
+const ids =
+  lessonIds.length > 0
+    ? lessonIds
+    : ["first-web-page", "paper-boat", "monthly-budget", "tell-me-about-yourself"];
 
 const textDir = new URL("../content/text/", import.meta.url).pathname;
 await mkdir(textDir, { recursive: true });
