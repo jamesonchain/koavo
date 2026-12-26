@@ -37,7 +37,8 @@ export interface AudioManifest {
         readonly languageId: string;
         readonly speaker: string;
         readonly key?: string;
-        readonly lesson?: string;
+        /** The step the line belongs to, so the next step's clips load early. */
+        readonly stepId?: string;
       }
     >
   >;

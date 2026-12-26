@@ -143,7 +143,7 @@ const manifest: AudioManifest = {
   clips: Object.fromEntries(
     wanted.map((w) => [
       w.file.replace(/\.mp3$/, ""),
-      { text: w.line.text, languageId: w.languageId, speaker: w.speaker, key: w.key, lesson: w.line.stepId },
+      { text: w.line.text, languageId: w.languageId, speaker: w.speaker, key: w.key, stepId: w.line.stepId },
     ]),
   ),
 };
