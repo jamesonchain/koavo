@@ -63,9 +63,10 @@ export function workRouter(): Router {
       const result = await askAboutScreen(parsed.data);
       response.json({
         ok: true,
-        say: spokenForm(result),
+        say: spokenForm(result, parsed.data.languageId ?? "en"),
         answer: result.answer,
         trustworthy: result.trustworthy,
+        needsFormulaBar: result.needsFormulaBar,
         grounded: result.grounded,
         contradicted: result.contradicted,
         model: result.model,

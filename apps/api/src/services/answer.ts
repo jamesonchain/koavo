@@ -1,5 +1,14 @@
 import { chatJson, decide as askClef, type TokenModel } from "@koavo/sarvam";
-import { languageById, languageInstruction, screenAnswerInstruction, screenAnswerSchema, type ScreenAnswer } from "@koavo/shared";
+import {
+  asksAboutCellContent,
+  clickTheCellLine,
+  formulaBarInstruction,
+  languageById,
+  languageInstruction,
+  screenAnswerInstruction,
+  screenAnswerSchema,
+  type ScreenAnswer,
+} from "@koavo/shared";
 
 /**
  * Work with me: one turn, from a spoken question to something safe to say.
@@ -31,6 +40,11 @@ export interface AskResult {
   readonly contradicted: number;
   /** False when Clef says the answer does not match the screen. */
   readonly trustworthy: boolean;
+  /**
+   * True when they asked what a cell holds and no formula bar was readable, so
+   * we ask them to click the cell instead of answering.
+   */
+  readonly needsFormulaBar: boolean;
   readonly model: TokenModel;
   readonly milliseconds: number;
   readonly rupees: number;
@@ -75,6 +89,11 @@ export async function askAboutScreen(input: AskInput): Promise<AskResult> {
     language?.englishName ?? "English",
   );
 
+  // Only when the question could be about a cell's content. The rule is long,
+  // and every token of it is paid for on questions it has nothing to do with.
+  const aboutCells = asksAboutCellContent(input.question);
+  const cellRule = aboutCells ? `\n\n${formulaBarInstruction}` : "";
+
   const answer = await chatJson(
     {
       model,
@@ -83,7 +102,10 @@ export async function askAboutScreen(input: AskInput): Promise<AskResult> {
       timeoutMs: 20_000,
       purpose: "work with me: answer",
       messages: [
-        { role: "system", content: `${screenAnswerInstruction}\n\n${speakIn}\n\n${style}${context}${filesBlock(input.files)}` },
+        {
+          role: "system",
+          content: `${screenAnswerInstruction}${cellRule}\n\n${speakIn}\n\n${style}${context}${filesBlock(input.files)}`,
+        },
         ...input.history.map((turn) => ({ role: turn.role, content: turn.content })),
         {
           role: "user" as const,
@@ -132,11 +154,17 @@ export async function askAboutScreen(input: AskInput): Promise<AskResult> {
   // These numbers are tuned against eval/questions; see docs/DECISIONS.md.
   const trustworthy = grounded >= 0.6 && contradicted <= 0.5 && answer.confidence >= 0.5;
 
+  // A total typed by hand and a total from =SUM look the same in a picture, so
+  // no amount of grounding can settle it. Either we read the formula bar or we
+  // ask them to click the cell. Nothing here touches the threshold above.
+  const needsFormulaBar = aboutCells && answer.formulaBar.trim() === "" && input.files.length === 0;
+
   return {
     answer,
     grounded,
     contradicted,
     trustworthy,
+    needsFormulaBar,
     model,
     milliseconds: Date.now() - started,
     rupees: check.rupees,
@@ -144,7 +172,8 @@ export async function askAboutScreen(input: AskInput): Promise<AskResult> {
 }
 
 /** What the coach actually says, given how much the check trusted the answer. */
-export function spokenForm(result: AskResult): string {
+export function spokenForm(result: AskResult, languageId = "en"): string {
+  if (result.needsFormulaBar) return clickTheCellLine(languageId);
   if (result.trustworthy) return result.answer.answer;
   const needs = result.answer.needs.trim();
   if (needs !== "") return `I am not sure. ${needs}`;
