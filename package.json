@@ -19,6 +19,7 @@
     "typecheck": "tsc --build --verbose",
     "test": "npm run test --workspaces --if-present",
     "lint": "eslint .",
+    "dev": "node scripts/dev.mjs",
     "dev:api": "npm run dev -w @koavo/api",
     "dev:web": "npm run dev -w @koavo/web"
   },

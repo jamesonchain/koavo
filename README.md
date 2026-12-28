@@ -102,18 +102,27 @@ Node 20 or newer.
 git clone https://github.com/jamesonchain/koavo
 cd koavo
 npm install
-cp .env.example .env     # then put your Sarvam key in SARVAM_API_KEY
+cp .env.example .env
+npm run dev
 ```
 
-Run it:
+That is the whole setup. `npm run dev` builds the shared packages, loads `.env`,
+and starts both apps:
 
-```bash
-npm run dev -w @koavo/api     # http://localhost:8787/health
-npm run dev -w @koavo/web     # http://localhost:3000
+```
+API   http://localhost:8080/health
+Web   http://localhost:3000
 ```
 
-Everything else works without a key, because `SARVAM_MODE=replay` serves saved
-real responses from `packages/sarvam/fixtures`:
+**A Sarvam key is not needed to run it.** `.env.example` sets
+`SARVAM_MODE=replay`, which serves saved real responses from
+`packages/sarvam/fixtures`, so the whole app runs with no key and spends
+nothing. Put a key in `SARVAM_API_KEY` and set `SARVAM_MODE=live` only when you
+want real calls.
+
+Tested from a clean clone on 28 December 2026.
+
+The tests need no key either:
 
 ```bash
 npm test --workspaces         # unit tests, no key and no network
