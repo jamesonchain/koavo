@@ -43,3 +43,8 @@ apps/api/src/generated/
 
 # Screenshots for looking at, not for committing.
 docs/shots/
+
+# Bulbul replay fixtures. Each holds a whole mp3 as base64, so 321 of them come
+# to 44 MB, and the lesson audio they duplicate is already stored as real mp3
+# files in apps/web/public/audio. Nothing in the tests replays speech.
+packages/sarvam/fixtures/text-to-speech-*.json
