@@ -55,9 +55,9 @@ means. A lint rule stops anyone importing a network client into that package.
 | Listen, live and mixed language | Saaras `saaras:v4` | [`apps/api/src/routes/voice.ts`](apps/api/src/routes/voice.ts) |
 | Speak | `bulbul:v4-flash` | [`packages/sarvam/src/speech.ts`](packages/sarvam/src/speech.ts) |
 | Read a screen and answer | `gemma4` | [`apps/api/src/services/answer.ts`](apps/api/src/services/answer.ts) |
-| The harder questions | `deepseekv4.1-flash-1214` | [`apps/api/src/services/answer.ts`](apps/api/src/services/answer.ts) |
+| The harder questions only | `deepseekv4.1-flash-1214` | [`apps/api/src/services/answer.ts`](apps/api/src/services/answer.ts) |
 | Draft a new lesson, write a recap | `sarvam-105b` | [`apps/api/src/services/draft-lesson.ts`](apps/api/src/services/draft-lesson.ts) |
-| Translate a lesson | Mayura | [`packages/sarvam/src/translate.ts`](packages/sarvam/src/translate.ts) |
+| Translate a lesson | Sarvam Translate `sarvam-translate:v1` | [`packages/sarvam/src/translate.ts`](packages/sarvam/src/translate.ts) |
 
 **The Sarvam key never reaches the browser.** Every call goes through our
 server. The live listening socket is authorised with a single use ticket that
@@ -162,6 +162,37 @@ photos of a real paper boat and real budget sheets, and those have not been
 taken. The runner refuses to produce numbers without them rather than invent
 any, and `/results` says "not measured yet" instead of showing a figure.
 
+## How fast an answer is
+
+Measured on 14 real questions on 28 December 2026, to the first spoken word.
+
+| Stage | Before | After |
+|---|---|---|
+| The model reads the screen and answers | 1.33s | 1.33s |
+| Clef checks the answer against the picture | 0.41s | 0.41s, and free |
+| Bulbul speaks | 1.86s | 1.13s |
+| A second round trip just for the speech | about 0.3s | gone |
+| **To the first spoken word, median** | **about 4.3s** | **about 2.8s** |
+
+The check was not cut to get there. Clef now runs beside Bulbul instead of
+before it, only the first sentence is voiced before playback starts, and the
+word "why" no longer routes a question to the slow reasoning model. p95 is
+still 8.0s, because the model's own latency varies by a factor of five between
+identical requests. Written up in [`docs/DECISIONS.md`](docs/DECISIONS.md).
+
+## What is proven, and what is beta
+
+| | State | Why |
+|---|---|---|
+| Your first web page | **proven** | Every step checked by real tests on the real page, and the whole eight step lesson walked by an automated browser run |
+| Work with me | **proven** | 50 question answer test, graded per kind of screen |
+| A paper boat | beta | Runs end to end, but the camera check has no labelled photos yet |
+| A monthly budget | beta | 4 of 10 spreadsheet questions answered |
+| Tell me about yourself | beta | Not measured against graded answers |
+| Learn anything | beta | A lesson written by a model and never tried on a learner |
+
+Every beta thing says so on its own page, with that reason, not just a badge.
+
 ## What is not done yet
 
 - Gate 1: no labelled photos, so no camera accuracy numbers.
@@ -169,7 +200,10 @@ any, and `/results` says "not measured yet" instead of showing a figure.
 - The API is not deployed. It is set up in the Railway dashboard, not from a
   file in this repo. The web app works without it for code lessons.
 - Google sign in. Everything works as a guest, kept in your own browser.
-- Hindi and Tamil interface text, and the stored audio for every language.
+- Hindi is written and recorded for two lessons, and machine translated for the
+  other two. No native speaker has read any of it, which the site says on the
+  language picker and [`docs/LANGUAGES.md`](docs/LANGUAGES.md) sets out in full.
+  Tamil is interface text only.
 - Teach on Koavo, and the handwriting skill, both of which wait on gates.
 - The demo video.
 
