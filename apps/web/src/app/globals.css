@@ -4,10 +4,19 @@
 
 @layer base {
   html {
-    color-scheme: light;
+    color-scheme: dark;
   }
   body {
-    @apply bg-paper text-ink antialiased;
+    @apply bg-board text-chalk antialiased;
+    /* The faint grain of a real board, so the green is not a flat fill. It is
+       two repeating gradients, not an image, so it costs nothing to load. */
+    /* Chalk dust, not a spotlight. Small soft patches that tile, so there is
+       no hard circle edge anywhere on a wide screen. */
+    background-image:
+      radial-gradient(ellipse 70% 50% at 22% 18%, rgba(255, 255, 255, 0.03), transparent 72%),
+      radial-gradient(ellipse 60% 55% at 80% 78%, rgba(255, 255, 255, 0.022), transparent 72%);
+    background-repeat: no-repeat;
+    background-attachment: fixed;
   }
   /* Indian scripts need more room above and below than Latin does. */
   :lang(hi), :lang(mr), :lang(bn), :lang(ta), :lang(te), :lang(kn), :lang(ml), :lang(gu), :lang(pa), :lang(or) {
@@ -15,11 +24,18 @@
   }
   /* Thick enough to find on a bright phone screen outdoors. */
   :focus-visible {
-    @apply outline-none ring-2 ring-chalk ring-offset-2 ring-offset-paper;
+    @apply outline-none ring-2 ring-chalk ring-offset-2 ring-offset-board;
+  }
+  /* On the sheet of paper the ring has to show against white, not the board. */
+  .on-paper :focus-visible {
+    @apply ring-ink ring-offset-paper;
   }
   /* A form control's edge carries meaning, so it needs 3 to 1, not the soft
      decorative border a card uses. */
   input:not([type="checkbox"]):not([type="radio"]), textarea, select {
+    @apply border-chalk-dim;
+  }
+  .on-paper input, .on-paper textarea, .on-paper select {
     @apply border-paper-line;
   }
 }
@@ -29,7 +45,24 @@
   @apply sr-only;
 }
 .skip-link:focus {
-  @apply not-sr-only fixed left-4 top-4 z-50 rounded-workbench bg-ink px-4 py-3 font-semibold text-paper;
+  @apply not-sr-only fixed left-4 top-4 z-50 rounded-workbench bg-chalk px-4 py-3 font-semibold text-board;
+}
+
+/* Big type must not leave one short word alone on the last line. */
+.balance {
+  text-wrap: balance;
+}
+
+/* A sheet of paper on the board. The hero object, used nowhere decorative. */
+.sheet {
+  @apply bg-paper text-ink shadow-sheet;
+}
+
+/* Chalk is drawn, so its edges are soft and never perfectly straight. */
+.chalk-stroke {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -12,7 +12,9 @@ test("every language has every key", () => {
 test("no Hindi or Tamil line is left as the English one", () => {
   // A copied English string means a translation was forgotten, which would be
   // invisible otherwise.
-  const allowed = new Set<string>();
+  // A filename is the same in every language. Translating index.html would
+  // be wrong, not thorough.
+  const allowed = new Set<string>(["hero.filename"]);
   for (const language of ["hi", "ta"] as const) {
     const copied = uiKeys.filter(
       (key) =>
