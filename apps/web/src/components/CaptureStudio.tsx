@@ -62,10 +62,19 @@ export function CaptureStudio({ lessons }: { lessons: readonly LessonJson[] }) {
             })
           : await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 5 }, audio: false });
       streamRef.current = stream;
-      if (videoRef.current) {
-        videoRef.current.srcObject = stream;
-        await videoRef.current.play();
+      const video = videoRef.current;
+      if (!video) {
+        // The preview is rendered unconditionally above, so this cannot happen
+        // today. It is checked anyway because the same silent `if` in Work with
+        // me is what made every shared window arrive blank: the element had not
+        // been rendered yet, nothing was attached, and the page still said it
+        // was sharing. Failing loudly beats claiming a stream we do not have.
+        stream.getTracks().forEach((track) => track.stop());
+        setMessage("The preview is not ready. Reload the page and try again.");
+        return;
       }
+      video.srcObject = stream;
+      await video.play();
       setStreaming(true);
       setMessage("");
     } catch {
