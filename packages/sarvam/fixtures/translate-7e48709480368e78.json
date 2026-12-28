@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:57:45.413Z",
+  "note": "hi-IN to en-IN, 86 characters",
+  "response": {
+    "translated_text": "A card that is forty characters wide is usually the best size for screens.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_3f6b6711-cb0d-4738-8a78-235f925324b4"
+  }
+}

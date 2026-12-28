@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:56:02.982Z",
+  "note": "hi-IN to en-IN, 85 characters",
+  "response": {
+    "translated_text": "Items should be inside the list. Move them between the open and closed UL tags.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_956b70fd-2175-4601-8683-049778a50645"
+  }
+}

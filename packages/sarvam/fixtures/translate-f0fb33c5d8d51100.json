@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:55:51.469Z",
+  "note": "hi-IN to en-IN, 72 characters",
+  "response": {
+    "translated_text": "Heading is only for the title. In which tag are common sentences written?",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_993f02bb-32f3-4de5-96c4-4293c21b1034"
+  }
+}

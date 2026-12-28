@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:58:45.022Z",
+  "note": "hi-IN to en-IN, 62 characters",
+  "response": {
+    "translated_text": "Make the corners slightly bent so that there is a strip of paper underneath.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_e4ee81d9-ce5c-43a9-b1d0-9e58984ec202"
+  }
+}

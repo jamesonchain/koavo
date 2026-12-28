@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:56:35.831Z",
+  "note": "hi-IN to en-IN, 76 characters",
+  "response": {
+    "translated_text": "Add a link to a website you like. Apply the A tag and give it an H ref.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_11685584-7ad1-4866-a2d0-be1fb83b8b0f"
+  }
+}

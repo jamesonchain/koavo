@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T21:00:13.867Z",
+  "note": "hi-IN to en-IN, 58 characters",
+  "response": {
+    "translated_text": "Next time draw a little more. Get a new pad and start again.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_033c72e8-dbac-404d-9940-7a71887bf3b4"
+  }
+}

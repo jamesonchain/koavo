@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:57:12.488Z",
+  "note": "hi-IN to en-IN, 110 characters",
+  "response": {
+    "translated_text": "Put your picture and your words on a card. Put these inside the div and give it padding and a border radius.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_62c5c562-8d1f-4373-8cbc-8433755045cb"
+  }
+}

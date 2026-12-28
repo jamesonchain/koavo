@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:58:09.458Z",
+  "note": "hi-IN to en-IN, 97 characters",
+  "response": {
+    "translated_text": "Bring the top edge across to the bottom edge, connecting the corners, and squeeze down.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_c5a85b35-7fe6-4b76-8017-a24607fb3487"
+  }
+}

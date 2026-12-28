@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:57:57.847Z",
+  "note": "hi-IN to en-IN, 72 characters",
+  "response": {
+    "translated_text": "Fan out the paper and twist it so that both ends are pointed.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_ad7f2a1e-0ba8-4775-806b-539d3a883d77"
+  }
+}

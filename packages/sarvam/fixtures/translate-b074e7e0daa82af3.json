@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:55:59.186Z",
+  "note": "hi-IN to en-IN, 88 characters",
+  "response": {
+    "translated_text": "Add a list of three things you like. Use UL for the list and LI for each item.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_f4423a43-e9ea-414b-bd84-547136a92a6a"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:59:29.626Z",
+  "note": "hi-IN to en-IN, 104 characters",
+  "response": {
+    "translated_text": "Untie the hat from underneath, spread it out sideways, and pull the left and right corners together to form a pointed diamond shape.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_20051f55-254a-41d0-8798-9a4f0c50a4c4"
+  }
+}

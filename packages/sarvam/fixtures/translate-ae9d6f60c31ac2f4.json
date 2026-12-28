@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:55:36.145Z",
+  "note": "hi-IN to en-IN, 42 characters",
+  "response": {
+    "translated_text": "Look at the body tag in the left sidebar.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_56b178c8-f112-49b7-95f1-954ef5086467"
+  }
+}

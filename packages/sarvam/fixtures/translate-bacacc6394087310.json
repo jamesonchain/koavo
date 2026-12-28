@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:59:21.913Z",
+  "note": "hi-IN to en-IN, 92 characters",
+  "response": {
+    "translated_text": "A little tear is okay, but if it's too big, start over with a new sheet of paper.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_a895a3bc-15e6-4607-ad54-4c01540b5d8a"
+  }
+}

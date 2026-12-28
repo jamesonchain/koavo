@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:56:08.715Z",
+  "note": "hi-IN to en-IN, 69 characters",
+  "response": {
+    "translated_text": "The list has an outside tag and an inside tag. Which is which?",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_2c64da6a-5a24-4fc8-b90a-5dd38d46e872"
+  }
+}

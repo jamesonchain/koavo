@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:55:29.864Z",
+  "note": "hi-IN to en-IN, 59 characters",
+  "response": {
+    "translated_text": "This is a small heading. Change the number for the main heading to one.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_242a3c7c-9523-43a2-94ef-9fa85cd51310"
+  }
+}

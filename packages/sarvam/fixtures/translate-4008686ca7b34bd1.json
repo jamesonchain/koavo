@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:59:04.353Z",
+  "note": "hi-IN to en-IN, 51 characters",
+  "response": {
+    "translated_text": "It's fine right now. We'll tuck them away later.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_66474099-38ea-468e-b129-d938247f82d3"
+  }
+}

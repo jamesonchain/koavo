@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:57:29.904Z",
+  "note": "hi-IN to en-IN, 93 characters",
+  "response": {
+    "translated_text": "Now fit it on the phone. Add the viewport meta tag and prevent the card from being too wide.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_889f0817-6398-45b2-a882-065d5ee8838c"
+  }
+}

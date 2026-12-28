@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:55:55.316Z",
+  "note": "hi-IN to en-IN, 70 characters",
+  "response": {
+    "translated_text": "Open the P tag, write your sentence, then close it by putting the slash P tag.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_72611f3e-3267-4aa9-a855-f19a827c1353"
+  }
+}

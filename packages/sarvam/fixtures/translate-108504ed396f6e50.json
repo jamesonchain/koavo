@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:55:23.935Z",
+  "note": "hi-IN to en-IN, 53 characters",
+  "response": {
+    "translated_text": "Add a heading with your name. To do this, apply the H1 tag.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_36606dbd-a31a-4aaf-a5d8-6ab9097b9110"
+  }
+}

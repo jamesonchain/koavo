@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:55:31.801Z",
+  "note": "hi-IN to en-IN, 48 characters",
+  "response": {
+    "translated_text": "The heading is below. Write your name between the two tags.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_3b743630-c0af-4b60-b989-3d7576d75192"
+  }
+}

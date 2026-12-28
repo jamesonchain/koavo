@@ -19,3 +19,13 @@ test("a line in a language we have not recorded returns nothing, not a wrong cli
 test("text that is not a lesson line returns nothing", () => {
   assert.equal(clipIdFor("something nobody ever said", "en"), undefined);
 });
+
+test("a lesson with no recorded Hindi is not called voiced", () => {
+  // Hindi was recorded for two lessons only. Saying the other two are voiced
+  // would promise a learner speech and then play silence, which is the same
+  // lie as the old "text only" label, pointing the other way.
+  assert.equal(storedLineCount("hi", "first-web-page") > 0, true);
+  assert.equal(storedLineCount("hi", "paper-boat") > 0, true);
+  assert.equal(storedLineCount("hi", "monthly-budget"), 0);
+  assert.equal(storedLineCount("hi", "tell-me-about-yourself"), 0);
+});

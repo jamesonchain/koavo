@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:59:35.500Z",
+  "note": "hi-IN to en-IN, 59 characters",
+  "response": {
+    "translated_text": "Hold your nose with your hand that is facing the camera, do not place it directly on the table.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_6e6bc0e8-b7fe-4a7c-9027-3c55f4a06eb5"
+  }
+}

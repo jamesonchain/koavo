@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:56:18.354Z",
+  "note": "hi-IN to en-IN, 91 characters",
+  "response": {
+    "translated_text": "Add an alt text so that someone who cannot see the image can still tell what it is about.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_cb64adab-b662-493e-9620-6e6abb89220d"
+  }
+}

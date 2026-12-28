@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:55:40.017Z",
+  "note": "hi-IN to en-IN, 64 characters",
+  "response": {
+    "translated_text": "The page about the cat might be headlined, \"Meet the Cat.\"",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_f89efe02-8b4a-46b2-9c2b-8dc02dea85be"
+  }
+}

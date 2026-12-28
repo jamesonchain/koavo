@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T21:00:11.951Z",
+  "note": "hi-IN to en-IN, 63 characters",
+  "response": {
+    "translated_text": "Put your hand on your back and bend over, but only from the waist up.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_872e9780-5332-4829-a8cc-b541ec0ff432"
+  }
+}

@@ -14,6 +14,8 @@ export interface Clip {
   readonly speaker: string;
   readonly key?: string;
   readonly stepId?: string;
+  /** Every lesson that says this line, so a per lesson voice check is honest. */
+  readonly lessonIds?: readonly string[];
 }
 
 const clips = manifest.clips as Readonly<Record<string, Clip>>;
@@ -34,8 +36,14 @@ export function clipIdFor(text: string, languageId: string): string | undefined 
 }
 
 /** How many lines we can speak in a language. Used by the page to be honest. */
-export function storedLineCount(languageId: string): number {
-  return Object.values(clips).filter((clip) => clip.languageId === languageId).length;
+export function storedLineCount(languageId: string, lessonId?: string): number {
+  return Object.values(clips).filter((clip) => {
+    if (clip.languageId !== languageId) return false;
+    if (lessonId === undefined) return true;
+    // A clip recorded before lesson ids were stored counts for every lesson,
+    // because the alternative is calling a recorded lesson silent.
+    return clip.lessonIds === undefined || clip.lessonIds.includes(lessonId);
+  }).length;
 }
 
 export function clipUrl(id: string): string {

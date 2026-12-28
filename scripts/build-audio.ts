@@ -56,6 +56,7 @@ interface Wanted {
   readonly speaker: string;
   readonly languageCode: string;
   readonly key: string;
+  readonly lessonId: string;
 }
 
 const untranslated: string[] = [];
@@ -87,6 +88,7 @@ async function collect(
         out.push({
           line: { ...line, text: spokenText },
           languageId,
+          lessonId: id,
           file,
           speaker: voice.speaker,
           languageCode: voice.languageCode,
@@ -155,14 +157,23 @@ if (toMake.length === 0) {
 const stored = new Set(await readdir(outDir).catch(() => []));
 const everything = await collect(allLessonIds, allLanguageIds, false);
 const clips = new Map<string, AudioManifest["clips"][string]>();
+const lessonsPerClip = new Map<string, Set<string>>();
 for (const w of everything) {
   if (!stored.has(w.file)) continue;
-  clips.set(w.file.replace(/\.mp3$/, ""), {
+  const id = w.file.replace(/\.mp3$/, "");
+  let lessons = lessonsPerClip.get(id);
+  if (lessons === undefined) {
+    lessons = new Set();
+    lessonsPerClip.set(id, lessons);
+  }
+  lessons.add(w.lessonId);
+  clips.set(id, {
     text: w.line.text,
     languageId: w.languageId,
     speaker: w.speaker,
     key: w.key,
     stepId: w.line.stepId,
+    lessonIds: [...lessons].sort(),
   });
 }
 

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:56:31.970Z",
+  "note": "hi-IN to en-IN, 107 characters",
+  "response": {
+    "translated_text": "Write the IMG tag, including both SRC and alt codes within it. There is no need to close the IMG tag.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_6c84412f-7b98-4d5b-8195-73018a153fa5"
+  }
+}

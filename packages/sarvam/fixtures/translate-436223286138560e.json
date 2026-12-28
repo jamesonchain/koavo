@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:57:14.378Z",
+  "note": "hi-IN to en-IN, 53 characters",
+  "response": {
+    "translated_text": "The card is blank. Please include your picture and words.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_d3ff5f83-21e7-4549-92c0-800fd34c966d"
+  }
+}

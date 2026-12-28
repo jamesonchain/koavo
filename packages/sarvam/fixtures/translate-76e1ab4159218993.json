@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:59:50.808Z",
+  "note": "hi-IN to en-IN, 48 characters",
+  "response": {
+    "translated_text": "You are turning a square into a triangle standing on the corner.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_9a05df27-35c6-425a-af82-37a4c142d845"
+  }
+}

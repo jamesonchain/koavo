@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T21:00:33.178Z",
+  "note": "hi-IN to en-IN, 29 characters",
+  "response": {
+    "translated_text": "That was the final straw. I'm going to take you down.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_a2b24fd3-5b97-4e18-8663-30c6172dc337"
+  }
+}

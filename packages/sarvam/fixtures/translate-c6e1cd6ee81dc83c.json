@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:55:27.921Z",
+  "note": "hi-IN to en-IN, 131 characters",
+  "response": {
+    "translated_text": "The tag you open also has to be closed. Initially, you wrote H1, so after the name, at the end, you also need a closing H1 with a slash.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_b970d637-52ca-4549-a755-934829bae365"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:56:22.240Z",
+  "note": "hi-IN to en-IN, 58 characters",
+  "response": {
+    "translated_text": "The alt text is empty. Write what is visible in the image.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_24ad870c-8a24-4baa-ad89-8c96a5bb3e5e"
+  }
+}

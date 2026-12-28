@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:59:33.515Z",
+  "note": "hi-IN to en-IN, 78 characters",
+  "response": {
+    "translated_text": "Bend the front lower lip up to the upper lip. Then flip it over and do the same on the back.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_ca228453-daa9-4e00-b7f6-48fb089faa4a"
+  }
+}

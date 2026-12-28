@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:56:37.741Z",
+  "note": "hi-IN to en-IN, 47 characters",
+  "response": {
+    "translated_text": "The link doesn't go anywhere. Write the full address in Href.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_fc975f77-e740-4119-9ab6-901ce4a0cd56"
+  }
+}

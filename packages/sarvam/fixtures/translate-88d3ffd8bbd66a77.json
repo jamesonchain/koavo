@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T21:00:25.500Z",
+  "note": "hi-IN to en-IN, 105 characters",
+  "response": {
+    "translated_text": "Take one loose end of each rope and pull the two ends apart until the center of each cord is exposed and the loops are no longer on the loose end.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_16630cb7-4404-4c66-8d46-8094d93cff19"
+  }
+}

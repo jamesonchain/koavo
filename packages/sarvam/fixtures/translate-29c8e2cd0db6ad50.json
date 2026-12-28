@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:56:20.335Z",
+  "note": "hi-IN to en-IN, 115 characters",
+  "response": {
+    "translated_text": "Inside the IMG tag, after the SRC, write Alt equals, then, within quotes, describe what is in the picture in two or four words.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_61d129f3-6c14-402a-ad28-042328757a79"
+  }
+}

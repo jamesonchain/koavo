@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:59:19.979Z",
+  "note": "hi-IN to en-IN, 192 characters",
+  "response": {
+    "translated_text": "Hold the cap in such a way that the open side is towards you. Place a thumb on either side of the open side. Separate the thumbs so that the cap becomes round, then bring the two outer edges close and press down the entire piece of paper.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_09700003-a742-4add-a633-b492b47e96c1"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:56:55.194Z",
+  "note": "hi-IN to en-IN, 75 characters",
+  "response": {
+    "translated_text": "Give the page one color and one font. Add the style tag and apply both to the body.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_2cb3d3d0-ab31-4e8e-a891-be66cdafe68b"
+  }
+}

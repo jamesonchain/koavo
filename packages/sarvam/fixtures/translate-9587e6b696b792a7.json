@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:56:53.261Z",
+  "note": "hi-IN to en-IN, 83 characters",
+  "response": {
+    "translated_text": "A news website might say, \"Click here for news about this topic.\"",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_997ef078-7652-4cda-b70b-feaf04525bb1"
+  }
+}

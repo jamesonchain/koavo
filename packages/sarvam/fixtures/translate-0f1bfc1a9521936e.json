@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:59:37.405Z",
+  "note": "hi-IN to en-IN, 41 characters",
+  "response": {
+    "translated_text": "Turn it over and bend the back piece upwards as well.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_32b4581c-c36f-4155-89f8-1351d3bd4e1f"
+  }
+}

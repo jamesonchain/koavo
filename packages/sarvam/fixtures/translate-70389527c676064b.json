@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:59:25.756Z",
+  "note": "hi-IN to en-IN, 65 characters",
+  "response": {
+    "translated_text": "There's an open space on the lower edge of the cap. What's inside it?",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_855a92ac-cae0-44ef-bc1d-34dd407f6546"
+  }
+}

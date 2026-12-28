@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:59:15.939Z",
+  "note": "hi-IN to en-IN, 53 characters",
+  "response": {
+    "translated_text": "Place the diamond directly on the table and take a picture from directly above.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_8cb1f058-6838-4680-8e4a-acff1bf8a8ab"
+  }
+}

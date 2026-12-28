@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:55:47.659Z",
+  "note": "hi-IN to en-IN, 70 characters",
+  "response": {
+    "translated_text": "Find the closing H1 tag. The entire paragraph should come after it, not before.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_ad3c88cd-cb65-40b7-aaa0-5b632e01b5e9"
+  }
+}

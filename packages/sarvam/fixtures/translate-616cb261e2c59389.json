@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:57:35.850Z",
+  "note": "hi-IN to en-IN, 77 characters",
+  "response": {
+    "translated_text": "The width that was set will not fit on a small screen. Instead, use a Max Dash width.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_df83830c-e30a-45cf-8b38-855c1cbbee82"
+  }
+}

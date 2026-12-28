@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:58:58.445Z",
+  "note": "hi-IN to en-IN, 49 characters",
+  "response": {
+    "translated_text": "Flip it over and bend the other edge up as well.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_33622ab6-6cb6-4731-acc1-094618058a84"
+  }
+}

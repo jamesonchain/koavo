@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:57:39.688Z",
+  "note": "hi-IN to en-IN, 79 characters",
+  "response": {
+    "translated_text": "The phone screen is too small. Who told the browser that it should not appear larger?",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_09ce2b19-1ce2-492f-972b-8d6ba532f4e1"
+  }
+}

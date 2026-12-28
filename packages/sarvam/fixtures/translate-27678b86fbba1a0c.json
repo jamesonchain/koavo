@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:58:01.699Z",
+  "note": "hi-IN to en-IN, 44 characters",
+  "response": {
+    "translated_text": "Turn it so the curved side is facing up.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_bdd0cab6-5d1e-44c4-a7c5-1098466b2bba"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:57:06.655Z",
+  "note": "hi-IN to en-IN, 44 characters",
+  "response": {
+    "translated_text": "Look inside the style tag on the top of your file.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_367f878d-8a01-471d-bbdd-67fcf4973a41"
+  }
+}

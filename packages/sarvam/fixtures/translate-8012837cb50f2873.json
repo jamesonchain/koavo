@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:56:51.360Z",
+  "note": "hi-IN to en-IN, 107 characters",
+  "response": {
+    "translated_text": "Write the 'A' tag, then provide the address inside the 'H' equal to 'C' quote, then write the clicking word, and then close the 'A' tag.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_18fb29cb-5833-4f3f-8038-759b19aed2e1"
+  }
+}

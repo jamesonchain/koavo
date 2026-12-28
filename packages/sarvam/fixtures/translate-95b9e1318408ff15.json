@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:58:23.092Z",
+  "note": "hi-IN to en-IN, 62 characters",
+  "response": {
+    "translated_text": "Touch the two sides together, then press down and open the seal.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_d73ba48a-237d-4357-b9c7-6fbbc800d16f"
+  }
+}

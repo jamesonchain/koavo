@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:56:39.740Z",
+  "note": "hi-IN to en-IN, 101 characters",
+  "response": {
+    "translated_text": "Inside the 'a' tag, write 'http:// equals', then inside the quote, the full address, starting with the https colon slash slash.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_ac0e994c-206b-47b6-b331-fc305fb5f90b"
+  }
+}

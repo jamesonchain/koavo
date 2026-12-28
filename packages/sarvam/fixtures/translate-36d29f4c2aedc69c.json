@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:57:27.949Z",
+  "note": "hi-IN to en-IN, 59 characters",
+  "response": {
+    "translated_text": "About sixteen pixels of padding, and a radius of about ten looks good.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_8d65ca4e-00f0-4778-9fd2-57db9d537002"
+  }
+}

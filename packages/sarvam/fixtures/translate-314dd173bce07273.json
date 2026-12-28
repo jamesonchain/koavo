@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:58:54.659Z",
+  "note": "hi-IN to en-IN, 78 characters",
+  "response": {
+    "translated_text": "Bend the bottom strip over the triangles. Then flip it over and bend the other strip over it as well.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_a6f221d5-1780-4347-bcf7-ed24963b94f5"
+  }
+}

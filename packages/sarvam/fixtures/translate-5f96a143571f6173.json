@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:59:12.077Z",
+  "note": "hi-IN to en-IN, 57 characters",
+  "response": {
+    "translated_text": "It is supposed to look like the paper hat worn by painters.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_f017e7ef-6303-4fa0-8987-be662a1f400a"
+  }
+}

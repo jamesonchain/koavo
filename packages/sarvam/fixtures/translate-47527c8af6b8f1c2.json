@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T21:00:15.934Z",
+  "note": "hi-IN to en-IN, 180 characters",
+  "response": {
+    "translated_text": "The paper tore because it was pulled too hard. Get a new piece of paper and try again. On the last step, gently separate the two ends, little by little, and let the paper unfold on its own.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_f83f2bf1-9b5c-4d6d-a46f-edf24685ffbb"
+  }
+}

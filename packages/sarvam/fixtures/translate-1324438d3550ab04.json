@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:55:38.115Z",
+  "note": "hi-IN to en-IN, 91 characters",
+  "response": {
+    "translated_text": "Open the H1 tag in the angle bracket, then write your name, then close it by putting a slash H1 tag.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_c6d4a8c1-5d8a-4c6e-93e7-44af465105d0"
+  }
+}

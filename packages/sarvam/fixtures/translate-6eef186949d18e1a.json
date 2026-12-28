@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:58:50.827Z",
+  "note": "hi-IN to en-IN, 116 characters",
+  "response": {
+    "translated_text": "Take the top left corner, fold it so that its edge is on the middle line, then do the same with the top right corner.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_42f8099b-73a5-4d5d-9494-099dd019305e"
+  }
+}

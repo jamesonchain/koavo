@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:57:31.877Z",
+  "note": "hi-IN to en-IN, 78 characters",
+  "response": {
+    "translated_text": "Add a viewport meta tag to the head that has a width equal to the device dash width.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_3f6bd977-a205-4712-a710-9f8b85406715"
+  }
+}

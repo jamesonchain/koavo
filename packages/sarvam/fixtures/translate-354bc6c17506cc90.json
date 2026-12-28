@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:58:39.294Z",
+  "note": "hi-IN to en-IN, 130 characters",
+  "response": {
+    "translated_text": "One corner is done. Now, take the second upper corner, which is still square, and bring it to the middle line so that it sits next to the first corner.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_122179ea-902a-40fe-adc9-a1a0992c681b"
+  }
+}

@@ -31,14 +31,15 @@ export function hasTextFor(languageId: string, lessonId: string): boolean {
 }
 
 /**
- * Whether we can actually say the words, as opposed to only showing them.
+ * Whether we can actually say this lesson's words, as opposed to only showing
+ * them.
  *
- * These are two different things and conflating them would be a lie. The Hindi
- * text exists now, but none of it has been recorded, because no Hindi speaker
- * has read it yet and we are not paying to voice sentences that may be wrong.
- * So a Hindi learner today gets Hindi on screen and silence in their ears, and
- * the picker has to say so.
+ * These are two different things and conflating them would be a lie in either
+ * direction. Hindi is recorded for the web page and paper boat lessons and not
+ * for the other two, so this has to be asked per lesson: a learner told Hindi
+ * is voiced who then gets silence has been misled just as badly as one told it
+ * is text only when it is not.
  */
-export function hasVoiceFor(languageId: string): boolean {
-  return storedLineCount(languageId) > 0;
+export function hasVoiceFor(languageId: string, lessonId?: string): boolean {
+  return storedLineCount(languageId, lessonId) > 0;
 }

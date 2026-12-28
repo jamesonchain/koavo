@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:58:05.539Z",
+  "note": "hi-IN to en-IN, 88 characters",
+  "response": {
+    "translated_text": "Your paper has two small edges and two large ones. Which pair will create a wider shape when joined?",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_ca2205a1-7f7e-4869-8841-22993e31cf35"
+  }
+}

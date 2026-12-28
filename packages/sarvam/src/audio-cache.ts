@@ -39,6 +39,12 @@ export interface AudioManifest {
         readonly key?: string;
         /** The step the line belongs to, so the next step's clips load early. */
         readonly stepId?: string;
+        /**
+         * Every lesson that says this line. A shared line, such as the one for
+         * finishing, belongs to more than one, and a lesson recorded in only
+         * some languages needs this to say honestly whether it has a voice.
+         */
+        readonly lessonIds?: readonly string[];
       }
     >
   >;

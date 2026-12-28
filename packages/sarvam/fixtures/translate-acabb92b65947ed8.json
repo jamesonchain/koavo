@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:56:29.867Z",
+  "note": "hi-IN to en-IN, 40 characters",
+  "response": {
+    "translated_text": "Look inside the IMG tag, after the SRC.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_c5bb0b1d-8bdb-4491-ac33-eb44d7a481a4"
+  }
+}

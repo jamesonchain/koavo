@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:57:59.827Z",
+  "note": "hi-IN to en-IN, 114 characters",
+  "response": {
+    "translated_text": "Open the paper completely. Find both small edges, the top and the bottom. Bring the top to the bottom, and press it down.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_806d1c5f-27b6-43c0-a05d-b8987cd3309d"
+  }
+}

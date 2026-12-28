@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T21:00:27.428Z",
+  "note": "hi-IN to en-IN, 48 characters",
+  "response": {
+    "translated_text": "Slow down. The paper is peeling off on its own if you give it a chance.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_bb4be2b5-c356-43e0-a678-6d5701f619e6"
+  }
+}

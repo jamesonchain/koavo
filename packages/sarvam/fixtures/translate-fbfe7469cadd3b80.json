@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T21:00:21.613Z",
+  "note": "hi-IN to en-IN, 79 characters",
+  "response": {
+    "translated_text": "Straight line diamond has two loose ends on top. What will happen if they come apart?",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_7332d8e7-2720-41e8-8405-5445bf8ef93a"
+  }
+}

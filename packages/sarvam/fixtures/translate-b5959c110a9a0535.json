@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:57:33.914Z",
+  "note": "hi-IN to en-IN, 164 characters",
+  "response": {
+    "translated_text": "Add a meta tag to the top of your file, inside the head. Write the name equal viewport, and the content equal width equal device dash width, comma, initial dash scale equal one.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_5de1b10a-430b-431e-854f-91ea9eba25e9"
+  }
+}

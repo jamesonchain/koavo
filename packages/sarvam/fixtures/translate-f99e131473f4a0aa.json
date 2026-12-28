@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:55:57.253Z",
+  "note": "hi-IN to en-IN, 58 characters",
+  "response": {
+    "translated_text": "Here, such a sentence would look good: \"Creating web pages is my new hobby.\"",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_0ff3af55-4afb-4a39-babf-25d46c4c1d9e"
+  }
+}

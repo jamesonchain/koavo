@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:56:04.872Z",
+  "note": "hi-IN to en-IN, 36 characters",
+  "response": {
+    "translated_text": "Add another item, so there are three.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_b3bbcc71-3f76-45ac-b713-01d9f99b0bd3"
+  }
+}

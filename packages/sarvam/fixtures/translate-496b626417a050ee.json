@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:59:45.094Z",
+  "note": "hi-IN to en-IN, 45 characters",
+  "response": {
+    "translated_text": "Diamonds have four points. Which one moves?",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_3b074600-36e5-478e-ad4c-1772c361ea79"
+  }
+}

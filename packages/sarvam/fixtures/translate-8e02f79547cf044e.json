@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:58:07.533Z",
+  "note": "hi-IN to en-IN, 58 characters",
+  "response": {
+    "translated_text": "Look at the top and bottom margins of your document. They are the same size.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_8fc720e3-9cf6-4642-b23b-86213ec5bea0"
+  }
+}

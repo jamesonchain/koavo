@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:58:27.626Z",
+  "note": "hi-IN to en-IN, 44 characters",
+  "response": {
+    "translated_text": "Find a line that is even in the middle of your paper.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_6abd4ee3-a6da-457a-978e-2056d57cc27a"
+  }
+}

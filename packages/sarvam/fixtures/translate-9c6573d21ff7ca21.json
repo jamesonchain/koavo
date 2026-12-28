@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T21:00:29.387Z",
+  "note": "hi-IN to en-IN, 87 characters",
+  "response": {
+    "translated_text": "I can't see properly from here. If you think it's okay, then tap the 'Correct' mark.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_39ab404c-ee38-401d-b3b2-cbffa6cae6bf"
+  }
+}

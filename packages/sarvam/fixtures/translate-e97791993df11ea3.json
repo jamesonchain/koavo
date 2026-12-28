@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:56:49.336Z",
+  "note": "hi-IN to en-IN, 59 characters",
+  "response": {
+    "translated_text": "Look at your A-tag. Does it say where it goes?",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_773eeaa5-4ec5-48c0-8c7c-98a3f8750e82"
+  }
+}

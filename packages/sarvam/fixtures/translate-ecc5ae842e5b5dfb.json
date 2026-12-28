@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:59:48.904Z",
+  "note": "hi-IN to en-IN, 87 characters",
+  "response": {
+    "translated_text": "Bend the bottom prong straight up so it meets the top prong, then flip it over and repeat.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_87f73ee9-dc54-4de5-8524-af032acc4c81"
+  }
+}

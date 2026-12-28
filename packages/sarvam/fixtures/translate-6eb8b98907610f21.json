@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:58:21.187Z",
+  "note": "hi-IN to en-IN, 68 characters",
+  "response": {
+    "translated_text": "Now flip it so that the seam is on the outside and scrunch it up.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_095f1970-3ae0-4a91-9b74-4082343618bd"
+  }
+}

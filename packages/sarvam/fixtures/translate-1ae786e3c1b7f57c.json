@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:58:15.299Z",
+  "note": "hi-IN to en-IN, 69 characters",
+  "response": {
+    "translated_text": "Hold the paper flat against the light so that the line of the crease is visible.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_04395898-4ca1-4508-99d4-2d2cb0143b80"
+  }
+}

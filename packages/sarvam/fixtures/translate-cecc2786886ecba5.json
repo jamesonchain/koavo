@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:58:46.892Z",
+  "note": "hi-IN to en-IN, 36 characters",
+  "response": {
+    "translated_text": "Where should the tip of each spike go?",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_b4931d47-4724-44ec-a3ab-699b104970d4"
+  }
+}

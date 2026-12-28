@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:59:10.162Z",
+  "note": "hi-IN to en-IN, 101 characters",
+  "response": {
+    "translated_text": "Fold the front flap over the top of the triangle, then fold the whole page over onto the back flap in the same way.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_5926270b-1ef5-40dc-bbb0-a9d79c1d39dd"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:58:33.477Z",
+  "note": "hi-IN to en-IN, 68 characters",
+  "response": {
+    "translated_text": "Bring both hands together in a forward-facing position with your arms bent at the elbow.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_b3ec19f3-8e10-4d82-92de-27246d353f82"
+  }
+}

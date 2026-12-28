@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:57:25.991Z",
+  "note": "hi-IN to en-IN, 122 characters",
+  "response": {
+    "translated_text": "Give the div a class, like card, then in CSS, write the dot and the same name, followed by padding inside brackets and border, dash radius.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_0ed365cb-6538-4c5c-8a84-84a383d70595"
+  }
+}

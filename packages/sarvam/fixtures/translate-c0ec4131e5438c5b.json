@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:56:06.805Z",
+  "note": "hi-IN to en-IN, 74 characters",
+  "response": {
+    "translated_text": "These are paragraphs. Keep them inside the UL, and change every 'P' to 'L'.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_af5d4ed7-bb8d-4016-8864-6267f0c65bc3"
+  }
+}

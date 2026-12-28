@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:58:31.552Z",
+  "note": "hi-IN to en-IN, 83 characters",
+  "response": {
+    "translated_text": "Not just lines, but marks too, like the lines you draw with a pencil that you don't erase.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_2856bc77-74df-4917-a552-d4a57da2fe49"
+  }
+}

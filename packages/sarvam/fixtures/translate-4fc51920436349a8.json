@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:58:29.578Z",
+  "note": "hi-IN to en-IN, 76 characters",
+  "response": {
+    "translated_text": "Bend the left arm toward the right shoulder, crunch the bend, then straighten it out.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_7b83b99b-fcac-4b0d-853d-2fe375147232"
+  }
+}

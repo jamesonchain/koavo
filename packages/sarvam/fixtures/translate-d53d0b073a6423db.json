@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:59:23.809Z",
+  "note": "hi-IN to en-IN, 68 characters",
+  "response": {
+    "translated_text": "Open it slightly, smooth out the wrinkles, then seal it again.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_a7ab9d0b-ff55-4b9d-8538-a56598c39ec3"
+  }
+}

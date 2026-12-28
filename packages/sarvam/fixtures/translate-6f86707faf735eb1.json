@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:56:45.500Z",
+  "note": "hi-IN to en-IN, 56 characters",
+  "response": {
+    "translated_text": "A coat is open and hasn't been closed. Please put on the coat that closes it.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_efea81d1-4f34-46e7-97b6-ee7cafc728e0"
+  }
+}

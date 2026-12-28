@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T21:00:04.244Z",
+  "note": "hi-IN to en-IN, 41 characters",
+  "response": {
+    "translated_text": "Look at the bottom edge of the triangle.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_215cfd58-3c05-48fd-84cf-5f3b35902310"
+  }
+}

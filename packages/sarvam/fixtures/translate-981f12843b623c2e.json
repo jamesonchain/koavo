@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:59:14.034Z",
+  "note": "hi-IN to en-IN, 96 characters",
+  "response": {
+    "translated_text": "Open the cap from the bottom and press on the other side to form a diamond shape. Press the corner of the strip inside.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_b0d41c31-da4a-4472-bdfe-b0054839e906"
+  }
+}

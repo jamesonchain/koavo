@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:56:47.423Z",
+  "note": "hi-IN to en-IN, 74 characters",
+  "response": {
+    "translated_text": "A link needs two things, where it goes, and what the reader sees.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_568a1369-d912-4bb3-943f-86385abb0b3f"
+  }
+}

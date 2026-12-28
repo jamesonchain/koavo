@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T21:00:23.507Z",
+  "note": "hi-IN to en-IN, 40 characters",
+  "response": {
+    "translated_text": "Look for two different loose corners on the diamond.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_bd78d031-1ca8-4e18-adef-d0cbb95ae2c4"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:55:45.732Z",
+  "note": "hi-IN to en-IN, 72 characters",
+  "response": {
+    "translated_text": "The paragraph heading is inside. Move it below the closing H1 tag.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_66686100-8be6-44e8-beb5-b26740f354ea"
+  }
+}

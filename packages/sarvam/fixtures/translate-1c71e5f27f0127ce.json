@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:56:59.045Z",
+  "note": "hi-IN to en-IN, 62 characters",
+  "response": {
+    "translated_text": "Every line of CSS ends in a semicolon. A semicolon is put.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_9d67e7d9-f645-423c-971b-cd8d70a07497"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:59:17.875Z",
+  "note": "hi-IN to en-IN, 80 characters",
+  "response": {
+    "translated_text": "Insert your fingers into the hollows, spread them apart, then squeeze and straighten.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_18d1a4f7-8adc-4375-a4a7-983c1ed41b28"
+  }
+}

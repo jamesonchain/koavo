@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:55:43.820Z",
+  "note": "hi-IN to en-IN, 39 characters",
+  "response": {
+    "translated_text": "Close the paragraph tag by using the slash 'p'.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_11b67f18-9972-4bc7-a934-5045c04b60e2"
+  }
+}

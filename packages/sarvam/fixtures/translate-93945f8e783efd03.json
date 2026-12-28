@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:59:08.183Z",
+  "note": "hi-IN to en-IN, 47 characters",
+  "response": {
+    "translated_text": "Look for a straight strip of paper that comes off the bottom.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_36a61383-6578-4294-b118-077b0cbdacfb"
+  }
+}

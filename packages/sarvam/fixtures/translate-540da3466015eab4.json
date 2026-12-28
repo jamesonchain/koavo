@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:58:48.851Z",
+  "note": "hi-IN to en-IN, 63 characters",
+  "response": {
+    "translated_text": "Look at the line you drew in the middle. The corners are going all the way there.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_1d3c599b-06f6-4b84-866b-e85965f96374"
+  }
+}

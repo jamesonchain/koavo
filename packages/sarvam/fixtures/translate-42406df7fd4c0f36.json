@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:58:11.375Z",
+  "note": "hi-IN to en-IN, 68 characters",
+  "response": {
+    "translated_text": "It is like closing a book while sitting on the table, not standing.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_450e29e1-6e88-495f-8095-e374fb68fc0f"
+  }
+}

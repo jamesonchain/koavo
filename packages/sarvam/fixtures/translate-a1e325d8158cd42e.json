@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:58:56.562Z",
+  "note": "hi-IN to en-IN, 62 characters",
+  "response": {
+    "translated_text": "Hold the hat facing the camera with the edge down.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_51c1ad55-8d8a-4c21-ae26-2612fb7ffd93"
+  }
+}

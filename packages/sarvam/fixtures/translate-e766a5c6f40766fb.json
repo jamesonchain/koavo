@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T21:00:17.801Z",
+  "note": "hi-IN to en-IN, 60 characters",
+  "response": {
+    "translated_text": "Find the two loose ends and pull them apart gently.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_af3e3b28-2d87-43a6-8500-42d162663e2a"
+  }
+}

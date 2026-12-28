@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:56:10.599Z",
+  "note": "hi-IN to en-IN, 29 characters",
+  "response": {
+    "translated_text": "Look at the bottom of your paragraph.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_e100102d-05fc-4ca7-96bf-03355d7fee72"
+  }
+}

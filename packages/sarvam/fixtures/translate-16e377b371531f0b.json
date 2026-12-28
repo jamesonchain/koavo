@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:56:12.524Z",
+  "note": "hi-IN to en-IN, 83 characters",
+  "response": {
+    "translated_text": "Open the URL, type everything you like in the separate LI tag, then close the URL.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_21f65b91-31b3-45c4-9f4f-2cd8be909b59"
+  }
+}

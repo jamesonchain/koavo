@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:58:35.392Z",
+  "note": "hi-IN to en-IN, 53 characters",
+  "response": {
+    "translated_text": "Place the paper flat on the table, with the phone face-up.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_1c5ea0c5-4c50-4a19-9d1f-ec11262aff36"
+  }
+}

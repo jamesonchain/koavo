@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:57:04.777Z",
+  "note": "hi-IN to en-IN, 85 characters",
+  "response": {
+    "translated_text": "CSS needs to know two things, what it is changing, and what it needs to change to.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_490e592b-16a6-4986-bb8f-60e6e3d813f7"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:56:43.560Z",
+  "note": "hi-IN to en-IN, 91 characters",
+  "response": {
+    "translated_text": "Clicking here doesn't reveal anything to the reader. Instead, write where the link leads.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_16ff2903-ad88-4e14-925c-83f95665a67e"
+  }
+}

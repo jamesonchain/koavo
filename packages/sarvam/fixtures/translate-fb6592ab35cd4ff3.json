@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:59:00.477Z",
+  "note": "hi-IN to en-IN, 156 characters",
+  "response": {
+    "translated_text": "Turn the entire sheet of paper so that the back comes towards you. There is a strip of paper at the bottom. Bend it over the triangles, just like you did on the front.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_5e9910ff-aa92-4361-93e7-a36e4c9058c0"
+  }
+}

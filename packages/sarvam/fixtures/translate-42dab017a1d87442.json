@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:58:52.720Z",
+  "note": "hi-IN to en-IN, 34 characters",
+  "response": {
+    "translated_text": "It now only looks like the roof of the house.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_ebf9f276-c6ae-44ec-817a-3dcda4364ea5"
+  }
+}

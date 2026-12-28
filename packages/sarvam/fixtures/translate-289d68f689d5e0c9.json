@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:57:10.531Z",
+  "note": "hi-IN to en-IN, 78 characters",
+  "response": {
+    "translated_text": "Cream backgrounds with dark grey text looks professional on a warm looking page.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_7f9fba9f-8bdc-4585-94ed-5183b5f81784"
+  }
+}

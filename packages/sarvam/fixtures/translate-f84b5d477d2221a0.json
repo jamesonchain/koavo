@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:56:26.092Z",
+  "note": "hi-IN to en-IN, 36 characters",
+  "response": {
+    "translated_text": "Provide the address of a picture in SRC.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_6dc6722a-0014-479f-86dd-72d066d1d861"
+  }
+}

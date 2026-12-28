@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:56:01.065Z",
+  "note": "hi-IN to en-IN, 32 characters",
+  "response": {
+    "translated_text": "Close the list tag by adding a slash.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_80c77c50-dd91-4f7c-bd5a-bf4c6442d32a"
+  }
+}

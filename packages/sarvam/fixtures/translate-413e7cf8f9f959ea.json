@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:57:18.229Z",
+  "note": "hi-IN to en-IN, 61 characters",
+  "response": {
+    "translated_text": "Both names are different. Write the same name in CSS that is applied to the div.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_cb9cf1ba-70c6-4931-83eb-7e987d47eee2"
+  }
+}

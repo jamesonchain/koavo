@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:58:37.281Z",
+  "note": "hi-IN to en-IN, 46 characters",
+  "response": {
+    "translated_text": "Fold the second top corner in as well as the first.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_cc7dceaf-bb0d-4236-bce1-2cf661f96c4f"
+  }
+}

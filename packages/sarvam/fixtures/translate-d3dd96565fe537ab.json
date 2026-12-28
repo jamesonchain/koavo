@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:59:39.421Z",
+  "note": "hi-IN to en-IN, 96 characters",
+  "response": {
+    "translated_text": "Turn the entire sheet of paper over. It should still have a point at the bottom. Fold it up to the top, just like you did at the beginning.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_d786e666-0e7f-4a4d-9874-13eb714533c3"
+  }
+}

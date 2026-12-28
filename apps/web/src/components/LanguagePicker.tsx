@@ -43,7 +43,7 @@ export function LanguagePicker({
       <div className="flex flex-wrap gap-2" role="group" aria-label="Language">
       {languages.map((language) => {
         const ready = lessonId === undefined || hasTextFor(language.id, lessonId);
-        const voiced = voice === "live" || hasVoiceFor(language.id);
+        const voiced = voice === "live" || hasVoiceFor(language.id, lessonId);
         const selected = value === language.id;
         const note = !ready
           ? "Not written in this language yet"

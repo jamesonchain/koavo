@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:55:49.545Z",
+  "note": "hi-IN to en-IN, 45 characters",
+  "response": {
+    "translated_text": "The paragraph is empty. Write a sentence between the tags.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_8ab05e3d-411d-4d37-955d-4dfd5339046d"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:55:41.937Z",
+  "note": "hi-IN to en-IN, 68 characters",
+  "response": {
+    "translated_text": "Now, add a paragraph below the heading. Write a sentence about yourself.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_048db841-d3dd-4d63-a7ef-1ccac9ec3542"
+  }
+}

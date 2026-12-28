@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:59:46.968Z",
+  "note": "hi-IN to en-IN, 43 characters",
+  "response": {
+    "translated_text": "Look for the one nearest to you, on the bottom.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_9e15ac1e-951e-4b5a-b215-0c7940f3e5fd"
+  }
+}

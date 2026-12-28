@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:59:52.739Z",
+  "note": "hi-IN to en-IN, 64 characters",
+  "response": {
+    "translated_text": "Then open it from the bottom and press down on the shape of the diamond to make a diamond.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_ab6d1b51-8c78-473a-bc8d-918655d4cef9"
+  }
+}

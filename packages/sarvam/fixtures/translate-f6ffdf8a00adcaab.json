@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:58:43.119Z",
+  "note": "hi-IN to en-IN, 61 characters",
+  "response": {
+    "translated_text": "Slide in each corner until the edges are nearly flush.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_27b0ef08-7aab-4984-a599-adfa31c28dd8"
+  }
+}

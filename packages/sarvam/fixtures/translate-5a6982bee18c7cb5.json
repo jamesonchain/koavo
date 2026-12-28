@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:59:41.339Z",
+  "note": "hi-IN to en-IN, 60 characters",
+  "response": {
+    "translated_text": "Pull the tip so that it is perpendicular to the surface.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_3c204918-1e01-4189-a124-14da67d32e06"
+  }
+}

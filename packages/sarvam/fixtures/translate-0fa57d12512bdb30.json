@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:55:25.887Z",
+  "note": "hi-IN to en-IN, 71 characters",
+  "response": {
+    "translated_text": "You have opened the tag, but not closed it. Add the closing tag by adding a slash.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_81af17d7-3450-42d4-8da1-45d2c1ee2eac"
+  }
+}

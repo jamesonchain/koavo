@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:57:43.511Z",
+  "note": "hi-IN to en-IN, 91 characters",
+  "response": {
+    "translated_text": "Add the viewport meta tag to the head, and set the width of your card to be the max dash width.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_fd4a3fc1-0bc7-4c34-a223-8bbf32ab3752"
+  }
+}

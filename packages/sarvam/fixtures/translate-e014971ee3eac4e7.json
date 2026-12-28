@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:55:53.359Z",
+  "note": "hi-IN to en-IN, 40 characters",
+  "response": {
+    "translated_text": "Look for your closing H1 tag just below.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_381faed4-0d41-46f0-aa53-8a09176316eb"
+  }
+}

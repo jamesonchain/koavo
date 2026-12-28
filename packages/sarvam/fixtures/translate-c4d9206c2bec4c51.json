@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:57:37.757Z",
+  "note": "hi-IN to en-IN, 39 characters",
+  "response": {
+    "translated_text": "The meta tag goes in the head, not in the body.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_d1c8efda-e0d2-4727-9057-a9f2413cdd45"
+  }
+}

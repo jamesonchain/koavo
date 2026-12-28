@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:59:27.654Z",
+  "note": "hi-IN to en-IN, 43 characters",
+  "response": {
+    "translated_text": "Look around in the open area of the roof.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_a6cf843b-e7fe-40e4-a812-ba085fddabf3"
+  }
+}

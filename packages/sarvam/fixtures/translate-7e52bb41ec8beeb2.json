@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:57:53.985Z",
+  "note": "hi-IN to en-IN, 85 characters",
+  "response": {
+    "translated_text": "Fold the paper in half from the middle, attaching the shorter edge to the shorter edge. Place the folded side up.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_11cb95a5-b82d-4635-91ce-7cad3e9d324f"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:58:13.371Z",
+  "note": "hi-IN to en-IN, 80 characters",
+  "response": {
+    "translated_text": "Now, fold it in half again, from one side to the other. Press it down, then open that fold back up.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_75ad2f59-6f80-4b87-8b59-72da87d63994"
+  }
+}

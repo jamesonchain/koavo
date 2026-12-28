@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:58:19.257Z",
+  "note": "hi-IN to en-IN, 163 characters",
+  "response": {
+    "translated_text": "The curve you just made from one side to the other, open it up. The paper should then become wider, and a line should appear in the middle. That line is your mark in the next step.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_3304bd0b-81b1-4f0a-980c-d0344f12719b"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:57:20.111Z",
+  "note": "hi-IN to en-IN, 30 characters",
+  "response": {
+    "translated_text": "Close the div by adding a slash div.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_ff26a19c-ce73-4d18-a7c0-7d7e2f1582a4"
+  }
+}

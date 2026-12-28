@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:57:23.991Z",
+  "note": "hi-IN to en-IN, 72 characters",
+  "response": {
+    "translated_text": "Look at your div, and the CSS you wrote to style it.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_83016db4-b363-4666-8a5a-ee31049e0419"
+  }
+}

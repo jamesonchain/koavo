@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:59:54.652Z",
+  "note": "hi-IN to en-IN, 49 characters",
+  "response": {
+    "translated_text": "Put it on the table face down, and take a picture from right angle.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_2066cc34-5ea8-4bae-b71d-89b8fe8f9303"
+  }
+}

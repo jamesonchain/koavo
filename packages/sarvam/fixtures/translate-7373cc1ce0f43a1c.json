@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-28T20:57:22.053Z",
+  "note": "hi-IN to en-IN, 84 characters",
+  "response": {
+    "translated_text": "There is a box around the card objects. How does CSS identify a specific box?",
+    "source_language_code": "hi-IN",
+    "request_id": "20261228_180bc11d-c954-4d1f-8395-793a2035aeb6"
+  }
+}
