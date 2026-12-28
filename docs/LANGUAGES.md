@@ -4,9 +4,12 @@ Koavo speaks eleven languages. This file records, honestly, which of that text
 a native speaker has actually read.
 
 **Nothing here has been checked by a native speaker yet.** The interface text
-was written by Claude and the lesson text by Sarvam Translate. That is fine for
-a hackathon build and it is not fine for shipping to learners, so it is written
-down rather than glossed over.
+was written by Claude. The Hindi for the two lessons we lead with was machine
+translated and then rewritten by hand, line by line, also by Claude. The other
+two lessons are machine translation as it came. None of it has been read by a
+person who speaks Hindi as their own language. That is fine for a hackathon
+build and it is not fine for shipping to learners, so it is written down rather
+than glossed over, and the site says the same on the language picker.
 
 ## Interface text
 
@@ -36,17 +39,21 @@ Written and recorded are two different things, so they are two columns.
 
 | Lesson | English text | English voice | Hindi text | Hindi voice | Tamil | Other eight |
 |---|---|---|---|---|---|---|
-| Your first web page | yes | yes | yes | **no** | **no** | **no** |
-| A paper boat | yes | yes | yes | **no** | **no** | **no** |
-| A monthly budget | yes | yes | yes | **no** | **no** | **no** |
-| Tell me about yourself | yes | yes | yes | **no** | **no** | **no** |
+| Your first web page | yes | yes | rewritten by hand | yes | **no** | **no** |
+| A paper boat | yes | yes | rewritten by hand | yes | **no** | **no** |
+| A monthly budget | yes | yes | machine only | **no** | **no** | **no** |
+| Tell me about yourself | yes | yes | machine only | **no** | **no** | **no** |
 
 Done on 26 December 2026: 267 English clips for ₹39.48, and 280 Hindi lines
 translated for ₹40.84.
 
-**Hindi is deliberately not recorded yet.** Recording it costs about ₹42, and
-recording sentences nobody has read would mean paying to say the wrong thing in
-a confident voice. It waits on the review below.
+Done on 28 December 2026: the 162 Hindi lines of the two lessons we lead with
+were rewritten by hand, checked by translating them back to English, and then
+recorded.
+
+**The other two lessons are deliberately not recorded in Hindi.** They are
+machine translation nobody has read, and recording those would mean paying to
+say the wrong thing in a confident voice.
 
 Until a lesson has text in a language, the language picker shows it dimmed with
 "not written in this language yet". Where the text exists but the voice does
@@ -65,21 +72,60 @@ Windows. Rebuild it with:
 node --experimental-strip-types scripts/review-sheet.ts --language hi
 ```
 
-### Three problems already visible without being a Hindi speaker
+### What the machine Hindi got wrong, and what was done about it
 
-These are counted from the files, not guessed, and they are the sort of thing
-that is cheap to fix before recording and expensive after.
+These were counted from the files, not guessed. All three are now fixed in the
+two lessons we lead with, and all three are still there in the other two.
 
-1. **The paper boat calls the paper four different things.** चादर in 2 lines,
-   शीट in 4, कागज in 11 and कागज़ in 4. चादर is a bedsheet. One lesson should
-   use one word for the thing in the learner's hands.
-2. **`h1` is written two ways in the web page lesson**, as `h1` in 4 lines and
-   एच1 in 2. Bulbul will say those differently, so the same tag would be
-   pronounced two ways inside one lesson.
+1. **The paper boat called the paper four different things.** चादर in 2 lines,
+   शीट in 4, कागज in 11 and कागज़ in 4. चादर is a bedsheet. It is कागज़
+   throughout now.
+2. **`h1` was written two ways in the web page lesson**, as `h1` in 4 lines and
+   एच1 in 2, so Bulbul would have said the same tag two ways inside one lesson.
+   It is एच1 throughout now, which is what Bulbul reads correctly aloud.
 3. **Technical terms were translated rather than kept.** शीर्षक for heading and
    अनुच्छेद for paragraph are correct Hindi and are not what a Hindi speaking
-   developer says. This is the known cost of `formal` mode, which is the only
-   mode Sarvam Translate accepts. See DECISIONS.md.
+   developer says. They are हेडिंग and पैराग्राफ now. This is the known cost of
+   `formal` mode, which is the only mode Sarvam Translate accepts. See
+   DECISIONS.md.
+
+Two more were only found by reading the Hindi itself, and both would have been
+heard as nonsense:
+
+4. **A quote mark was called a कोट, which is a coat.** Six lines told the
+   learner that "a coat is open and has not been closed, put on a closing
+   coat". They say कोटेशन मार्क now.
+5. **सीधा was carrying "flat", and it also means upright.** One view hint said
+   "hold the triangle standing up, do not put it सीधा on the table", which
+   contradicts itself out loud. Flat is सपाट now, and सीधा is left only in the
+   two lines that really do mean straight up.
+
+`scripts/check-hindi-words.test.ts` fails the build if either of those last two
+words comes back. It runs in CI with `npm test`.
+
+### Translating it back was a weak check, and the numbers say so
+
+Every one of the 162 lines was translated back to English with Sarvam Translate
+and read beside the original. It found problem 4 and nothing else. What it
+mostly produced was noise: of the roughly 30 lines whose round trip looked
+wrong, 2 were really wrong and the other 28 were the back translation
+hallucinating on short imperative Hindi. "यह आखिरी कदम था। बहुत बढ़िया।",
+which is a plain "that was the last step, well done", came back as "that was
+the final straw, I'm going to take you to court". "अंगूठे को मोड़ के ऊपर
+दबाकर चलाइए", "press your thumb along the fold", came back as "roll the ball
+by making contact with the side of the pocket".
+
+So the honest reading is that a round trip tells you a line is worth looking
+at, and nothing more. Every fix above was made after reading the Hindi itself.
+Nothing was changed on the back translation's word alone, because doing that
+would have made the Hindi worse in 28 places. The full sheet is
+`docs/review/koavo-hi-back-translation.csv`, rebuilt with:
+
+```
+node --experimental-strip-types scripts/back-translate.ts --language hi
+```
+
+None of this replaces a native speaker. It is what could be done without one.
 
 ## What a native speaker needs to check
 
