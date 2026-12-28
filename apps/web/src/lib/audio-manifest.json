@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T06:39:10.646Z",
+  "generatedAt": "2026-12-28T21:09:43.819Z",
   "model": "bulbul:v4-flash",
   "clips": {
     "en-7746372b218e64b00c51": {
@@ -538,6 +538,545 @@
       "text": "I have lost the connection, so I cannot check this step. The lesson will keep playing.",
       "languageId": "en",
       "speaker": "ritu_en_edtech",
+      "key": ":note:offline",
+      "stepId": ""
+    },
+    "hi-ea3344f409a8dace26df": {
+      "text": "अपने नाम की एक हेडिंग जोड़िए। इसके लिए एच1 टैग लगाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "heading:step:say",
+      "stepId": "heading"
+    },
+    "hi-3441e06cc92063e6ccfe": {
+      "text": "आपने टैग खोला तो है, पर बंद नहीं किया। स्लैश लगाकर क्लोजिंग टैग जोड़िए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "heading:fix:tag-not-closed",
+      "stepId": "heading"
+    },
+    "hi-3381749a754580bec01c": {
+      "text": "जो टैग आप खोलते हैं, उसे बंद भी करना पड़ता है। शुरू में आपने एच1 लिखा है, तो नाम के बाद, अंत में, स्लैश वाला क्लोजिंग एच1 भी चाहिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "heading:slower_fix:tag-not-closed",
+      "stepId": "heading"
+    },
+    "hi-baddbb41abbb0f036a28": {
+      "text": "यह छोटी हेडिंग है। मुख्य हेडिंग के लिए नंबर बदलकर एक कीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "heading:fix:wrong-heading-tag",
+      "stepId": "heading"
+    },
+    "hi-e0c236f80857e7f0a4a5": {
+      "text": "हेडिंग खाली है। दोनों टैग के बीच अपना नाम लिखिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "heading:fix:empty-heading",
+      "stepId": "heading"
+    },
+    "hi-6d7d1e6c49c193b40245": {
+      "text": "हेडिंग पढ़ने वाले को बताती है कि पेज किस बारे में है। सबसे बड़ी हेडिंग का टैग कौन सा है?",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "heading:hint:think",
+      "stepId": "heading"
+    },
+    "hi-959e0c30dfa217f9de7b": {
+      "text": "बाईं ओर एडिटर में देखिए, बॉडी टैग के अंदर।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "heading:hint:whereToLook",
+      "stepId": "heading"
+    },
+    "hi-8fa0cd80b52fd840259e": {
+      "text": "एंगल ब्रैकेट में एच1 टैग खोलिए, फिर अपना नाम लिखिए, फिर स्लैश वाला एच1 टैग लगाकर बंद कीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "heading:hint:theFix",
+      "stepId": "heading"
+    },
+    "hi-1e1dc2026f489fdbbc1c": {
+      "text": "बिल्ली के बारे में बने पेज की हेडिंग हो सकती है, मिलिए बिजली से।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "heading:hint:example",
+      "stepId": "heading"
+    },
+    "hi-68a11ccc5ea942b46cca": {
+      "text": "अब हेडिंग के नीचे एक पैराग्राफ जोड़िए। अपने बारे में एक वाक्य लिखिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "paragraph:step:say",
+      "stepId": "paragraph"
+    },
+    "hi-93e1dfa3929dacb934aa": {
+      "text": "स्लैश पी लगाकर पैराग्राफ टैग बंद कीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "paragraph:fix:tag-not-closed",
+      "stepId": "paragraph"
+    },
+    "hi-9a98338aafb85b248f4f": {
+      "text": "पैराग्राफ हेडिंग के अंदर आ गया है। इसे क्लोजिंग एच1 टैग के नीचे ले जाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "paragraph:fix:p-inside-h1",
+      "stepId": "paragraph"
+    },
+    "hi-98c49e13daff37a83d60": {
+      "text": "क्लोजिंग एच1 टैग ढूँढिए। पूरा पैराग्राफ उसके बाद आना चाहिए, पहले नहीं।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "paragraph:slower_fix:p-inside-h1",
+      "stepId": "paragraph"
+    },
+    "hi-5f709f3034dd969b7b38": {
+      "text": "पैराग्राफ खाली है। टैग के बीच एक वाक्य लिखिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "paragraph:fix:no-text",
+      "stepId": "paragraph"
+    },
+    "hi-85c48b9300e92ff9ab6c": {
+      "text": "हेडिंग सिर्फ़ शीर्षक के लिए होती है। आम वाक्य किस टैग में लिखे जाते हैं?",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "paragraph:hint:think",
+      "stepId": "paragraph"
+    },
+    "hi-d70efb21be1a6875ec39": {
+      "text": "अपने क्लोजिंग एच1 टैग के ठीक नीचे देखिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "paragraph:hint:whereToLook",
+      "stepId": "paragraph"
+    },
+    "hi-9c7b93c9558944a8beb6": {
+      "text": "पी टैग खोलिए, अपना वाक्य लिखिए, फिर स्लैश वाला पी टैग लगाकर बंद कीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "paragraph:hint:theFix",
+      "stepId": "paragraph"
+    },
+    "hi-b0c2c4b171e77f5ecb44": {
+      "text": "यहाँ ऐसा वाक्य अच्छा लगेगा, वेब पेज बनाना मेरा नया शौक है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "paragraph:hint:example",
+      "stepId": "paragraph"
+    },
+    "hi-25b1a6559334116b1f8c": {
+      "text": "अपनी पसंद की तीन चीज़ों की लिस्ट जोड़िए। लिस्ट के लिए यूएल और हर आइटम के लिए एलआई लगाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "list:step:say",
+      "stepId": "list"
+    },
+    "hi-b1ad959e30989a7da149": {
+      "text": "स्लैश लगाकर लिस्ट टैग बंद कीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "list:fix:tag-not-closed",
+      "stepId": "list"
+    },
+    "hi-1b390eac8dfdc73a3ae9": {
+      "text": "आइटम लिस्ट के अंदर होने चाहिए। इन्हें खुलने और बंद होने वाले यूएल टैग के बीच ले जाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "list:fix:li-outside-ul",
+      "stepId": "list"
+    },
+    "hi-064451c7fd590f73b1e5": {
+      "text": "एक और आइटम जोड़िए, ताकि तीन हो जाएँ।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "list:fix:too-few-items",
+      "stepId": "list"
+    },
+    "hi-d0845da762d292175dfe": {
+      "text": "ये पैराग्राफ हैं। इन्हें यूएल के अंदर रखिए और हर पी को एलआई में बदल दीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "list:fix:paragraphs-not-list",
+      "stepId": "list"
+    },
+    "hi-e80a83379d890b0a36ff": {
+      "text": "लिस्ट में एक बाहर वाला टैग होता है और एक अंदर वाला। कौन सा कौन सा है?",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "list:hint:think",
+      "stepId": "list"
+    },
+    "hi-a6c8a7fd62c58469e010": {
+      "text": "अपने पैराग्राफ के नीचे देखिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "list:hint:whereToLook",
+      "stepId": "list"
+    },
+    "hi-30d87376bd3fbd2ae97a": {
+      "text": "यूएल टैग खोलिए, अपनी पसंद की हर चीज़ को अलग एलआई टैग में लिखिए, फिर यूएल बंद कीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "list:hint:theFix",
+      "stepId": "list"
+    },
+    "hi-91ea67104beda87c8760": {
+      "text": "लिस्ट में क्रिकेट, आम और बारिश हो सकते हैं, हर एक अपने अलग आइटम में।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "list:hint:example",
+      "stepId": "list"
+    },
+    "hi-542760da756d9798d179": {
+      "text": "एक इमेज जोड़िए। उसमें ऑल्ट टेक्स्ट भी दीजिए, जो बताए कि तस्वीर में क्या है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "image:step:say",
+      "stepId": "image"
+    },
+    "hi-8e7a69d7868df84c5306": {
+      "text": "ऑल्ट टेक्स्ट जोड़िए, ताकि जो व्यक्ति तस्वीर देख नहीं सकता, उसे भी पता चले कि उसमें क्या है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "image:fix:image-with-no-alt",
+      "stepId": "image"
+    },
+    "hi-efa1b985622ef44bb903": {
+      "text": "आईएमजी टैग के अंदर, एसआरसी के बाद, ऑल्ट बराबर लिखिए, फिर कोटेशन मार्क के अंदर दो चार शब्दों में बताइए कि तस्वीर में क्या है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "image:slower_fix:image-with-no-alt",
+      "stepId": "image"
+    },
+    "hi-7230be75abcf6f3f2d48": {
+      "text": "ऑल्ट टेक्स्ट खाली है। लिखिए कि तस्वीर में क्या दिख रहा है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "image:fix:empty-alt",
+      "stepId": "image"
+    },
+    "hi-722804fd3353cd1b0c68": {
+      "text": "कोटेशन मार्क खुला तो है, पर बंद नहीं हुआ। इसे बंद करने वाला दूसरा मार्क लगाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "link:fix:missing-quote",
+      "stepId": "link"
+    },
+    "hi-f83fb71ff05c75441576": {
+      "text": "एसआरसी में किसी तस्वीर का पता दीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "image:fix:img-no-src",
+      "stepId": "image"
+    },
+    "hi-a90e819d91b002c89d46": {
+      "text": "कुछ लोग तस्वीर देख नहीं सकते। उन तक तस्वीर की बात कैसे पहुँचेगी?",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "image:hint:think",
+      "stepId": "image"
+    },
+    "hi-56749c92d5b7627cdc53": {
+      "text": "आईएमजी टैग के अंदर देखिए, एसआरसी के बाद।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "image:hint:whereToLook",
+      "stepId": "image"
+    },
+    "hi-af21916f42972019d647": {
+      "text": "आईएमजी टैग लिखिए, उसमें एसआरसी और ऑल्ट दोनों कोटेशन मार्क के अंदर दीजिए। आईएमजी टैग को बंद करने की ज़रूरत नहीं होती।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "image:hint:theFix",
+      "stepId": "image"
+    },
+    "hi-9d4f58f12bb5d93d1295": {
+      "text": "सूरज डूबने की तस्वीर का ऑल्ट टेक्स्ट हो सकता है, समुद्र के ऊपर डूबता हुआ सूरज।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "image:hint:example",
+      "stepId": "image"
+    },
+    "hi-a8f950b79c71dd2de19b": {
+      "text": "अपनी पसंद की किसी वेबसाइट का लिंक जोड़िए। ए टैग लगाइए और उसमें एचरेफ़ दीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "link:step:say",
+      "stepId": "link"
+    },
+    "hi-b97fe9afa9655705f05b": {
+      "text": "लिंक कहीं नहीं जाता। एचरेफ़ में पूरा पता लिखिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "link:fix:link-with-no-address",
+      "stepId": "link"
+    },
+    "hi-c1d51591b0ae9ede4e62": {
+      "text": "ए टैग के अंदर एचरेफ़ बराबर लिखिए, फिर कोटेशन मार्क के अंदर पूरा पता, एचटीटीपीएस कोलन स्लैश स्लैश से शुरू करके।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "link:slower_fix:link-with-no-address",
+      "stepId": "link"
+    },
+    "hi-56807440183389453266": {
+      "text": "स्लैश ए लगाकर लिंक बंद कीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "link:fix:tag-not-closed",
+      "stepId": "link"
+    },
+    "hi-e1a4cc0441bcfdae8fe7": {
+      "text": "यहाँ क्लिक करें से पढ़ने वाले को कुछ पता नहीं चलता। इसकी जगह लिखिए कि लिंक कहाँ ले जाता है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "link:fix:click-here",
+      "stepId": "link"
+    },
+    "hi-6910c8a4ae8a47d3dabc": {
+      "text": "लिंक में दो चीज़ें चाहिए, वह कहाँ जाता है, और पढ़ने वाले को क्या दिखता है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "link:hint:think",
+      "stepId": "link"
+    },
+    "hi-5b4360dbbcb768429a3a": {
+      "text": "अपने ए टैग को देखिए। क्या उसमें लिखा है कि वह कहाँ जाता है?",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "link:hint:whereToLook",
+      "stepId": "link"
+    },
+    "hi-34c6b56940ecdf27db81": {
+      "text": "ए टैग लिखिए, उसमें एचरेफ़ बराबर कोटेशन मार्क के अंदर पता दीजिए, फिर क्लिक करने वाले शब्द लिखिए, फिर ए टैग बंद कीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "link:hint:theFix",
+      "stepId": "link"
+    },
+    "hi-685403f709b43dd99874": {
+      "text": "किसी न्यूज़ वेबसाइट के लिंक पर यहाँ क्लिक करें की जगह लिखा हो सकता है, खबरें पढ़िए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "link:hint:example",
+      "stepId": "link"
+    },
+    "hi-8851fe9fc173bc277ecc": {
+      "text": "पेज को एक रंग और एक फ़ॉन्ट दीजिए। स्टाइल टैग जोड़िए और दोनों बॉडी पर लगाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "colour-and-font:step:say",
+      "stepId": "colour-and-font"
+    },
+    "hi-5fa9897a740928082818": {
+      "text": "इससे पेज का सिर्फ़ एक हिस्सा बदलता है। रंग बॉडी पर लगाइए, ताकि वह पूरे पेज पर लगे।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "colour-and-font:fix:style-on-wrong-element",
+      "stepId": "colour-and-font"
+    },
+    "hi-240cf0a0bfdaacec3e8f": {
+      "text": "सीएसएस की हर लाइन सेमीकोलन पर खत्म होती है। एक सेमीकोलन लगाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "colour-and-font:fix:missing-semicolon",
+      "stepId": "colour-and-font"
+    },
+    "hi-aafe1f074f5950bccea0": {
+      "text": "बॉडी सिलेक्टर के बाद नियमों को कर्ली ब्रैकेट के अंदर रखिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "colour-and-font:fix:missing-braces",
+      "stepId": "colour-and-font"
+    },
+    "hi-052a8e631dcfeb02f436": {
+      "text": "स्लैश स्टाइल लगाकर स्टाइल टैग बंद कीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "colour-and-font:fix:tag-not-closed",
+      "stepId": "colour-and-font"
+    },
+    "hi-df77d4ec59320af03ab7": {
+      "text": "सीएसएस को दो बातें पता होनी चाहिए, वह किस चीज़ को बदल रही है, और उसमें क्या बदलना है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "colour-and-font:hint:think",
+      "stepId": "colour-and-font"
+    },
+    "hi-e675cb0e739d69e08bac": {
+      "text": "अपनी फ़ाइल के ऊपर, स्टाइल टैग के अंदर देखिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "colour-and-font:hint:whereToLook",
+      "stepId": "colour-and-font"
+    },
+    "hi-7c542da1222b46e78f99": {
+      "text": "बॉडी लिखिए, फिर कर्ली ब्रैकेट, और उसके अंदर बैकग्राउंड कोलन कोई रंग सेमीकोलन, और फ़ॉन्ट डैश फ़ैमिली कोलन कोई फ़ॉन्ट सेमीकोलन।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "colour-and-font:hint:theFix",
+      "stepId": "colour-and-font"
+    },
+    "hi-853cd7225989ee498cc0": {
+      "text": "गर्म दिखने वाले पेज में क्रीम बैकग्राउंड और गहरा स्लेटी टेक्स्ट अच्छा लगता है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "colour-and-font:hint:example",
+      "stepId": "colour-and-font"
+    },
+    "hi-2e4b4dd71a624f219749": {
+      "text": "अपनी तस्वीर और अपने शब्दों को एक कार्ड में रखिए। इन्हें डिव के अंदर रखिए और उसे पैडिंग और बॉर्डर रेडियस दीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "card:step:say",
+      "stepId": "card"
+    },
+    "hi-2c0b2f3dd9fce92db248": {
+      "text": "कार्ड खाली है। अपनी तस्वीर और शब्द उसके अंदर ले जाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "card:fix:div-empty",
+      "stepId": "card"
+    },
+    "hi-04bb8cdbc1db4d5e1b53": {
+      "text": "डिव को एक क्लास दीजिए, फिर उसी क्लास को स्टाइल कीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "card:fix:no-class",
+      "stepId": "card"
+    },
+    "hi-65dd2aff5edb117814c4": {
+      "text": "दोनों नाम अलग हैं। सीएसएस में वही नाम लिखिए जो डिव पर लगा है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "card:fix:class-mismatch",
+      "stepId": "card"
+    },
+    "hi-4bc12e826dd4b544073b": {
+      "text": "स्लैश डिव लगाकर डिव बंद कीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "card:fix:tag-not-closed",
+      "stepId": "card"
+    },
+    "hi-f7f37876478c6af498a8": {
+      "text": "कार्ड चीज़ों के चारों ओर एक डिब्बा है। सीएसएस किसी एक खास डिब्बे को कैसे पहचानती है?",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "card:hint:think",
+      "stepId": "card"
+    },
+    "hi-2efa20cdb6728035564a": {
+      "text": "अपने डिव को देखिए, और उस सीएसएस को भी जो उसे स्टाइल करने के लिए लिखी है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "card:hint:whereToLook",
+      "stepId": "card"
+    },
+    "hi-1b718a3206ff094e81c5": {
+      "text": "डिव को कोई क्लास दीजिए, जैसे कार्ड, फिर सीएसएस में डॉट और वही नाम लिखकर ब्रैकेट के अंदर पैडिंग और बॉर्डर डैश रेडियस दीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "card:hint:theFix",
+      "stepId": "card"
+    },
+    "hi-b8c4d29969b79c31906b": {
+      "text": "लगभग सोलह पिक्सल पैडिंग और लगभग दस का रेडियस अच्छा लगता है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "card:hint:example",
+      "stepId": "card"
+    },
+    "hi-012c690efc6e9aba2c65": {
+      "text": "अब इसे फ़ोन पर फ़िट कीजिए। व्यूपोर्ट मेटा टैग जोड़िए और कार्ड को ज़्यादा चौड़ा होने से रोकिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "fits-a-phone:step:say",
+      "stepId": "fits-a-phone"
+    },
+    "hi-58205715a0647430c018": {
+      "text": "हेड के अंदर व्यूपोर्ट मेटा टैग जोड़िए, जिसमें विड्थ बराबर डिवाइस डैश विड्थ हो।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "fits-a-phone:fix:no-viewport",
+      "stepId": "fits-a-phone"
+    },
+    "hi-51ba27fdc2e74f992e33": {
+      "text": "अपनी फ़ाइल के ऊपर, हेड के अंदर, एक मेटा टैग जोड़िए। उसमें नेम बराबर व्यूपोर्ट, और कंटेंट बराबर विड्थ बराबर डिवाइस डैश विड्थ, कॉमा, इनिशियल डैश स्केल बराबर एक लिखिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "fits-a-phone:slower_fix:no-viewport",
+      "stepId": "fits-a-phone"
+    },
+    "hi-0c27ad53b02d30bce7bb": {
+      "text": "तय की हुई चौड़ाई छोटी स्क्रीन पर नहीं समाएगी। इसकी जगह मैक्स डैश विड्थ लगाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "fits-a-phone:fix:fixed-width",
+      "stepId": "fits-a-phone"
+    },
+    "hi-e56d767de4b012601b8a": {
+      "text": "मेटा टैग हेड में आता है, बॉडी में नहीं।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "fits-a-phone:fix:viewport-in-body",
+      "stepId": "fits-a-phone"
+    },
+    "hi-fa810e1c36d00d765ffe": {
+      "text": "फ़ोन की स्क्रीन सँकरी होती है। ब्राउज़र को कौन बताता है कि वह इसे चौड़ा न माने?",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "fits-a-phone:hint:think",
+      "stepId": "fits-a-phone"
+    },
+    "hi-cd9bd73cb3fe5d29568e": {
+      "text": "अपनी फ़ाइल के हेड में देखिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "fits-a-phone:hint:whereToLook",
+      "stepId": "fits-a-phone"
+    },
+    "hi-d40ddff6687637431d7c": {
+      "text": "हेड में व्यूपोर्ट मेटा टैग जोड़िए, और अपने कार्ड को तय चौड़ाई की जगह मैक्स डैश विड्थ दीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "fits-a-phone:hint:theFix",
+      "stepId": "fits-a-phone"
+    },
+    "hi-f7cab57f0768be0a2949": {
+      "text": "जो कार्ड ज़्यादा से ज़्यादा चालीस अक्षर चौड़ा हो, वह हर स्क्रीन पर अच्छा पढ़ा जाता है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "fits-a-phone:hint:example",
+      "stepId": "fits-a-phone"
+    },
+    "hi-6f7a3326f63fedf3db42": {
+      "text": "यहाँ से मुझे ठीक से दिख नहीं रहा। अगर आपको सही लग रहा है, तो सही के निशान पर टैप कीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": ":note:cannot-tell",
+      "stepId": ""
+    },
+    "hi-cc14d09720090301fdfe": {
+      "text": "रुका हुआ है। आगे बढ़ने के लिए टैप कीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": ":note:paused",
+      "stepId": ""
+    },
+    "hi-eb9553586dc2930ebcb0": {
+      "text": "यह आखिरी कदम था। बहुत बढ़िया।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": ":note:finished",
+      "stepId": ""
+    },
+    "hi-59c5fbcf4bbbf9643b2e": {
+      "text": "कनेक्शन टूट गया है, इसलिए मैं यह कदम जाँच नहीं सकता। पाठ चलता रहेगा।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
       "key": ":note:offline",
       "stepId": ""
     },
@@ -1098,6 +1637,566 @@
       "text": "Go slowly. The paper opens itself if you let it.",
       "languageId": "en",
       "speaker": "ritu_en_edtech",
+      "key": "pull-open:hint:example",
+      "stepId": "pull-open"
+    },
+    "hi-554e1ae50c99fafb30ef": {
+      "text": "कागज़ को बीच से आधा मोड़िए, छोटा किनारा छोटे किनारे से मिलाकर। मोड़ ऊपर की तरफ़ रखिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "fold-in-half:step:say",
+      "stepId": "fold-in-half"
+    },
+    "hi-eb539f1672c4bf6153ad": {
+      "text": "कागज़ को मेज़ पर सपाट रखिए और फ़ोन को ठीक उसके ऊपर पकड़िए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "fold-in-half:view_hint:view",
+      "stepId": "fold-in-half"
+    },
+    "hi-fc0cf860f20d34d1916a": {
+      "text": "कागज़ को घुमाइए और इसकी जगह दोनों छोटे किनारों को आपस में मिलाकर मोड़िए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "fold-in-half:fix:long-edge",
+      "stepId": "fold-in-half"
+    },
+    "hi-3efa192e5aa0114b4da5": {
+      "text": "कागज़ को पूरा खोल लीजिए। दोनों छोटे किनारे ढूँढिए, ऊपर वाला और नीचे वाला। ऊपर वाले को नीचे वाले तक लाइए, और दबाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "fold-in-half:slower_fix:long-edge",
+      "stepId": "fold-in-half"
+    },
+    "hi-6449b7d9ed1f94e6fe36": {
+      "text": "इसे घुमाइए, ताकि मुड़ा हुआ किनारा ऊपर आ जाए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "fold-in-half:fix:fold-at-bottom",
+      "stepId": "fold-in-half"
+    },
+    "hi-c66686f2863aaf88cc9a": {
+      "text": "अंगूठे को मोड़ के ऊपर दबाकर चलाइए, ताकि मोड़ तेज़ हो जाए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "fold-in-half:fix:not-pressed",
+      "stepId": "fold-in-half"
+    },
+    "hi-c4728d3a68676747e9b2": {
+      "text": "आपके कागज़ में दो छोटे किनारे हैं और दो बड़े। कौन सी जोड़ी मिलाने पर चौड़ा आकार बनता है?",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "fold-in-half:hint:think",
+      "stepId": "fold-in-half"
+    },
+    "hi-4eaa96d5e5d2abf14b1d": {
+      "text": "अपने कागज़ के ऊपर और नीचे वाले किनारे देखिए। वही छोटे हैं।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "fold-in-half:hint:whereToLook",
+      "stepId": "fold-in-half"
+    },
+    "hi-5e70dbef10a6024bd877": {
+      "text": "ऊपर वाले छोटे किनारे को नीचे वाले छोटे किनारे पर लाइए, कोनों को मिलाइए, और मोड़ के साथ साथ दबाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "fold-in-half:hint:theFix",
+      "stepId": "fold-in-half"
+    },
+    "hi-f610407b8f35d47c881c": {
+      "text": "यह ऐसा है जैसे मेज़ पर लेटी हुई किताब बंद करना, खड़ी हुई किताब नहीं।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "fold-in-half:hint:example",
+      "stepId": "fold-in-half"
+    },
+    "hi-952d1c87c5fa46c68ae8": {
+      "text": "अब इसे फिर आधा मोड़िए, एक तरफ़ से दूसरी तरफ़। दबाइए, फिर वह मोड़ वापस खोल दीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "centre-line:step:say",
+      "stepId": "centre-line"
+    },
+    "hi-5cd70f8d258d2ef70603": {
+      "text": "कागज़ को रोशनी के नीचे सपाट पकड़िए, ताकि मोड़ की लकीर की परछाईं दिखे।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "centre-line:view_hint:view",
+      "stepId": "centre-line"
+    },
+    "hi-c56ca4a4393cbca07628": {
+      "text": "इसे वापस खोल दीजिए। आपको सिर्फ़ लकीर चाहिए थी, मोड़ नहीं।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "centre-line:fix:left-folded",
+      "stepId": "centre-line"
+    },
+    "hi-15e278f272de9b5c8db8": {
+      "text": "अभी जो मोड़ आपने एक तरफ़ से दूसरी तरफ़ बनाया है, उसे खोल दीजिए। कागज़ फिर चौड़ा हो जाना चाहिए, और बीच में एक लकीर दिखनी चाहिए। वही लकीर अगले कदम में आपका निशान है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "centre-line:slower_fix:left-folded",
+      "stepId": "centre-line"
+    },
+    "hi-58ed039bcd088d680f5d": {
+      "text": "इसे फिर एक तरफ़ से दूसरी तरफ़ मोड़िए और खोलने से पहले ज़ोर से दबाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "centre-line:fix:no-crease",
+      "stepId": "centre-line"
+    },
+    "hi-8ebc33bc1e4142527e25": {
+      "text": "दोनों किनारों को बिल्कुल बराबर मिलाइए, फिर दबाकर दोबारा खोलिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "centre-line:fix:crease-off-centre",
+      "stepId": "centre-line"
+    },
+    "hi-6221b9385728c8cf5592": {
+      "text": "मोड़ बनाकर तुरंत खोल देने का क्या फ़ायदा है?",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "centre-line:hint:think",
+      "stepId": "centre-line"
+    },
+    "hi-3512bf311fef73785f30": {
+      "text": "अपने कागज़ के बीचोंबीच एक हल्की लकीर ढूँढिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "centre-line:hint:whereToLook",
+      "stepId": "centre-line"
+    },
+    "hi-4f71659f9bb913feddd2": {
+      "text": "बाएँ किनारे को दाएँ किनारे तक मोड़िए, मोड़ को दबाइए, फिर इसे सपाट खोल दीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "centre-line:hint:theFix",
+      "stepId": "centre-line"
+    },
+    "hi-2312704ff25705382182": {
+      "text": "लकीर मोड़ नहीं, निशान भी हो सकती है, जैसे पेंसिल से खींची लाइन जिसे आप मिटाते नहीं।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "centre-line:hint:example",
+      "stepId": "centre-line"
+    },
+    "hi-9c3fe839d5aca549baec": {
+      "text": "दोनों ऊपरी कोनों को बीच वाली लकीर तक लाइए, ताकि वे बीच में मिल जाएँ।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "corners-down:step:say",
+      "stepId": "corners-down"
+    },
+    "hi-088db8994f2e356eb77b": {
+      "text": "कागज़ को मेज़ पर सपाट रखिए और फ़ोन ठीक उसके ऊपर रखिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "corners-down:view_hint:view",
+      "stepId": "corners-down"
+    },
+    "hi-a7d809fbbe4664935d33": {
+      "text": "दूसरा ऊपरी कोना भी मोड़कर पहले वाले से मिलाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "corners-down:fix:one-corner",
+      "stepId": "corners-down"
+    },
+    "hi-183b5d7d2d7434005639": {
+      "text": "एक कोना हो गया। अब दूसरा ऊपरी कोना लीजिए, जो अब भी चौकोर है, और उसे बीच वाली लकीर तक लाइए, ताकि वह पहले तिकोने के बगल में बैठ जाए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "corners-down:slower_fix:one-corner",
+      "stepId": "corners-down"
+    },
+    "hi-87e9552743b56ca92777": {
+      "text": "इन्हें थोड़ा पीछे खींचिए, ताकि इनके किनारे बस छू जाएँ, एक दूसरे के ऊपर न चढ़ें।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "corners-down:fix:corners-overlap",
+      "stepId": "corners-down"
+    },
+    "hi-6ac6a677831b170fb45c": {
+      "text": "हर कोने को अंदर सरकाइए, जब तक उनके किनारे बीच में न मिल जाएँ।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "corners-down:fix:gap-at-centre",
+      "stepId": "corners-down"
+    },
+    "hi-f3cc6f3451b73c5b4950": {
+      "text": "कोनों को थोड़ा कम मोड़िए, ताकि नीचे कागज़ की एक पट्टी बची रहे।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "corners-down:fix:no-strip",
+      "stepId": "corners-down"
+    },
+    "hi-5ac678389fa36bbd9663": {
+      "text": "हर तिकोने की नोक कहाँ पहुँचनी चाहिए?",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "corners-down:hint:think",
+      "stepId": "corners-down"
+    },
+    "hi-724a3edda8d0ce96ef16": {
+      "text": "बीच में जो लकीर आपने बनाई थी, उसे देखिए। कोने वहीं तक जाने हैं।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "corners-down:hint:whereToLook",
+      "stepId": "corners-down"
+    },
+    "hi-be4428a28887ce53e2a2": {
+      "text": "ऊपर बाएँ कोने को लीजिए, उसे ऐसे मोड़िए कि उसका किनारा बीच वाली लकीर पर आ जाए, फिर ऊपर दाएँ कोने के साथ भी यही कीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "corners-down:hint:theFix",
+      "stepId": "corners-down"
+    },
+    "hi-5051d307bf4ce102ebeb": {
+      "text": "अब यह घर की छत जैसा दिखने लगता है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "corners-down:hint:example",
+      "stepId": "corners-down"
+    },
+    "hi-784c6a90e7ac472c2dce": {
+      "text": "नीचे वाली पट्टी को तिकोनों के ऊपर मोड़िए। फिर पलटकर दूसरी पट्टी भी ऊपर मोड़िए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "strips-up:step:say",
+      "stepId": "strips-up"
+    },
+    "hi-5a45c3c5ee5cbda9dab2": {
+      "text": "टोपी को कैमरे की तरफ़ पकड़िए, ताकि उसका किनारा नीचे की ओर रहे।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "strips-up:view_hint:view",
+      "stepId": "strips-up"
+    },
+    "hi-469f3dea48721797c3e2": {
+      "text": "इसे पलटिए और दूसरी तरफ़ वाली पट्टी भी ऊपर मोड़िए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "strips-up:fix:one-strip-only",
+      "stepId": "strips-up"
+    },
+    "hi-950f374bc0eae3be3a15": {
+      "text": "पूरे कागज़ को पलटिए, ताकि पीछे वाला हिस्सा आपकी तरफ़ आ जाए। नीचे की तरफ़ कागज़ की एक पट्टी है। उसे तिकोनों के ऊपर मोड़िए, जैसे आपने सामने वाली तरफ़ किया था।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "strips-up:slower_fix:one-strip-only",
+      "stepId": "strips-up"
+    },
+    "hi-ce1cb313c743181af476": {
+      "text": "पट्टी को बाहर खींचिए और उसे तिकोनों के सामने की तरफ़ ऊपर मोड़िए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "strips-up:fix:strip-under",
+      "stepId": "strips-up"
+    },
+    "hi-f3c29e52752b47650d93": {
+      "text": "अभी यह ठीक है। इन्हें थोड़ी देर में अंदर दबा देंगे।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "strips-up:fix:corners-sticking-out",
+      "stepId": "strips-up"
+    },
+    "hi-5f7e49fecddaea24d14e": {
+      "text": "सामने एक पट्टी है और पीछे एक। दोनों के साथ क्या करना है?",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "strips-up:hint:think",
+      "stepId": "strips-up"
+    },
+    "hi-a1d3644973be7b908aab": {
+      "text": "नीचे वाले किनारे पर कागज़ की सीधी पट्टी ढूँढिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "strips-up:hint:whereToLook",
+      "stepId": "strips-up"
+    },
+    "hi-5a3d40312876198ee439": {
+      "text": "सामने वाली पट्टी को तिकोनों के ऊपर मोड़िए, फिर पूरे कागज़ को पलटकर पीछे वाली पट्टी भी उसी तरह मोड़िए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "strips-up:hint:theFix",
+      "stepId": "strips-up"
+    },
+    "hi-9a4c36166d6500abec61": {
+      "text": "यह ऐसी कागज़ की टोपी जैसी दिखनी चाहिए जो पेंटर पहनते हैं।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "strips-up:hint:example",
+      "stepId": "strips-up"
+    },
+    "hi-701958aa35f3890dc9be": {
+      "text": "टोपी को नीचे से खोलिए और दूसरी तरफ़ से दबाकर हीरे जैसा आकार बनाइए। पट्टी के कोने अंदर दबा दीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "open-to-diamond:step:say",
+      "stepId": "open-to-diamond"
+    },
+    "hi-be8dc93ec1f09eddc230": {
+      "text": "हीरे को मेज़ पर सपाट रखिए और ठीक ऊपर से तस्वीर लीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "open-to-diamond:view_hint:view",
+      "stepId": "open-to-diamond"
+    },
+    "hi-283167b34f2fd393d6ad": {
+      "text": "नीचे के खुले हिस्से में उँगलियाँ डालिए, दोनों तरफ़ फैलाइए, फिर दबाकर सपाट कीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "open-to-diamond:fix:still-hat",
+      "stepId": "open-to-diamond"
+    },
+    "hi-59daca2bf8253845c8aa": {
+      "text": "टोपी को ऐसे पकड़िए कि खुला हिस्सा आपकी तरफ़ हो। खुले हिस्से के दोनों तरफ़ एक एक अंगूठा डालिए। अंगूठों को अलग कीजिए, ताकि टोपी गोल हो जाए, फिर दोनों बाहरी नोकों को पास लाकर पूरे कागज़ को दबाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "open-to-diamond:slower_fix:still-hat",
+      "stepId": "open-to-diamond"
+    },
+    "hi-8d9a645ab2aa4a2aaa1e": {
+      "text": "थोड़ा सा फटना ठीक है, आगे बढ़िए। अगर ज़्यादा फट गया है, तो नया कागज़ लेकर फिर से शुरू कीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "open-to-diamond:fix:torn",
+      "stepId": "open-to-diamond"
+    },
+    "hi-8b33c1466a1915d04c39": {
+      "text": "इसे थोड़ा खोलिए, मुड़े हुए किनारों को बराबर कीजिए, फिर दोबारा दबाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "open-to-diamond:fix:not-square",
+      "stepId": "open-to-diamond"
+    },
+    "hi-46df90c9159ba2f8c2f5": {
+      "text": "टोपी के नीचे वाले किनारे पर एक खुला हिस्सा है। उसके अंदर क्या है?",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "open-to-diamond:hint:think",
+      "stepId": "open-to-diamond"
+    },
+    "hi-fa88e9b970cf47369999": {
+      "text": "नीचे की तरफ़ देखिए, टोपी के खुले किनारे पर।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "open-to-diamond:hint:whereToLook",
+      "stepId": "open-to-diamond"
+    },
+    "hi-920bbc16bb9bde59fea3": {
+      "text": "टोपी को नीचे से खोलिए, दोनों तरफ़ फैलाइए, बाएँ और दाएँ नोकों को पास लाइए, और दबाकर हीरे जैसा आकार बनाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "open-to-diamond:hint:theFix",
+      "stepId": "open-to-diamond"
+    },
+    "hi-8fe0d2a236e85cd0d2cb": {
+      "text": "यही काम आपको आगे एक बार और करना है, इसलिए इसकी आदत डाल लीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "open-to-diamond:hint:example",
+      "stepId": "open-to-diamond"
+    },
+    "hi-19c7689dd9ee4e1fa92e": {
+      "text": "सामने वाली नीचे की नोक को ऊपर वाली नोक तक मोड़िए। फिर पलटकर पीछे भी यही कीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "point-to-top:step:say",
+      "stepId": "point-to-top"
+    },
+    "hi-6219f9bf2696ee292b21": {
+      "text": "तिकोने को कैमरे के सामने खड़ा पकड़िए, मेज़ पर सपाट मत रखिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "point-to-top:view_hint:view",
+      "stepId": "point-to-top"
+    },
+    "hi-57ae0788b838fd11f6d9": {
+      "text": "इसे पलटिए और पीछे वाली नोक भी ऊपर मोड़िए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "point-to-top:fix:front-only",
+      "stepId": "point-to-top"
+    },
+    "hi-40a2489215c93bee94ba": {
+      "text": "पूरे कागज़ को पलटिए। नीचे अब भी एक नोक निकली हुई है। उसे ऊपर तक मोड़िए, जैसे आपने सामने किया था।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "point-to-top:slower_fix:front-only",
+      "stepId": "point-to-top"
+    },
+    "hi-bd9f5a74bed7a1c61b21": {
+      "text": "नोक को पूरा ऊपर तक लाइए, जब तक वह ऊपर वाली नोक से न मिल जाए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "point-to-top:fix:point-short",
+      "stepId": "point-to-top"
+    },
+    "hi-6ddf3bb984df685dd442": {
+      "text": "इसे खोलिए और नीचे वाली नोक को सीधा ऊपर की तरफ़ मोड़िए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "point-to-top:fix:folded-sideways",
+      "stepId": "point-to-top"
+    },
+    "hi-248616f9b4bbe7463d08": {
+      "text": "हीरे में चार नोकें होती हैं। कौन सी हिलती है?",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "point-to-top:hint:think",
+      "stepId": "point-to-top"
+    },
+    "hi-a023d6b5994f3b0d7ba7": {
+      "text": "आपके सबसे पास वाली नोक देखिए, नीचे की तरफ़।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "point-to-top:hint:whereToLook",
+      "stepId": "point-to-top"
+    },
+    "hi-97566a215a52c1af9c16": {
+      "text": "नीचे वाली नोक को सीधा ऊपर मोड़िए, ताकि वह ऊपर वाली नोक को छू ले, फिर पलटकर यही दोहराइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "point-to-top:hint:theFix",
+      "stepId": "point-to-top"
+    },
+    "hi-c8dc808aea01007c580e": {
+      "text": "आप कोने पर खड़े चौकोर को तिकोने में बदल रहे हैं।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "point-to-top:hint:example",
+      "stepId": "point-to-top"
+    },
+    "hi-efd577efb44e32000cd4": {
+      "text": "इसे फिर नीचे से खोलिए और पहले की तरह दबाकर हीरे जैसा आकार बनाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "open-again:step:say",
+      "stepId": "open-again"
+    },
+    "hi-54e5c25432f4a43e882f": {
+      "text": "इसे मेज़ पर सपाट रखिए और ठीक ऊपर से तस्वीर लीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "open-again:view_hint:view",
+      "stepId": "open-again"
+    },
+    "hi-d7acb2f2716beac7a5cb": {
+      "text": "इसे नीचे से खोलिए और दूसरी तरफ़ से दबाकर हीरे जैसा आकार बनाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "open-again:fix:still-triangle",
+      "stepId": "open-again"
+    },
+    "hi-b2095d7168820de9cd54": {
+      "text": "तिकोने को ऐसे पकड़िए कि खुला किनारा नीचे रहे। अंदर अंगूठे डालिए और दोनों तरफ़ फैलाइए, फिर बाएँ और दाएँ नोकों को पास लाकर दबाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "open-again:slower_fix:still-triangle",
+      "stepId": "open-again"
+    },
+    "hi-1c7fb8130d99bce247b9": {
+      "text": "इसे वापस मोड़कर जोड़िए और हर मोड़ को ज़ोर से दबाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "open-again:fix:came-apart",
+      "stepId": "open-again"
+    },
+    "hi-1fa996425194c2a15c10": {
+      "text": "यह काम आप एक बार कर चुके हैं। पिछली बार इससे क्या हुआ था?",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "open-again:hint:think",
+      "stepId": "open-again"
+    },
+    "hi-b477f60a7874f4ef2a30": {
+      "text": "तिकोने के नीचे वाले खुले किनारे को देखिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "open-again:hint:whereToLook",
+      "stepId": "open-again"
+    },
+    "hi-de637796af531fb81cd4": {
+      "text": "तिकोने को नीचे से खोलिए, दोनों तरफ़ फैलाइए, और दबाकर हीरे जैसा आकार बनाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "open-again:hint:theFix",
+      "stepId": "open-again"
+    },
+    "hi-804fcf2bdb081408d2ef": {
+      "text": "वही काम जो पहले किया था। बस आकार अब छोटा है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "open-again:hint:example",
+      "stepId": "open-again"
+    },
+    "hi-4409412949f9b5ef5b3f": {
+      "text": "ऊपर की दोनों ढीली नोकें पकड़िए और धीरे धीरे अलग खींचिए। नाव खुल जाएगी।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "pull-open:step:say",
+      "stepId": "pull-open"
+    },
+    "hi-2d34c633e7b099dd7f88": {
+      "text": "नाव को मेज़ पर खड़ा कीजिए और बगल से, उसी ऊँचाई से तस्वीर लीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "pull-open:view_hint:view",
+      "stepId": "pull-open"
+    },
+    "hi-87a0f8abe2e730643957": {
+      "text": "अगली बार और धीरे खींचिए। नया कागज़ लेकर फिर से शुरू कीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "pull-open:fix:pulled-too-hard",
+      "stepId": "pull-open"
+    },
+    "hi-070e82129387282da8ed": {
+      "text": "कागज़ इसलिए फट गया क्योंकि उसे बहुत तेज़ खींचा गया। नया कागज़ लीजिए और फिर से कीजिए। आखिरी कदम पर दोनों नोकों को धीरे धीरे, थोड़ा थोड़ा करके अलग कीजिए, और कागज़ को खुद खुलने दीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "pull-open:slower_fix:pulled-too-hard",
+      "stepId": "pull-open"
+    },
+    "hi-059cc7722a0b7819c46c": {
+      "text": "ऊपर की दोनों ढीली नोकें ढूँढिए और उन्हें धीरे से अलग खींचिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "pull-open:fix:not-opened",
+      "stepId": "pull-open"
+    },
+    "hi-18f154d7e1b87f5a981a": {
+      "text": "इसे उल्टा कीजिए, ताकि पाल छत की तरफ़ रहे।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "pull-open:fix:upside-down",
+      "stepId": "pull-open"
+    },
+    "hi-bb2093832fc7df02cb77": {
+      "text": "सीधे पड़े हीरे में ऊपर दो ढीली नोकें होती हैं। अगर वे अलग हो जाएँ तो क्या होगा?",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "pull-open:hint:think",
+      "stepId": "pull-open"
+    },
+    "hi-0db2be593525671b5c97": {
+      "text": "हीरे के ऊपर दो अलग अलग ढीले कोने ढूँढिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "pull-open:hint:whereToLook",
+      "stepId": "pull-open"
+    },
+    "hi-361a63f318e54e5336f4": {
+      "text": "हर हाथ में एक ढीली नोक लीजिए और धीरे धीरे अलग खींचिए, जब तक बीच का हिस्सा खुल न जाए और पाल खड़ा न हो जाए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "pull-open:hint:theFix",
+      "stepId": "pull-open"
+    },
+    "hi-13ccc250eaa16b4ad1cd": {
+      "text": "धीरे कीजिए। मौका दीजिए तो कागज़ खुद खुल जाता है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
       "key": "pull-open:hint:example",
       "stepId": "pull-open"
     },

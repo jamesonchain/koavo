@@ -30,10 +30,12 @@ const outDir = new URL("../apps/web/public/audio/", import.meta.url).pathname;
 await mkdir(outDir, { recursive: true });
 const alreadyThere = new Set(await readdir(outDir).catch(() => []));
 
-const ids =
-  lessonIds.length > 0
-    ? lessonIds
-    : ["first-web-page", "paper-boat", "monthly-budget", "tell-me-about-yourself"];
+const allLessonIds = ["first-web-page", "paper-boat", "monthly-budget", "tell-me-about-yourself"];
+// Every language any lesson has ever been recorded in, so rebuilding the
+// manifest cannot forget one.
+const allLanguageIds = ["en", "hi"];
+
+const ids = lessonIds.length > 0 ? lessonIds : allLessonIds;
 
 const textDir = new URL("../content/text/", import.meta.url).pathname;
 
@@ -56,37 +58,47 @@ interface Wanted {
   readonly key: string;
 }
 
-const wanted: Wanted[] = [];
 const untranslated: string[] = [];
 
-for (const id of ids) {
-  const lesson = await loadLesson(id);
-  const lines = allLines(lesson);
-  for (const languageId of languageIds) {
-    const text = await lessonText(id, languageId);
-    if (languageId !== "en" && !text) {
-      untranslated.push(`${id} into ${languageId}`);
-      continue;
-    }
-    for (const line of lines) {
-      const key = lineKey(line);
-      // Speak the sentence in the learner's language, not English read by a
-      // Hindi voice. A line with no translation is skipped and reported.
-      const spokenText = languageId === "en" ? line.text : text?.lines[key];
-      if (spokenText === undefined || spokenText.trim() === "") continue;
-      const voice = voiceForLine(languageId, spokenText);
-      const file = clipFileName({ text: spokenText, languageId, speaker: voice.speaker, model: ttsModel });
-      wanted.push({
-        line: { ...line, text: spokenText },
-        languageId,
-        file,
-        speaker: voice.speaker,
-        languageCode: voice.languageCode,
-        key,
-      });
+/** Every clip these lessons would need in these languages, translated or not. */
+async function collect(
+  lessonIds: readonly string[],
+  languages: readonly string[],
+  report: boolean,
+): Promise<Wanted[]> {
+  const out: Wanted[] = [];
+  for (const id of lessonIds) {
+    const lesson = await loadLesson(id);
+    const lines = allLines(lesson);
+    for (const languageId of languages) {
+      const text = await lessonText(id, languageId);
+      if (languageId !== "en" && !text) {
+        if (report) untranslated.push(`${id} into ${languageId}`);
+        continue;
+      }
+      for (const line of lines) {
+        const key = lineKey(line);
+        // Speak the sentence in the learner's language, not English read by a
+        // Hindi voice. A line with no translation is skipped and reported.
+        const spokenText = languageId === "en" ? line.text : text?.lines[key];
+        if (spokenText === undefined || spokenText.trim() === "") continue;
+        const voice = voiceForLine(languageId, spokenText);
+        const file = clipFileName({ text: spokenText, languageId, speaker: voice.speaker, model: ttsModel });
+        out.push({
+          line: { ...line, text: spokenText },
+          languageId,
+          file,
+          speaker: voice.speaker,
+          languageCode: voice.languageCode,
+          key,
+        });
+      }
     }
   }
+  return out;
 }
+
+const wanted = await collect(ids, languageIds, true);
 
 if (untranslated.length > 0) {
   console.log(`not translated yet, so skipped: ${untranslated.join(", ")}`);
@@ -137,15 +149,33 @@ if (toMake.length === 0) {
   console.log(`\nmade ${made} clips for ${spent.toFixed(2)} rupees`);
 }
 
+// Rebuild the index from everything on disk, not from this run. Scoping the
+// manifest to the run once dropped all 267 English clips when only Hindi was
+// recorded: the files stayed, but nothing could find them.
+const stored = new Set(await readdir(outDir).catch(() => []));
+const everything = await collect(allLessonIds, allLanguageIds, false);
+const clips = new Map<string, AudioManifest["clips"][string]>();
+for (const w of everything) {
+  if (!stored.has(w.file)) continue;
+  clips.set(w.file.replace(/\.mp3$/, ""), {
+    text: w.line.text,
+    languageId: w.languageId,
+    speaker: w.speaker,
+    key: w.key,
+    stepId: w.line.stepId,
+  });
+}
+
+const orphans = [...stored].filter((f) => f.endsWith(".mp3") && !clips.has(f.replace(/\.mp3$/, "")));
+if (orphans.length > 0) {
+  console.warn(`\n${orphans.length} stored clips match no current line, so they are left out of the manifest.`);
+  console.warn("That happens when a line's text changed after it was recorded.");
+}
+
 const manifest: AudioManifest = {
   generatedAt: new Date().toISOString(),
   model: ttsModel,
-  clips: Object.fromEntries(
-    wanted.map((w) => [
-      w.file.replace(/\.mp3$/, ""),
-      { text: w.line.text, languageId: w.languageId, speaker: w.speaker, key: w.key, stepId: w.line.stepId },
-    ]),
-  ),
+  clips: Object.fromEntries(clips),
 };
 await writeFile(
   new URL("../apps/web/src/lib/audio-manifest.json", import.meta.url).pathname,

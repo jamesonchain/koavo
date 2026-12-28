@@ -18,7 +18,7 @@
     "build": "npm run build --workspaces --if-present",
     "typecheck": "tsc --build --verbose",
     "test": "npm run test --workspaces --if-present && npm run test:content",
-    "test:content": "node --experimental-strip-types --test scripts/check-hindi-words.test.ts",
+    "test:content": "node --experimental-strip-types --test scripts/check-hindi-words.test.ts scripts/audio-manifest.test.ts",
     "lint": "eslint .",
     "dev": "node scripts/dev.mjs",
     "dev:api": "npm run dev -w @koavo/api",
