@@ -72,12 +72,15 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
           // From memory means from memory: a fix or a hint would hand the
           // answer over. The task itself is still read out.
           if (fromMemory && effect.kind !== "step") continue;
+          // Translate once and use it for both. Showing effect.text while
+          // speaking the translation left a Hindi learner hearing Hindi and
+          // reading English, which is half a lesson.
+          const text = lineIn(languageId, lesson.id, effect.lineKey, effect.text);
           // The instruction line always holds the step. A hint has its own
           // place, and a fix replaces the line only while it is being corrected.
-          if (effect.kind === "step") setSpoken(effect.text);
-          if (effect.kind === "fix") setMark({ kind: "again", text: effect.text });
-          if (effect.kind === "hint") setHintText(effect.text);
-          const text = lineIn(languageId, lesson.id, effect.lineKey, effect.text);
+          if (effect.kind === "step") setSpoken(text);
+          if (effect.kind === "fix") setMark({ kind: "again", text });
+          if (effect.kind === "hint") setHintText(text);
           void speakerRef.current?.say(text, languageId);
         }
         if (effect.type === "play_sound") playSound(effect.sound, muted);
