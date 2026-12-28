@@ -373,6 +373,15 @@ export function WorkWithMe() {
           >
             Share a window and start
           </button>
+
+          {/* This has to live here, not only in the live panel. A browser that
+              cannot share a screen never reaches the live panel, so a message
+              shown only there is a message nobody can read. */}
+          {trouble !== "" && (
+            <p role="status" className="rounded-workbench border border-again bg-again-soft p-4 text-sm">
+              {trouble}
+            </p>
+          )}
         </div>
       ) : (
         <div className="mt-6 space-y-4">
