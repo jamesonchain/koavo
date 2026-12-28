@@ -8,7 +8,7 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
   {
     // Config files and server code run on Node, so Node globals are real there.
-    files: ["**/*.config.{js,mjs,ts}", "apps/api/**/*.ts", "packages/**/*.ts", "scripts/**/*.ts"],
+    files: ["**/*.config.{js,mjs,ts}", "apps/api/**/*.ts", "packages/**/*.ts", "scripts/**/*.{ts,mjs}"],
     languageOptions: { globals: { process: "readonly", console: "readonly", setTimeout: "readonly", clearTimeout: "readonly", NodeJS: "readonly", URL: "readonly", fetch: "readonly", AbortController: "readonly" } },
   },
   {
