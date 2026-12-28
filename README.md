@@ -157,6 +157,34 @@ cannot show whether a cell holds a number or a formula. Both findings, and why
 we are deliberately not retuning the thresholds to make them go away, are
 written up in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
+**Checked against the deployed site on 28 December.** The browser tests run
+against production, not only a local build, which is the only way to know a
+judge sees what the tests see:
+
+```
+KOAVO_E2E_URL=https://koavo.vercel.app npx playwright test
+```
+
+32 of 32 passed on a laptop and on a phone sized screen, signed out, including
+the whole eight step web page lesson start to finish. A further six run with
+every call to the API blocked, and the web page lesson still teaches, because
+its checks are real tests in your own browser and need no server.
+
+Three bugs found by hand on a laptop with a real key were fixed and then
+confirmed on the live site:
+
+| Bug | What it does now |
+|---|---|
+| The recap invented a fix that was never given | With no trusted answer it returns nothing at all, and makes no model call |
+| "Why does my total show NaN" got the spreadsheet reply on a code editor | The formula bar rule fires only when a spreadsheet is really on screen |
+| Answers took 6 to 7 seconds | First spoken word at about 2.8 seconds, median |
+
+One live answer during that check is worth reporting against us. Asked whether
+a hand typed total was correct, the model said yes with full confidence, and it
+was wrong. Clef scored the screen as contradicting the answer at 0.58, so Koavo
+said it was not sure instead of saying it out loud. That is the guard working,
+and it is also an answer we did not get right.
+
 **Gate 1, seeing work through a camera, has not run.** It needs labelled
 photos of a real paper boat and real budget sheets, and those have not been
 taken. The runner refuses to produce numbers without them rather than invent
