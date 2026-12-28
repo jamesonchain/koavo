@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:46:08.600Z",
+  "note": "en-IN to hi-IN, 53 characters",
+  "response": {
+    "translated_text": "दूसरे ऊपरी कोने को नीचे की ओर मोड़ें ताकि वह पहले कोने से मिल जाए।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_1fc55eb8-ed48-4c30-8409-87e17e31dc1b"
+  }
+}

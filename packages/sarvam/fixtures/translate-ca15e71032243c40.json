@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:46:22.716Z",
+  "note": "en-IN to hi-IN, 124 characters",
+  "response": {
+    "translated_text": "ऊपर बाएँ कोने को लें, इसे नीचे की ओर मोड़ें ताकि इसका किनारा बीच की क्रीज़ के साथ लगे, फिर ऊपर दाएँ कोने के साथ भी ऐसा ही करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_93e27e30-481b-4c82-9888-ad673bd58080"
+  }
+}

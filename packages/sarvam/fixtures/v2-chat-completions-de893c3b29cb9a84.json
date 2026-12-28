@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-28T20:42:16.364Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261228_37d40ef4-bde7-4895-bc32-5e0404af0077",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"एक TypeScript फ़ाइल जिसमें `getUser` फ़ंक्शन है। लाइन 2 में `fetch` के आगे `await` नहीं लगा है और लाइन 3 में `.json()` को छोटे अक्षरों में लिखा गया है।\",\n  \"answer\": \"यहाँ दो गलतियाँ हैं। पहले, `fetch` के आगे `await` लगाना होगा, और दूसरा, `.json()` का 'J' कैपिटल होना चाहिए क्योंकि यह `.json()` होता है, `.json()` नहीं।\",\n  \"lookAt\": \"लाइन 2 और 3\",\n  \"snippet\": \"const response = await fetch(\\\"/api/users/\\\" + id);\\nconst data = await response.json();\",\n  \"confidence\": 1,\n  \"needs\": null,\n  \"risky\": false,\n  \"formulaBar\": \"\",\n  \"screenKind\": \"editor\"\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 824,
+      "completion_tokens": 191
+    }
+  }
+}

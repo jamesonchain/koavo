@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:44:29.715Z",
+  "note": "en-IN to hi-IN, 57 characters",
+  "response": {
+    "translated_text": "बॉडी चयनकर्ता के बाद नियमों को घुंघराले कोष्ठकों में लपेटें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_590a1ea6-823f-4daa-8553-398248f37724"
+  }
+}

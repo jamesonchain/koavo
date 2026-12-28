@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:49:47.339Z",
+  "note": "en-IN to hi-IN, 81 characters",
+  "response": {
+    "translated_text": "प्रतिशत एक संख्या है जिसे दूसरी संख्या से विभाजित किया जाता है। कॉलम में कौन सी संख्या समान रहती है?",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_ddc65cde-d309-4745-8486-8955480c908d"
+  }
+}

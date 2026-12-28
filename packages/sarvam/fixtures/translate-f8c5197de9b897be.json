@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:52:03.986Z",
+  "note": "en-IN to hi-IN, 33 characters",
+  "response": {
+    "translated_text": "यह अंतिम चरण है। बहुत अच्छा।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_8cb12f2d-9046-4e45-8d8a-4b2ff113d432"
+  }
+}

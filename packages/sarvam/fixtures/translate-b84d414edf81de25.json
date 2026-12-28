@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:46:06.678Z",
+  "note": "en-IN to hi-IN, 66 characters",
+  "response": {
+    "translated_text": "कागज को मेज़ पर समतल रखें और अपने फ़ोन को इसके ठीक ऊपर रखें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_622085d2-2b60-4215-bfa7-32e12f0fa1ed"
+  }
+}

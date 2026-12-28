@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:44:20.659Z",
+  "note": "en-IN to hi-IN, 80 characters",
+  "response": {
+    "translated_text": "किसी समाचार साइट का लिंक यहाँ क्लिक करने के बजाय समाचार पढ़ें शब्दों को पढ़ सकता है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_1dea686f-a219-4dda-be5c-56a49ea4aec4"
+  }
+}

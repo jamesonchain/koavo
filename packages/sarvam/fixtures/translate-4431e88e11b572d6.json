@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:45:10.173Z",
+  "note": "en-IN to hi-IN, 75 characters",
+  "response": {
+    "translated_text": "एक फ़ोन स्क्रीन संकीर्ण होती है। ब्राउज़र को क्या बताता है कि वह चौड़ी होने का दिखावा न करे?",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_521192ff-ae61-4f2e-81f8-f35b7246422b"
+  }
+}

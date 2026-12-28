@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:45:02.227Z",
+  "note": "en-IN to hi-IN, 75 characters",
+  "response": {
+    "translated_text": "हेड में व्यूपोर्ट मेटा टैग जोड़ें, जिसकी चौड़ाई डिवाइस डैश चौड़ाई के बराबर हो।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_a281e0a4-f93c-441e-a1ce-4b5ce8575d14"
+  }
+}

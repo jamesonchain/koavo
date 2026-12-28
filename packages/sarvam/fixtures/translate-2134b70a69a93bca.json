@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:50:30.981Z",
+  "note": "en-IN to hi-IN, 76 characters",
+  "response": {
+    "translated_text": "सिर्फ़ शीर्षक से कुछ पता नहीं चलता। आप वास्तव में क्या करती हैं, उसे अपने शब्दों में लिखें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_bc42448f-8cd8-470a-b837-b8cc7462a057"
+  }
+}

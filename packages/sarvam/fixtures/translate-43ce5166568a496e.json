@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:49:03.090Z",
+  "note": "en-IN to hi-IN, 68 characters",
+  "response": {
+    "translated_text": "यह रेंज गलत है। जांचें कि क्या यह हर कॉस्ट रो को कवर करती है और कुछ नहीं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_64a2065b-2510-4157-b136-376520b5dafc"
+  }
+}

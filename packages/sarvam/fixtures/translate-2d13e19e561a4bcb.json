@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:46:00.775Z",
+  "note": "en-IN to hi-IN, 83 characters",
+  "response": {
+    "translated_text": "बाएँ किनारे को दाईं ओर मोड़ें, मोड़ को दबाएँ, फिर इसे फिर से सपाट खोलें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_63e75e57-108a-4abf-a341-54a46101a624"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:49:53.367Z",
+  "note": "en-IN to hi-IN, 60 characters",
+  "response": {
+    "translated_text": "यह वह कदम है जो आपको दिखाता है कि वास्तव में पैसा कहाँ जाता है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_7523ffd4-1829-4801-9de2-56ddab585ae6"
+  }
+}

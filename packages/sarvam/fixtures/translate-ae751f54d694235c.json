@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:43:00.158Z",
+  "note": "en-IN to hi-IN, 48 characters",
+  "response": {
+    "translated_text": "शरीर के अंदर बाईं ओर संपादक को देखें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_386a5086-835e-47dd-b74c-99556e7663f9"
+  }
+}

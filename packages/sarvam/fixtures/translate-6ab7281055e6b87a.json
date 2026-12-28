@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:44:42.418Z",
+  "note": "en-IN to hi-IN, 102 characters",
+  "response": {
+    "translated_text": "अपनी तस्वीर और अपने शब्दों को एक कार्ड में रखें। उन्हें एक डिब्बे में लपेटें और उसे पैडिंग और बॉर्डर रेडियस दें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_2f15bc46-d898-44be-a71c-4464646964d5"
+  }
+}

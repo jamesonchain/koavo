@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "deepseekv4.1-flash-1214",
+  "recordedAt": "2026-12-28T20:34:33.856Z",
+  "note": "deepseekv4.1-flash-1214, 2 turns",
+  "response": {
+    "id": "20261228_cd0256a8-5dcd-4cb6-87d8-b456845740d6",
+    "model": "deepseekv4.1-flash-1214",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\"sees\":\"A code editor showing Counter.tsx with a React component. The addThree function calls setCount(count + 1) three times in a row, and the button's onClick calls addThree.\",\"answer\":\"All three calls use the same old count value from that render, so React just applies count + 1 once. Use the updater form so each call builds on the previous one.\",\"lookAt\":\"Lines 6 to 10, the addThree function.\",\"snippet\":\"function addThree() {\\n  setCount(c => c + 1);\\n  setCount(c => c + 1);\\n  setCount(c => c + 1);\\n}\",\"confidence\":0.95,\"needs\":\"\",\"risky\":false,\"formulaBar\":\"\",\"screenKind\":\"editor\"}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 674,
+      "completion_tokens": 251
+    }
+  }
+}

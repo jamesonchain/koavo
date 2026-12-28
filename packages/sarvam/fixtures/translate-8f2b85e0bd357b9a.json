@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:50:58.371Z",
+  "note": "en-IN to hi-IN, 94 characters",
+  "response": {
+    "translated_text": "पिछले महीने मैंने अपनी चाची की दुकान के लिए एक बुकिंग पेज बनाया, और मैंने उसका पूरा सामने का हिस्सा खुद किया।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_0a5e7093-e54c-4d7e-917d-1e11ff319099"
+  }
+}

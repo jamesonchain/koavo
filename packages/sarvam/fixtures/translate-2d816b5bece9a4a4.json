@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:42:52.221Z",
+  "note": "en-IN to hi-IN, 145 characters",
+  "response": {
+    "translated_text": "आपके द्वारा खोले जाने वाले प्रत्येक टैग को एक मिलान करने वाले क्लोजिंग टैग की आवश्यकता होती है। यदि आपने शुरुआत में एक h1 लिखा है, तो आपको अंत में नाम से पहले एक स्लैश के साथ एक क्लोजिंग h1 की आवश्यकता है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_43c3586c-8e3b-4a57-9afa-f2312538e1a9"
+  }
+}

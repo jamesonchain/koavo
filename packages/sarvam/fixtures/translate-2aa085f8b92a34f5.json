@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:47:02.211Z",
+  "note": "en-IN to hi-IN, 45 characters",
+  "response": {
+    "translated_text": "नीचे टोपी के खुले किनारे पर देखें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_642bb327-2cae-492f-809c-5f7a5dc4f3e1"
+  }
+}

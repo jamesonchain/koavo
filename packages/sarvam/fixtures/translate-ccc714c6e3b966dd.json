@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:42:54.310Z",
+  "note": "en-IN to hi-IN, 73 characters",
+  "response": {
+    "translated_text": "यह एक छोटा शीर्षक है। मुख्य शीर्षक के लिए संख्या को एक में बदलें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_e4cd85b8-9019-47d6-935d-c2a003ccaf2b"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:45:00.191Z",
+  "note": "en-IN to hi-IN, 82 characters",
+  "response": {
+    "translated_text": "इसे एक फ़ोन में फिट करें। व्यूपोर्ट मेटा टैग जोड़ें और कार्ड को बहुत चौड़ा होने से रोकें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_18f1b329-80ee-4ff2-b766-ccda51e10e69"
+  }
+}

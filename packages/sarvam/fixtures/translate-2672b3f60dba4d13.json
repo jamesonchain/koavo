@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:45:34.751Z",
+  "note": "en-IN to hi-IN, 54 characters",
+  "response": {
+    "translated_text": "इसे तेज करने के लिए अपने अंगूठे को मोड़ पर मजबूती से चलाएं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_ddacf317-dd39-4e10-b43f-5a4bda4678c3"
+  }
+}

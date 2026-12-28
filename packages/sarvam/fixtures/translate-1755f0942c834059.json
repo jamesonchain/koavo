@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:44:35.716Z",
+  "note": "en-IN to hi-IN, 51 characters",
+  "response": {
+    "translated_text": "अपनी फ़ाइल के शीर्ष पर, शैली टैग के अंदर देखें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_f4c98b3f-a936-4aa5-a68b-acefe92a3863"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:43:08.045Z",
+  "note": "en-IN to hi-IN, 39 characters",
+  "response": {
+    "translated_text": "एक स्लैश पी के साथ पैराग्राफ टैग बंद करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_b514229d-d942-4aa7-a73d-34f2d15bd2dd"
+  }
+}

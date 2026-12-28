@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:44:37.815Z",
+  "note": "en-IN to hi-IN, 129 characters",
+  "response": {
+    "translated_text": "बॉडी लिखें, फिर घुंघराले ब्रैकेट, और अंदर बैकग्राउंड कोलन ए कलर सेमीकोलन, और फ़ॉन्ट डैश फ़ैमिली कोलन ए फ़ॉन्ट सेमीकोलन डालें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_0104d552-b3a6-4dae-8c6b-cd8987a78d76"
+  }
+}

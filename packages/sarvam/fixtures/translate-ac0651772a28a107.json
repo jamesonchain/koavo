@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:49:15.238Z",
+  "note": "en-IN to hi-IN, 75 characters",
+  "response": {
+    "translated_text": "अपनी आय ऊपर जोड़ें, फिर पता करें कि क्या बचा हैः आय में से अपनी कुल आय घटाएँ।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_1cbdb827-09d1-43b1-aa25-8a0ad4beb213"
+  }
+}

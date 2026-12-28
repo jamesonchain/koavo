@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:44:54.120Z",
+  "note": "en-IN to hi-IN, 58 characters",
+  "response": {
+    "translated_text": "अपने डिव और उस सी.एस.एस. को देखें जिसका उद्देश्य इसे स्टाइल करना है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_c7aec659-cee9-43cd-9eb8-3857a04293e1"
+  }
+}

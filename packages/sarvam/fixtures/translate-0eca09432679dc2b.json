@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:48:37.295Z",
+  "note": "en-IN to hi-IN, 169 characters",
+  "response": {
+    "translated_text": "एक संख्या जो अपनी सेल के बाईं ओर बैठती है, वह शीट पर टेक्स्ट है, और यह जुड़ नहीं पाएगी। जो कुछ भी है उसे मिटा दें और केवल अंक टाइप करें, बिना रुपये के चिह्न और बिना स्पेस के।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_4dc2fa99-e7f5-405a-8d13-696fe7abdc3e"
+  }
+}

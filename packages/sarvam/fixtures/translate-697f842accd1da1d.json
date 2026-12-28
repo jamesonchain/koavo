@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:51:24.237Z",
+  "note": "en-IN to hi-IN, 96 characters",
+  "response": {
+    "translated_text": "आपने यह नौकरी क्यों नहीं की, यह नहीं बताया। मुझे एक कारण बताओ जो उनके बारे में हो, तुम्हारे काम की ज़रूरत के बारे में नहीं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_4f58874f-6cf9-41f0-b3f3-81d5f2801def"
+  }
+}

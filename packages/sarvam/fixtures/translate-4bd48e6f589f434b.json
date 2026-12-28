@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:51:42.078Z",
+  "note": "en-IN to hi-IN, 70 characters",
+  "response": {
+    "translated_text": "इसे पूरा जवाब चाहिए, इसलिए मुझे एक या दो मिनट बोलने दीजिए।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_a33eaedf-c846-448f-a7a7-5daae6e6bbc8"
+  }
+}

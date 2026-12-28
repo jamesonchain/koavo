@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-28T20:42:36.467Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261228_b50df0cc-efa2-42f0-9820-764227ebacf9",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n \"sees\": \"A Python function `add_note` with a mutable default argument `notes=[]`.\",\n \"answer\": \"ऐसा इसलिए हो रहा है क्योंकि आपने default argument में एक खाली list `[]` का इस्तेमाल किया है। Python में default lists function calls के बीच share होती हैं, इसलिए second call में पहली वाली value भी साथ आ रही है।\",\n \"lookAt\": \"line 1\",\n \"snippet\": \"def add_note(note, notes=[]):\",\n \"confidence\": 1,\n \"needs\": null,\n \"risky\": false,\n \"formulaBar\": null,\n \"screenKind\": \"editor\"\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 649,
+      "completion_tokens": 140
+    }
+  }
+}

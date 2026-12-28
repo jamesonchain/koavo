@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:44:06.639Z",
+  "note": "en-IN to hi-IN, 106 characters",
+  "response": {
+    "translated_text": "`<a>` टैग के अंदर, `<href>` को `https` कोलन स्लैश स्लैश से शुरू करते हुए, उद्धरण चिह्नों में पूरा पता जोड़ें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_ee2d96d6-ac96-4aba-8224-541c5d7be46c"
+  }
+}

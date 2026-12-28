@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:44:39.814Z",
+  "note": "en-IN to hi-IN, 70 characters",
+  "response": {
+    "translated_text": "एक गर्म पृष्ठ गहरे भूरे रंग के पाठ रंग के साथ क्रीम पृष्ठभूमि का उपयोग कर सकता है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_b0aa38a5-dfe4-4afb-93d8-3ee206c5e38c"
+  }
+}

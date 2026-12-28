@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:50:03.188Z",
+  "note": "en-IN to hi-IN, 56 characters",
+  "response": {
+    "translated_text": "लागतों और उनकी राशि का चयन करें, फिर एक चार्ट डालें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_269c2f0e-c318-414b-8429-bb2ce11f2c41"
+  }
+}

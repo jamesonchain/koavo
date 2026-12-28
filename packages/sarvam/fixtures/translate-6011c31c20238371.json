@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:44:12.509Z",
+  "note": "en-IN to hi-IN, 59 characters",
+  "response": {
+    "translated_text": "एक उद्धरण खोला गया था और कभी बंद नहीं हुआ। अंतिम उद्धरण जोड़ें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_beed3868-82d3-4dcf-af17-4f1837f00be8"
+  }
+}

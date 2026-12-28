@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:43:30.033Z",
+  "note": "en-IN to hi-IN, 36 characters",
+  "response": {
+    "translated_text": "एक और आइटम जोड़ें ताकि तीन हो जाएं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_0a8c8905-66b8-4d29-9133-5816b6726b57"
+  }
+}

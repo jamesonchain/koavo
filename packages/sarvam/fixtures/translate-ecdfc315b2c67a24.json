@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:44:22.631Z",
+  "note": "en-IN to hi-IN, 76 characters",
+  "response": {
+    "translated_text": "पृष्ठ को एक रंग और एक फ़ॉन्ट दें। एक स्टाइल टैग जोड़ें और उन्हें बॉडी पर सेट करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_a284971c-f625-4664-89ca-7d39677b47b5"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:47:06.319Z",
+  "note": "en-IN to hi-IN, 82 characters",
+  "response": {
+    "translated_text": "यह वही चाल है जिसे आप बाद में एक बार फिर करेंगी, इसलिए इसकी आदत डालना उचित है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_c435c03f-2621-4397-9762-2d98d3c7f3db"
+  }
+}

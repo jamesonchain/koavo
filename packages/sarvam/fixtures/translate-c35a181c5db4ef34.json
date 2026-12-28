@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:51:56.205Z",
+  "note": "en-IN to hi-IN, 97 characters",
+  "response": {
+    "translated_text": "आप कौन हैं, एक उदाहरण, क्या बदला, यह नौकरी क्यों। उसी क्रम में, दो या तीन वाक्य प्रत्येक।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_eee46ca3-7123-407d-a3b0-7ae3a2324ade"
+  }
+}

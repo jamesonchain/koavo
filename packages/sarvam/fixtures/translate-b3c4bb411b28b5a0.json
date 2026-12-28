@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:49:41.043Z",
+  "note": "en-IN to hi-IN, 171 characters",
+  "response": {
+    "translated_text": "जब किसी फ़ॉर्मूले को नीचे खींचा जाता है, तो उसके संदर्भ भी नीचे चले जाते हैं। आपकी आय का सेल नहीं हिलना चाहिए। उसके अक्षर और उसके नंबर से पहले एक डॉलर का चिह्न लगाएँ, फिर दोबारा खींचे।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_0ffdfcee-d8d6-40a8-96ae-a26ca714248b"
+  }
+}

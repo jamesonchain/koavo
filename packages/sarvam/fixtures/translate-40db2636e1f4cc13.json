@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:49:59.352Z",
+  "note": "en-IN to hi-IN, 69 characters",
+  "response": {
+    "translated_text": "केवल लागतों और उनकी मात्राओं का चयन करें, फिर चार्ट को फिर से डालें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_6067b457-c49a-4d01-ab5b-ae0def1ae425"
+  }
+}

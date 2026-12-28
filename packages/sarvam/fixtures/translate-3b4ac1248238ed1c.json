@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:49:28.955Z",
+  "note": "en-IN to hi-IN, 89 characters",
+  "response": {
+    "translated_text": "टाइप इक्वल्स, इनकम सेल पर क्लिक करें, माइनस टाइप करें, टोटल सेल पर क्लिक करें, फिर एंटर दबाएं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_1a6684d9-e442-4319-a251-c7753467f6b7"
+  }
+}

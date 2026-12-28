@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:50:34.868Z",
+  "note": "en-IN to hi-IN, 77 characters",
+  "response": {
+    "translated_text": "अपना पहला वाक्य फिर से सुनो। क्या यह बताता है कि तुम कौन हो और क्या करती हो?",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_35cd1e2f-ec06-46b7-97e7-c38daecd3f8f"
+  }
+}

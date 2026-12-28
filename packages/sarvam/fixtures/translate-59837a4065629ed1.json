@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:49:43.205Z",
+  "note": "en-IN to hi-IN, 61 characters",
+  "response": {
+    "translated_text": "वे गलत तरीके से हैं। लागत को आय से विभाजित करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_9645def6-989a-4062-8bcc-06fa352525fb"
+  }
+}

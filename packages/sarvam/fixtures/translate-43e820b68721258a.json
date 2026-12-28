@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:49:26.998Z",
+  "note": "en-IN to hi-IN, 46 characters",
+  "response": {
+    "translated_text": "अपनी आय वाली सेल और कुल सेल देखें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_c23e1df8-0b51-4d3b-9d95-887398655909"
+  }
+}

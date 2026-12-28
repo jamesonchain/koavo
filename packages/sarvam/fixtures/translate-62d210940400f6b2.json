@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:49:32.931Z",
+  "note": "en-IN to hi-IN, 62 characters",
+  "response": {
+    "translated_text": "एक ऐसा कॉलम जोड़ें जो प्रत्येक लागत को आपकी आय के प्रतिशत के रूप में दिखाता है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_b6ac82f4-07ae-4521-a500-b0ea35834680"
+  }
+}

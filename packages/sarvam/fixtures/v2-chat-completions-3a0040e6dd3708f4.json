@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "sarvam-105b",
+  "recordedAt": "2026-12-26T18:03:27.904Z",
+  "note": "sarvam-105b, 2 turns",
+  "response": {
+    "id": "20261226_60c9586f-da37-4408-b3f5-f25f75f76b8f",
+    "model": "sarvam-105b",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\"wasWrong\": \"The total cell was showing NaN because it probably contained text or an error instead of a number.\", \"whatFixed\": \"The coach asked them to check the formula bar to see if the cell held a number or a formula.\", \"practiseSkill\": \"monthly-budget\"}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 345,
+      "completion_tokens": 61
+    }
+  }
+}

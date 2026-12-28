@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:48:27.183Z",
+  "note": "en-IN to hi-IN, 64 characters",
+  "response": {
+    "translated_text": "ए1 पर क्लिक करें, आप किस पर खर्च करती हैं, वह टाइप करें, टैब दबाएं, फिर कितना खर्च किया है, वह टाइप करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_2f69bbd9-3289-4f75-9e8e-ac5dd5962383"
+  }
+}

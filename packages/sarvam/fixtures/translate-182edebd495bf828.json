@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:48:59.052Z",
+  "note": "en-IN to hi-IN, 135 characters",
+  "response": {
+    "translated_text": "हाथ से टाइप किया हुआ कुल योग, लागत बदलने के साथ ही बासी हो जाता है। इसे डिलीट करें, बराबर टाइप करें, फिर S U M, फिर ब्रैकेट में राशि चुनें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_8fb5bf9d-6d6b-45fc-95b9-4425572c02f7"
+  }
+}

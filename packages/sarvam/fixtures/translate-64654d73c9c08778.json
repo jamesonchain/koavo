@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:51:28.251Z",
+  "note": "en-IN to hi-IN, 101 characters",
+  "response": {
+    "translated_text": "वे क्या बनाती हैं, बेचती हैं या ठीक करती हैं जिसकी आपको वास्तव में परवाह है? यह कहो, और बताओ कि इसमें तुम्हारी दिलचस्पी क्यों है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_0c9f86fe-27ce-424f-a41f-65dabaaf2627"
+  }
+}

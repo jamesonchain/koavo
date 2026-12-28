@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:49:57.397Z",
+  "note": "en-IN to hi-IN, 62 characters",
+  "response": {
+    "translated_text": "सुनिश्चित करें कि पूरा चार्ट दिखाई दे रहा है, किनारे पर कटा हुआ नहीं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_bc397c21-494a-4b95-9bad-8a4bd199c9d3"
+  }
+}

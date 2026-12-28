@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:49:21.094Z",
+  "note": "en-IN to hi-IN, 51 characters",
+  "response": {
+    "translated_text": "उसने उन्हें एक साथ जोड़ा। इसके बजाय एक ऋण चिह्न का प्रयोग करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_105ec507-00f1-4082-b7e2-02bbd58c979f"
+  }
+}

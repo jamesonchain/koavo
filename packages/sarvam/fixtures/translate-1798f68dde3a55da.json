@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:47:04.304Z",
+  "note": "en-IN to hi-IN, 123 characters",
+  "response": {
+    "translated_text": "नीचे से टोपी खोलें, दोनों किनारों को अलग करें, बाएं और दाएं बिंदुओं को एक साथ लाएं, और हीरे की तरह चपटा दबाएं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_bbe52758-3310-4b18-8674-2092517cf7a0"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:50:44.624Z",
+  "note": "en-IN to hi-IN, 86 characters",
+  "response": {
+    "translated_text": "मेहनती और जल्दी सीखने वाली मुझे कुछ नहीं बताती। आपने जो कुछ बनाया, ठीक किया या चलाया, उसका नाम बताइए।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_68e93f2a-0109-4f95-9706-8b47917665a7"
+  }
+}

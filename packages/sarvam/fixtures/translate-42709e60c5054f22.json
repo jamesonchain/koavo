@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:46:29.281Z",
+  "note": "en-IN to hi-IN, 64 characters",
+  "response": {
+    "translated_text": "टोपी को कैमरे की ओर इस तरह रखें कि किनारा नीचे की ओर हो।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_d0303349-14e8-4be6-a055-ebacbb92e8e6"
+  }
+}

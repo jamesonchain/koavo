@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:51:44.179Z",
+  "note": "en-IN to hi-IN, 107 characters",
+  "response": {
+    "translated_text": "एक भाग छूट गया। इसे फिर से चलाओ और चार को गिनते हुए आगे बढ़ो: कौन, तुमने क्या किया, क्या बदला, वे क्यों।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_54bdd25c-48ae-4572-8bee-926035309691"
+  }
+}

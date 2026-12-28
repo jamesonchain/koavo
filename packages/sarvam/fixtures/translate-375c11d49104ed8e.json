@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:47:22.399Z",
+  "note": "en-IN to hi-IN, 45 characters",
+  "response": {
+    "translated_text": "सबसे नीचे, अपने सबसे निकटतम बिंदु को देखें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_e0eb51d5-ac59-4e0b-9bae-f782a750ecf0"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:48:50.972Z",
+  "note": "en-IN to hi-IN, 71 characters",
+  "response": {
+    "translated_text": "किराया, यात्रा, भोजन, फोन और कुछ जो आपको पसंद हो, यह एक उचित पाँच है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_227166a4-c321-4fd0-af70-fd0a3b5159ff"
+  }
+}

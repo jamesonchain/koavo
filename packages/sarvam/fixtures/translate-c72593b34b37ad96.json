@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:47:49.983Z",
+  "note": "en-IN to hi-IN, 59 characters",
+  "response": {
+    "translated_text": "अगली बार और धीरे से खींचो। एक नई शीट से फिर से शुरू करो।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_cda5e100-0b4d-4da5-b77e-049520d42c2d"
+  }
+}

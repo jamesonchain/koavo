@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:51:10.347Z",
+  "note": "en-IN to hi-IN, 97 characters",
+  "response": {
+    "translated_text": "अगर आपको नंबर नहीं पता, तो साफ़-साफ़ बता दें। एक मनगढ़ंत आंकड़ा अगले प्रश्न में विफल हो जाता है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_5e79ccdf-9896-481a-a86d-e40293fd3b10"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:45:08.241Z",
+  "note": "en-IN to hi-IN, 47 characters",
+  "response": {
+    "translated_text": "मेटा टैग हेड में होना चाहिए, बॉडी में नहीं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_6ca140de-8bae-4fb9-809e-616e474a6378"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-28T20:42:19.658Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261228_398b3415-2494-4a35-9c87-3ae2aeac69fb",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"A SQL query in an editor selecting customer_id, name, and a sum of total, grouped only by customer_id.\",\n  \"answer\": \"You are selecting the 'name' column, but it isn't included in your GROUP BY clause. You need to add 'name' to the group by list for this to work.\",\n  \"lookAt\": \"Line 3\",\n  \"snippet\": \"GROUP BY customer_id, name;\",\n  \"confidence\": 1,\n  \"needs\": null,\n  \"risky\": false,\n  \"formulaBar\": null,\n  \"screenKind\": \"editor\"\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 600,
+      "completion_tokens": 145
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:46:49.927Z",
+  "note": "en-IN to hi-IN, 58 characters",
+  "response": {
+    "translated_text": "हीरे को मेज पर सपाट रखें और सीधे नीचे शूट करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_383cb8dc-8583-4457-8462-c5a5b12320d0"
+  }
+}

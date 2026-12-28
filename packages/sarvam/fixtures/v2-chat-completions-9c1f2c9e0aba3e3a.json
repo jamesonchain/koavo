@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-28T20:42:17.819Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261228_e9d08339-fe1a-4e82-b12e-9d601ca9f67d",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"A Python file named list.py with a list of three items and a for loop using range(len(items) + 1).\",\n  \"answer\": \"You're getting that error because your range goes one step too far. Since the list has 3 items, the indices are 0, 1, and 2, but your loop is trying to access index 3.\",\n  \"lookAt\": \"line 3\",\n  \"snippet\": \"for i in range(len(items) + 1):\",\n  \"confidence\": 1,\n  \"needs\": null,\n  \"risky\": false,\n  \"formulaBar\": \"\",\n  \"screenKind\": \"editor\"\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 787,
+      "completion_tokens": 162
+    }
+  }
+}

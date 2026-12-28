@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:48:35.105Z",
+  "note": "en-IN to hi-IN, 97 characters",
+  "response": {
+    "translated_text": "उन्हें टेक्स्ट के रूप में पढ़ा जा रहा है। किसी भी मुद्रा प्रतीक या स्पेस को हटा दें और संख्या को अपने आप टाइप करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_3d2677a9-5697-477f-b9f7-c22a6969d29d"
+  }
+}

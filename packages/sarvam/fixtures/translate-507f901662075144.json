@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:45:42.873Z",
+  "note": "en-IN to hi-IN, 69 characters",
+  "response": {
+    "translated_text": "यह एक ऐसी किताब को बंद करने जैसा है जो अपने किनारे पर पड़ी है, खड़ी नहीं है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_1fb7b1c6-1ef1-48ef-a4b0-57d2d5c0dd9f"
+  }
+}

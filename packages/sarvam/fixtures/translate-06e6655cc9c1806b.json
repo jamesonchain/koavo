@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:48:52.939Z",
+  "note": "en-IN to hi-IN, 83 characters",
+  "response": {
+    "translated_text": "सूची के नीचे, एक कुल जोड़ें जो आपके लिए राशियों को जोड़ता है। SUM फ़ंक्शन का उपयोग करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_cb543de7-d9bd-40b5-967e-868c88f7dfb6"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:48:29.089Z",
+  "note": "en-IN to hi-IN, 59 characters",
+  "response": {
+    "translated_text": "कोई भी शब्द काम करता है। शीट उन्हें नहीं पढ़ती, लोग पढ़ते हैं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_02fa94df-ac39-44f7-8f20-c172ab0701e4"
+  }
+}

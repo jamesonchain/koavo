@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:48:17.281Z",
+  "note": "en-IN to hi-IN, 53 characters",
+  "response": {
+    "translated_text": "कॉलम बी में पहले के बगल में दूसरा हेडर जोड़ें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_6bd48e8f-dcbc-423d-9e88-f155594ef9c0"
+  }
+}

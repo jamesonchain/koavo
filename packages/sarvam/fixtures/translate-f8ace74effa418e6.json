@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:48:04.203Z",
+  "note": "en-IN to hi-IN, 48 characters",
+  "response": {
+    "translated_text": "धीरे चलो। अगर तुम कागज़ को खुलने दोगी तो वह अपने आप खुल जाएगा।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_0b323688-231f-484d-8fbc-83914acd457f"
+  }
+}

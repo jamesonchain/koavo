@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:43:37.932Z",
+  "note": "en-IN to hi-IN, 81 characters",
+  "response": {
+    "translated_text": "एक ul टैग खोलें, फिर अपनी पसंद की प्रत्येक चीज़ को अपने li टैग में डालें, फिर ul को बंद कर दें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_0c738202-0730-4bc6-8fe0-84a2f661a436"
+  }
+}

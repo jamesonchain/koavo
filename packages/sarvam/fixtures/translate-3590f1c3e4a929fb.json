@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:51:40.077Z",
+  "note": "en-IN to hi-IN, 116 characters",
+  "response": {
+    "translated_text": "अब पूरा जवाब, शुरू से अंत तक, लगभग दो मिनट में। आप कौन हैं, एक उदाहरण, परिणाम, और यह नौकरी क्यों।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_2f93efbf-f994-4a29-85d4-fbf1f39a04b9"
+  }
+}

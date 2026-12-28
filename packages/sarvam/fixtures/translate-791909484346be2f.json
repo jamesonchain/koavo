@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:50:50.553Z",
+  "note": "en-IN to hi-IN, 63 characters",
+  "response": {
+    "translated_text": "आपने प्रोजेक्ट का नाम तो रख दिया, लेकिन उसमें अपनी भूमिका नहीं बताई। आपने क्या किया?",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_11db6354-db79-44e2-a0f4-930e76ef5cd3"
+  }
+}

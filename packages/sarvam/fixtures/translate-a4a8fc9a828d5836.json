@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:47:38.173Z",
+  "note": "en-IN to hi-IN, 63 characters",
+  "response": {
+    "translated_text": "तुम यह चाल पहले भी एक बार कर चुकी हो। पिछली बार इसने क्या किया था?",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_d2f77a71-4e43-493c-8409-99d15fe04f58"
+  }
+}

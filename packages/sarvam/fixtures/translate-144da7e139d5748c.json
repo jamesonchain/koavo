@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:46:20.617Z",
+  "note": "en-IN to hi-IN, 81 characters",
+  "response": {
+    "translated_text": "देखो, तुमने बीच में जो क्रीज बनाई है। कोने वहीं जा रहे हैं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_c05fefbc-1857-4898-8513-0a17c6850673"
+  }
+}

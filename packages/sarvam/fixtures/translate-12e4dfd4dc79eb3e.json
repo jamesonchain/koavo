@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:50:46.639Z",
+  "note": "en-IN to hi-IN, 101 characters",
+  "response": {
+    "translated_text": "एक ऐसी दोपहर के बारे में सोचो जब तुमने कुछ बनाया था। वह क्या था, और तुमने क्या किया? मुझे बस वही बताओ।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_1bb1ced6-e2ee-43b0-8f89-28e91868b47a"
+  }
+}

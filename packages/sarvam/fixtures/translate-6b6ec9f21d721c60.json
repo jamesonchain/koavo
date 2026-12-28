@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:45:44.868Z",
+  "note": "en-IN to hi-IN, 79 characters",
+  "response": {
+    "translated_text": "अब इसे फिर से बीच से आधा मोड़ें, अगल-बगल। इसे दबाएं, फिर उस मोड़ को वापस खोलें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_2d45a35c-e387-4ba4-adcb-1ceb43421891"
+  }
+}

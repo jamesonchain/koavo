@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:43:21.989Z",
+  "note": "en-IN to hi-IN, 68 characters",
+  "response": {
+    "translated_text": "यहाँ पर \"मैं वेब पेज बनाना सीख रही हूँ\" जैसा वाक्य अच्छा काम करता है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_95a87f1f-6921-4507-836e-72c88a87fc12"
+  }
+}

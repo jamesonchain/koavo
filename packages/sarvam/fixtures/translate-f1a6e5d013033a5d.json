@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:47:34.252Z",
+  "note": "en-IN to hi-IN, 162 characters",
+  "response": {
+    "translated_text": "खुले किनारे वाले त्रिकोण को नीचे की ओर पकड़ो। अपने अंगूठे अंदर डालें और किनारों को अलग करें, फिर बाएं और दाएं बिंदुओं को एक साथ लाएँ और सपाट दबाएँ।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_54aa1f95-cefa-43a6-930e-59ab63be8c34"
+  }
+}

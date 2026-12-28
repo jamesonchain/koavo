@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:48:19.281Z",
+  "note": "en-IN to hi-IN, 42 characters",
+  "response": {
+    "translated_text": "शीर्षकों को पहली पंक्ति में ले जाएँ।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_1b9217f2-4452-46ce-85a6-e92a463f7175"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:52:00.157Z",
+  "note": "en-IN to hi-IN, 63 characters",
+  "response": {
+    "translated_text": "मैं यहाँ से नहीं बता सकती। अगर आपको यह सही लगता है तो टिक पर टैप करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_582da87a-24ed-4bad-89c6-089fc5c4ea1e"
+  }
+}

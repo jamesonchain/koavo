@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:43:19.993Z",
+  "note": "en-IN to hi-IN, 73 characters",
+  "response": {
+    "translated_text": "एक शुरुआती पी टैग, अपना वाक्य, फिर एक स्लैश के साथ एक समापन पी टैग लिखें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_b3e48902-850b-421d-955b-d055056d8f46"
+  }
+}

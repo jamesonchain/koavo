@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:45:30.718Z",
+  "note": "en-IN to hi-IN, 136 characters",
+  "response": {
+    "translated_text": "पेपर को सीधा खोलें। दो छोटे किनारे ढूंढें, ऊपर और नीचे वाले। ऊपर वाले को नीचे वाले से मिलाने के लिए नीचे लाएँ, और दबाएँ।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_3add143e-7594-46a0-8cce-3693f36654bb"
+  }
+}

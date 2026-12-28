@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:51:14.345Z",
+  "note": "en-IN to hi-IN, 61 characters",
+  "response": {
+    "translated_text": "क्या आपका उत्तर इस बात के साथ समाप्त होता है कि आपने क्या किया, या इस बात के साथ कि क्या बदला?",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_bc1c7fc9-6711-4b67-93e5-3ef52dae4a47"
+  }
+}

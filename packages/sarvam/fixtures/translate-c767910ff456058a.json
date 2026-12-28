@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:43:12.112Z",
+  "note": "en-IN to hi-IN, 92 characters",
+  "response": {
+    "translated_text": "समापन h1 टैग ढूंढो। पैराग्राफ के बारे में सब कुछ इसके बाद आना चाहिए, इससे पहले नहीं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_26a2ba5c-e403-4228-9568-310ad6114d2e"
+  }
+}

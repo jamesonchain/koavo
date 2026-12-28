@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:45:14.086Z",
+  "note": "en-IN to hi-IN, 101 characters",
+  "response": {
+    "translated_text": "हेड में व्यूपोर्ट मेटा टैग जोड़ें, और अपने कार्ड को एक निश्चित चौड़ाई के बजाय अधिकतम डैश चौड़ाई दें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_7b689fd6-40f7-40fb-ade2-da3c42e5a13c"
+  }
+}

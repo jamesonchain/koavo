@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:46:33.346Z",
+  "note": "en-IN to hi-IN, 161 characters",
+  "response": {
+    "translated_text": "इसे पूरी तरह से पलट दो ताकि पीछे का भाग आपकी ओर हो। नीचे की तरफ कागज़ की एक पट्टी है। इसे त्रिकोणों के ऊपर उसी तरह मोड़ें जैसे आपने सामने की तरफ किया था।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_ddf557e5-df34-446b-b07d-29cebf387d3c"
+  }
+}

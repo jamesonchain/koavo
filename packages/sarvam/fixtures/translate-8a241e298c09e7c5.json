@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:43:25.951Z",
+  "note": "en-IN to hi-IN, 32 characters",
+  "response": {
+    "translated_text": "स्लैश के साथ लिस्ट टैग बंद करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_c362f5ee-39a3-4cce-be5a-d84546b8db02"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:44:10.497Z",
+  "note": "en-IN to hi-IN, 67 characters",
+  "response": {
+    "translated_text": "यहाँ क्लिक करने से पाठक को कुछ पता नहीं चलता। इसके बजाय बताएँ कि लिंक कहाँ जाता है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_99f37f16-9d86-412b-aa15-0f3d61e3f715"
+  }
+}

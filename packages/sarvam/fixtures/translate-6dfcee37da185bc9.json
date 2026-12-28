@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:50:19.803Z",
+  "note": "en-IN to hi-IN, 67 characters",
+  "response": {
+    "translated_text": "तुम कौन हो और क्या करती हो, इससे शुरू करो। दो वाक्य, और नहीं। जाओ।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_85df4428-3ded-429e-8017-9f88abdcee3e"
+  }
+}

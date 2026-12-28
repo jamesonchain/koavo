@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:47:54.133Z",
+  "note": "en-IN to hi-IN, 64 characters",
+  "response": {
+    "translated_text": "ऊपर दो ढीले बिंदुओं को ढूंढें और उन्हें धीरे से अलग करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_7f8a24d2-0699-4d3e-bdb7-c95788dc8466"
+  }
+}

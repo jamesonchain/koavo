@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:44:27.698Z",
+  "note": "en-IN to hi-IN, 45 characters",
+  "response": {
+    "translated_text": "प्रत्येक सीएसएस लाइन एक सेमीकोलन के साथ समाप्त होती है। एक जोड़ें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_fd9e13fb-d9ba-4806-b1de-0b7864d8e57c"
+  }
+}

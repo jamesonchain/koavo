@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:47:36.265Z",
+  "note": "en-IN to hi-IN, 51 characters",
+  "response": {
+    "translated_text": "इसे वापस मोड़ें और प्रत्येक सिलवट को मजबूती से दबाएं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_c866134a-c442-4c33-bb1f-7ce0feccb8d4"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:43:14.039Z",
+  "note": "en-IN to hi-IN, 58 characters",
+  "response": {
+    "translated_text": "अनुच्छेद खाली है। टैग के बीच एक वाक्य लिखें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_3814c458-c971-45c5-a144-2ec19f76642d"
+  }
+}

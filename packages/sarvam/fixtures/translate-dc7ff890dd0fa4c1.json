@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:47:10.517Z",
+  "note": "en-IN to hi-IN, 62 characters",
+  "response": {
+    "translated_text": "त्रिभुज को कैमरे की ओर ऊपर की तरफ रखें, मेज़ पर सपाट नहीं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_762a2bf0-b174-44ce-82bc-074ecaf01c97"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:49:34.960Z",
+  "note": "en-IN to hi-IN, 69 characters",
+  "response": {
+    "translated_text": "पूरा तीसरा कॉलम दिखाएँ, और एक सेल पर क्लिक करें ताकि उसका सूत्र दिखाई दे।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_2709a3b1-2ea7-4819-ab0a-eaebfbaa3246"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:46:04.742Z",
+  "note": "en-IN to hi-IN, 75 characters",
+  "response": {
+    "translated_text": "दोनों ऊपरी कोनों को केंद्र रेखा पर लाएँ, ताकि वे बीच में मिल जाएँ।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_def5bbfd-52d2-4833-9fd7-52bc61df871d"
+  }
+}

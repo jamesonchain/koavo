@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:43:42.139Z",
+  "note": "en-IN to hi-IN, 67 characters",
+  "response": {
+    "translated_text": "एक छवि जोड़ें। इसे एक ऑल्ट टेक्स्ट दें जो बताए कि चित्र क्या दिखाता है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_8fc4dcec-0c2a-4cb7-b2bd-9c03978ffd75"
+  }
+}

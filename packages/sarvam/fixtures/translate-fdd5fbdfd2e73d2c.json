@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:44:16.609Z",
+  "note": "en-IN to hi-IN, 48 characters",
+  "response": {
+    "translated_text": "अपने 'ए' टैग को देखो। क्या उस पर लिखा है कि यह कहाँ इंगित करता है?",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_3fa3eec5-369f-4f36-8ce2-6c6f04ffe972"
+  }
+}

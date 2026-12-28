@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:43:52.065Z",
+  "note": "en-IN to hi-IN, 40 characters",
+  "response": {
+    "translated_text": "एक चित्र के पते के साथ एक src जोड़ें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_25b6eacf-e690-4138-ac63-5671e4f50da1"
+  }
+}

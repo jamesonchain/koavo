@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:51:34.082Z",
+  "note": "en-IN to hi-IN, 75 characters",
+  "response": {
+    "translated_text": "क्या आपका कारण बिना कोई शब्द बदले किसी अन्य कंपनी में पढ़ा जा सकता है?",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_9b833296-1698-4f7b-b11c-c8a7a87dcba8"
+  }
+}

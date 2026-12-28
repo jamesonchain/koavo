@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:47:58.213Z",
+  "note": "en-IN to hi-IN, 80 characters",
+  "response": {
+    "translated_text": "एक चपटे हीरे के ऊपर दो ढीले बिंदु होते हैं। अगर वे अलग हो जाएं तो क्या होगा?",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_ecbc71b7-d01f-4e0f-8e34-a5cec8b664bf"
+  }
+}

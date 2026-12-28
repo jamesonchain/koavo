@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:49:30.888Z",
+  "note": "en-IN to hi-IN, 66 characters",
+  "response": {
+    "translated_text": "अगर यह नकारात्मक आता है, तो यह जानना उपयोगी है, कोई गलती नहीं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_0a2eb16a-9837-49dc-a1f5-e492a23c11c3"
+  }
+}

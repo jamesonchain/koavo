@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:43:28.059Z",
+  "note": "en-IN to hi-IN, 89 characters",
+  "response": {
+    "translated_text": "वस्तुओं को सूची के अंदर रहना चाहिए। उन्हें ओपनिंग और क्लोजिंग ul टैग के बीच ले जाएँ।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_4e8b6295-a24f-4253-8325-001072bfb765"
+  }
+}

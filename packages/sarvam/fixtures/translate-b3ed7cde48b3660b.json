@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:51:48.206Z",
+  "note": "en-IN to hi-IN, 112 characters",
+  "response": {
+    "translated_text": "इसे एक बार फिर कहो, और इस बार आगे बढ़ने से पहले हर भाग के बाद रुक जाओ। चार छोटे खंड, एक लंबी धारा नहीं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_9978f60b-3c32-4823-b2ef-f263c7a88ed6"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/systemone",
+  "model": "clef",
+  "recordedAt": "2026-12-28T20:42:41.304Z",
+  "note": "clef, 2 questions, 1 images",
+  "response": {
+    "model": "clef",
+    "answers": {
+      "grounded": {
+        "type": "noul",
+        "noul": 0.9336731259764038
+      },
+      "contradicted": {
+        "type": "noul",
+        "noul": 0.5370413867561842
+      }
+    },
+    "usage": {
+      "input_tokens": 587,
+      "output_tokens": 0
+    }
+  }
+}

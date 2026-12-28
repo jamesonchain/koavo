@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:51:26.237Z",
+  "note": "en-IN to hi-IN, 68 characters",
+  "response": {
+    "translated_text": "यह दुनिया की हर कंपनी पर लागू होता है। इसके बारे में कुछ बताइए।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_fa291007-336c-4346-adfc-523ecf72ec50"
+  }
+}

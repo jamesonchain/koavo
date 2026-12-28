@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:48:13.151Z",
+  "note": "en-IN to hi-IN, 81 characters",
+  "response": {
+    "translated_text": "एक नई शीट में, पहली पंक्ति में दो हेडर टाइप करें: मैं किस पर खर्च करती हूँ, और कितना।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_dfea4154-7943-4981-87aa-52cb6c2a5348"
+  }
+}

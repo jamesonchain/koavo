@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:48:41.215Z",
+  "note": "en-IN to hi-IN, 54 characters",
+  "response": {
+    "translated_text": "उस अंतर को बंद करो, ताकि बिना किसी ब्रेक के लागत कम हो जाए।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_10ae21e0-1ef5-4735-b833-6d31535b2ca9"
+  }
+}

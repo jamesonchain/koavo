@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:45:40.905Z",
+  "note": "en-IN to hi-IN, 104 characters",
+  "response": {
+    "translated_text": "ऊपरी छोटे किनारे को नीचे के छोटे किनारे पर लाएँ, कोनों को सीध में लाएँ और मोड़ के साथ दबाएँ।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_4d96f9aa-cb3b-4551-972f-11541f9c1fc8"
+  }
+}

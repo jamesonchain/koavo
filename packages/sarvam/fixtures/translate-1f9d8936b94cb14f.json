@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:51:00.287Z",
+  "note": "en-IN to hi-IN, 78 characters",
+  "response": {
+    "translated_text": "इसकी वजह से क्या बदला? मुझे परिणाम बताओ, अगर तुम्हारे पास कोई संख्या है तो।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_6fb42000-2480-4603-8393-ead4be00d00d"
+  }
+}

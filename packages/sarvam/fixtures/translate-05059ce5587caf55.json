@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:50:11.243Z",
+  "note": "en-IN to hi-IN, 67 characters",
+  "response": {
+    "translated_text": "पैसा कहाँ जाता है, इसके लिए एक पाई अच्छी तरह से पढ़ा जाता है, मात्राओं की तुलना करने के लिए एक बार।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_d848425c-f09d-4d07-9f80-edb45634fc1c"
+  }
+}

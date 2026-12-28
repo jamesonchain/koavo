@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:51:36.071Z",
+  "note": "en-IN to hi-IN, 72 characters",
+  "response": {
+    "translated_text": "इस नियोक्ता के बारे में एक बात बताइए, और एक बात बताइए जो आप इसमें ला सकती हैं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_3e957f76-bf00-4181-9cd4-52db04b512e4"
+  }
+}

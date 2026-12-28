@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-28T20:42:47.373Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261228_692fbf4e-5bbf-480e-92f4-7acc1b6eb262",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n \"sees\": \"A Google Sheet with a budget. Cell C2 has a value, but C3 through C6 show #DIV/0! errors. The formula bar shows =B3/B9 for cell C3.\",\n \"answer\": \"The errors are happening because your formula is dividing by cell B9, but you haven't locked that cell. As you drag the formula down, it's trying to divide by B10, B11, and so on, which are empty.\",\n \"lookAt\": \"C3 and the formula bar\",\n \"snippet\": \"=B3/$B$9\",\n \"confidence\": 1,\n \"needs\": null,\n \"risky\": false,\n \"formulaBar\": \"=B3/B9\",\n \"screenKind\": \"spreadsheet\"\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 635,
+      "completion_tokens": 175
+    }
+  }
+}

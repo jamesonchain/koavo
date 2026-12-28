@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-28T20:42:38.928Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261228_e3f2aebd-49f0-4760-a441-a08dbe0148f2",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"A Google Sheet with a list of expenses and a total in cell B7.\",\n  \"answer\": \"The total in cell B7 is just a typed number, not a formula. It won't update automatically when you change the rent.\",\n  \"lookAt\": \"B7\",\n  \"snippet\": \"\",\n  \"confidence\": 1,\n  \"needs\": \"\",\n  \"risky\": false,\n  \"formulaBar\": \"14949\",\n  \"screenKind\": \"spreadsheet\"\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 775,
+      "completion_tokens": 120
+    }
+  }
+}

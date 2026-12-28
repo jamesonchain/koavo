@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:50:29.049Z",
+  "note": "en-IN to hi-IN, 80 characters",
+  "response": {
+    "translated_text": "बस, यही पूरी कहानी थी। इसे दो वाक्यों में काट दो: तुम कौन हो, और तुम क्या करती हो।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_1b8200a5-9c4c-4d7c-87f1-64787ea03710"
+  }
+}

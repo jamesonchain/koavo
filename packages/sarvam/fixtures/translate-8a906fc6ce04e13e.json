@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:47:32.201Z",
+  "note": "en-IN to hi-IN, 72 characters",
+  "response": {
+    "translated_text": "इसे नीचे से खोलें और इसे दूसरी तरफ से हीरे की तरह दबाएं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_84a752c0-b218-4d9a-9ecd-0c57aef09204"
+  }
+}

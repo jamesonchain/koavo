@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:48:23.171Z",
+  "note": "en-IN to hi-IN, 69 characters",
+  "response": {
+    "translated_text": "एक तालिका को यह बताने की आवश्यकता है कि प्रत्येक कॉलम में संख्याएँ शुरू होने से पहले क्या है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_471044e6-6866-4f08-ab42-6d9518bc67c9"
+  }
+}

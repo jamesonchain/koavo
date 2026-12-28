@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "deepseekv4.1-flash-1214",
+  "recordedAt": "2026-12-26T18:11:56.080Z",
+  "note": "deepseekv4.1-flash-1214, 2 turns",
+  "response": {
+    "id": "20261226_f29e74da-901b-4015-bb4a-89f82f44bcb8",
+    "model": "deepseekv4.1-flash-1214",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\"sees\":\"A VS Code window with total.js open. Line 6 has a for loop with the condition i <= prices.length, and line 7 adds prices[i] to total. Line 10 logs the total with a comment saying they want 800 but get NaN.\",\"answer\":\"Your loop runs one step too far. Because the condition uses <=, it reads prices[3], which doesn't exist, so you add undefined and get NaN. Change it to i < prices.length.\",\"lookAt\":\"Line 6, the loop condition i <= prices.length\",\"snippet\":\"for (let i = 0; i < prices.length; i++) {\",\"confidence\":0.97,\"needs\":\"\",\"risky\":false,\"formulaBar\":\"\"}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 970,
+      "completion_tokens": 216
+    }
+  }
+}

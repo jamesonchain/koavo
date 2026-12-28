@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:51:32.184Z",
+  "note": "en-IN to hi-IN, 39 characters",
+  "response": {
+    "translated_text": "उन्हें ही क्यों, बगल वाली कंपनी को क्यों नहीं?",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_2f9e0fa7-faa0-460d-a7fb-78e23f0a009b"
+  }
+}

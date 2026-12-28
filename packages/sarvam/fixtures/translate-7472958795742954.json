@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:50:09.202Z",
+  "note": "en-IN to hi-IN, 99 characters",
+  "response": {
+    "translated_text": "लागत लेबल और उनकी राशि चुनें, कुल राशि को छोड़ दें, फिर इन्सर्ट चुनें और फिर चार्ट चुनें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_78057a0a-6c06-40a4-a92b-31065a8cbaa8"
+  }
+}

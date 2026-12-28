@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:41:58.426Z",
+  "note": "en-IN to hi-IN, 78 characters",
+  "response": {
+    "translated_text": "A4 शीट को बीच से आधा मोड़ें, छोटे किनारे को छोटे किनारे से मिलाएँ। मोड़ को ऊपर की ओर रखें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_beb23226-c90b-44a3-97b9-6973861effc1"
+  }
+}

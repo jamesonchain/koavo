@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:45:56.842Z",
+  "note": "en-IN to hi-IN, 57 characters",
+  "response": {
+    "translated_text": "तुमने पहले एक तह क्यों बनाई और फिर उसे तुरंत वापस क्यों खोला?",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_20d9a005-0357-4a38-81a1-10b7304dfaa6"
+  }
+}

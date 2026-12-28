@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:50:48.654Z",
+  "note": "en-IN to hi-IN, 76 characters",
+  "response": {
+    "translated_text": "वह एक सूची थी। आप जिस पर सबसे ज़्यादा गर्व करती हैं, उसे चुनें और मुझे सिर्फ़ वही बताएं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_d7589fee-f491-4725-b070-3a393699c16f"
+  }
+}

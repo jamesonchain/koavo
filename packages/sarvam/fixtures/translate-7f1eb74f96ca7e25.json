@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:43:46.204Z",
+  "note": "en-IN to hi-IN, 108 characters",
+  "response": {
+    "translated_text": "img टैग के अंदर, src के बाद, alt बराबर जोड़ें, फिर उद्धरण चिह्नों में कुछ शब्द जोड़ें जो बताते हैं कि चित्र क्या दिखाता है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_73d0d9e6-ee5b-4825-ab72-00a82030fe87"
+  }
+}

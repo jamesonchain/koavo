@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:50:56.292Z",
+  "note": "en-IN to hi-IN, 55 characters",
+  "response": {
+    "translated_text": "एक चीज़ का नाम बताइए, उसमें आपने क्या किया, यह बताइए और वहीं रुक जाइए।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_5e2525fe-9970-45d1-a43b-95fe971a544d"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:48:39.196Z",
+  "note": "en-IN to hi-IN, 34 characters",
+  "response": {
+    "translated_text": "एक और पंक्ति जोड़ें ताकि पाँच हो जाएँ।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_8816a3b8-4a06-4614-9ee8-f3a242683fb4"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:50:42.629Z",
+  "note": "en-IN to hi-IN, 80 characters",
+  "response": {
+    "translated_text": "मुझे कुछ वाक्य दीजिए, ताकि मैं सुन सकूँ कि उनमें कोई वास्तविक उदाहरण है या नहीं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_33e7ae44-b042-4c5e-90e5-4169c3f0a16f"
+  }
+}

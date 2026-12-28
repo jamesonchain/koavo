@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:49:01.089Z",
+  "note": "en-IN to hi-IN, 65 characters",
+  "response": {
+    "translated_text": "एक सूत्र को बराबर के चिह्न से शुरू होना चाहिए। सामने एक जोड़ें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_a58f3b19-3db6-4cf7-9d7b-731e09ab1c55"
+  }
+}

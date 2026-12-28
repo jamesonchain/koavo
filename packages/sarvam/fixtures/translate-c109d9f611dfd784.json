@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:48:00.180Z",
+  "note": "en-IN to hi-IN, 62 characters",
+  "response": {
+    "translated_text": "दो अलग-अलग ढीले कोनों के लिए हीरे के शीर्ष पर देखें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_5871b18b-e467-4ff9-ae6f-267d609bc899"
+  }
+}

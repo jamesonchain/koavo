@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:43:54.021Z",
+  "note": "en-IN to hi-IN, 87 characters",
+  "response": {
+    "translated_text": "स्क्रीन रीडर का उपयोग करने वाली कोई महिला आपकी तस्वीर नहीं देख सकती। उन्हें क्या बताएगा कि यह क्या है?",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_2d717fbe-a23e-43f2-bfee-b5ecaf83d1ee"
+  }
+}

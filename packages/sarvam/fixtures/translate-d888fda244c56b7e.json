@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:48:46.990Z",
+  "note": "en-IN to hi-IN, 51 characters",
+  "response": {
+    "translated_text": "देखें कि प्रत्येक राशि कोशिका के किस तरफ बैठती है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_12f958d3-c282-4a46-9f34-bddd1970d074"
+  }
+}

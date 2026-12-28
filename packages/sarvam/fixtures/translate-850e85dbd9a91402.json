@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:49:11.199Z",
+  "note": "en-IN to hi-IN, 85 characters",
+  "response": {
+    "translated_text": "टाइप बराबर है, फिर योग, फिर कोष्ठक में राशि वाली कोष्ठिकाओं को खींचें, फिर एंटर दबाएं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_a8dcbf09-0a31-45de-8441-f4cd4375a316"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-28T20:42:21.819Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261228_a242af49-c4c5-463e-965e-79f3f30814ab",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n \"sees\": \".card class with display: flex, align-content: center, justify-items: center, and height: 300px\",\n \"answer\": \"आप flexbox इस्तेमाल कर रहे हैं, लेकिन align-content और justify-items यहाँ काम नहीं करेंगे। कंटेंट को सेंटर करने के लिए आपको align-items और justify-content का इस्तेमाल करना चाहिए।\",\n \"lookAt\": \"lines 3 and 4\",\n \"snippet\": \"align-items: center;\\njustify-content: center;\",\n \"confidence\": 1,\n \"needs\": null,\n \"risky\": false,\n \"formulaBar\": null,\n \"screenKind\": \"editor\"\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 648,
+      "completion_tokens": 149
+    }
+  }
+}

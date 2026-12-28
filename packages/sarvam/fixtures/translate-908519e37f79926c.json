@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:44:14.605Z",
+  "note": "en-IN to hi-IN, 65 characters",
+  "response": {
+    "translated_text": "एक लिंक को दो चीजों की आवश्यकता होती हैः यह कहाँ जाता है, और पाठक क्या देखता है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_661db5db-554d-48db-9586-4dbafe3abf19"
+  }
+}

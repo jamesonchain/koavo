@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:45:04.342Z",
+  "note": "en-IN to hi-IN, 175 characters",
+  "response": {
+    "translated_text": "अपनी फ़ाइल के शीर्ष पर, हेडर के अंदर, एक मेटा टैग जोड़ें। इसे नाम दें: viewport और कंटेंट दें: width equals device dash width, comma, initial dash scale equals one.",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_eab99371-1173-4150-96c5-63b35e7a6a61"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:46:54.239Z",
+  "note": "en-IN to hi-IN, 219 characters",
+  "response": {
+    "translated_text": "टोपी को इस तरह पकड़ो कि उसका खुला भाग आपकी ओर हो। टोपी के दोनों तरफ एक-एक अंगूठा रखें। अपने अंगूठों को अलग करें ताकि टोपी गोल आकार में खुल जाए, फिर दोनों बाहरी सिरों को एक साथ लाएँ और पूरी टोपी को सपाट दबा दें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_388a6e90-3c07-4f27-b2c9-083eec4bd359"
+  }
+}

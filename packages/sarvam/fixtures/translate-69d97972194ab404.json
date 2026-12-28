@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:47:14.473Z",
+  "note": "en-IN to hi-IN, 143 characters",
+  "response": {
+    "translated_text": "इसे पूरी तरह से पलट दो। नीचे की तरफ अभी भी एक नोक लगी हुई है। उस नोक को ऊपर की ओर मोड़ो, ठीक वैसे ही जैसे तुमने सामने की ओर किया था।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_0fd2636b-14cc-49a2-a52e-6911e676dee4"
+  }
+}

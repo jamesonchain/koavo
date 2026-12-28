@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:50:40.628Z",
+  "note": "en-IN to hi-IN, 71 characters",
+  "response": {
+    "translated_text": "अब तुमने एक असली काम किया है। एक, सूची नहीं। मुझे बताओ कि वह क्या था।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_eb1d4330-e578-438a-8ce8-e56a44ae889c"
+  }
+}

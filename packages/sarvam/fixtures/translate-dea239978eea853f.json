@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:50:07.260Z",
+  "note": "en-IN to hi-IN, 60 characters",
+  "response": {
+    "translated_text": "चार्ट डालने से पहले आपने जो चुना था, उसे देखें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_1d7268fb-9928-43c0-b3b2-0bebc1dce060"
+  }
+}

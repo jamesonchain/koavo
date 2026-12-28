@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:43:32.011Z",
+  "note": "en-IN to hi-IN, 67 characters",
+  "response": {
+    "translated_text": "ये पैराग्राफ हैं। इन्हें एक ul में लपेटें और प्रत्येक p को li में बदलें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_f153c2d8-729b-4a7c-b30f-611d37da8424"
+  }
+}

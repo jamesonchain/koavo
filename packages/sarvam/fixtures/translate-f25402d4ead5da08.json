@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:46:51.876Z",
+  "note": "en-IN to hi-IN, 92 characters",
+  "response": {
+    "translated_text": "अपनी उंगलियों को नीचे के छेद के अंदर रखें और किनारों को अलग करें, फिर इसे सपाट दबाएं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_4a9a6cdc-1fbd-45e7-9103-5bea03b4405e"
+  }
+}

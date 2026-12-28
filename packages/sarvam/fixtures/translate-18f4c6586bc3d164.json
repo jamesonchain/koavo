@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:47:42.043Z",
+  "note": "en-IN to hi-IN, 82 characters",
+  "response": {
+    "translated_text": "नीचे से त्रिकोण खोलें, किनारों को अलग करें और एक हीरे में सपाट दबाएं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_44221d66-f457-419f-94ab-d7616bc905c8"
+  }
+}

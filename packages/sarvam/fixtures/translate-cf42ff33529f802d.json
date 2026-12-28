@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:44:25.669Z",
+  "note": "en-IN to hi-IN, 86 characters",
+  "response": {
+    "translated_text": "यह स्टाइल पृष्ठ के केवल एक भाग को स्टाइल करता है। रंग को बॉडी पर लगाएँ ताकि यह सब कुछ ढक दे।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_f4e2a3d0-4aa3-4a7a-942c-1a0e30a1e8ef"
+  }
+}

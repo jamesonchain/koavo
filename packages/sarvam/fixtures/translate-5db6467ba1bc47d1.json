@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:47:00.132Z",
+  "note": "en-IN to hi-IN, 64 characters",
+  "response": {
+    "translated_text": "टोपी के निचले किनारे पर एक छेद है। उसके अंदर क्या है?",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_0c666d6f-4b5b-49b4-b1ce-779ad29fce54"
+  }
+}

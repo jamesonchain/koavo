@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:51:16.326Z",
+  "note": "en-IN to hi-IN, 87 characters",
+  "response": {
+    "translated_text": "अंत में एक वाक्य जोड़ें जिसमें बताएं कि क्या बेहतर हुआ। यदि आपके पास कोई ईमानदार संख्या है तो उसे भी लिखें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_f4182ca1-88dd-43a8-9733-a8776cc283a0"
+  }
+}

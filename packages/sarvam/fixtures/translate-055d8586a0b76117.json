@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:46:47.973Z",
+  "note": "en-IN to hi-IN, 101 characters",
+  "response": {
+    "translated_text": "टोपी को नीचे से खोलें और उसे दूसरी तरफ से चपटा करके हीरे के आकार में बनाएँ। पट्टी के कोनों को अंदर की ओर मोड़ें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_a53a9865-4be2-4aac-a04e-59a910508a65"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:43:57.893Z",
+  "note": "en-IN to hi-IN, 89 characters",
+  "response": {
+    "translated_text": "एक src और एक alt के साथ एक img टैग लिखें, दोनों उद्धरण चिह्नों में। img टैग को क्लोजिंग टैग की आवश्यकता नहीं है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_e239dd8f-4a0a-4af5-9a6e-60c072c842fe"
+  }
+}

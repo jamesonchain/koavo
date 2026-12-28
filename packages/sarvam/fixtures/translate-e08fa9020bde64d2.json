@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:47:47.968Z",
+  "note": "en-IN to hi-IN, 67 characters",
+  "response": {
+    "translated_text": "नाव को मेज पर खड़ा करें और किनारे से, उसके बराबर स्तर पर, गोली चलाएँ।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_d8f08f65-4843-47bc-9739-8df51be6dde4"
+  }
+}

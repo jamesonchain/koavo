@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "mayura:v1",
+  "recordedAt": "2026-12-26T06:41:52.496Z",
+  "note": "en-IN to hi-IN, 51 characters",
+  "response": {
+    "translated_text": "अपने name के साथ एक heading add कीजिए। h1 tag use करो।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_45865aab-29c2-4a35-96d8-f8b07d919606"
+  }
+}

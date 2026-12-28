@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:45:32.709Z",
+  "note": "en-IN to hi-IN, 48 characters",
+  "response": {
+    "translated_text": "इसे इस तरह से घुमाएँ कि मुड़ा हुआ किनारा ऊपर की ओर हो।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_ea6b1861-a848-4468-931c-752059696acb"
+  }
+}

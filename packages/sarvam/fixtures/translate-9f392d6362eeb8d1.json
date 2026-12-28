@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:43:09.988Z",
+  "note": "en-IN to hi-IN, 70 characters",
+  "response": {
+    "translated_text": "अनुच्छेद शीर्षक के अंदर है। इसे अंतिम h1 टैग के नीचे ले जाएँ।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_b5fb85e3-03fa-46ee-b009-2fb3dd5baec2"
+  }
+}

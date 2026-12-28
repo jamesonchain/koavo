@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:50:54.356Z",
+  "note": "en-IN to hi-IN, 52 characters",
+  "response": {
+    "translated_text": "क्या तुमने वही कहा जो तुमने कहा था, या केवल वही जो तुम हो?",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_65cdcf14-6a13-4941-ad19-9ea8212675fd"
+  }
+}

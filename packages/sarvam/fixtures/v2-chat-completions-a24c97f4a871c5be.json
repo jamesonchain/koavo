@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-28T20:34:39.010Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261228_6d7c19dc-d949-4471-a504-77b213c3c070",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"A TypeScript file named save.ts containing a saveAll function that uses forEach with an async callback.\",\n  \"answer\": \"That happens because forEach does not wait for async functions to finish. It starts all the saves and immediately moves to the console log.\",\n  \"lookAt\": \"lines 2 through 5\",\n  \"snippet\": \"rows.forEach(async (row) => { await save(row); });\",\n  \"confidence\": 1,\n  \"needs\": null,\n  \"risky\": false,\n  \"formulaBar\": null,\n  \"screenKind\": \"editor\"\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 609,
+      "completion_tokens": 141
+    }
+  }
+}

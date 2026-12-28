@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:42:58.269Z",
+  "note": "en-IN to hi-IN, 78 characters",
+  "response": {
+    "translated_text": "एक शीर्षक पाठक को बताता है कि पृष्ठ किस बारे में है। कौन सा टैग सबसे बड़ा है?",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_10ba2f74-838a-46ba-a485-24f5fdc4b599"
+  }
+}

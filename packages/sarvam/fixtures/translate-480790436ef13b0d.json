@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:49:36.938Z",
+  "note": "en-IN to hi-IN, 60 characters",
+  "response": {
+    "translated_text": "उन्हें शीट से हल करने दो। प्रत्येक लागत को आय से विभाजित करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_690b59e0-a4bb-4ffe-abb6-af3d54a1647a"
+  }
+}

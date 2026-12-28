@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:51:52.247Z",
+  "note": "en-IN to hi-IN, 90 characters",
+  "response": {
+    "translated_text": "आपने चारों भागों का अभ्यास कर लिया है। दबाव में आप सबसे ज़्यादा कौन सा भाग भूलने की संभावना रखती हैं?",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_035188c6-0848-4ada-b6bb-ab2df09b8f39"
+  }
+}

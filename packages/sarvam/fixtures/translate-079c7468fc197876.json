@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:50:26.995Z",
+  "note": "en-IN to hi-IN, 137 characters",
+  "response": {
+    "translated_text": "इसे इस तरह आज़माओ। मेरा नाम है, और फिर तुम क्या करते हो। उदाहरण के लिए, मेरा नाम आशा है और मैं वेब पेज बनाती हूँ। वह एक वाक्य कहो, फिर रुक जाओ।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_004786fc-16d1-4503-a1ff-214d284ff898"
+  }
+}

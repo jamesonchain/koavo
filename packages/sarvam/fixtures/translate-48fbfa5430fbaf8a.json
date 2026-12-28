@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:47:12.465Z",
+  "note": "en-IN to hi-IN, 48 characters",
+  "response": {
+    "translated_text": "इसे पलटें और पीछे के बिंदु को भी ऊपर की ओर मोड़ें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_eef79f2f-e1ba-4b67-9920-ff4feb719123"
+  }
+}

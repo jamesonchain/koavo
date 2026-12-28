@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:44:31.741Z",
+  "note": "en-IN to hi-IN, 39 characters",
+  "response": {
+    "translated_text": "स्टाइल टैग को स्लैश स्टाइल के साथ बंद करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_d98ee588-2770-4b00-9fbd-134a30000afa"
+  }
+}

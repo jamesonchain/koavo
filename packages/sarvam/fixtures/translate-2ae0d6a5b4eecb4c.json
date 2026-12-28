@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:43:34.008Z",
+  "note": "en-IN to hi-IN, 56 characters",
+  "response": {
+    "translated_text": "एक सूची में एक बाहरी और एक आंतरिक भाग होता है। कौन सा टैग कौन सा है?",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_159e51fa-40f0-45ac-9d6f-5d7f32a7bbda"
+  }
+}

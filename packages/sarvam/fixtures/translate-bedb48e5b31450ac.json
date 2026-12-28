@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:47:16.413Z",
+  "note": "en-IN to hi-IN, 54 characters",
+  "response": {
+    "translated_text": "बिंदु को ऊपर तक लाओ जब तक कि वह शीर्ष से न मिल जाए।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_1d9a454e-5cce-4a47-b3c1-2e28b682466d"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:46:18.667Z",
+  "note": "en-IN to hi-IN, 45 characters",
+  "response": {
+    "translated_text": "प्रत्येक त्रिभुज का सिरा कहाँ पर गिरेगा?",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_cab2cdae-329b-4341-892d-6fff277c54c2"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:50:32.936Z",
+  "note": "en-IN to hi-IN, 73 characters",
+  "response": {
+    "translated_text": "अगर किसी अजनबी को यह जानने के लिए दस सेकंड मिलते कि आप कौन हैं, तो उसे क्या चाहिए होगा?",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_af287f14-840a-4b6a-954b-bc1d5291746b"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "sarvam-105b",
+  "recordedAt": "2026-12-26T18:10:33.429Z",
+  "note": "sarvam-105b, 2 turns",
+  "response": {
+    "id": "20261226_bac9757d-d990-403f-b409-7b1ed4c13772",
+    "model": "sarvam-105b",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\"wasWrong\":\"The total turned into NaN because the loop read past the end of the array and added an undefined value.\",\"whatFixed\":\"Changing the loop condition from `<=` to `<` stopped it from running one step too far.\",\"practiseSkill\":\"monthly-budget\"}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 405,
+      "completion_tokens": 57
+    }
+  }
+}

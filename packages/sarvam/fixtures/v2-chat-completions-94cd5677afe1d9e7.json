@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-28T20:42:40.898Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261228_8634d5ca-b6ec-41c6-942e-33f577035d6c",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"A Google Sheet titled 'December budget' with a list of costs in column B and a total in cell B7.\",\n  \"answer\": \"Yes, the total of 14,949 is correct based on the numbers listed above it.\",\n  \"lookAt\": \"B2:B7\",\n  \"snippet\": \"\",\n  \"confidence\": 1,\n  \"needs\": \"\",\n  \"risky\": false,\n  \"formulaBar\": \"\",\n  \"screenKind\": \"spreadsheet\"\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 772,
+      "completion_tokens": 119
+    }
+  }
+}

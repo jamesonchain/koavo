@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:48:48.942Z",
+  "note": "en-IN to hi-IN, 92 characters",
+  "response": {
+    "translated_text": "प्रत्येक राशि को बिना मुद्रा चिह्न के, केवल अंकों के रूप में टाइप करें और शीट को इसे संरेखित करने दें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_df65179f-d960-429a-8167-e460bbbed0bd"
+  }
+}

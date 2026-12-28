@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:50:21.756Z",
+  "note": "en-IN to hi-IN, 89 characters",
+  "response": {
+    "translated_text": "साफ-साफ बोलिए, और मुझे कम से कम दो वाक्य तो दीजिए ताकि आंकने के लिए कुछ हो।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_beea1c5f-a797-47b1-9539-4a5cdbec56e0"
+  }
+}

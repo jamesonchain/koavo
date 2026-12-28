@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:51:20.259Z",
+  "note": "en-IN to hi-IN, 65 characters",
+  "response": {
+    "translated_text": "अंतिम भाग। यह नौकरी, इस जगह पर क्यों? इसे दो वाक्यों तक सीमित रखें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_2f7ef156-bdbe-4a8c-b4c3-b03a1d229b01"
+  }
+}

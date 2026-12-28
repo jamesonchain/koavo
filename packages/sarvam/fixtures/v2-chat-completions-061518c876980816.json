@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "sarvam-105b",
+  "recordedAt": "2026-12-26T18:14:33.524Z",
+  "note": "sarvam-105b, 2 turns",
+  "response": {
+    "id": "20261226_bdbc37b4-564a-4639-a9ec-a4dc81ccee9c",
+    "model": "sarvam-105b",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"wasWrong\": \"Your loop condition used <= so it tried to read past the end of the array, adding undefined to your total and producing NaN.\",\n  \"whatFixed\": \"You changed the loop condition to use < instead of <=, which stopped it from reading the missing last element.\",\n  \"practiseSkill\": \"\"\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 347,
+      "completion_tokens": 74
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:48:21.203Z",
+  "note": "en-IN to hi-IN, 43 characters",
+  "response": {
+    "translated_text": "प्रत्येक शीर्षक को अपने-अपने सेल, ए1 और बी1 में रखें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_dad7237d-45a8-42e5-a4bf-ee085755fd27"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:45:36.884Z",
+  "note": "en-IN to hi-IN, 109 characters",
+  "response": {
+    "translated_text": "तुम्हारी चादर के दो किनारे छोटे हैं और दो लंबे। जब तुम उन्हें एक साथ लाती हो तो कौन सा जोड़ा एक चौड़ा आकार बनाता है?",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_2299b0ce-7443-41e7-b314-f898d56e597b"
+  }
+}

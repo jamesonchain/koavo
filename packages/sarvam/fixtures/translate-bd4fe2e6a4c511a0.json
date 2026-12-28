@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:47:43.935Z",
+  "note": "en-IN to hi-IN, 51 characters",
+  "response": {
+    "translated_text": "पहले जैसा ही कदम। आकार अब बस छोटा है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_cefc3b70-71d9-4b76-943f-48e53340351e"
+  }
+}

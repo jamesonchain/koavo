@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-28T20:42:27.369Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261228_4c86b245-fce3-4871-85c1-397a4964cb2c",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n \"sees\": \"A code editor showing server.js and a terminal with an error message.\",\n \"answer\": \"Your server can't start because port 3000 is already being used by another process. You'll need to stop whatever is running on that port first.\",\n \"lookAt\": \"the terminal error message\",\n \"snippet\": \"Error: listen EADDRINUSE: address already in use :::3000\",\n \"confidence\": 1,\n \"needs\": null,\n \"risky\": false,\n \"formulaBar\": null,\n \"screenKind\": \"editor\"\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 610,
+      "completion_tokens": 133
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:44:33.793Z",
+  "note": "en-IN to hi-IN, 66 characters",
+  "response": {
+    "translated_text": "सी.एस.एस. को यह जानने की ज़रूरत है कि वह क्या स्टाइल कर रही है, और इसके बारे में क्या बदलना है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_f264e6df-13a2-4d98-9e43-999cc6e4cf37"
+  }
+}

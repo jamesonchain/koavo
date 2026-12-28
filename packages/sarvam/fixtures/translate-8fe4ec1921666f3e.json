@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:51:30.236Z",
+  "note": "en-IN to hi-IN, 62 characters",
+  "response": {
+    "translated_text": "यह सब आपके मिलने वाले के बारे में है। आप उन्हें जो देंगी, वह जोड़ें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_8f52a105-4c37-4406-b292-3c16339fba84"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:45:48.779Z",
+  "note": "en-IN to hi-IN, 56 characters",
+  "response": {
+    "translated_text": "इसे वापस खोलो। तुम्हें केवल रेखा चाहिए थी, तह नहीं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_c6a508fa-82c8-427b-a6c2-29acac392aee"
+  }
+}

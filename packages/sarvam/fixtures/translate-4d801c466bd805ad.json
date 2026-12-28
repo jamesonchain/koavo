@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:49:22.997Z",
+  "note": "en-IN to hi-IN, 46 characters",
+  "response": {
+    "translated_text": "पहले अपनी आय जोड़ें, उसके बगल में एक लेबल लगाएँ।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_8dc9469d-e085-49d1-a045-117da51205c8"
+  }
+}

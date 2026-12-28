@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:46:43.963Z",
+  "note": "en-IN to hi-IN, 115 characters",
+  "response": {
+    "translated_text": "सामने की पट्टी को त्रिकोणों के ऊपर मोड़ें, फिर पूरी चीज को पलट दें और पीछे की पट्टी को उसी तरह ऊपर की ओर मोड़ें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_d258b97d-ff64-44d6-8e51-f8551a08ed02"
+  }
+}

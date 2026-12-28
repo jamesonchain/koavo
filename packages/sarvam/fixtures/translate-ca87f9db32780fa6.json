@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "mayura:v1",
+  "recordedAt": "2026-12-26T06:41:54.600Z",
+  "note": "en-IN to hi-IN, 71 characters",
+  "response": {
+    "translated_text": "आपने एक tag open किया, लेकिन close नहीं किया। Slash के साथ closing tag add कर दीजिए।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_7e45931c-a1df-43c9-8c9a-88f41c079a2a"
+  }
+}

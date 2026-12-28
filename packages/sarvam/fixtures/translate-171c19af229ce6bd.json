@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:51:04.290Z",
+  "note": "en-IN to hi-IN, 72 characters",
+  "response": {
+    "translated_text": "तुमने मुझे बताया कि तुमने क्या किया, क्या बदला नहीं। कौन बेहतर थी, और कैसे?",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_e5e10eab-c200-4c3e-a822-0b8eb17c4947"
+  }
+}

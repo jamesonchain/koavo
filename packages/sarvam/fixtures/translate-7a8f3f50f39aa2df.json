@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:51:38.033Z",
+  "note": "en-IN to hi-IN, 82 characters",
+  "response": {
+    "translated_text": "आप छोटी दुकानों के लिए उपकरण बनाते हैं, और मैं ठीक उसी के लिए बना रही हूँ।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_04e03906-323b-43b2-82c1-c9d4221236ea"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:44:58.157Z",
+  "note": "en-IN to hi-IN, 69 characters",
+  "response": {
+    "translated_text": "लगभग सोलह पिक्सेल की पैडिंग और लगभग दस की त्रिज्या अच्छी तरह से पढ़ी जाती है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_764829df-b26f-4291-8ed6-efd170626516"
+  }
+}

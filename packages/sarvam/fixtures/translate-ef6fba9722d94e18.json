@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:46:02.813Z",
+  "note": "en-IN to hi-IN, 82 characters",
+  "response": {
+    "translated_text": "एक क्रीज़ एक मोड़ के बजाय एक मार्गदर्शक हो सकता है, जैसे एक पेंसिल की रेखा जिसे आप मिटाती नहीं हैं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_85ee882b-03c0-41d4-9c4b-c7d6157643f2"
+  }
+}

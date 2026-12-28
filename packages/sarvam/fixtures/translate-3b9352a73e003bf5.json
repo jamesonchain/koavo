@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:47:45.969Z",
+  "note": "en-IN to hi-IN, 80 characters",
+  "response": {
+    "translated_text": "ऊपर के दो ढीले बिंदुओं को पकड़ो और उन्हें धीरे-धीरे अलग करो। नाव खुल जाती है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_6c288b14-d356-4c17-8bf1-9f636d75f2e6"
+  }
+}

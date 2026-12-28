@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:47:26.324Z",
+  "note": "en-IN to hi-IN, 64 characters",
+  "response": {
+    "translated_text": "आप एक कोने पर खड़े एक वर्ग को एक त्रिभुज में बदल रहे हैं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_845f53ea-c89f-422e-bd43-47debacad105"
+  }
+}

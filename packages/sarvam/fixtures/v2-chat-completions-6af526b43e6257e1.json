@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-28T20:42:33.110Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261228_8c6bcdaa-19a7-4e36-9fd7-4b172f508118",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"sees\": \"An HTML file named index.html with a missing closing tag for the h1 element on line 5.\",\n  \"answer\": \"Your h1 tag on line 5 isn't closed, so the browser thinks everything after it is part of the heading. You just need to add a closing tag after 'About me'.\",\n  \"lookAt\": \"line 5\",\n  \"snippet\": \"<h1>About me</h1>\",\n  \"confidence\": 1,\n  \"needs\": null,\n  \"risky\": false,\n  \"formulaBar\": null,\n  \"screenKind\": \"editor\"\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 607,
+      "completion_tokens": 140
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:45:06.347Z",
+  "note": "en-IN to hi-IN, 70 characters",
+  "response": {
+    "translated_text": "एक निश्चित चौड़ाई एक छोटी स्क्रीन में फिट नहीं होगी। इसके बजाय अधिकतम डैश चौड़ाई का उपयोग करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_bd23900c-f2ec-45ce-98e2-3f5fd9129238"
+  }
+}

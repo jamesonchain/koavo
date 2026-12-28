@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:51:08.334Z",
+  "note": "en-IN to hi-IN, 81 characters",
+  "response": {
+    "translated_text": "बहुत कुछ सीखना आपके बारे में है। दुकान, टीम या ग्राहक के लिए क्या बदला?",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_f64e0566-d894-4a7c-8f8d-3a4caee428e0"
+  }
+}

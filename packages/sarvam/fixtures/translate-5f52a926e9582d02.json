@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:44:00.051Z",
+  "note": "en-IN to hi-IN, 81 characters",
+  "response": {
+    "translated_text": "सूर्यास्त की एक छवि में वैकल्पिक पाठ हो सकता है जो पढ़ता है कि सूरज समुद्र के ऊपर डूब रहा है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_8d27d668-174f-4297-94e9-d1e56aac12f5"
+  }
+}

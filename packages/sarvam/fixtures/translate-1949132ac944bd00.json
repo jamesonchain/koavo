@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:50:05.312Z",
+  "note": "en-IN to hi-IN, 48 characters",
+  "response": {
+    "translated_text": "एक चार्ट को यह जानने की ज़रूरत होती है कि वह किन सेल को रेखांकित कर रहा है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_3b8483f8-ed37-42b8-8aaa-18a4d0accae8"
+  }
+}

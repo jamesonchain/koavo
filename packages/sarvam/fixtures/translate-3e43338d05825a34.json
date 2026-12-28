@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:42:50.075Z",
+  "note": "en-IN to hi-IN, 71 characters",
+  "response": {
+    "translated_text": "आपने एक टैग खोला लेकिन उसे कभी बंद नहीं किया। एक स्लैश के साथ क्लोजिंग टैग जोड़ें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_664ded45-875c-4e39-9a5b-f1839370d84f"
+  }
+}

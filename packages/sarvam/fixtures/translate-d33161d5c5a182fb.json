@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:44:56.149Z",
+  "note": "en-IN to hi-IN, 134 characters",
+  "response": {
+    "translated_text": "div को कार्ड जैसी क्लास दें, फिर CSS में एक डॉट और वह नाम लिखें, ब्रैकेट के अंदर पैडिंग और बॉर्डर डैश रेडियस के साथ।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_04628f3b-6c44-43c8-8020-5c4a3320fba6"
+  }
+}

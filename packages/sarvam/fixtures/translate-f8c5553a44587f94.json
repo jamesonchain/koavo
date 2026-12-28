@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:49:19.150Z",
+  "note": "en-IN to hi-IN, 52 characters",
+  "response": {
+    "translated_text": "इसे एक सूत्र बना लें, ताकि आपकी लागतों के बदलने पर यह बदल जाए।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_69749c90-06d0-4b35-a7d1-c9d837da07a8"
+  }
+}

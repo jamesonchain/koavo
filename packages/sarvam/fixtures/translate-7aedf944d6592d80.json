@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:46:37.294Z",
+  "note": "en-IN to hi-IN, 50 characters",
+  "response": {
+    "translated_text": "अभी के लिए यह ठीक है। आप जल्द ही उन्हें अंदर डाल देंगी।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_9709b0d4-4a62-408c-96ac-6f88aa9c4860"
+  }
+}

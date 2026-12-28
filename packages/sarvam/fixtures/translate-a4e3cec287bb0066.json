@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "mayura:v1",
+  "recordedAt": "2026-12-26T06:41:56.627Z",
+  "note": "en-IN to hi-IN, 78 characters",
+  "response": {
+    "translated_text": "A4 sheet को half में fold करो, short edge to short edge. Top पर fold रखिए।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_596ad458-2033-4c2c-bc8e-03d2a6a14a08"
+  }
+}

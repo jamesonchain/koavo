@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:46:41.914Z",
+  "note": "en-IN to hi-IN, 59 characters",
+  "response": {
+    "translated_text": "कागज की सीधी पट्टी के लिए नीचे के किनारे पर देखें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_e5a35de2-64ce-4bd7-b94a-da9096fc81fa"
+  }
+}

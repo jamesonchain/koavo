@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:51:54.147Z",
+  "note": "en-IN to hi-IN, 43 characters",
+  "response": {
+    "translated_text": "आपने जो कहा उसमें चार भागों की गिनती करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_4a5c886a-0d0c-42dc-96cd-d59b47259737"
+  }
+}

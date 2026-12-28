@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:49:05.115Z",
+  "note": "en-IN to hi-IN, 70 characters",
+  "response": {
+    "translated_text": "कुल योग जुड़ रहा है। ऊपर की पंक्ति पर रुकने के लिए रेंज बदलें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_7d35bdeb-dbcc-43f6-af1f-99a28c7bc4d7"
+  }
+}

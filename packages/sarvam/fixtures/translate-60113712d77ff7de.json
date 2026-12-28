@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:43:04.127Z",
+  "note": "en-IN to hi-IN, 68 characters",
+  "response": {
+    "translated_text": "बिल्ली के बारे में एक पृष्ठ एक शीर्षक से शुरू हो सकता है जो बिजली से मिलिए पढ़ता है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_3c80c22e-94b6-46af-9799-7024feb154d0"
+  }
+}

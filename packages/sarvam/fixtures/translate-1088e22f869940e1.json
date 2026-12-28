@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:47:28.265Z",
+  "note": "en-IN to hi-IN, 78 characters",
+  "response": {
+    "translated_text": "इसे नीचे से खोलें और इसे फिर से हीरे के आकार में चपटा कर दें, ठीक पहले की तरह।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_5f33ee43-5fd4-42da-a3ab-b9355a4bc935"
+  }
+}

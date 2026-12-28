@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:48:54.921Z",
+  "note": "en-IN to hi-IN, 64 characters",
+  "response": {
+    "translated_text": "कुल सेल पर क्लिक करें ताकि सूत्र शीर्ष पर बार में दिखाई दे।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_c90a21ec-3d4b-4ce4-87ce-6fd4de26afc9"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:47:08.265Z",
+  "note": "en-IN to hi-IN, 90 characters",
+  "response": {
+    "translated_text": "सामने के निचले बिंदु को ऊपर के बिंदु तक मोड़ें। इसे पलटें और पीछे की तरफ भी ऐसा ही करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_531ce582-ddd9-4f09-9fb7-3bc11deab5ac"
+  }
+}

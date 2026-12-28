@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:47:52.145Z",
+  "note": "en-IN to hi-IN, 182 characters",
+  "response": {
+    "translated_text": "कागज बहुत तेज़ी से खींचे जाने के कारण फट गया। एक ताज़ा शीट लें और फिर से शुरू करें। अंतिम चरण में, दोनों सिरों को धीरे-धीरे, थोड़ा-थोड़ा करके अलग करें, और कागज को अपने आप खुलने दें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_e3241999-601a-4403-926e-ae3af5c22ea5"
+  }
+}

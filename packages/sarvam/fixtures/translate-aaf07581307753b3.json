@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:42:47.879Z",
+  "note": "en-IN to hi-IN, 51 characters",
+  "response": {
+    "translated_text": "अपने नाम के साथ एक शीर्षक जोड़ें। h1 टैग का उपयोग करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_33bfbabd-3954-44ef-863b-e3c9659859b8"
+  }
+}

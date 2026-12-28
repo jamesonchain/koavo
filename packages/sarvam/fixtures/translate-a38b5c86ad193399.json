@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:49:49.248Z",
+  "note": "en-IN to hi-IN, 70 characters",
+  "response": {
+    "translated_text": "देखें कि सूत्र के नीचे जाने पर आय संदर्भ का क्या होता है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_5568b1f3-c26f-45fb-8f4c-9c8a07f64e44"
+  }
+}

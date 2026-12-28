@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:43:39.854Z",
+  "note": "en-IN to hi-IN, 66 characters",
+  "response": {
+    "translated_text": "एक सूची में क्रिकेट, आम और बारिश हो सकते हैं, प्रत्येक अपनी-अपनी वस्तु में।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_dd9ef9fc-7570-462b-94a4-fe9d84905add"
+  }
+}

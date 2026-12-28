@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:48:33.047Z",
+  "note": "en-IN to hi-IN, 62 characters",
+  "response": {
+    "translated_text": "कॉलम अक्षरों को दिखाते हुए, पूरी तालिका को ध्यान में रखें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_915a776a-62bf-4e12-9964-714d24ec2132"
+  }
+}

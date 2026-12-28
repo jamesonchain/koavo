@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:43:35.910Z",
+  "note": "en-IN to hi-IN, 26 characters",
+  "response": {
+    "translated_text": "अपने पैराग्राफ के नीचे देखें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_1b7fafd2-5e57-4756-90e4-62a643a57a85"
+  }
+}

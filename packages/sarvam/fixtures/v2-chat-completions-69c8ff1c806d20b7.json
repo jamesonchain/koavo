@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "deepseekv4.1-flash-1214",
+  "recordedAt": "2026-12-28T20:34:41.335Z",
+  "note": "deepseekv4.1-flash-1214, 2 turns",
+  "response": {
+    "id": "20261228_ebda22e3-a265-4c5d-9413-6771c7d674f8",
+    "model": "deepseekv4.1-flash-1214",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\"sees\": \"A code editor showing save.ts with a saveAll function that uses rows.forEach with an async callback, then console.log(\\\"all saved\\\").\", \"answer\": \"Because forEach does not wait for async callbacks, it fires off every save and returns straight away, so your log runs before the saves finish. Use a for...of loop with await, or Promise.all with map, so the log waits.\", \"lookAt\": \"Line 2, the rows.forEach(async (row) => ...) call, and line 5's console.log.\", \"snippet\": \"for (const row of rows) {\\n  await save(row);\\n}\\nconsole.log(\\\"all saved\\\");\", \"confidence\": 0.93, \"needs\": \"\", \"risky\": false, \"formulaBar\": \"\", \"screenKind\": \"editor\"}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 594,
+      "completion_tokens": 288
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:51:50.254Z",
+  "note": "en-IN to hi-IN, 82 characters",
+  "response": {
+    "translated_text": "तुम वापस जीवन की कहानी में फिसल गई। उन चार भागों पर ही टिके रहो जिनका तुमने अभी अभ्यास किया था।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_b59696ab-b283-48b8-9d97-a0e8ecd73dc4"
+  }
+}

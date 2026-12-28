@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "sarvam-105b",
+  "recordedAt": "2026-12-26T17:57:24.147Z",
+  "note": "sarvam-105b, 2 turns",
+  "response": {
+    "id": "20261226_9ae45fce-6151-44e9-a2a4-668715d6a64f",
+    "model": "sarvam-105b",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\"wasWrong\": \"The total was showing Nan because a formula in one cell was trying to divide by zero.\", \"whatFixed\": \"The coach suggested using an IFERROR function to handle the division by zero, which replaced the Nan with the correct total.\", \"practiseSkill\": \"monthly-budget\"}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 302,
+      "completion_tokens": 64
+    }
+  }
+}

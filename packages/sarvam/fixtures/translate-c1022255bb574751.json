@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:48:43.092Z",
+  "note": "en-IN to hi-IN, 58 characters",
+  "response": {
+    "translated_text": "राशि को कॉलम बी में, उनके बगल में ले जाएँ।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_ef6f822c-1cb4-488c-9603-1e3d3b35d6a3"
+  }
+}

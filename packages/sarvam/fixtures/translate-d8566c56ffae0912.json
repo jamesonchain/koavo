@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:48:45.084Z",
+  "note": "en-IN to hi-IN, 64 characters",
+  "response": {
+    "translated_text": "किसी शीट को यह जानने की आवश्यकता होती है कि कोई संख्या एक संख्या है इससे पहले कि वह इसे जोड़ सके।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_986da673-f654-43fd-9d98-797ed25b7bea"
+  }
+}

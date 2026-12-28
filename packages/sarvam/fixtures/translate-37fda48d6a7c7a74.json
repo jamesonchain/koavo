@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:46:35.352Z",
+  "note": "en-IN to hi-IN, 71 characters",
+  "response": {
+    "translated_text": "पट्टी को वापस बाहर निकालें और इसे त्रिभुजों के सामने से मोड़ें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_0af8f84c-626c-4b27-9789-749a060c0f6f"
+  }
+}

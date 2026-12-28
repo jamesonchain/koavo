@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:45:28.718Z",
+  "note": "en-IN to hi-IN, 61 characters",
+  "response": {
+    "translated_text": "कागज को पलटें और इसके बजाय दो छोटे किनारों को एक साथ मोड़ें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_415bcc90-8a3c-4269-b0b4-c07266da8201"
+  }
+}

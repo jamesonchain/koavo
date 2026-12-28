@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:44:46.300Z",
+  "note": "en-IN to hi-IN, 44 characters",
+  "response": {
+    "translated_text": "डीव को एक क्लास दें, फिर उस क्लास को स्टाइल करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_3f885ebb-e98f-4ff7-862c-c166bb2a761e"
+  }
+}

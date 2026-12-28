@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:45:58.820Z",
+  "note": "en-IN to hi-IN, 52 characters",
+  "response": {
+    "translated_text": "एक धुँधली रेखा के लिए अपने कागज़ के बीच में देखें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_0d407415-b69b-42e6-a750-7ed7a9497e8b"
+  }
+}

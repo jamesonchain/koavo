@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:44:08.515Z",
+  "note": "en-IN to hi-IN, 30 characters",
+  "response": {
+    "translated_text": "एक स्लैश ए के साथ लिंक बंद करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_2eef5e18-b2e8-4bcf-9276-e11ef939d9e0"
+  }
+}

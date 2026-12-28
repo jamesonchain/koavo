@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-28T20:42:53.527Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261228_f7f104f2-a9d5-4f46-86f6-a6234731b31d",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n \"sees\": \"A Google Sheet with a budget list. Cell B7 contains a SUM formula that includes itself.\",\n \"answer\": \"Your formula is creating a circular dependency because it's trying to sum the cell it is actually in. You need to change the range so it stops at cell B6.\",\n \"lookAt\": \"B7\",\n \"snippet\": \"=SUM(B2:B6)\",\n \"confidence\": 1,\n \"needs\": \"\",\n \"risky\": false,\n \"formulaBar\": \"=SUM(B2:B7)\",\n \"screenKind\": \"spreadsheet\"\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 772,
+      "completion_tokens": 131
+    }
+  }
+}

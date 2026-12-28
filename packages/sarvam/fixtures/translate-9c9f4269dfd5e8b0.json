@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:46:56.279Z",
+  "note": "en-IN to hi-IN, 85 characters",
+  "response": {
+    "translated_text": "एक छोटा सा चीरा ठीक है, जारी रखो। अगर यह बड़ा है, तो एक नई शीट से फिर से शुरू करो।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_64609a71-f195-4e26-8bda-8a1b0e89f45e"
+  }
+}

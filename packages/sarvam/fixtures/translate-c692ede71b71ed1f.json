@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:43:02.139Z",
+  "note": "en-IN to hi-IN, 94 characters",
+  "response": {
+    "translated_text": "एक शुरुआती एच1 टैग को कोणीय कोष्ठक में लिखें, फिर अपना नाम, फिर एक स्लैश के साथ एक समापन एच1 टैग लिखें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_bb47d141-8877-4533-bd81-b695a70e9e62"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:46:14.847Z",
+  "note": "en-IN to hi-IN, 58 characters",
+  "response": {
+    "translated_text": "प्रत्येक कोने को तब तक अंदर की ओर खिसकाएं जब तक कि उनके किनारे बीच में न मिल जाएं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_04560dbf-3e3f-42af-9c58-01a68c14f8cd"
+  }
+}

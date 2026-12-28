@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:44:02.131Z",
+  "note": "en-IN to hi-IN, 61 characters",
+  "response": {
+    "translated_text": "अपनी पसंद की वेबसाइट का लिंक जोड़ें। `href` के साथ `a` टैग का उपयोग करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_18c0e21e-100a-4c04-a456-674f1280d6ee"
+  }
+}

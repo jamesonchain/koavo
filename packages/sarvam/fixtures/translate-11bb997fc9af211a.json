@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:44:18.762Z",
+  "note": "en-IN to hi-IN, 101 characters",
+  "response": {
+    "translated_text": "एक ए टैग लिखें जिसमें href उद्धरण चिह्नों में पते के बराबर हो, फिर क्लिक करने के लिए शब्द, फिर एक क्लोजिंग ए टैग।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_fe5576e8-e321-4f74-9d92-ae833758a02c"
+  }
+}

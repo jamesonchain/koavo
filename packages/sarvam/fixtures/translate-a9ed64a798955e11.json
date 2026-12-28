@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:49:09.119Z",
+  "note": "en-IN to hi-IN, 43 characters",
+  "response": {
+    "translated_text": "अपनी पिछली लागत से ठीक नीचे वाली सेल को देखें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_dfc61350-cb6a-44c3-9906-314bc907b63c"
+  }
+}

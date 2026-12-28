@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "gemma4",
+  "recordedAt": "2026-12-28T20:42:12.577Z",
+  "note": "gemma4, 2 turns",
+  "response": {
+    "id": "20261228_95988858-1f74-4fa6-8964-a70190a3b873",
+    "model": "gemma4",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\n \"sees\": \"A React component named Counter.tsx where the addThree function calls setCount(count + 1) three times in a row.\",\n \"answer\": \"State updates in React are batched, so these three calls use the same initial value of count. To fix this, you should pass a function to setCount that uses the previous state.\",\n \"lookAt\": \"lines 7-9\",\n \"snippet\": \"setCount(prevCount => prevCount + 3);\",\n \"confidence\": 1,\n \"needs\": null,\n \"risky\": false,\n \"formulaBar\": null,\n \"screenKind\": \"editor\"\n}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 610,
+      "completion_tokens": 143
+    }
+  }
+}

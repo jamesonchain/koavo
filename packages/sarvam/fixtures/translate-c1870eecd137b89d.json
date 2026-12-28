@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:45:38.794Z",
+  "note": "en-IN to hi-IN, 73 characters",
+  "response": {
+    "translated_text": "अपनी शीट के ऊपर और नीचे के किनारों को देखें। वे छोटे वाले हैं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_043f0e0d-7917-4090-b2ba-0cc9082191fb"
+  }
+}

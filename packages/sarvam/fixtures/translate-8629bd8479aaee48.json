@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:44:48.263Z",
+  "note": "en-IN to hi-IN, 73 characters",
+  "response": {
+    "translated_text": "नाम मेल नहीं खाते। CSS नाम को div पर दिए गए नाम के समान बनाइए।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_973efb99-e18e-4488-8494-2c762568e004"
+  }
+}

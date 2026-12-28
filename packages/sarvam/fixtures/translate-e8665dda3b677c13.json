@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:45:50.868Z",
+  "note": "en-IN to hi-IN, 159 characters",
+  "response": {
+    "translated_text": "आपने अभी जो साइड से साइड फोल्ड बनाया है, उसे खोलें। कागज़ फिर से चौड़ा हो जाना चाहिए, जिसके बीच में एक क्रीज़ होनी चाहिए। वह क्रीज़ अगले चरण के लिए आपका मार्गदर्शन है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_f7a7c15a-9822-4f48-b233-442c571853a7"
+  }
+}

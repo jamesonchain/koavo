@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:47:24.415Z",
+  "note": "en-IN to hi-IN, 89 characters",
+  "response": {
+    "translated_text": "नीचे वाले हिस्से को सीधा ऊपर की ओर मोड़ें ताकि यह ऊपर वाले हिस्से को छू ले, फिर पलटें और दोहराएं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_9b1515ac-007d-4bc1-9373-8dad6e8eeec8"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "endpoint": "v2/chat/completions",
+  "model": "deepseekv4.1-flash-1214",
+  "recordedAt": "2026-12-28T20:34:44.672Z",
+  "note": "deepseekv4.1-flash-1214, 2 turns",
+  "response": {
+    "id": "20261228_7e28614a-0167-4fea-a3ab-4275bfa53ee6",
+    "model": "deepseekv4.1-flash-1214",
+    "choices": [
+      {
+        "message": {
+          "role": "assistant",
+          "content": "{\"sees\":\"A code editor showing report.sql with a three-line query: SELECT customer_id, name, SUM(total) AS spent FROM orders GROUP BY customer_id;\",\"answer\":\"The problem is `name` in the SELECT list. It isn't in your GROUP BY and isn't wrapped in an aggregate, so the database can't tell which name to show for each customer. Either add name to the GROUP BY or drop it from the SELECT.\",\"lookAt\":\"Line 1 and line 3 — the SELECT list versus the GROUP BY clause.\",\"snippet\":\"SELECT customer_id, name, SUM(total) AS spent\\nFROM orders\\nGROUP BY customer_id, name;\",\"confidence\":0.9,\"needs\":\"The actual error message would confirm which database you're on, but the grouping mismatch is the likely cause.\",\"risky\":false,\"formulaBar\":\"\",\"screenKind\":\"editor\"}"
+        },
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 579,
+      "completion_tokens": 238
+    }
+  }
+}

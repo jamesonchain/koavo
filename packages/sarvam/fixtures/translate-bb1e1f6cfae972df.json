@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:46:24.624Z",
+  "note": "en-IN to hi-IN, 43 characters",
+  "response": {
+    "translated_text": "यह एक घर की छत जैसा दिखने लगता है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_27c116db-ec42-4fca-871b-9cc23e4290ed"
+  }
+}

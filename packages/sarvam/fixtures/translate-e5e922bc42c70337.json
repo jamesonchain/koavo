@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:51:02.336Z",
+  "note": "en-IN to hi-IN, 68 characters",
+  "response": {
+    "translated_text": "यहाँ एक या दो वाक्य ही काफ़ी हैं, लेकिन इसे ज़ोर से बोलें ताकि मैं इसे सुन सकूँ।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_f9f884c2-ffff-4e64-9698-988e1cad129c"
+  }
+}

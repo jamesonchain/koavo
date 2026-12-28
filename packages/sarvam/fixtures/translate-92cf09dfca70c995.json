@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:50:38.708Z",
+  "note": "en-IN to hi-IN, 54 characters",
+  "response": {
+    "translated_text": "मेरा नाम प्रिया है और मैं एक लॉजिस्टिक्स टीम के लिए SQL लिखती हूँ।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_973873e7-4f33-4b11-aa4a-49fbdd4cfff1"
+  }
+}

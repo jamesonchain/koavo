@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:47:40.081Z",
+  "note": "en-IN to hi-IN, 55 characters",
+  "response": {
+    "translated_text": "त्रिभुज के नीचे खुले किनारे को देखें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_96b0d663-9782-4879-9693-7c7b9e86016d"
+  }
+}

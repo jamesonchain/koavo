@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:51:22.211Z",
+  "note": "en-IN to hi-IN, 50 characters",
+  "response": {
+    "translated_text": "दो वाक्य ज़ोर से कहना काफी है, लेकिन उन्हें बोलिए।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_4b8eeaea-4cac-4a2a-8eeb-9f8c4bfe8359"
+  }
+}

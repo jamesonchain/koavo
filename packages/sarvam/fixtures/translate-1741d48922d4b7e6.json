@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:46:10.645Z",
+  "note": "en-IN to hi-IN, 137 characters",
+  "response": {
+    "translated_text": "एक कोना हो गया। दूसरे ऊपरी कोने, चौकोर वाले को लें और उसे केंद्र रेखा तक नीचे लाएँ ताकि वह पहले त्रिभुज के बगल में आ जाए।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_3be62f8e-9340-40b6-986d-6ddf9db2b6f7"
+  }
+}

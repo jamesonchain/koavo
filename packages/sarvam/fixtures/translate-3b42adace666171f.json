@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-26T06:46:16.774Z",
+  "note": "en-IN to hi-IN, 69 characters",
+  "response": {
+    "translated_text": "कोनों को कम मोड़ें, ताकि नीचे की ओर कागज की एक पट्टी रह जाए।",
+    "source_language_code": "en-IN",
+    "request_id": "20261226_f79f2e60-fd4c-4601-bd54-db3e4c57c9b1"
+  }
+}
