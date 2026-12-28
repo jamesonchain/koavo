@@ -22,6 +22,8 @@ interface Turn {
   readonly content: string;
   readonly answer?: ScreenAnswer;
   readonly trustworthy?: boolean;
+  /** Set when the learner says the answer worked. The recap needs this. */
+  readonly confirmed?: boolean;
   readonly ms?: number;
 }
 
@@ -264,7 +266,12 @@ export function WorkWithMe() {
       {showRecap ? (
         <div className="mt-6">
           <WorkRecap
-            turns={turns.map((turn) => ({ role: turn.role, content: turn.content }))}
+            turns={turns.map((turn) => ({
+              role: turn.role,
+              content: turn.content,
+              trustworthy: turn.trustworthy,
+              confirmed: turn.confirmed,
+            }))}
             languageId={languageId}
             onClose={() => setShowRecap(false)}
           />
@@ -422,6 +429,29 @@ export function WorkWithMe() {
             thinking={thinking}
             trouble={trouble}
           />
+
+          {/* Without this nothing can ever confirm a fix, so the recap would
+              always have to say "not confirmed yet". Asking is the cheapest
+              honest confirmation there is. */}
+          {last?.role === "assistant" && last.trustworthy === true && last.confirmed !== true && (
+            <div className="flex flex-wrap items-center gap-3 text-sm">
+              <span className="text-ink-soft">Did that work?</span>
+              <button
+                type="button"
+                onClick={() =>
+                  setTurns((previous) =>
+                    previous.map((turn, index) =>
+                      index === previous.length - 1 ? { ...turn, confirmed: true } : turn,
+                    ),
+                  )
+                }
+                className="rounded-workbench border border-pass px-3 py-1 font-semibold text-pass"
+              >
+                Yes, that fixed it
+              </button>
+              <span className="text-ink-faint">Or just ask me again.</span>
+            </div>
+          )}
 
           <FloatingCoach
             open={floating}

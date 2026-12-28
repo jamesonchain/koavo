@@ -9,11 +9,16 @@ import { useSessionId } from "@/lib/session-id";
 export interface RecapTurn {
   readonly role: "user" | "assistant";
   readonly content: string;
+  /** Whether the check trusted this answer. Without it there is no recap. */
+  readonly trustworthy?: boolean;
+  /** Whether the learner said this answer worked. */
+  readonly confirmed?: boolean;
 }
 
 interface Recap {
   readonly wasWrong: string;
   readonly whatFixed: string;
+  readonly fixConfirmed: boolean;
   readonly practiseSkill: string;
 }
 
@@ -86,7 +91,10 @@ export function WorkRecap({
   if (state.kind === "none") {
     return (
       <section className="rounded-workbench border border-paper-edge bg-paper-sunk p-5">
-        <p className="text-ink-soft">No recap this time. Nothing was saved.</p>
+        <p className="text-ink-soft">
+          No recap this time. I did not give you an answer I could stand behind, so there is nothing
+          honest to write down. Nothing was saved.
+        </p>
         <button type="button" onClick={onClose} className="mt-3 underline underline-offset-4">
           Close
         </button>
@@ -117,8 +125,16 @@ export function WorkRecap({
           <dd className="mt-1 text-ink-soft">{state.recap.wasWrong}</dd>
         </div>
         <div>
-          <dt className="text-sm font-semibold uppercase tracking-widest text-ink-faint">What fixed it</dt>
+          <dt className="text-sm font-semibold uppercase tracking-widest text-ink-faint">
+            {state.recap.fixConfirmed ? "What fixed it" : "What to try"}
+          </dt>
           <dd className="mt-1 text-ink-soft">{state.recap.whatFixed}</dd>
+          {!state.recap.fixConfirmed && (
+            <p className="mt-2 flex items-start gap-2 rounded-workbench bg-again-soft px-3 py-2 text-sm text-again">
+              <span aria-hidden>○</span>
+              <span>Not confirmed yet. Nothing has shown me this actually worked.</span>
+            </p>
+          )}
         </div>
       </dl>
 
