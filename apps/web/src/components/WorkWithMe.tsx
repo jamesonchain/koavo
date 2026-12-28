@@ -174,6 +174,14 @@ export function WorkWithMe() {
     [context, files, hush, languageId, muted, sessionId, style, turns],
   );
 
+  // The preview only exists once sharing is on, so attach the stream then.
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!sharing || !video || !streamRef.current) return;
+    video.srcObject = streamRef.current;
+    void video.play().catch(() => undefined);
+  }, [sharing]);
+
   const startSharing = useCallback(async () => {
     try {
       const stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 5 }, audio: false });
