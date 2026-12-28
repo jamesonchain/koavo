@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 /**
  * Work with me must send a real picture of the shared window.
@@ -17,7 +17,7 @@ import { expect, test } from "@playwright/test";
  * A stand in for the screen picker that returns a real MediaStream: a canvas
  * painted a known colour. Real frames, real pixels, no picker dialog.
  */
-async function fakeASharedWindow(page: import("@playwright/test").Page): Promise<void> {
+async function fakeASharedWindow(page: Page): Promise<void> {
   await page.addInitScript(() => {
     const canvas = document.createElement("canvas");
     canvas.width = 1280;

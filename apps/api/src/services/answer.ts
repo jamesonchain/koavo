@@ -1,6 +1,8 @@
 import { chatJson, decide as askClef, type TokenModel } from "@koavo/sarvam";
 import {
   asksAboutCellContent,
+  isScreenKind,
+  shouldAskForFormulaBar,
   clickTheCellLine,
   formulaBarInstruction,
   languageById,
@@ -156,8 +158,18 @@ export async function askAboutScreen(input: AskInput): Promise<AskResult> {
 
   // A total typed by hand and a total from =SUM look the same in a picture, so
   // no amount of grounding can settle it. Either we read the formula bar or we
-  // ask them to click the cell. Nothing here touches the threshold above.
-  const needsFormulaBar = aboutCells && answer.formulaBar.trim() === "" && input.files.length === 0;
+  // ask them to click the cell.
+  //
+  // Gated on there really being a spreadsheet on screen, because total, sum,
+  // count, function, range and reference are ordinary words in code and this
+  // rule was swallowing good answers about editors. Nothing here touches the
+  // threshold above.
+  const needsFormulaBar = shouldAskForFormulaBar({
+    question: input.question,
+    screenKind: isScreenKind(answer.screenKind) ? answer.screenKind : "other",
+    formulaBar: answer.formulaBar,
+    hasFiles: input.files.length > 0,
+  });
 
   return {
     answer,
