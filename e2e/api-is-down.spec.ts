@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 /**
- * Render and Railway both sleep, and a judge may arrive while the API is
+ * Railway can sleep or fail, and a judge may arrive while the API is
  * waking or broken. The code lesson must still teach, because its checks run
  * in the browser, and Work with me must say plainly that it cannot help rather
  * than hanging or pretending.
