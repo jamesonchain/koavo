@@ -161,7 +161,11 @@ export function WorkWithMe() {
           answer: ScreenAnswer;
           trustworthy: boolean;
           milliseconds: number;
-          stages?: { model: number; check: number };
+          stages?: { model: number; check: number; speak: number };
+          /** The first sentence, already spoken beside the check. */
+          audio?: string;
+          /** The words after it, still text. Fetched while the first plays. */
+          restText?: string;
         };
         const roundTripMs = Date.now() - sentAt;
         clock.fromServer(data.stages ?? { model: 0, check: 0 }, roundTripMs);
@@ -176,17 +180,39 @@ export function WorkWithMe() {
             ms: data.milliseconds,
           },
         ]);
+        const report = (): void => {
+          const measured = clock.done();
+          setTimes(measured);
+          // Printed as well as shown, so a slow answer can be read off a real
+          // laptop without opening a panel.
+          console.info(`koavo answer: ${stageLine(measured)}`);
+        };
+
         if (muted) {
-          setTimes(clock.done());
+          report();
+        } else if (data.audio !== undefined) {
+          // The usual path. The first sentence arrived with the answer, voiced
+          // beside the check rather than after it, so this is just playback.
+          const spokeAt = Date.now();
+          const rest = data.restText;
+          void playAudio(data.audio, audioRef).then((finished) => {
+            clock.mark("speak", Date.now() - spokeAt);
+            report();
+            // The rest is asked for now, while the first sentence is still
+            // being heard, so its round trip costs the learner nothing.
+            if (rest !== undefined && rest !== "") {
+              void finished.then(() => {
+                if (audioRef.current !== undefined) void speakLive(rest, languageId, audioRef);
+              });
+            }
+          });
         } else {
+          // No audio, which means the check did not trust the answer, so what
+          // gets said is the careful line instead. Spoken on its own.
           const spokeAt = Date.now();
           void speakLive(data.say, languageId, audioRef).then(() => {
             clock.mark("speak", Date.now() - spokeAt);
-            const measured = clock.done();
-            setTimes(measured);
-            // Printed as well as shown, so a slow answer can be read off a real
-            // laptop without opening a panel.
-            console.info(`koavo answer: ${stageLine(measured)}`);
+            report();
           });
         }
       } catch {
@@ -523,7 +549,39 @@ export function WorkWithMe() {
   );
 }
 
-/** Speaks a live answer. Only open questions pay for live speech. */
+/**
+ * Plays audio the server already made. No request, so no waiting.
+ *
+ * Resolves when playback starts, which is the first spoken word and the moment
+ * the three second target is measured to. The promise it resolves *with* then
+ * settles when the clip has finished, so the next sentence can follow on.
+ */
+async function playAudio(
+  base64: string,
+  ref: { current: HTMLAudioElement | undefined },
+): Promise<Promise<void>> {
+  try {
+    const audio = new Audio(`data:audio/mp3;base64,${base64}`);
+    ref.current = audio;
+    const ended = new Promise<void>((resolve) => {
+      const done = (): void => {
+        audio.removeEventListener("ended", done);
+        audio.removeEventListener("error", done);
+        resolve();
+      };
+      audio.addEventListener("ended", done);
+      audio.addEventListener("error", done);
+    });
+    await audio.play();
+    return ended;
+  } catch {
+    // A browser that will not play without a tap is not an error to read. The
+    // answer is already on screen.
+    return Promise.resolve();
+  }
+}
+
+/** Speaks a line the server did not voice for us, such as an unsure reply. */
 async function speakLive(
   text: string,
   languageId: string,

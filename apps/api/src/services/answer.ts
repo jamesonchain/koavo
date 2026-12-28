@@ -1,6 +1,7 @@
-import { chatJson, decide as askClef, type TokenModel } from "@koavo/sarvam";
+import { chatJson, decide as askClef, speak, voiceForLine, type TokenModel } from "@koavo/sarvam";
 import {
   asksAboutCellContent,
+  firstSentenceAndRest,
   isScreenKind,
   shouldAskForFormulaBar,
   clickTheCellLine,
@@ -32,14 +33,40 @@ export interface AskInput {
   readonly files: readonly { path: string; text: string }[];
   /** teach me, or just tell me. */
   readonly style: "teach" | "tell";
+  /**
+   * Speak the answer here rather than in a second request from the browser.
+   *
+   * This saves a whole round trip and, more than that, lets Bulbul run beside
+   * the Clef check instead of after it. The check is never skipped: if it says
+   * no, the audio is discarded unheard and the learner is told we are not sure.
+   */
+  readonly speakIt?: boolean;
   /** The language they chose. The answer comes back in it. */
   readonly languageId?: string;
+  /** Overrides the model choice. Only used by the measuring scripts. */
+  readonly forceModel?: TokenModel;
 }
 
 export interface AskResult {
   readonly answer: ScreenAnswer;
   readonly grounded: number;
   readonly contradicted: number;
+  /**
+   * The first sentence of the answer, as mp3, base64. Present only when the
+   * check trusted it: we render it beside the check, never instead of it, and
+   * throw it away if the check says no.
+   */
+  readonly audio?: string;
+  /**
+   * The words after the first sentence, still as text.
+   *
+   * Deliberately not voiced here. Voicing it would mean this reply waits for
+   * the longer of the two clips, which threw away the whole point of splitting:
+   * on one real answer the first sentence was ready in 0.54s and the rest took
+   * 2.21s. The browser asks for this while the first sentence is playing, so
+   * the wait disappears behind sound the learner is already hearing.
+   */
+  readonly restText?: string;
   /** False when Clef says the answer does not match the screen. */
   readonly trustworthy: boolean;
   /**
@@ -63,6 +90,10 @@ export interface AnswerStages {
   readonly model: number;
   /** Clef checking that answer against the same picture. */
   readonly check: number;
+  /** Bulbul voicing the answer's first sentence. Runs beside the check. */
+  readonly speak: number;
+  /** The same thing, kept separate so the measuring scripts can report it. */
+  readonly speakFirst: number;
 }
 
 /** Gemma 4 answered fastest and correctly in our own tests, so it leads. */
@@ -71,11 +102,20 @@ export const fastModel: TokenModel = "gemma4";
 export const carefulModel: TokenModel = "deepseekv4.1-flash-1214";
 
 /**
- * A question is hard when it is about why something behaves a certain way,
- * rather than what is on the screen.
+ * A question is hard when it is about how a system behaves over time, rather
+ * than what is on the screen.
+ *
+ * "why" used to be on this list, and it was the single biggest cause of slow
+ * answers: "why is this not working?" is the commonest question anyone asks and
+ * it was going down the slowest path. We compared the two models on four real
+ * cases, two of them "why" questions. Both answered all four correctly, Gemma
+ * was faster on three, and the careful model's answers ran 15 to 60 percent
+ * longer, which makes Bulbul slower too. So the slow path bought nothing.
+ *
+ * Measured on 28 December 2026. See docs/DECISIONS.md.
  */
 export function needsCareful(question: string): boolean {
-  return /\b(why|race|async|await|deadlock|memory|performance|slow|leak|architecture|design|refactor|security)\b/i.test(
+  return /\b(race condition|deadlock|memory leak|leaking|architecture|refactor|threading|concurrency)\b/i.test(
     question,
   );
 }
@@ -88,7 +128,7 @@ function filesBlock(files: readonly { path: string; text: string }[]): string {
 
 export async function askAboutScreen(input: AskInput): Promise<AskResult> {
   const started = Date.now();
-  const model = needsCareful(input.question) ? carefulModel : fastModel;
+  const model = input.forceModel ?? (needsCareful(input.question) ? carefulModel : fastModel);
 
   const style =
     input.style === "teach"
@@ -137,7 +177,11 @@ export async function askAboutScreen(input: AskInput): Promise<AskResult> {
 
   // Check it against the same picture before anybody hears it.
   const checkStartedAt = Date.now();
-  const check = await askClef({
+  let checkMs = 0;
+  // How long until the first sentence is ready, which is the number the three
+  // second target is about. The rest finishes beside it and plays after.
+  let firstMs = 0;
+  const checking = askClef({
     model: "clef",
     state: [
       "The image is the screen someone is working on.",
@@ -163,9 +207,48 @@ export async function askAboutScreen(input: AskInput): Promise<AskResult> {
     },
     purpose: "work with me: check the answer",
     timeoutMs: 12_000,
+  }).then((value) => {
+    // Timed where it finishes, not where we stop waiting for everything, or
+    // the two overlapping stages both report the slower one's duration.
+    checkMs = Date.now() - checkStartedAt;
+    return value;
   });
 
-  const checkMs = Date.now() - checkStartedAt;
+  // Started now, beside the check, not after it. Bulbul is the slowest single
+  // stage, and waiting for the check first put it entirely on the learner's
+  // clock for no reason: the words are already written either way.
+  const speaking =
+    input.speakIt === true
+      ? (async () => {
+          const startedSpeaking = Date.now();
+          const voice = voiceForLine(language?.id ?? "en", answer.answer);
+          const say = async (text: string): Promise<string | undefined> => {
+            if (text === "") return undefined;
+            try {
+              const spoken = await speak({
+                text,
+                languageCode: voice.languageCode,
+                speaker: voice.speaker,
+                codec: "mp3",
+                purpose: "work with me: speak the answer",
+              });
+              return spoken.value.audios[0];
+            } catch {
+              // An answer nobody can hear is still an answer on the screen.
+              return undefined;
+            }
+          };
+
+          // Only the first sentence, so the learner hears the opening after one
+          // short clip instead of after the whole answer.
+          const { first, rest } = firstSentenceAndRest(answer.answer);
+          const audio = await say(first);
+          firstMs = Date.now() - startedSpeaking;
+          return { audio, restText: rest, ms: Date.now() - startedSpeaking };
+        })()
+      : Promise.resolve({ audio: undefined, restText: "", ms: 0 });
+
+  const [check, spokenResult] = await Promise.all([checking, speaking]);
 
   const grounded = check.value.answers["grounded"]?.type === "noul" ? check.value.answers["grounded"].noul : 0;
   const contradicted =
@@ -190,15 +273,24 @@ export async function askAboutScreen(input: AskInput): Promise<AskResult> {
     hasFiles: input.files.length > 0,
   });
 
+  // Audio is only handed over when the check passed and we are not stopping to
+  // ask for the formula bar. Otherwise it is dropped unheard: we paid for it,
+  // and that is cheaper than saying a wrong thing in a confident voice.
+  const speakable = trustworthy && !needsFormulaBar;
+  const audio = speakable ? spokenResult.audio : undefined;
+  const restText = speakable && spokenResult.restText !== "" ? spokenResult.restText : undefined;
+
   return {
     answer,
+    ...(audio === undefined ? {} : { audio }),
+    ...(restText === undefined ? {} : { restText }),
     grounded,
     contradicted,
     trustworthy,
     needsFormulaBar,
     model,
     milliseconds: Date.now() - started,
-    stages: { model: modelMs, check: checkMs },
+    stages: { model: modelMs, check: checkMs, speak: spokenResult.ms, speakFirst: firstMs },
     rupees: check.rupees,
   };
 }

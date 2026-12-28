@@ -77,7 +77,21 @@ export function LivePanel({
             )}
           </div>
         ))}
-        {thinking && <p className="text-sm text-ink-faint">Looking at your screen</p>}
+        {thinking && (
+          <p
+            role="status"
+            className="flex items-center gap-3 rounded-workbench border border-chalk/30 bg-chalk-soft px-4 py-3 font-medium text-chalk"
+          >
+            {/* Clear enough to see from across a desk. A grey line of small
+                text was not obviously different from having been ignored,
+                which matters most on the answers that take longest. */}
+            <span aria-hidden className="relative flex h-3 w-3 shrink-0">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-chalk opacity-60 motion-reduce:hidden" />
+              <span className="relative inline-flex h-3 w-3 rounded-full bg-chalk" />
+            </span>
+            Looking at your screen
+          </p>
+        )}
       </div>
     </div>
   );

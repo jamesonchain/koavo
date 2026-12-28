@@ -60,11 +60,15 @@ export function workRouter(): Router {
     }
 
     try {
-      const result = await askAboutScreen(parsed.data);
+      // Speech is made on the server, beside the check, so the browser does not
+      // have to come back for it.
+      const result = await askAboutScreen({ ...parsed.data, speakIt: true });
       response.json({
         ok: true,
         say: spokenForm(result, parsed.data.languageId ?? "en"),
         answer: result.answer,
+        audio: result.audio,
+        restText: result.restText,
         trustworthy: result.trustworthy,
         needsFormulaBar: result.needsFormulaBar,
         grounded: result.grounded,

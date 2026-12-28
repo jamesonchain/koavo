@@ -264,3 +264,56 @@ gets it correct; a Hindi speaker makes it sound like someone you would learn
 from.
 
 The comparison cost about 1 rupee.
+
+## 28 December 2026: an answer in under three seconds, with the check kept
+
+Real answers on a laptop took 6.3 and 7.4 seconds against a target of under 3
+to the first spoken word. Nothing in the code could say which part was slow, so
+the first commit only added timing. The numbers, median of 14 real questions:
+
+| Stage | Before | After |
+|---|---|---|
+| Model reads the screen and answers | 1.33s | 1.33s |
+| Clef checks the answer | 0.41s | 0.41s, and free |
+| Bulbul speaks | 1.86s | 1.13s |
+| Second round trip for the speech | about 0.3s | gone |
+| **To the first spoken word** | **about 4.3s, and 6s on a "why"** | **about 2.8s** |
+
+Four things, in the order they mattered.
+
+**1. "why" was going down the slowest path.** `needsCareful` sent any question
+containing "why" to DeepSeek with reasoning on. "Why is this not working?" is
+the commonest question anyone asks and is the brief's own demo question, so the
+slow path was the normal path. We put both models on four real cases, two of
+them "why" questions. Both answered all four correctly, Gemma was faster on
+three, and DeepSeek's answers ran 15 to 60 percent longer, which makes Bulbul
+slower too. The word bought nothing, so it is gone. What is left on that list
+is about behaviour over time: race conditions, deadlocks, memory leaks,
+threading, concurrency, architecture and refactors.
+
+**2. Clef ran after the model, then Bulbul ran after Clef.** Clef now runs
+beside Bulbul instead. The check is not skipped and not weakened: both start as
+soon as the words exist, and if the check says no, the audio is thrown away
+unheard and the learner is told we are not sure. Clef takes 0.41s and Bulbul
+1.13s, so the check now costs nothing at all on the clock.
+
+**3. The browser asked for the speech in a second request.** It arrives with the
+answer now, so a whole round trip is gone.
+
+**4. Bulbul's time scales with how much text it is given.** Only the first
+sentence is voiced before playback starts. The rest is fetched while the first
+sentence is still being heard, so its round trip is hidden behind sound. On one
+real answer the first sentence was ready in 0.56s where the whole thing took
+2.21s.
+
+### What is still wrong
+
+p95 is 8.0 seconds. The model's own time varies badly between identical
+requests: one question took 1.06s and then 5.31s minutes later, same picture,
+same words. That is Sarvam's latency, not ours, and we cannot fix it from here.
+What we can do is say so: the page shows a clear "Looking at your screen" state
+while it waits, and every stage's real time is printed under the answer.
+
+We did not cut the Clef check, shrink the frame below 1280 px or shorten the
+answers to chase the number. The first would make us confident and wrong, the
+second would make small text unreadable, which is the whole job.
