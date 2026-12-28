@@ -362,7 +362,8 @@ export function WorkWithMe() {
 
           <div>
             <p className="text-sm font-medium">Which language should I speak?</p>
-            <LanguagePicker value={languageId} onChange={setLanguageId} className="mt-2" />
+            {/* Live speech, not stored clips, so every language is spoken. */}
+            <LanguagePicker value={languageId} onChange={setLanguageId} voice="live" className="mt-2" />
           </div>
 
           <button

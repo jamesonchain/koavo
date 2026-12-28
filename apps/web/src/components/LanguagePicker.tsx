@@ -1,6 +1,6 @@
 "use client";
 
-import { languages } from "@koavo/shared";
+import { languages, textFor } from "@koavo/shared";
 import { hasTextFor, hasVoiceFor } from "@/lib/lesson-text";
 
 /**
@@ -15,18 +15,35 @@ export function LanguagePicker({
   value,
   onChange,
   lessonId,
+  voice = "stored",
   className = "",
 }: {
   value: string;
   onChange: (id: string) => void;
   lessonId?: string;
+  /**
+   * Where the voice comes from, which decides what "text only" can mean.
+   *
+   * `stored`: a lesson, read from clips recorded ahead of time, so a language
+   * is only spoken if we have paid to record it.
+   *
+   * `live`: Work with me, where Bulbul speaks the answer as it is written. Every
+   * language here is spoken, so marking them "text only" was simply wrong, and
+   * it told a Hindi speaker not to expect a voice that was there all along.
+   */
+  voice?: "stored" | "live";
   className?: string;
 }) {
+  // Said plainly, next to the choice, not buried in a policy page. Someone
+  // picking Hindi should know what they are getting before they hear it.
+  const anyMachineTranslated = value !== "en";
+
   return (
-    <div className={`flex flex-wrap gap-2 ${className}`} role="group" aria-label="Language">
+    <div className={className}>
+      <div className="flex flex-wrap gap-2" role="group" aria-label="Language">
       {languages.map((language) => {
         const ready = lessonId === undefined || hasTextFor(language.id, lessonId);
-        const voiced = hasVoiceFor(language.id);
+        const voiced = voice === "live" || hasVoiceFor(language.id);
         const selected = value === language.id;
         const note = !ready
           ? "Not written in this language yet"
@@ -56,6 +73,10 @@ export function LanguagePicker({
           </button>
         );
       })}
+      </div>
+      {anyMachineTranslated && (
+        <p className="mt-2 text-xs text-ink-faint">{textFor(value)("lang.machineNote")}</p>
+      )}
     </div>
   );
 }
