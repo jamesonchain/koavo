@@ -11,6 +11,10 @@ const recapBody = z.object({
       z.object({
         role: z.enum(["user", "assistant"]),
         content: z.string().min(1).max(4_000),
+        // Both default to false, so a client that does not send them gets no
+        // recap rather than an invented one.
+        trustworthy: z.boolean().optional(),
+        confirmed: z.boolean().optional(),
       }),
     )
     .min(1)
