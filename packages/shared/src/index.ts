@@ -7,3 +7,4 @@ export * from "./plan.js";
 export * from "./interface-text.js";
 export * from "./calendar.js";
 export * from "./formula-bar.js";
+export * from "./sentences.js";
