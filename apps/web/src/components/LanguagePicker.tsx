@@ -36,6 +36,9 @@ export function LanguagePicker({
 }) {
   // Said plainly, next to the choice, not buried in a policy page. Someone
   // picking Hindi should know what they are getting before they hear it.
+  // Hindi was rewritten by hand after translation and the rest were not, so
+  // one note cannot honestly cover both.
+  const noteKey = value === "hi" ? "lang.handNote" : "lang.machineNote";
   const anyMachineTranslated = value !== "en";
 
   return (
@@ -75,7 +78,7 @@ export function LanguagePicker({
       })}
       </div>
       {anyMachineTranslated && (
-        <p className="mt-2 text-xs text-ink-faint">{textFor(value)("lang.machineNote")}</p>
+        <p className="mt-2 text-xs text-ink-faint">{textFor(value)(noteKey)}</p>
       )}
     </div>
   );

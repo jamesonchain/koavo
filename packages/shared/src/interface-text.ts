@@ -58,7 +58,8 @@ const en: Dictionary = {
   "common.minutes": "minutes",
   "common.notMeasured": "Not measured yet",
   "wake.slow": "Still waking the coach up. Lessons work already.",
-  "lang.machineNote": "Hindi is machine translated and not yet checked by a native speaker.",
+  "lang.machineNote": "Machine translated, and not yet checked by a native speaker.",
+  "lang.handNote": "Hindi was machine translated and then rewritten by hand. No native speaker has checked it yet.",
 };
 
 const hi: Dictionary = {
@@ -103,7 +104,8 @@ const hi: Dictionary = {
   "common.minutes": "मिनट",
   "common.notMeasured": "अभी मापा नहीं गया",
   "wake.slow": "कोच अभी जाग रहा है। पाठ अभी भी चलते हैं।",
-  "lang.machineNote": "हिन्दी मशीन से अनुवाद की गई है, किसी हिन्दीभाषी ने अभी इसे जाँचा नहीं है।",
+  "lang.machineNote": "मशीन से अनुवाद किया गया है, किसी मातृभाषी ने अभी इसे जाँचा नहीं है।",
+  "lang.handNote": "हिन्दी का अनुवाद मशीन से हुआ, फिर उसे हाथ से दोबारा लिखा गया। किसी हिन्दीभाषी ने अभी इसे जाँचा नहीं है।",
 };
 
 const ta: Dictionary = {
@@ -148,7 +150,8 @@ const ta: Dictionary = {
   "common.minutes": "நிமிடங்கள்",
   "common.notMeasured": "இன்னும் அளக்கப்படவில்லை",
   "wake.slow": "பயிற்சியாளர் இன்னும் விழித்துக்கொண்டிருக்கிறார். பாடங்கள் ஏற்கெனவே வேலை செய்கின்றன.",
-  "lang.machineNote": "ஹிந்தி இயந்திர மொழிபெயர்ப்பு, தாய்மொழி பேசுபவர் இன்னும் சரிபார்க்கவில்லை.",
+  "lang.machineNote": "இயந்திர மொழிபெயர்ப்பு, தாய்மொழி பேசுபவர் இன்னும் சரிபார்க்கவில்லை.",
+  "lang.handNote": "ஹிந்தி இயந்திரத்தால் மொழிபெயர்க்கப்பட்டு, பின்னர் கையால் மீண்டும் எழுதப்பட்டது. தாய்மொழி பேசுபவர் இன்னும் சரிபார்க்கவில்லை.",
 };
 
 const dictionaries: Record<UiLanguage, Dictionary> = { en, hi, ta };
