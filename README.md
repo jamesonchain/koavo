@@ -197,10 +197,10 @@ Every beta thing says so on its own page, with that reason, not just a badge.
 
 - Gate 1: no labelled photos, so no camera accuracy numbers.
 - Gate 2 and Gate 3: not run.
-- The API is not deployed. It is set up in the Railway dashboard, not from a
-  file in this repo. The web app works without it for code lessons.
+- The API is set up in the Railway dashboard, not from a file in this repo, so
+  a fresh clone deploys only after you set the variables listed above.
 - Google sign in. Everything works as a guest, kept in your own browser.
-- Hindi is written and recorded for two lessons, and machine translated for the
+- Hindi is rewritten by hand for two lessons and machine translated for the
   other two. No native speaker has read any of it, which the site says on the
   language picker and [`docs/LANGUAGES.md`](docs/LANGUAGES.md) sets out in full.
   Tamil is interface text only.
