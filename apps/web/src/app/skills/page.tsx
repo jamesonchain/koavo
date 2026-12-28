@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BetaMark } from "@/components/BetaMark";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -31,7 +32,10 @@ export default function SkillsPage() {
                     href={`/skills/${skill.lesson.id}`}
                     className="flex h-full flex-col rounded-workbench border border-paper-edge bg-paper p-5 shadow-card transition hover:border-ink"
                   >
-                    <h3 className="text-xl font-semibold">{skill.lesson.title}</h3>
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="text-xl font-semibold">{skill.lesson.title}</h3>
+                      {skill.maturity === "beta" && <BetaMark why={skill.maturityWhy} className="mt-1 shrink-0" />}
+                    </div>
                     <p className="mt-2 flex-1 text-ink-soft">{skill.lesson.youWillBeAbleTo}</p>
                     <dl className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm text-ink-faint">
                       <div className="flex gap-1">

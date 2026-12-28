@@ -1,3 +1,4 @@
+import { BetaMark } from "@/components/BetaMark";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -17,7 +18,10 @@ export default function LearnAnythingPage() {
         <p className="inline-block rounded-workbench bg-chalk-soft px-3 py-1 text-sm font-semibold text-chalk">
           Beta
         </p>
-        <h1 className="mt-3 text-3xl font-semibold sm:text-4xl">Learn anything</h1>
+        <div className="mt-3 flex flex-wrap items-center gap-3">
+          <h1 className="text-3xl font-semibold sm:text-4xl">Learn anything</h1>
+          <BetaMark why="A lesson written by a model and never tried on a real learner." />
+        </div>
         <p className="mt-3 text-lg text-ink-soft">
           Name a skill in any field. Koavo works out how it could be checked, then writes the steps, the
           checks and the likely mistakes in the same format every reviewed lesson uses.

@@ -4,7 +4,8 @@ import { brand } from "@koavo/shared";
 import { WakeApi } from "@/components/WakeApi";
 import { HomeHero } from "@/components/HomeHero";
 import { SiteFooter } from "@/components/SiteFooter";
-import { skills } from "@/lib/skills";
+import { skills, skillByLessonId } from "@/lib/skills";
+import { BetaMark } from "@/components/BetaMark";
 
 export const metadata: Metadata = {
   title: `${brand.name} · ${brand.tagline}`,
@@ -57,6 +58,11 @@ export default function Home() {
                   <p className="mt-3 text-sm text-ink-soft">
                     <span className="font-medium text-ink">Caught:</span> {entry.caught}
                   </p>
+                  {skillByLessonId(entry.lessonId)?.maturity === "beta" && (
+                    <p className="mt-3">
+                      <BetaMark why={skillByLessonId(entry.lessonId)?.maturityWhy} />
+                    </p>
+                  )}
                   {live.has(entry.lessonId) ? (
                     <Link
                       href={`/skills/${entry.lessonId}`}
@@ -69,7 +75,9 @@ export default function Home() {
               ))}
             </ul>
             <p className="mt-6 text-sm text-ink-faint">
-              Voice is the fourth way, for interview practice. It is being built and is not live yet.
+              Voice is the fourth way, for interview practice. It is live, and in beta: the points are
+              checked by a model reading what you said, and we have not measured that against graded
+              answers yet.
             </p>
           </div>
         </section>

@@ -22,6 +22,42 @@ export const fieldLabels: Record<Field, string> = {
 
 export const fieldsInOrder: readonly Field[] = ["tech", "work", "career", "practical", "culture"];
 
+/**
+ * How far a skill has really been proven, which is not the same as whether it
+ * runs.
+ *
+ * Everything here runs. What differs is the evidence behind it, and saying so
+ * is cheaper than being found out:
+ *
+ * - `proven`: checked end to end against the real checker, with numbers.
+ * - `beta`: it works and has been used, but the checking has not been measured
+ *   on a labelled set, or it was measured and fell short.
+ */
+export type Maturity = "proven" | "beta";
+
+/**
+ * Written down here, one line each, rather than inferred from anything. A
+ * reader can check these claims against /results.
+ */
+const maturity: Record<string, { readonly level: Maturity; readonly why: string }> = {
+  "first-web-page": {
+    level: "proven",
+    why: "Every step is checked by real tests on the real page, and the whole lesson is walked start to finish by an automated browser run.",
+  },
+  "paper-boat": {
+    level: "beta",
+    why: "The lesson runs end to end, but how well the camera reads a real fold has not been measured on labelled photos yet.",
+  },
+  "monthly-budget": {
+    level: "beta",
+    why: "Of ten spreadsheet questions in our own answer test, only four were answered. A picture cannot show whether a cell holds a number or a formula.",
+  },
+  "tell-me-about-yourself": {
+    level: "beta",
+    why: "The points are checked by a model reading a transcript, which we have not measured against graded answers.",
+  },
+};
+
 export interface SkillCard {
   readonly lesson: LessonJson;
   readonly fieldLabel: string;
@@ -30,6 +66,9 @@ export interface SkillCard {
   readonly laptopOnly: boolean;
   readonly stepCount: number;
   readonly checkCount: number;
+  readonly maturity: Maturity;
+  /** Why it is marked that way, in one sentence a learner can read. */
+  readonly maturityWhy: string;
 }
 
 export const skills: readonly SkillCard[] = lessons.map((lesson) => ({
@@ -39,6 +78,8 @@ export const skills: readonly SkillCard[] = lessons.map((lesson) => ({
   laptopOnly: lesson.source === "screen" || lesson.source === "code",
   stepCount: lesson.steps.length,
   checkCount: lesson.steps.reduce((total, step) => total + step.checks.length, 0),
+  maturity: maturity[lesson.id]?.level ?? "beta",
+  maturityWhy: maturity[lesson.id]?.why ?? "Not measured yet.",
 }));
 
 export function skillByLessonId(lessonId: string): SkillCard | undefined {

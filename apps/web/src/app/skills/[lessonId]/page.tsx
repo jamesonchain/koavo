@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BetaMark } from "@/components/BetaMark";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -33,7 +34,16 @@ export default async function SkillPage({ params }: { params: Promise<{ lessonId
       <SiteHeader />
       <main id="main" className="mx-auto max-w-3xl px-5 py-10">
         <p className="text-sm font-medium uppercase tracking-widest text-ink-faint">{skill.fieldLabel}</p>
-        <h1 className="mt-2 text-3xl font-semibold sm:text-4xl">{skill.lesson.title}</h1>
+        <div className="mt-2 flex flex-wrap items-center gap-3">
+          <h1 className="text-3xl font-semibold sm:text-4xl">{skill.lesson.title}</h1>
+          {skill.maturity === "beta" && <BetaMark />}
+        </div>
+        {skill.maturity === "beta" && (
+          <p className="mt-3 rounded-workbench border border-again/40 bg-again-soft px-4 py-3 text-sm text-again">
+            <span className="font-semibold">Why this is beta. </span>
+            {skill.maturityWhy}
+          </p>
+        )}
 
         <h2 className="mt-8 text-lg font-semibold">What you will be able to do</h2>
         <p className="mt-2 text-lg text-ink-soft">{skill.lesson.youWillBeAbleTo}</p>
