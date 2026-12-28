@@ -5,6 +5,7 @@ import type { ScreenAnswer } from "@koavo/shared";
 import { filesForQuestion, type ConnectedFile } from "@koavo/shared";
 import { screenFrameOptions } from "@/lib/frames";
 import { grabFrame } from "@/lib/watcher";
+import { stageLine, startStageTimer, type StageTimes } from "@/lib/stage-timer";
 import { Listener } from "@/lib/listening";
 import { canConnectFolder, pickFolder, readFolder } from "@/lib/folder";
 import { LanguagePicker } from "./LanguagePicker";
@@ -28,6 +29,7 @@ interface Turn {
 }
 
 export function WorkWithMe() {
+  const [times, setTimes] = useState<StageTimes | undefined>(undefined);
   const [sharing, setSharing] = useState(false);
   const [listening, setListening] = useState(false);
   const [languageId, setLanguageId] = useState("en");
@@ -110,9 +112,13 @@ export function WorkWithMe() {
       setThinking(true);
       setTurns((previous) => [...previous, { role: "user", content: question }]);
 
+      const clock = startStageTimer();
+
       // A fresh frame, taken now. Never answer from an old picture.
+      const frameStartedAt = Date.now();
       const video = videoRef.current;
       const frame = video ? grabFrame(video, screenFrameOptions) : undefined;
+      clock.mark("frame", Date.now() - frameStartedAt);
       if (!frame) {
         setThinking(false);
         setTrouble("I cannot see your screen. Share a window first.");
@@ -124,6 +130,7 @@ export function WorkWithMe() {
       inFlight.current = controller;
 
       try {
+        const sentAt = Date.now();
         const response = await fetch("/api/work/ask", {
           method: "POST",
           headers: { "content-type": "application/json", "x-koavo-session": sessionId },
@@ -154,7 +161,10 @@ export function WorkWithMe() {
           answer: ScreenAnswer;
           trustworthy: boolean;
           milliseconds: number;
+          stages?: { model: number; check: number };
         };
+        const roundTripMs = Date.now() - sentAt;
+        clock.fromServer(data.stages ?? { model: 0, check: 0 }, roundTripMs);
         setTrouble("");
         setTurns((previous) => [
           ...previous,
@@ -166,7 +176,19 @@ export function WorkWithMe() {
             ms: data.milliseconds,
           },
         ]);
-        if (!muted) void speakLive(data.say, languageId, audioRef);
+        if (muted) {
+          setTimes(clock.done());
+        } else {
+          const spokeAt = Date.now();
+          void speakLive(data.say, languageId, audioRef).then(() => {
+            clock.mark("speak", Date.now() - spokeAt);
+            const measured = clock.done();
+            setTimes(measured);
+            // Printed as well as shown, so a slow answer can be read off a real
+            // laptop without opening a panel.
+            console.info(`koavo answer: ${stageLine(measured)}`);
+          });
+        }
       } catch {
         if (!controller.signal.aborted) setTrouble("I lost the connection. Try again in a moment.");
       } finally {
@@ -488,7 +510,13 @@ export function WorkWithMe() {
             </button>
           </form>
 
-          {last?.ms !== undefined && <p className="text-xs text-ink-faint">Answered in {(last.ms / 1000).toFixed(1)}s</p>}
+          {times && (
+            <p className="text-xs text-ink-faint">
+              Answered in {(times.total / 1000).toFixed(1)}s · frame {(times.frame / 1000).toFixed(2)}s · sending{" "}
+              {(times.upload / 1000).toFixed(2)}s · reading your screen {(times.model / 1000).toFixed(2)}s · checking{" "}
+              {(times.check / 1000).toFixed(2)}s · speaking {(times.speak / 1000).toFixed(2)}s
+            </p>
+          )}
         </div>
       )}
     </main>

@@ -49,7 +49,20 @@ export interface AskResult {
   readonly needsFormulaBar: boolean;
   readonly model: TokenModel;
   readonly milliseconds: number;
+  /**
+   * How long each stage took, in milliseconds. Measured rather than guessed,
+   * because the first real answers took 6 to 7 seconds and nothing in the code
+   * said which part of that was slow.
+   */
+  readonly stages: AnswerStages;
   readonly rupees: number;
+}
+
+export interface AnswerStages {
+  /** The model reading the screen and writing the answer. */
+  readonly model: number;
+  /** Clef checking that answer against the same picture. */
+  readonly check: number;
 }
 
 /** Gemma 4 answered fastest and correctly in our own tests, so it leads. */
@@ -96,6 +109,7 @@ export async function askAboutScreen(input: AskInput): Promise<AskResult> {
   const aboutCells = asksAboutCellContent(input.question);
   const cellRule = aboutCells ? `\n\n${formulaBarInstruction}` : "";
 
+  const modelStartedAt = Date.now();
   const answer = await chatJson(
     {
       model,
@@ -119,7 +133,10 @@ export async function askAboutScreen(input: AskInput): Promise<AskResult> {
     screenAnswerSchema,
   );
 
+  const modelMs = Date.now() - modelStartedAt;
+
   // Check it against the same picture before anybody hears it.
+  const checkStartedAt = Date.now();
   const check = await askClef({
     model: "clef",
     state: [
@@ -147,6 +164,8 @@ export async function askAboutScreen(input: AskInput): Promise<AskResult> {
     purpose: "work with me: check the answer",
     timeoutMs: 12_000,
   });
+
+  const checkMs = Date.now() - checkStartedAt;
 
   const grounded = check.value.answers["grounded"]?.type === "noul" ? check.value.answers["grounded"].noul : 0;
   const contradicted =
@@ -179,6 +198,7 @@ export async function askAboutScreen(input: AskInput): Promise<AskResult> {
     needsFormulaBar,
     model,
     milliseconds: Date.now() - started,
+    stages: { model: modelMs, check: checkMs },
     rupees: check.rupees,
   };
 }
