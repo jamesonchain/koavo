@@ -127,6 +127,21 @@ node --experimental-strip-types scripts/back-translate.ts --language hi
 
 None of this replaces a native speaker. It is what could be done without one.
 
+### What a Hindi learner still reads in English
+
+The spoken coaching is Hindi: the step line, every fix, every hint and the
+slower explanation, both heard and shown on screen. Three things around it are
+not, and a learner sees them in English:
+
+- **The check list** under the instruction, such as "Is there a p element on
+  the page?". These are never spoken, so they were never in the recorded set
+  and were never translated.
+- **The coach page's own buttons**, such as "I am stuck" and "Sound on".
+- **Every page but the home page**, as the interface text table above says.
+
+None of these stop the lesson being taught in Hindi, and leaving them in
+English is a gap rather than a lie, but it is a gap.
+
 ## What a native speaker needs to check
 
 1. **Is it natural, or translated English?** Especially the spoken fixes. A fix
