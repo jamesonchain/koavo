@@ -13,25 +13,25 @@ const repo = "https://github.com/jamesonchain/koavo/blob/dev";
 const ways: readonly { way: string; fields: string; how: string; file: string }[] = [
   {
     way: "Code",
-    fields: "Web pages, SQL, Python",
+    fields: "Web pages. SQL and Python are not built yet.",
     how: "Real tests run on your code, in your own browser. Exact, not an opinion.",
     file: "packages/coach/src/adapters/html-tests.ts",
   },
   {
     way: "Screen",
-    fields: "Spreadsheets, design tools, business tools",
+    fields: "Spreadsheets, through one budget lesson.",
     how: "You share one window. Clef looks at a picture of it.",
     file: "packages/coach/src/adapters/vision.ts",
   },
   {
     way: "Camera",
-    fields: "Handwriting, drawing, craft, repair, knots",
+    fields: "Folding paper, through one boat lesson.",
     how: "Clef looks at a picture of your work.",
     file: "apps/web/src/lib/watcher.ts",
   },
   {
     way: "Voice",
-    fields: "Interviews, sales, new languages, teaching",
+    fields: "Interview answers, through one lesson.",
     how: "Saaras writes down what you said. Prism checks each point.",
     file: "packages/sarvam/src/speech.ts",
   },

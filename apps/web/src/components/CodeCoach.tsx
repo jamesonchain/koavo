@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { LessonJson } from "@koavo/shared";
+import { textFor, type LessonJson } from "@koavo/shared";
 import {
   decide,
   initialState,
@@ -46,6 +46,7 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
   const stepStartedAt = useRef<number>(Date.now());
   const speakerRef = useRef<Speaker | undefined>(undefined);
   const [languageId] = useLanguageChoice();
+  const t = useMemo(() => textFor(languageId), [languageId]);
 
   const step = lesson.steps[state.stepIndex];
 
@@ -102,11 +103,11 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
         if (effect.type === "record_result") {
           setResults((previous) => [...previous, effect.result]);
           saveStepResult(lesson.id, effect.result);
-          if (effect.result.outcome === "passed") setPassedBanner("Checked and correct.");
+          if (effect.result.outcome === "passed") setPassedBanner(t("coach.checkedCorrect"));
         }
       }
     },
-    [lesson.id, lesson.steps, fromMemory, languageId, muted],
+    [lesson.id, lesson.steps, fromMemory, languageId, muted, t],
   );
 
   // Start the lesson once.
@@ -177,7 +178,9 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
       <section className="flex flex-1 flex-col border-b border-ink-faint/20 lg:border-b-0 lg:border-r">
         <div className="flex items-center justify-between gap-3 px-4 py-3">
           <p className="text-xs font-semibold uppercase tracking-widest text-ink-faint">
-            Step {Math.min(state.stepIndex + 1, lesson.steps.length)} of {lesson.steps.length}
+            {t("coach.stepOf")
+              .replace("{n}", String(Math.min(state.stepIndex + 1, lesson.steps.length)))
+              .replace("{total}", String(lesson.steps.length))}
           </p>
           <div className="flex items-center gap-3">
             <button
@@ -186,13 +189,13 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
               aria-pressed={muted}
               className="rounded-workbench border border-paper-line px-3 py-1 text-xs font-medium text-ink-soft"
             >
-              {muted ? "Sound off" : "Sound on"}
+              {muted ? t("coach.soundOff") : t("coach.soundOn")}
             </button>
             <span className="text-xs text-ink-faint">{lesson.title}</span>
           </div>
         </div>
         <label className="sr-only" htmlFor="editor">
-          Your HTML
+          {t("coach.yourHtml")}
         </label>
         <textarea
           id="editor"
@@ -218,7 +221,7 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
         >
           {finished ? (
             <div>
-              <p className="text-instruction">You built a web page.</p>
+              <p className="text-instruction">{t("coach.builtIt")}</p>
               <p className="mt-1 text-sm text-ink-soft">
                 {results.filter((r) => r.outcome === "passed").length} of {lesson.steps.length} steps checked by a real
                 test. {results.filter((r) => r.hintsUsed === 0).length} with no help at all.
@@ -247,7 +250,7 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
                         {passed ? "✓" : "·"}
                       </span>
                       <span className={passed ? "text-pass" : "text-ink-soft"}>
-                        {check.statement}
+                        {lineIn(languageId, lesson.id, `${step.id}:check:${check.id}`, check.statement)}
                         <span className="sr-only">{passed ? " Passed." : " Not yet."}</span>
                       </span>
                     </li>
@@ -264,7 +267,7 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
                 onClick={askForHint}
                 className="mt-3 rounded-workbench border border-ink-faint/40 px-4 py-2 text-sm font-medium"
               >
-                {state.hintsUsed === 0 ? "I am stuck" : "Another hint"}
+                {state.hintsUsed === 0 ? t("coach.stuck") : t("coach.anotherHint")}
               </button>
             </>
           )}
@@ -277,7 +280,7 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
             srcDoc={previewDocument(source)}
             className="h-64 w-full border-0 lg:h-full"
           />
-          <p className="sr-only">A live preview of the page you are writing.</p>
+          <p className="sr-only">{t("coach.previewNote")}</p>
         </div>
       </section>
     </main>

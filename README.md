@@ -37,7 +37,7 @@ win on that. It wins on four things, and each one is in the code:
 
 | Way | Fields | How a step is checked | Where |
 |---|---|---|---|
-| Code | Web pages, SQL, Python | Real tests run in your browser. Exact, not an opinion. | [`adapters/html-tests.ts`](packages/coach/src/adapters/html-tests.ts) |
+| Code | Web pages. SQL and Python are not built yet. | Real tests run in your browser. Exact, not an opinion. | [`adapters/html-tests.ts`](packages/coach/src/adapters/html-tests.ts) |
 | Screen | Spreadsheets, design tools | You share one window. Clef checks a picture of it. | [`adapters/vision.ts`](packages/coach/src/adapters/vision.ts) |
 | Camera | Craft, repair, handwriting | Clef checks a picture of the work. | [`lib/watcher.ts`](apps/web/src/lib/watcher.ts) |
 | Voice | Interviews, speaking | Saaras writes it down. Prism checks each point. | [`adapters/voice.ts`](packages/coach/src/adapters/voice.ts) |
@@ -184,6 +184,11 @@ a hand typed total was correct, the model said yes with full confidence, and it
 was wrong. Clef scored the screen as contradicting the answer at 0.58, so Koavo
 said it was not sure instead of saying it out loud. That is the guard working,
 and it is also an answer we did not get right.
+
+**Nobody outside the team has tried Koavo.** Gate 2 was six people, three on
+a laptop and three on a phone, finishing a lesson with no help from us. It was
+not run. Every number here comes from automated runs and from the person who
+built it, so none of it is evidence that a stranger can use this.
 
 **Gate 1, seeing work through a camera, has not run.** It needs labelled
 photos of a real paper boat and real budget sheets, and those have not been

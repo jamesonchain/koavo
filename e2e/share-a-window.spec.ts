@@ -85,14 +85,23 @@ test("sharing a window sends a real frame with the question", async ({ page }) =
   await page.getByRole("button", { name: "Share a window and start" }).click();
 
   // The preview is really showing something, not a blank box.
-  const videoSize = await page
-    .locator("video")
-    .evaluate((element) => ({
-      width: (element as HTMLVideoElement).videoWidth,
-      height: (element as HTMLVideoElement).videoHeight,
-    }));
-  expect(videoSize.width, "the shared window never reached the preview").toBeGreaterThan(0);
-  expect(videoSize.height).toBeGreaterThan(0);
+  //
+  // Poll rather than read once. videoWidth stays 0 until the first frame is
+  // decoded, which is a few milliseconds after the click and occasionally
+  // longer on a loaded machine. Reading it immediately made this fail about
+  // once in five full runs for a reason that had nothing to do with the bug
+  // it is here to catch. It still fails, after ten seconds, if the frame
+  // never arrives at all.
+  await expect
+    .poll(
+      async () =>
+        page.locator("video").evaluate((element) => {
+          const video = element as HTMLVideoElement;
+          return Math.min(video.videoWidth, video.videoHeight);
+        }),
+      { message: "the shared window never reached the preview", timeout: 10_000 },
+    )
+    .toBeGreaterThan(0);
 
   await page.getByLabel(/type a question/i).fill("why does my total show NaN");
   await page.getByRole("button", { name: /^ask$/i }).click();

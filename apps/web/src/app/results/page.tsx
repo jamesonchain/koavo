@@ -199,6 +199,14 @@ export default async function ResultsPage() {
           <li>· Gate 1B graded by hand. The answers are run; the grading column is still empty.</li>
           <li>· How many people finish a lesson without help from us.</li>
         </ul>
+
+        <p className="mt-4 rounded-workbench border border-again bg-again-soft p-4 text-sm">
+          <strong className="font-semibold">Nobody outside the team has tried Koavo.</strong>{" "}
+          Every number on this page comes from automated runs and from the person
+          who built it. No learner, and no judge, has sat down with it and been
+          watched. That test was planned and was not done, so nothing here should
+          be read as evidence that it works for a stranger.
+        </p>
       </section>
     </main>
   );
