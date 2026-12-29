@@ -142,26 +142,24 @@ export function BoatScroll() {
         }
       />
 
-      {/* The same four ways as plain links, for anyone who does not scroll
-          slowly, or who has motion turned off and never sees the folds. */}
-      <div className="mx-auto max-w-5xl px-5 pb-14">
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {ways.map((way) => (
-            <li key={way.key} className="rounded-workbench border border-board-edge bg-board-soft p-4">
-              <p className={`text-xs font-bold uppercase tracking-[0.18em] ${way.chalk}`}>{way.way}</p>
-              <p className="mt-1 text-sm text-chalk">{way.what}</p>
-              {way.lessonId !== undefined && (
-                <Link
-                  href={`/skills/${way.lessonId}`}
-                  className="mt-2 inline-block text-sm text-chalk-dim underline underline-offset-4 hover:text-chalk"
-                >
-                  {t("home.seeSkill")}
-                </Link>
-              )}
-            </li>
-          ))}
-        </ul>
+      {/* One way on, not four cards repeating what the folds have just said.
+          Somebody who has watched a sheet of paper become a boat does not
+          need the four ways listed again underneath it. */}
+      <div className="mx-auto flex max-w-5xl flex-col items-center gap-4 px-5 pb-16">
+        <Link
+          href="/coach/first-web-page"
+          className="w-full rounded-workbench bg-chalk px-6 py-5 text-center text-xl font-bold text-board shadow-card transition hover:bg-chalk-bright sm:w-auto sm:px-10"
+        >
+          {t("home.startWithPage")}
+        </Link>
+        <Link
+          href="/skills"
+          className="text-sm text-chalk-dim underline underline-offset-4 transition hover:text-chalk"
+        >
+          {t("home.allSkills")}
+        </Link>
       </div>
+
     </section>
   );
 }

@@ -55,10 +55,10 @@ test.describe("the sheet folds into a boat", () => {
     await expect(stage.getByText("Drag the boat.")).toBeVisible();
   });
 
-  test("the four ways are links even for somebody who never scrolls", async ({ page }) => {
-    // Motion can be off, or a reader can skip the whole section. The folds are
-    // never the only place a way of watching is named.
-    const skills = page.getByRole("link", { name: "See the skill" });
-    await expect(skills).toHaveCount(4);
+  test("there is a way on at the end, for somebody who never scrolls", async ({ page }) => {
+    // Motion can be off, or a reader can skip the whole section, so the way
+    // into the product is never inside the folds.
+    await expect(page.getByRole("link", { name: /start with a web page/i })).toBeVisible();
+    await expect(page.getByRole("link", { name: /see all the skills/i })).toBeVisible();
   });
 });

@@ -88,3 +88,15 @@ test("a long line scrolls sideways, so the line numbers keep pointing at the rig
   expect(numberRow).not.toBeNull();
   expect(Math.abs((codeRow?.y ?? 0) - (numberRow?.y ?? 0))).toBeLessThan(3);
 });
+
+test("passing a step folds the sheet and ticks it", async ({ page }) => {
+  await page.goto("/coach/first-web-page");
+  const count = page.getByText("/ 8").first();
+  await expect(count).toContainText("0 / 8");
+
+  await page.locator("#editor").fill("<h1>Riya Sharma</h1>");
+  await expect(count).toContainText("1 / 8");
+  // The tick is drawn over the sheet, and it is a picture: the words beside
+  // it are what a screen reader is given.
+  await expect(page.getByText("steps passed")).toBeAttached();
+});

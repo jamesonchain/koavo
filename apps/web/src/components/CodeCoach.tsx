@@ -204,17 +204,11 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
     <main id="main" className="flex min-h-dvh flex-col lg:flex-row">
       <section className="order-2 flex flex-1 flex-col border-b border-board-edge bg-board lg:order-1 lg:border-b-0 lg:border-r">
         <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <div className="flex items-center gap-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-chalk-dim">
-              {t("coach.stepOf")
-                .replace("{n}", String(Math.min(state.stepIndex + 1, lesson.steps.length)))
-                .replace("{total}", String(lesson.steps.length))}
-            </p>
-            <FoldProgress
-              total={lesson.steps.length}
-              done={results.filter((r) => r.outcome === "passed").length}
-            />
-          </div>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-chalk-dim">
+            {t("coach.stepOf")
+              .replace("{n}", String(Math.min(state.stepIndex + 1, lesson.steps.length)))
+              .replace("{total}", String(lesson.steps.length))}
+          </p>
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -251,6 +245,8 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
           }`}
           aria-live="polite"
         >
+          <div className="flex items-start gap-4">
+            <div className="min-w-0 flex-1">
           {finished ? (
             <div>
               <p className="text-instruction">{t("coach.builtIt")}</p>
@@ -267,7 +263,10 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
                   {passedBanner}
                 </p>
               )}
-              <p className="flex items-start gap-2 text-instruction text-chalk">
+              <p
+                key={state.stepIndex}
+                className="flex items-start gap-2 text-instruction text-chalk motion-safe:animate-riseIn"
+              >
                 {mark.kind === "again" && <span aria-hidden className="text-again">○</span>}
                 <span>{mark.kind === "again" ? mark.text : spoken}</span>
               </p>
@@ -305,6 +304,16 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
               </button>
             </>
           )}
+            </div>
+
+            {/* The sheet folds here, beside what you are being asked to do,
+                where there is room for it to be seen. */}
+            <FoldProgress
+              className="shrink-0"
+              total={lesson.steps.length}
+              done={results.filter((r) => r.outcome === "passed").length}
+            />
+          </div>
         </div>
 
         {/* The learner's page, in a browser frame, so it reads as a page and

@@ -37,6 +37,8 @@ const en: Dictionary = {
     "The same engine checks a web page, a sheet of paper and a spreadsheet. What changes is how it sees your work.",
   "home.caught": "Caught:",
   "home.seeSkill": "See the skill",
+  "home.startWithPage": "Start with a web page",
+  "home.allSkills": "See all the skills",
   "home.willNotPass": "It will not pass a step it cannot confirm",
 
   "way.code": "Code",
@@ -116,6 +118,8 @@ const hi: Dictionary = {
     "यही इंजन वेब पेज, कागज़ और स्प्रेडशीट तीनों जांचता है। बस देखने का तरीका बदलता है।",
   "home.caught": "पकड़ा:",
   "home.seeSkill": "यह कौशल देखें",
+  "home.startWithPage": "एक वेब पेज से शुरू करें",
+  "home.allSkills": "सारे कौशल देखें",
   "home.willNotPass": "जो कदम यह पक्का नहीं देख पाता, उसे पास नहीं करता",
 
   "way.code": "कोड",
@@ -195,6 +199,8 @@ const ta: Dictionary = {
     "இதே இயந்திரம் வலைப்பக்கத்தையும், தாளையும், விரிதாளையும் சரிபார்க்கிறது. உங்கள் வேலையைப் பார்க்கும் முறை மட்டுமே மாறுகிறது.",
   "home.caught": "கண்டுபிடித்தது:",
   "home.seeSkill": "இந்தத் திறனைப் பாருங்கள்",
+  "home.startWithPage": "ஒரு வலைப் பக்கத்துடன் தொடங்குங்கள்",
+  "home.allSkills": "எல்லாத் திறன்களையும் பார்க்க",
   "home.willNotPass": "உறுதியாகப் பார்க்க முடியாத படியை அது சரி எனச் சொல்லாது",
 
   "way.code": "குறியீடு",
