@@ -17,7 +17,14 @@ import { Speaker } from "@/lib/speaker";
  * slash is hard to find on a phone keyboard and nobody should be stuck on the
  * first screen.
  */
-export function BrokenHero({ languageId }: { readonly languageId: string }) {
+export function BrokenHero({
+  languageId,
+  onFixed,
+}: {
+  readonly languageId: string;
+  /** Told once, so the whole board can react and not just this sheet. */
+  readonly onFixed?: () => void;
+}) {
   const [source, setSource] = useState(brokenHero);
   const [tried, setTried] = useState(false);
   const [fixed, setFixed] = useState(false);
@@ -38,12 +45,13 @@ export function BrokenHero({ languageId }: { readonly languageId: string }) {
     if (!verdict.fixed || fixed) return;
     setFixed(true);
     playSound("pass", false);
+    onFixed?.();
     // One short line, in their language, from a stored clip. Said once.
     if (!spokenRef.current) {
       spokenRef.current = true;
       void speakerRef.current?.say(t("hero.wellDone"), languageId);
     }
-  }, [verdict.fixed, fixed, languageId, t]);
+  }, [verdict.fixed, fixed, languageId, t, onFixed]);
 
   const change = useCallback((next: string) => {
     setSource(next);

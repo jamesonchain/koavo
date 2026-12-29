@@ -29,6 +29,19 @@ test.describe("the broken home page", () => {
     await expect(page.getByText(/a real test checked that/i)).toBeVisible();
   });
 
+  test("the win changes the headline, and only after the check passes", async ({ page }) => {
+    await page.goto("/");
+    const won = page.getByRole("heading", { name: /you fixed it/i });
+    // Both headlines are in the page from the start so the swap moves nothing,
+    // so this proves the hidden one is really hidden from a screen reader too.
+    await expect(won).toBeHidden();
+    await expect(page.getByRole("heading", { name: /our homepage is broken/i })).toBeVisible();
+
+    await page.fill("#hero-editor", "<h1>Learn it by doing it.</h1>");
+    await expect(won).toBeVisible();
+    await expect(page.getByRole("heading", { name: /our homepage is broken/i })).toBeHidden();
+  });
+
   test("both ways in and a way past are always there", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("link", { name: /build a web page now/i })).toBeVisible();

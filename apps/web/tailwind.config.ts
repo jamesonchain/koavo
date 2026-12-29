@@ -65,11 +65,18 @@ const config: Config = {
           "0%, 100%": { transform: "translateY(0) rotate(-1.2deg)" },
           "50%": { transform: "translateY(-6px) rotate(1.2deg)" },
         },
+        // A ring that grows out of a button once and is gone. Used for the
+        // moment somebody fixes the broken page, and nowhere else.
+        ringOut: {
+          from: { opacity: "0.95", transform: "scale(1)" },
+          to: { opacity: "0", transform: "scale(1.09)" },
+        },
       },
       animation: {
         chalkIn: "chalkIn 520ms ease-out forwards",
         riseIn: "riseIn 320ms ease-out both",
         bobbing: "bobbing 4.5s ease-in-out infinite",
+        ringOut: "ringOut 900ms ease-out both",
       },
     },
   },
