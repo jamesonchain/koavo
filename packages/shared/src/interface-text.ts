@@ -213,6 +213,9 @@ const en: Dictionary = {
   "lesson.tell-me-about-yourself.need.1": "A job you are aiming for, real or made up.",
   "lesson.tell-me-about-yourself.need.2":
     "Practise in your own language first if you like, then in English.",
+  "skills.seeADraft": "See an AI draft",
+  "learn.cameFromOutline":
+    "This came from an outline on the skills page. Nothing has been written yet. Press the button to ask for a draft.",
   "next.git.title": "Git",
   "next.git.note": "Tests would run on a real repository",
   "next.tie.title": "Tie a tie",
@@ -690,6 +693,9 @@ const hi: Dictionary = {
   "lesson.tell-me-about-yourself.need.1": "कोई नौकरी जिसका आप लक्ष्य रखते हैं, असली या मान लीजिए।",
   "lesson.tell-me-about-yourself.need.2":
     "चाहें तो पहले अपनी भाषा में अभ्यास कीजिए, फिर अंग्रेज़ी में।",
+  "skills.seeADraft": "एआई का ड्राफ़्ट देखिए",
+  "learn.cameFromOutline":
+    "यह स्किल्स पेज की एक आउटलाइन से आया है। अभी कुछ लिखा नहीं गया है। ड्राफ़्ट माँगने के लिए बटन दबाइए।",
   "next.git.title": "Git",
   "next.git.note": "टेस्ट एक असली रिपॉज़िटरी पर चलेंगे",
   "next.tie.title": "टाई बाँधना",

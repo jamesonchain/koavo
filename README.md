@@ -57,6 +57,14 @@ means. A lint rule stops anyone importing a network client into that package.
 | Draft a new lesson, write a recap | `sarvam-105b` | [`apps/api/src/services/draft-lesson.ts`](apps/api/src/services/draft-lesson.ts) |
 | Translate a lesson | Sarvam Translate `sarvam-translate:v1` | [`packages/sarvam/src/translate.ts`](packages/sarvam/src/translate.ts) |
 
+Two lessons use no model at all. SQL and Python are judged by running the
+code: a step passes when the code runs and returns what the step asked for,
+in [`sql-tests.ts`](packages/coach/src/adapters/sql-tests.ts) and
+[`python-tests.ts`](packages/coach/src/adapters/python-tests.ts). The engines
+are SQLite through sql.js and CPython through Pyodide, both served from this
+site and run in a Web Worker with no network, no storage and a five second
+limit.
+
 **The Sarvam key never reaches the browser.** Every call goes through our
 server. The live listening socket is authorised with a single use ticket that
 lasts sixty seconds. A lint rule fails the build if `apps/web` imports the
@@ -104,8 +112,9 @@ cp .env.example .env
 npm run dev
 ```
 
-That is the whole setup. `npm run dev` builds the shared packages, loads `.env`,
-and starts both apps:
+That is the whole setup. `npm run dev` builds the shared packages, copies the
+SQL and Python engines into `apps/web/public/runtimes`, loads `.env`, and
+starts both apps:
 
 ```
 API   http://localhost:8080/health
@@ -118,7 +127,7 @@ Web   http://localhost:3000
 nothing. Put a key in `SARVAM_API_KEY` and set `SARVAM_MODE=live` only when you
 want real calls.
 
-Tested from a clean clone on 28 December 2026.
+Tested from a clean clone on 29 December 2026.
 
 The tests need no key either:
 

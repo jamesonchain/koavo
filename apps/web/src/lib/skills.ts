@@ -120,15 +120,36 @@ export const nextInLine: readonly {
   field: Field;
   source: Source;
   noteKey: string;
+  /**
+   * What goes into the Learn anything box when someone asks for a draft of
+   * this one. Written out in English rather than built from the title, so the
+   * model is asked a real question and not a label.
+   */
+  draftRequest: string;
 }[] = [
-  { id: "git", titleKey: "next.git.title", field: "tech", source: "code", noteKey: "next.git.note" },
-  { id: "tie", titleKey: "next.tie.title", field: "practical", source: "camera", noteKey: "next.tie.note" },
+  {
+    id: "git",
+    titleKey: "next.git.title",
+    field: "tech",
+    source: "code",
+    noteKey: "next.git.note",
+    draftRequest: "Use Git: make a repository, commit, branch, merge and undo a mistake",
+  },
+  {
+    id: "tie",
+    titleKey: "next.tie.title",
+    field: "practical",
+    source: "camera",
+    noteKey: "next.tie.note",
+    draftRequest: "Tie a tie, step by step, with my hands in front of a camera",
+  },
   {
     id: "conversation",
     titleKey: "next.conversation.title",
     field: "culture",
     source: "voice",
     noteKey: "next.conversation.note",
+    draftRequest: "Hold a first conversation in a language I am learning, out loud",
   },
 ];
 

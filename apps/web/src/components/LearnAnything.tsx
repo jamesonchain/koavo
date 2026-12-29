@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { textFor, type LessonJson } from "@koavo/shared";
 import { useSessionId } from "@/lib/session-id";
 import { sourceKeys } from "@/lib/skills";
@@ -13,8 +14,14 @@ type Outcome =
   | { readonly kind: "problem"; readonly message: string }
   | { readonly kind: "draft"; readonly lesson: LessonJson; readonly needsTests: boolean };
 
-export function LearnAnything() {
-  const [request, setRequest] = useState("");
+/**
+ * An outline on the skills page can send someone here with the skill already
+ * typed in. It fills the box and stops: no model is asked anything until the
+ * person presses the button, so landing on this page never spends a credit.
+ */
+function LearnAnythingForm() {
+  const fromOutline = useSearchParams().get("skill") ?? "";
+  const [request, setRequest] = useState(fromOutline);
   const [outcome, setOutcome] = useState<Outcome>({ kind: "idle" });
   const sessionId = useSessionId();
   const [languageId] = useLanguageChoice();
@@ -80,6 +87,11 @@ export function LearnAnything() {
           placeholder={t("learn.placeholder")}
           className="mt-2 w-full rounded-workbench border border-board-edge bg-board-soft p-4 text-lg"
         />
+        {fromOutline !== "" && outcome.kind === "idle" ? (
+          <p data-testid="from-outline" className="mt-2 text-sm text-chalk-dim">
+            {t("learn.cameFromOutline")}
+          </p>
+        ) : null}
         <button
           type="submit"
           disabled={outcome.kind === "working" || request.trim().length < 3}
@@ -171,5 +183,13 @@ export function LearnAnything() {
         </article>
       ) : null}
     </div>
+  );
+}
+
+export function LearnAnything() {
+  return (
+    <Suspense fallback={null}>
+      <LearnAnythingForm />
+    </Suspense>
   );
 }
