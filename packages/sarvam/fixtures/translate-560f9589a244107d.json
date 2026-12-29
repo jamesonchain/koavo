@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:51:57.338Z",
+  "note": "hi-IN to en-IN, 77 characters",
+  "response": {
+    "translated_text": "Instead of counting, it is listing everything. Instead of columns, put count brackets star.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_4e532fbd-e8fe-467f-a536-a43c30f76f8d"
+  }
+}

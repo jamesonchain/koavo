@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:31:45.916Z",
+  "note": "en-IN to hi-IN, 64 characters",
+  "response": {
+    "translated_text": "श्रेणी का चयन करें, उत्पादों के समूह से श्रेणी के अनुसार गिनती (*) लिखें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_dcb33905-2f41-4352-ab06-d0f99e487795"
+  }
+}

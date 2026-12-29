@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T11:52:20.414Z",
+  "generatedAt": "2026-12-29T22:02:29.235Z",
   "model": "bulbul:v4-flash",
   "clips": {
     "en-7746372b218e64b00c51": {
@@ -742,6 +742,8 @@
         "first-web-page",
         "monthly-budget",
         "paper-boat",
+        "python-basics",
+        "sql-basics",
         "tell-me-about-yourself"
       ]
     },
@@ -755,6 +757,8 @@
         "first-web-page",
         "monthly-budget",
         "paper-boat",
+        "python-basics",
+        "sql-basics",
         "tell-me-about-yourself"
       ]
     },
@@ -768,6 +772,8 @@
         "first-web-page",
         "monthly-budget",
         "paper-boat",
+        "python-basics",
+        "sql-basics",
         "tell-me-about-yourself"
       ]
     },
@@ -781,6 +787,8 @@
         "first-web-page",
         "monthly-budget",
         "paper-boat",
+        "python-basics",
+        "sql-basics",
         "tell-me-about-yourself"
       ]
     },
@@ -1522,7 +1530,9 @@
       "stepId": "",
       "lessonIds": [
         "first-web-page",
-        "paper-boat"
+        "paper-boat",
+        "python-basics",
+        "sql-basics"
       ]
     },
     "hi-cc14d09720090301fdfe": {
@@ -1533,7 +1543,9 @@
       "stepId": "",
       "lessonIds": [
         "first-web-page",
-        "paper-boat"
+        "paper-boat",
+        "python-basics",
+        "sql-basics"
       ]
     },
     "hi-eb9553586dc2930ebcb0": {
@@ -1544,7 +1556,9 @@
       "stepId": "",
       "lessonIds": [
         "first-web-page",
-        "paper-boat"
+        "paper-boat",
+        "python-basics",
+        "sql-basics"
       ]
     },
     "hi-59c5fbcf4bbbf9643b2e": {
@@ -1555,7 +1569,2229 @@
       "stepId": "",
       "lessonIds": [
         "first-web-page",
-        "paper-boat"
+        "paper-boat",
+        "python-basics",
+        "sql-basics"
+      ]
+    },
+    "en-34048eb5799024082d90": {
+      "text": "Ask the shop for every product's name and price. Use select, then from, then the table.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "select:step:say",
+      "stepId": "select",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-c2c6143296f0ecec321d": {
+      "text": "You have said what to select but not where from. Add from products at the end.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "select:fix:no-from",
+      "stepId": "select",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-1ae57d41b2b295d60ce7": {
+      "text": "Every query needs a table. After the columns you want, write from, then the name of the table, which here is products.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "select:slower_fix:no-from",
+      "stepId": "select",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-946bc01d96dd0335af15": {
+      "text": "There is no table by that name. The table is called products.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "select:fix:wrong-table",
+      "stepId": "select",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-e76ad815b3735be55fe9": {
+      "text": "There are two queries here. Keep one, and run it on its own.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "select:fix:no-semicolon-needed",
+      "stepId": "select",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-bae17469c941a12e6310": {
+      "text": "Which two things did the shop ask you for, and which table holds them?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "select:hint:think",
+      "stepId": "select",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-19225fa34039fc8bc74a": {
+      "text": "A query has two halves: what you want, and where it lives.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "select:hint:whereToLook",
+      "stepId": "select",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-ba987e4205d01cf4846f": {
+      "text": "Write select name, price from products.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "select:hint:theFix",
+      "stepId": "select",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-36d4521cd14ff2c5d868": {
+      "text": "Asking a table for one column looks like select name from products.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "select:hint:example",
+      "stepId": "select",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-aa79706e26fae37895e6": {
+      "text": "Now show only the products that cost less than one hundred. Add a where clause.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "where:step:say",
+      "stepId": "where",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-0de5f377c08cb465e149": {
+      "text": "This is still returning everything. Add where price is less than one hundred.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "where:fix:no-where",
+      "stepId": "where",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-ab9b015a7af7f30c9d4b": {
+      "text": "A where clause goes after the table name. Write where, then the column, then the comparison, so where price under one hundred.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "where:slower_fix:no-where",
+      "stepId": "where",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-1e83dda01f60f0b2036e": {
+      "text": "Equals asks for exactly that price. You want less than, so use the less than sign.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "where:fix:equals-not-less",
+      "stepId": "where",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-162079cda98bb483a034": {
+      "text": "Quotes turn a number into text. Write the number on its own, with no quotes.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "where:fix:quoted-number",
+      "stepId": "where",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-1e3a2c2349d9138850a9": {
+      "text": "Out of eight products, how many cost under a hundred?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "where:hint:think",
+      "stepId": "where",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-391c8d7ffbb50d6ba946": {
+      "text": "A filter goes after the table, in its own clause.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "where:hint:whereToLook",
+      "stepId": "where",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-6525e03ce66cf064e979": {
+      "text": "Add where price < 100 after from products.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "where:hint:theFix",
+      "stepId": "where",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-c64ce323735585a424d2": {
+      "text": "Filtering on a word looks like where category = 'kitchen'.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "where:hint:example",
+      "stepId": "where",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-98c08d951a61d2690788": {
+      "text": "Show every product again, cheapest first. Add an order by clause.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "order-by:step:say",
+      "stepId": "order-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-a90dccc17064ee0d67ab": {
+      "text": "Nothing is sorting these yet. Add order by price at the end.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "order-by:fix:no-order-by",
+      "stepId": "order-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-e137c04a22bebf0043a6": {
+      "text": "Sorting is its own clause and it goes last. Write order by, then the column to sort on, which here is price.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "order-by:slower_fix:no-order-by",
+      "stepId": "order-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-487f03093718ea5dee0a": {
+      "text": "That is dearest first. Take off desc to get cheapest first.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "order-by:fix:sorted-backwards",
+      "stepId": "order-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-23e60d6583b7c93fc7f4": {
+      "text": "That sorts by name. Sort by price instead.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "order-by:fix:ordered-by-name",
+      "stepId": "order-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-c945a35b68bf796547ba": {
+      "text": "Which column decides the order you were asked for?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "order-by:hint:think",
+      "stepId": "order-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-52eb8ebde3ae12e99e22": {
+      "text": "Order by goes at the very end of the query.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "order-by:hint:whereToLook",
+      "stepId": "order-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-704fab067110fe29c606": {
+      "text": "Write select name, price from products order by price.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "order-by:hint:theFix",
+      "stepId": "order-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-9eec8b07d942918409fb": {
+      "text": "Sorting the other way looks like order by price desc.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "order-by:hint:example",
+      "stepId": "order-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-ac366f6f8f3193152714": {
+      "text": "Instead of listing them, ask the database how many products there are. Use count.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "count:step:say",
+      "stepId": "count",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-057f7bb3f7d1dd4b1922": {
+      "text": "This lists them instead of counting them. Put count brackets star in place of the columns.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "count:fix:no-count",
+      "stepId": "count",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-544b504ae6540f39bb5c": {
+      "text": "Count is written where the column names would go. Write select count, then open bracket, star, close bracket, then from products.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "count:slower_fix:no-count",
+      "stepId": "count",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-d3b7401933186e9ae2db": {
+      "text": "The brackets are empty. Put a star inside them.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "count:fix:counted-nothing",
+      "stepId": "count",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-abc13cf4bae93d6a4e82": {
+      "text": "The where clause is still filtering. Take it off to count every product.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "count:fix:counted-with-where",
+      "stepId": "count",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-6b3ee599303d3b107e5c": {
+      "text": "If you wanted one number back instead of eight rows, what would you ask for?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "count:hint:think",
+      "stepId": "count",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-95982384b89cc79815dc": {
+      "text": "Count replaces the list of columns, not the table.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "count:hint:whereToLook",
+      "stepId": "count",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-738b70c8608c6172d09f": {
+      "text": "Write select count(*) from products.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "count:hint:theFix",
+      "stepId": "count",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-b10cc08590e072a549d2": {
+      "text": "Counting one category looks like select count(*) from products where category = 'kitchen'.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "count:hint:example",
+      "stepId": "count",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-514c6b39c639576670db": {
+      "text": "Now count the products in each category. Select the category with the count, and group by category.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "group-by:step:say",
+      "stepId": "group-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-b1dceadbcf65830fa468": {
+      "text": "This counts everything together. Add group by category.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "group-by:fix:no-group-by",
+      "stepId": "group-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-f9b11f3bab756c6cfd34": {
+      "text": "Group by tells the database what each count is about. After the table name, write group by, then the column you want one row for, which here is category.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "group-by:slower_fix:no-group-by",
+      "stepId": "group-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-f8ef1610a169de2b110b": {
+      "text": "Every name is different, so that gives eight rows. Group by category instead.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "group-by:fix:grouped-by-name",
+      "stepId": "group-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-a900acae6d4f20c65566": {
+      "text": "The counts have nothing naming them. Add category to the columns you select.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "group-by:fix:category-not-selected",
+      "stepId": "group-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-1fbc6ba013ae7b42050f": {
+      "text": "Three categories, eight products. How many rows should come back?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "group-by:hint:think",
+      "stepId": "group-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-636502f0aa13b60fdcd2": {
+      "text": "You need the category in two places: what you select, and what you group by.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "group-by:hint:whereToLook",
+      "stepId": "group-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-de83d1bde5da97a33ae6": {
+      "text": "Write select category, count(*) from products group by category.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "group-by:hint:theFix",
+      "stepId": "group-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-b4a66b6d4a541f1a3f2e": {
+      "text": "Grouping sales by product looks like select product_id, count(*) from sales group by product_id.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "group-by:hint:example",
+      "stepId": "group-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-ab369537ddc922ec6e4e": {
+      "text": "Last one. Show which products have actually sold, by joining the sales table to the products table.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "join:step:say",
+      "stepId": "join",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-c34da13290022bccc012": {
+      "text": "This reads one table. Join sales to products so you can see both.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "join:fix:no-join",
+      "stepId": "join",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-a873580e52ac03c21f54": {
+      "text": "A join needs three things: the first table, the word join with the second table, and on, which says which column matches which.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "join:slower_fix:no-join",
+      "stepId": "join",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-92248fd7c48b588093a0": {
+      "text": "The join has no on clause, so it pairs everything with everything. Add on, then the matching columns.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "join:fix:join-with-no-on",
+      "stepId": "join",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-a8f4e5ba22b3c7a2a6b2": {
+      "text": "Those are two different ids. The sales table points at products through product_id.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "join:fix:joined-on-the-wrong-column",
+      "stepId": "join",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-50736ae4dec5f1869344": {
+      "text": "The sales table knows a product by its number. What in products matches that number?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "join:hint:think",
+      "stepId": "join",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-46ae817dfcff27bcfe69": {
+      "text": "On is where you say which column lines up with which.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "join:hint:whereToLook",
+      "stepId": "join",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-09e69e6d2f747719e8a0": {
+      "text": "Write select products.name, sales.quantity from products join sales on products.id = sales.product_id.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "join:hint:theFix",
+      "stepId": "join",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-ce02029cc2b6ec28bac5": {
+      "text": "A join reads as: from one table, join the other, on the column they share.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "join:hint:example",
+      "stepId": "join",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-e411d45d8faabb41bb39": {
+      "text": "दुकान से हर प्रोडक्ट का नेम कॉलम और प्राइस कॉलम माँगिए। पहले सेलेक्ट लगाइए, फिर फ्रॉम, फिर टेबल का नाम।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "select:step:say",
+      "stepId": "select",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-333b8c7de3d4584457da": {
+      "text": "आपने बता दिया कि क्या चाहिए, पर यह नहीं कि कहाँ से। क्वेरी के आखिर में फ्रॉम प्रोडक्ट्स जोड़िए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "select:fix:no-from",
+      "stepId": "select",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-d6030fad066916e0440f": {
+      "text": "हर क्वेरी को एक टेबल चाहिए। जो कॉलम आपको चाहिए उनके बाद फ्रॉम लिखिए, फिर टेबल का नाम, जो यहाँ प्रोडक्ट्स है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "select:slower_fix:no-from",
+      "stepId": "select",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-fd55a52be983ae09d6cd": {
+      "text": "इस नाम की कोई टेबल नहीं है। टेबल का नाम प्रोडक्ट्स है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "select:fix:wrong-table",
+      "stepId": "select",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-d9b1a80004a9865b5066": {
+      "text": "यहाँ दो क्वेरी लिखी हैं। सिर्फ़ एक क्वेरी रखिए और उसे अकेले चलाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "select:fix:no-semicolon-needed",
+      "stepId": "select",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-def92d231ea7cf830f12": {
+      "text": "दुकान ने कौन सी दो चीज़ें माँगी थीं, और वे किस टेबल में रखी हैं?",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "select:hint:think",
+      "stepId": "select",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-5cdcccb6cf1a496ede43": {
+      "text": "हर क्वेरी के दो हिस्से होते हैं, आपको क्या चाहिए, और वह किस टेबल में रखा है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "select:hint:whereToLook",
+      "stepId": "select",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-c11b01fbe091daa58cde": {
+      "text": "लिखिए, सेलेक्ट नेम कॉमा प्राइस फ्रॉम प्रोडक्ट्स।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "select:hint:theFix",
+      "stepId": "select",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-88c7c7bfd6fd8a35a54d": {
+      "text": "किसी टेबल से एक कॉलम माँगना ऐसा दिखता है, सेलेक्ट नेम फ्रॉम प्रोडक्ट्स।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "select:hint:example",
+      "stepId": "select",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-9c02e4c46b841f701d44": {
+      "text": "अब सिर्फ़ वही प्रोडक्ट दिखाइए जिनका प्राइस सौ से कम है। इसके लिए वेयर क्लॉज़ जोड़िए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "where:step:say",
+      "stepId": "where",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-ba501255b29061c15cd9": {
+      "text": "यह अब भी सब कुछ लौटा रहा है। वेयर क्लॉज़ जोड़िए, जिसमें प्राइस सौ से कम हो।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "where:fix:no-where",
+      "stepId": "where",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-ad63efceac0346fa2ccf": {
+      "text": "वेयर क्लॉज़ टेबल के नाम के बाद आता है। वेयर लिखिए, फिर कॉलम, फिर तुलना, यानी वेयर प्राइस सौ से कम।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "where:slower_fix:no-where",
+      "stepId": "where",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-09d89d14c511b509c6de": {
+      "text": "इक्वल्स का मतलब है बिल्कुल वही प्राइस। आपको उससे कम चाहिए, इसलिए लेस दैन का चिह्न लगाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "where:fix:equals-not-less",
+      "stepId": "where",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-0c863b94ed7dfc0ca97b": {
+      "text": "कोटेशन मार्क लगाने से नंबर टेक्स्ट बन जाता है। नंबर को अकेले लिखिए, बिना कोटेशन मार्क के।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "where:fix:quoted-number",
+      "stepId": "where",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-5e686d8cb3073b6a227a": {
+      "text": "आठ प्रोडक्ट में से कितनों का प्राइस सौ से कम है?",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "where:hint:think",
+      "stepId": "where",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-43ad7a7de2a93781fdea": {
+      "text": "फ़िल्टर टेबल के नाम के बाद आता है, अपने अलग क्लॉज़ में।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "where:hint:whereToLook",
+      "stepId": "where",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-241ed977ffae4a22ec52": {
+      "text": "फ्रॉम प्रोडक्ट्स के बाद वेयर प्राइस लेस दैन सौ जोड़िए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "where:hint:theFix",
+      "stepId": "where",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-d6f24456d9bf1ec66177": {
+      "text": "किसी शब्द पर फ़िल्टर करना ऐसा दिखता है, वेयर कैटेगरी इक्वल्स किचन।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "where:hint:example",
+      "stepId": "where",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-1edeb0f6cb6f24b009d4": {
+      "text": "सारे प्रोडक्ट फिर से दिखाइए, पर सबसे सस्ता सबसे पहले। इसके लिए ऑर्डर बाय क्लॉज़ जोड़िए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "order-by:step:say",
+      "stepId": "order-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-ec835db81f3d4da888e1": {
+      "text": "अभी इन्हें कोई क्रम में नहीं लगा रहा। आखिर में ऑर्डर बाय प्राइस जोड़िए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "order-by:fix:no-order-by",
+      "stepId": "order-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-9212b33a9d1c521c7334": {
+      "text": "क्रम में लगाना अपना अलग क्लॉज़ है और यह सबसे आखिर में आता है। ऑर्डर बाय लिखिए, फिर वह कॉलम जिस पर क्रम लगाना है, जो यहाँ प्राइस है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "order-by:slower_fix:no-order-by",
+      "stepId": "order-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-8cf4f945db1cf211cfff": {
+      "text": "इससे सबसे महँगा सबसे पहले आ रहा है। सबसे सस्ता पहले लाने के लिए आखिर में लिखा डेस्क, यानी डी ई एस सी, हटा दीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "order-by:fix:sorted-backwards",
+      "stepId": "order-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-103a6bed7f23a5921374": {
+      "text": "यह नेम कॉलम के हिसाब से क्रम लगा रहा है। इसकी जगह प्राइस कॉलम के हिसाब से लगाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "order-by:fix:ordered-by-name",
+      "stepId": "order-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-f889b1dacf57a6dd3b9c": {
+      "text": "जो क्रम आपसे माँगा गया है, वह कौन सा कॉलम तय करता है?",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "order-by:hint:think",
+      "stepId": "order-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-b0a4e6efb681b1b0850c": {
+      "text": "ऑर्डर बाय क्वेरी के बिल्कुल आखिर में आता है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "order-by:hint:whereToLook",
+      "stepId": "order-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-50b5cb9ff4766175e0bf": {
+      "text": "लिखिए, सेलेक्ट नेम कॉमा प्राइस फ्रॉम प्रोडक्ट्स ऑर्डर बाय प्राइस।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "order-by:hint:theFix",
+      "stepId": "order-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-895cf29d2d279d2d02cf": {
+      "text": "उल्टे क्रम में लगाना ऐसा दिखता है, ऑर्डर बाय प्राइस डेस्क, यानी डी ई एस सी।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "order-by:hint:example",
+      "stepId": "order-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-3aadbde390d47815d99e": {
+      "text": "इन्हें एक एक करके दिखाने के बजाय डेटाबेस से पूछिए कि कुल कितने प्रोडक्ट हैं। इसके लिए काउंट लगाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "count:step:say",
+      "stepId": "count",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-6ead7cc51cef80106ad3": {
+      "text": "यह गिनने के बजाय सबको लिस्ट कर रहा है। कॉलम की जगह काउंट ब्रैकेट स्टार लगाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "count:fix:no-count",
+      "stepId": "count",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-2783046159c65e3623ec": {
+      "text": "काउंट वहीं लिखा जाता है जहाँ कॉलम के नाम आते। सेलेक्ट काउंट लिखिए, फिर ब्रैकेट खोलिए, स्टार, ब्रैकेट बंद, फिर फ्रॉम प्रोडक्ट्स।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "count:slower_fix:no-count",
+      "stepId": "count",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-fd7f7928a64bcfcf876f": {
+      "text": "ब्रैकेट खाली हैं। उनके अंदर एक स्टार लगाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "count:fix:counted-nothing",
+      "stepId": "count",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-7a0e2f7933b98a3a69b4": {
+      "text": "वेयर क्लॉज़ अब भी फ़िल्टर कर रहा है। हर प्रोडक्ट गिनने के लिए उसे हटा दीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "count:fix:counted-with-where",
+      "stepId": "count",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-2c1db8acb0f8043627e9": {
+      "text": "आठ पंक्तियों की जगह सिर्फ़ एक नंबर चाहिए हो, तो आप क्या माँगेंगे?",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "count:hint:think",
+      "stepId": "count",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-daa4a212cf47f3eaa91d": {
+      "text": "काउंट कॉलम की लिस्ट की जगह लेता है, टेबल की नहीं।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "count:hint:whereToLook",
+      "stepId": "count",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-08551cbd3dc03b41705c": {
+      "text": "लिखिए, सेलेक्ट काउंट ब्रैकेट स्टार ब्रैकेट फ्रॉम प्रोडक्ट्स।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "count:hint:theFix",
+      "stepId": "count",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-9b8398340c7a95c0b3d5": {
+      "text": "एक कैटेगरी गिनना ऐसा दिखता है, सेलेक्ट काउंट ब्रैकेट स्टार ब्रैकेट फ्रॉम प्रोडक्ट्स वेयर कैटेगरी इक्वल्स किचन।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "count:hint:example",
+      "stepId": "count",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-8ecd450c98ee79d7d719": {
+      "text": "अब हर कैटेगरी में कितने प्रोडक्ट हैं, यह गिनिए। कैटेगरी और काउंट दोनों सेलेक्ट कीजिए, और ग्रुप बाय कैटेगरी लगाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "group-by:step:say",
+      "stepId": "group-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-7676e64fb3303bf2880c": {
+      "text": "यह सबको एक साथ गिन रहा है। ग्रुप बाय कैटेगरी जोड़िए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "group-by:fix:no-group-by",
+      "stepId": "group-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-ce864fee17ade9b4335b": {
+      "text": "ग्रुप बाय डेटाबेस को बताता है कि हर गिनती किस चीज़ की है। टेबल के नाम के बाद ग्रुप बाय लिखिए, फिर वह कॉलम जिसकी हर एक के लिए एक पंक्ति चाहिए, जो यहाँ कैटेगरी है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "group-by:slower_fix:no-group-by",
+      "stepId": "group-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-2db0ac3defddf085cc90": {
+      "text": "हर प्रोडक्ट का नेम कॉलम अलग है, इसलिए आठ पंक्तियाँ आ रही हैं। इसकी जगह ग्रुप बाय कैटेगरी लगाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "group-by:fix:grouped-by-name",
+      "stepId": "group-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-568b98b09a5e9d71fc92": {
+      "text": "गिनतियाँ तो आ गईं, पर यह नहीं पता चल रहा कि किसकी हैं। जो कॉलम आप सेलेक्ट कर रहे हैं उनमें कैटेगरी भी जोड़िए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "group-by:fix:category-not-selected",
+      "stepId": "group-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-23152dfcfc1dce858a2d": {
+      "text": "तीन कैटेगरी, आठ प्रोडक्ट। कितनी पंक्तियाँ वापस आनी चाहिए?",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "group-by:hint:think",
+      "stepId": "group-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-71c507c9b57450da2d7a": {
+      "text": "कैटेगरी का नाम दो जगह लिखना है, एक वहाँ जहाँ आप सेलेक्ट करते हैं, और एक ग्रुप बाय के बाद।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "group-by:hint:whereToLook",
+      "stepId": "group-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-6772b766b1b5ec1cbcd4": {
+      "text": "लिखिए, सेलेक्ट कैटेगरी कॉमा काउंट ब्रैकेट स्टार ब्रैकेट फ्रॉम प्रोडक्ट्स ग्रुप बाय कैटेगरी।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "group-by:hint:theFix",
+      "stepId": "group-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-906f4671c187d487ee14": {
+      "text": "प्रोडक्ट के हिसाब से सेल्स को ग्रुप करना ऐसा दिखता है, सेलेक्ट प्रोडक्ट आईडी कॉमा काउंट ब्रैकेट स्टार ब्रैकेट फ्रॉम सेल्स ग्रुप बाय प्रोडक्ट आईडी।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "group-by:hint:example",
+      "stepId": "group-by",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-b150bb1d1da66093d717": {
+      "text": "यह आखिरी है। सेल्स टेबल को प्रोडक्ट्स टेबल से जॉइन करके दिखाइए कि असल में कौन से प्रोडक्ट बिके हैं।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "join:step:say",
+      "stepId": "join",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-380b85eb6c86bb27323e": {
+      "text": "यह सिर्फ़ एक टेबल पढ़ रहा है। सेल्स को प्रोडक्ट्स से जॉइन कीजिए, ताकि दोनों दिख सकें।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "join:fix:no-join",
+      "stepId": "join",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-a012f9d18483dd87c8bd": {
+      "text": "जॉइन में तीन चीज़ें चाहिए, पहली टेबल, जॉइन शब्द के साथ दूसरी टेबल, और ऑन शब्द, जो बताता है कि कौन सा कॉलम किससे मेल खाता है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "join:slower_fix:no-join",
+      "stepId": "join",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-704cbf7e35726f1302f7": {
+      "text": "जॉइन में ऑन क्लॉज़ नहीं है, इसलिए यह हर पंक्ति को हर पंक्ति से जोड़ रहा है। ऑन लगाइए, फिर वे कॉलम जो मेल खाते हैं।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "join:fix:join-with-no-on",
+      "stepId": "join",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-0324e9cd68b7c8a45faa": {
+      "text": "ये दोनों अलग अलग आईडी हैं। सेल्स टेबल प्रोडक्ट आईडी के ज़रिए प्रोडक्ट्स की ओर इशारा करती है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "join:fix:joined-on-the-wrong-column",
+      "stepId": "join",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-c45cfc4e9979cd725227": {
+      "text": "सेल्स टेबल किसी प्रोडक्ट को उसके नंबर से पहचानती है। प्रोडक्ट्स में उस नंबर से क्या मेल खाता है?",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "join:hint:think",
+      "stepId": "join",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-9b09d69d7a03d59b3899": {
+      "text": "ऑन शब्द के बाद ही आप बताते हैं कि कौन सा कॉलम किससे मिलता है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "join:hint:whereToLook",
+      "stepId": "join",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-ad26bf6e428aa0f0350c": {
+      "text": "लिखिए, सेलेक्ट प्रोडक्ट्स डॉट नेम कॉमा सेल्स डॉट क्वांटिटी फ्रॉम प्रोडक्ट्स जॉइन सेल्स ऑन प्रोडक्ट्स डॉट आईडी इक्वल्स सेल्स डॉट प्रोडक्ट आईडी।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "join:hint:theFix",
+      "stepId": "join",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "hi-9f8bbeeb829400dcbb60": {
+      "text": "जॉइन ऐसे पढ़ा जाता है, एक टेबल से, दूसरी को जॉइन कीजिए, उस कॉलम पर जो दोनों में एक जैसा है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "join:hint:example",
+      "stepId": "join",
+      "lessonIds": [
+        "sql-basics"
+      ]
+    },
+    "en-cf3020635d5b858ec791": {
+      "text": "Make Python say hello. Use print, with your greeting in brackets and quotes.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "print:step:say",
+      "stepId": "print",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-c47d1711c866e8cb7098": {
+      "text": "Nothing is being printed. Wrap your greeting in print brackets.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "print:fix:no-print",
+      "stepId": "print",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-8771214ce31195e321c5": {
+      "text": "Printing takes three parts: the word print, a pair of brackets, and your text inside quotes within those brackets.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "print:slower_fix:no-print",
+      "stepId": "print",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-d6090df2d00302be8ee3": {
+      "text": "Print needs brackets in Python three. Put your text inside brackets.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "print:fix:print-without-brackets",
+      "stepId": "print",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-c195c237f2d334b2915b": {
+      "text": "Without quotes Python looks for a variable by that name. Put quotes around the words.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "print:fix:no-quotes",
+      "stepId": "print",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-23862d5796dd4eab0b28": {
+      "text": "What is the one thing that makes a program show you something?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "print:hint:think",
+      "stepId": "print",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-8fe22bdc0ce6e2855bf3": {
+      "text": "Everything you want printed goes inside the brackets.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "print:hint:whereToLook",
+      "stepId": "print",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-2110ae5ee06e096d8cde": {
+      "text": "Write print, then brackets, with your greeting in quotes inside them.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "print:hint:theFix",
+      "stepId": "print",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-ecadd885eac43a6d9cb4": {
+      "text": "Printing a number looks like print(7), with no quotes, because a number is not text.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "print:hint:example",
+      "stepId": "print",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-178b9b24d0fdfc5a43d1": {
+      "text": "Keep your name and your age in two variables, then print one sentence that uses both.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "variables:step:say",
+      "stepId": "variables",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-88ad8035c27bf19e939f": {
+      "text": "There is one variable here. Make a second one for the other value.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "variables:fix:only-one-variable",
+      "stepId": "variables",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-ee4693ea85b02eb0cd11": {
+      "text": "A variable is a name, an equals sign, and a value. Write one for your name and one for your age, each on its own line.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "variables:slower_fix:only-one-variable",
+      "stepId": "variables",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-9cedb8cf59664dd79b6c": {
+      "text": "Python will not add text to a number. Use an f string, or wrap the number in str.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "variables:fix:joined-text-and-number",
+      "stepId": "variables",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-a025492b343e945ec98b": {
+      "text": "That prints the name instead of what it holds. Put an f before the quotes and the name in curly brackets.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "variables:fix:quoted-the-variable",
+      "stepId": "variables",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-1173e49123de70d68e80": {
+      "text": "Where would Python keep a value so you can use it twice?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "variables:hint:think",
+      "stepId": "variables",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-21208111843491b92944": {
+      "text": "An f string lets you drop a variable straight into a sentence.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "variables:hint:whereToLook",
+      "stepId": "variables",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-138591b1616845c43fbb": {
+      "text": "Write name = your name in quotes, age = your number, then print an f string using both.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "variables:hint:theFix",
+      "stepId": "variables",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-5ad55574401b1107ed2a": {
+      "text": "An f string looks like print(f\"I am {age}\"), with the variable in curly brackets.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "variables:hint:example",
+      "stepId": "variables",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-b871e9469bf0b8b2f024": {
+      "text": "Now make a decision. Check whether the age is eighteen or more, and print something different either way.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "if:step:say",
+      "stepId": "if",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-19efdfd455f86f0e31ab": {
+      "text": "There is no decision here yet. Start a line with if, then what you are checking.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "if:fix:no-if",
+      "stepId": "if",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-021aefab2c0233140285": {
+      "text": "An if is three parts: the word if, the thing you are checking, and a colon. Whatever should happen goes indented under it.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "if:slower_fix:no-if",
+      "stepId": "if",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-41a32855c6126482032e": {
+      "text": "An if line ends with a colon. Add one at the end of the line.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "if:fix:missing-colon",
+      "stepId": "if",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-43815e782ac494a86cc5": {
+      "text": "One equals sign stores a value. To compare, use two.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "if:fix:single-equals",
+      "stepId": "if",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-aa0ea3565ff4c26d6dc9": {
+      "text": "Nothing is indented under the if, so it has nothing to do. Indent the next line.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "if:fix:nothing-indented",
+      "stepId": "if",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-94f777414172868a8a6d": {
+      "text": "Eighteen or more, or under eighteen. How many answers can there be?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "if:hint:think",
+      "stepId": "if",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-767f18f460a1e2923c16": {
+      "text": "The if line asks the question. The indented lines under it are the answer.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "if:hint:whereToLook",
+      "stepId": "if",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-11eb1c99fbef818a45b6": {
+      "text": "Write if age >= 18: with a print indented under it, then else: with another print.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "if:hint:theFix",
+      "stepId": "if",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-cc1cbc419103051614cf": {
+      "text": "A decision reads as: if something is true, do this, otherwise do that.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "if:hint:example",
+      "stepId": "if",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-1ae9a6eba96cb2f1286e": {
+      "text": "Count from one to five, printing each number on its own line. Use a for loop.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "for-loop:step:say",
+      "stepId": "for-loop",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-5b46d9ba583ac9e603c6": {
+      "text": "There is no loop here. Use for, with range, to do it five times.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "for-loop:fix:no-loop",
+      "stepId": "for-loop",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-4aa2a8158d307fc1c235": {
+      "text": "A for loop needs three things: the word for, a name for each value, and the word in with what you are looping over. The work goes indented under it.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "for-loop:slower_fix:no-loop",
+      "stepId": "for-loop",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-874722e2ed6b4249ef0b": {
+      "text": "The for line ends with a colon. Add one at the end.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "for-loop:fix:missing-colon",
+      "stepId": "for-loop",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-00efee81a2d3bc547345": {
+      "text": "Range stops before the second number. To reach five, count from one to six.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "for-loop:fix:off-by-one",
+      "stepId": "for-loop",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-196b983b2718cc637c88": {
+      "text": "Nothing is indented under the for, so the loop has no work to do. Indent the print.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "for-loop:fix:nothing-indented",
+      "stepId": "for-loop",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-4c8124906b8463ab7d2d": {
+      "text": "Range starts at zero and stops before the number you give it. What two numbers reach one to five?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "for-loop:hint:think",
+      "stepId": "for-loop",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-c1c873e3657cc3ef4e12": {
+      "text": "The two numbers in range are where it starts and where it stops.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "for-loop:hint:whereToLook",
+      "stepId": "for-loop",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-eee521e43964b9b53063": {
+      "text": "Write for n in range(1, 6): with print(n) indented under it.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "for-loop:hint:theFix",
+      "stepId": "for-loop",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-4e347aa1d6590a7f6ec0": {
+      "text": "A loop over three things looks like for item in [1, 2, 3]: then print(item) underneath.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "for-loop:hint:example",
+      "stepId": "for-loop",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-4617968b667e3e57b1f0": {
+      "text": "Make a list of three things you want to learn, then print each one on its own line.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "list:step:say",
+      "stepId": "list",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-d1b95975250e62955f18": {
+      "text": "There is no list yet. Put your three things in square brackets, separated by commas.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "list:fix:no-list",
+      "stepId": "list",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-6bdfba24bd0348be63b2": {
+      "text": "A list is square brackets with values inside, separated by commas. Give it a name with an equals sign so you can use it again.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "list:slower_fix:no-list",
+      "stepId": "list",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-32121f26db79b52397f1": {
+      "text": "The items need commas between them. Put a comma after each one.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "list:fix:no-commas",
+      "stepId": "list",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-cd5b51ff4dce7a8659e3": {
+      "text": "That prints the list in one go, brackets included. Loop over it and print each item.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "list:fix:printed-the-whole-list",
+      "stepId": "list",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-ddaec14581b22a6a772e": {
+      "text": "You know how to make a list, and you know how to repeat something. How do they fit together?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "list:hint:think",
+      "stepId": "list",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-39b7b52e99550b1a8d1e": {
+      "text": "A for loop can go over a list directly, with no range at all.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "list:hint:whereToLook",
+      "stepId": "list",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-0928e3d512943f863d92": {
+      "text": "Write things = with your three items in square brackets, then for thing in things: and print(thing).",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "list:hint:theFix",
+      "stepId": "list",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-81c5e07a54461b05cf91": {
+      "text": "Going through a list looks like for name in names: then print(name) underneath.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "list:hint:example",
+      "stepId": "list",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-a093dd57d373b4b8fe85": {
+      "text": "Last one. Write a function that takes a name and prints a greeting, then call it.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "function:step:say",
+      "stepId": "function",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-eaad8a6da0f58d9308c0": {
+      "text": "There is no function here yet. Start a line with def, then a name and brackets.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "function:fix:no-def",
+      "stepId": "function",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-9ac2656f8b3dd9089e85": {
+      "text": "A function is the word def, a name you choose, brackets holding what it needs, and a colon. The work goes indented underneath.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "function:slower_fix:no-def",
+      "stepId": "function",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-8e4dbf3ae0ab2f9f1379": {
+      "text": "The def line ends with a colon. Add one at the end.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "function:fix:missing-colon",
+      "stepId": "function",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-c6a904d3c4c652367d8a": {
+      "text": "The function is written but never called. Write its name with brackets to run it.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "function:fix:never-called",
+      "stepId": "function",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-57a1e93ce063c911b3a0": {
+      "text": "Nothing is indented under the def, so the function does nothing. Indent the line under it.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "function:fix:nothing-indented",
+      "stepId": "function",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-fdf2ae3fb5c127988b03": {
+      "text": "A function is written once and used many times. What has to happen for it to run at all?",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "function:hint:think",
+      "stepId": "function",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-130f87777218ddf78eb7": {
+      "text": "Defining and calling are two separate lines.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "function:hint:whereToLook",
+      "stepId": "function",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-e6b772d9aa3b85a0f1c0": {
+      "text": "Write def greet(name): with a print indented under it, then greet with a name in brackets on its own line.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "function:hint:theFix",
+      "stepId": "function",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "en-b3c028552591ffb079c8": {
+      "text": "A function reads as: def, a name, brackets with what it needs, a colon, then the work indented under it.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "function:hint:example",
+      "stepId": "function",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-31afd18970cd94cc23c9": {
+      "text": "पायथन से नमस्ते कहलवाइए। प्रिंट लगाइए, और अपना अभिवादन ब्रैकेट के अंदर कोटेशन मार्क में लिखिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "print:step:say",
+      "stepId": "print",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-651d93cc4cd29b6f4538": {
+      "text": "अभी कुछ भी प्रिंट नहीं हो रहा। अपने अभिवादन को प्रिंट के ब्रैकेट के अंदर रखिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "print:fix:no-print",
+      "stepId": "print",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-967ba1a05a16bb283129": {
+      "text": "प्रिंट करने में तीन चीज़ें लगती हैं, प्रिंट शब्द, ब्रैकेट की एक जोड़ी, और उन ब्रैकेट के अंदर आपका टेक्स्ट कोटेशन मार्क में।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "print:slower_fix:no-print",
+      "stepId": "print",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-0b15388b7d5dc9c37829": {
+      "text": "पायथन तीन में प्रिंट के साथ ब्रैकेट लगाने पड़ते हैं। अपना टेक्स्ट ब्रैकेट के अंदर रखिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "print:fix:print-without-brackets",
+      "stepId": "print",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-b6106a05310c07bb9bfe": {
+      "text": "कोटेशन मार्क के बिना पायथन उस नाम का वेरिएबल ढूँढने लगता है। शब्दों के दोनों तरफ़ कोटेशन मार्क लगाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "print:fix:no-quotes",
+      "stepId": "print",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-51e0aea1843d45fadbc1": {
+      "text": "कोई प्रोग्राम आपको कुछ दिखाता है, तो वह किस एक चीज़ से होता है?",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "print:hint:think",
+      "stepId": "print",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-bd2a1b2ea9db52077f20": {
+      "text": "जो कुछ आपको प्रिंट करवाना है, वह सब ब्रैकेट के अंदर जाता है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "print:hint:whereToLook",
+      "stepId": "print",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-668ccb8d7da3281acfb1": {
+      "text": "प्रिंट लिखिए, फिर ब्रैकेट, और उनके अंदर अपना अभिवादन कोटेशन मार्क में।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "print:hint:theFix",
+      "stepId": "print",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-3988e2b6a4fd1718074d": {
+      "text": "कोई नंबर प्रिंट करना ऐसा दिखता है, प्रिंट ब्रैकेट सात ब्रैकेट, बिना कोटेशन मार्क के, क्योंकि नंबर टेक्स्ट नहीं होता।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "print:hint:example",
+      "stepId": "print",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-31ca3741a26b26f7566f": {
+      "text": "अपना नाम और अपनी उम्र दो वेरिएबल में रखिए, फिर एक ऐसा वाक्य प्रिंट कीजिए जिसमें दोनों आएँ।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "variables:step:say",
+      "stepId": "variables",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-c76487d8ae441fe127f3": {
+      "text": "यहाँ सिर्फ़ एक वेरिएबल है। दूसरी वैल्यू के लिए एक और बनाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "variables:fix:only-one-variable",
+      "stepId": "variables",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-8bf830fb87bde1089907": {
+      "text": "वेरिएबल में एक नाम होता है, फिर बराबर का चिह्न, फिर वैल्यू। एक अपने नाम के लिए लिखिए और एक अपनी उम्र के लिए, दोनों अलग अलग लाइन में।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "variables:slower_fix:only-one-variable",
+      "stepId": "variables",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-356dee72cc29bfdd10c5": {
+      "text": "पायथन टेक्स्ट और नंबर को आपस में जोड़ नहीं पाता। या तो एफ स्ट्रिंग लगाइए, या नंबर को एस टी आर के ब्रैकेट में रखिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "variables:fix:joined-text-and-number",
+      "stepId": "variables",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-1be3ee806de72a4fc7a7": {
+      "text": "इससे वेरिएबल का नाम ही प्रिंट हो रहा है, उसके अंदर की वैल्यू नहीं। कोटेशन मार्क से पहले एफ लगाइए और नाम को कर्ली ब्रैकेट में रखिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "variables:fix:quoted-the-variable",
+      "stepId": "variables",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-27b3017f424ce1688f1b": {
+      "text": "कोई वैल्यू दो बार काम आनी है, तो पायथन उसे कहाँ रखेगा?",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "variables:hint:think",
+      "stepId": "variables",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-14c596aecff60c12bf0c": {
+      "text": "एफ स्ट्रिंग से आप वेरिएबल को सीधे वाक्य के बीच रख सकते हैं।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "variables:hint:whereToLook",
+      "stepId": "variables",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-900a5a7dd613ae7fc051": {
+      "text": "लिखिए, नेम बराबर अपना नाम कोटेशन मार्क में। फिर अगली लाइन में, एज बराबर अपनी उम्र। फिर दोनों लगाकर एक एफ स्ट्रिंग प्रिंट कीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "variables:hint:theFix",
+      "stepId": "variables",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-7a7a3480a341b6084d04": {
+      "text": "एफ स्ट्रिंग ऐसी दिखती है, प्रिंट ब्रैकेट एफ कोटेशन मार्क आई एम कर्ली ब्रैकेट एज, यानी उम्र वाला वेरिएबल कर्ली ब्रैकेट के अंदर।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "variables:hint:example",
+      "stepId": "variables",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-77efbe7ed1170e790fa0": {
+      "text": "अब एक फ़ैसला करवाइए। जाँचिए कि उम्र अठारह या उससे ज़्यादा है या नहीं, और दोनों हालत में अलग अलग बात प्रिंट कीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "if:step:say",
+      "stepId": "if",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-69f1085ddc10f6514dc2": {
+      "text": "यहाँ अभी कोई फ़ैसला नहीं है। एक लाइन इफ़ से शुरू कीजिए, फिर जो जाँचना है वह लिखिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "if:fix:no-if",
+      "stepId": "if",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-666301c54c6c653561c6": {
+      "text": "इफ़ में तीन चीज़ें होती हैं, इफ़ शब्द, जो आप जाँच रहे हैं वह, और एक कॉलन। फिर जो होना चाहिए वह उसके नीचे इंडेंट करके लिखा जाता है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "if:slower_fix:no-if",
+      "stepId": "if",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-160372ef2436c5f14b9c": {
+      "text": "इफ़ वाली लाइन कॉलन पर खत्म होती है। लाइन के आखिर में एक कॉलन लगाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "if:fix:missing-colon",
+      "stepId": "if",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-2de4f11e59331b78bec8": {
+      "text": "एक बराबर का चिह्न वैल्यू रखता है। तुलना करनी है, तो दो लगाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "if:fix:single-equals",
+      "stepId": "if",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-c38235abe25c9023f65f": {
+      "text": "इफ़ वाली लाइन के नीचे कुछ भी इंडेंट नहीं है, इसलिए उसके पास करने को कुछ नहीं है। अगली लाइन को इंडेंट कीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "if:fix:nothing-indented",
+      "stepId": "if",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-19bf2a1b1e2db8cae734": {
+      "text": "अठारह या उससे ज़्यादा, या अठारह से कम। कुल कितने जवाब हो सकते हैं?",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "if:hint:think",
+      "stepId": "if",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-1574eb286c3ac493f6e1": {
+      "text": "इफ़ वाली लाइन सवाल पूछती है। उसके नीचे इंडेंट की गई लाइनें जवाब हैं।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "if:hint:whereToLook",
+      "stepId": "if",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-eacc278c15c802d5e6bd": {
+      "text": "लिखिए, इफ़ एज ग्रेटर दैन या इक्वल टू अठारह कॉलन, उसके नीचे इंडेंट करके एक प्रिंट, फिर एल्स कॉलन और उसके नीचे दूसरा प्रिंट।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "if:hint:theFix",
+      "stepId": "if",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-3d4ca2bf292466d85f58": {
+      "text": "फ़ैसला ऐसे पढ़ा जाता है, अगर कोई बात सही है, तो यह कीजिए, वरना वह कीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "if:hint:example",
+      "stepId": "if",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-d364747e39ff2f117fef": {
+      "text": "एक से पाँच तक गिनिए, और हर नंबर अलग लाइन में प्रिंट कीजिए। इसके लिए फ़ॉर लूप लगाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "for-loop:step:say",
+      "stepId": "for-loop",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-06d07d3e9beb79904d6e": {
+      "text": "यहाँ कोई लूप नहीं है। पाँच बार करवाने के लिए फ़ॉर के साथ रेंज लगाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "for-loop:fix:no-loop",
+      "stepId": "for-loop",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-7e1af05e063c02e22d74": {
+      "text": "फ़ॉर लूप में तीन चीज़ें चाहिए, फ़ॉर शब्द, हर वैल्यू के लिए एक नाम, और इन शब्द के साथ वह चीज़ जिस पर लूप चलाना है। काम उसके नीचे इंडेंट करके लिखा जाता है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "for-loop:slower_fix:no-loop",
+      "stepId": "for-loop",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-fa146ac39a2214b8252a": {
+      "text": "फ़ॉर वाली लाइन कॉलन पर खत्म होती है। आखिर में एक कॉलन लगाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "for-loop:fix:missing-colon",
+      "stepId": "for-loop",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-b34409a54a1164ca1b5a": {
+      "text": "रेंज दूसरे नंबर से पहले ही रुक जाती है। पाँच तक पहुँचने के लिए एक से छह तक गिनिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "for-loop:fix:off-by-one",
+      "stepId": "for-loop",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-834965c0be2e4f3c5544": {
+      "text": "फ़ॉर के नीचे कुछ भी इंडेंट नहीं है, इसलिए लूप के पास करने को कुछ नहीं है। प्रिंट को इंडेंट कीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "for-loop:fix:nothing-indented",
+      "stepId": "for-loop",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-e58340d97968a638ec3c": {
+      "text": "रेंज शून्य से शुरू होती है और जो नंबर आप देते हैं उससे पहले रुक जाती है। तो एक से पाँच तक के लिए कौन से दो नंबर लगेंगे?",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "for-loop:hint:think",
+      "stepId": "for-loop",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-f4b536087d57e3418cbf": {
+      "text": "रेंज के दो नंबर बताते हैं कि गिनती कहाँ से शुरू होगी और कहाँ रुकेगी।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "for-loop:hint:whereToLook",
+      "stepId": "for-loop",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-343ec5ed27828ddbaf02": {
+      "text": "लिखिए, फ़ॉर एन इन रेंज ब्रैकेट एक कॉमा छह ब्रैकेट कॉलन, और उसके नीचे इंडेंट करके प्रिंट ब्रैकेट एन ब्रैकेट।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "for-loop:hint:theFix",
+      "stepId": "for-loop",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-6d2d7eda8ae47ac09dc7": {
+      "text": "तीन चीज़ों पर लूप ऐसा दिखता है, फ़ॉर आइटम इन स्क्वायर ब्रैकेट एक कॉमा दो कॉमा तीन, और नीचे प्रिंट आइटम।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "for-loop:hint:example",
+      "stepId": "for-loop",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-c1e4ab480a564c6eb458": {
+      "text": "तीन ऐसी चीज़ों की लिस्ट बनाइए जो आप सीखना चाहते हैं, फिर हर एक को अलग लाइन में प्रिंट कीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "list:step:say",
+      "stepId": "list",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-702393dd2b30c2f47d70": {
+      "text": "अभी कोई लिस्ट नहीं है। अपनी तीनों चीज़ें स्क्वायर ब्रैकेट के अंदर रखिए, और हर एक के बीच कॉमा लगाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "list:fix:no-list",
+      "stepId": "list",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-e94a9d1112d841d6c2a9": {
+      "text": "लिस्ट यानी स्क्वायर ब्रैकेट, उनके अंदर वैल्यू, और हर वैल्यू के बीच कॉमा। बराबर के चिह्न से उसे एक नाम भी दीजिए, ताकि आगे काम आ सके।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "list:slower_fix:no-list",
+      "stepId": "list",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-12002e203c9abaf7a746": {
+      "text": "आइटम के बीच कॉमा चाहिए। हर आइटम के बाद एक कॉमा लगाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "list:fix:no-commas",
+      "stepId": "list",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-9b71809bf182dbf53edd": {
+      "text": "इससे पूरी लिस्ट एक साथ प्रिंट हो रही है, ब्रैकेट समेत। उस पर लूप चलाइए और हर आइटम अलग से प्रिंट कीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "list:fix:printed-the-whole-list",
+      "stepId": "list",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-c80e3d34b972800f770c": {
+      "text": "लिस्ट बनाना आप जानते हैं, और किसी काम को दोहराना भी। ये दोनों आपस में कैसे जुड़ेंगे?",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "list:hint:think",
+      "stepId": "list",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-c2af2ed3b372bc4700cd": {
+      "text": "फ़ॉर लूप सीधे लिस्ट पर चल सकता है, रेंज की ज़रूरत ही नहीं पड़ती।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "list:hint:whereToLook",
+      "stepId": "list",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-6dbfcc8574aef33ad759": {
+      "text": "लिखिए, थिंग्स बराबर अपनी तीन चीज़ें स्क्वायर ब्रैकेट में, फिर फ़ॉर थिंग इन थिंग्स कॉलन, और नीचे प्रिंट ब्रैकेट थिंग ब्रैकेट।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "list:hint:theFix",
+      "stepId": "list",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-e29f697cdeed03943fdb": {
+      "text": "लिस्ट पर एक एक करके जाना ऐसा दिखता है, फ़ॉर नेम इन नेम्स कॉलन, और नीचे प्रिंट ब्रैकेट नेम ब्रैकेट।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "list:hint:example",
+      "stepId": "list",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-2e5c3775949e61bba9e3": {
+      "text": "यह आखिरी है। एक ऐसा फ़ंक्शन लिखिए जो नाम ले और अभिवादन प्रिंट करे, फिर उसे कॉल भी कीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "function:step:say",
+      "stepId": "function",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-62971a11718f91edaf00": {
+      "text": "यहाँ अभी कोई फ़ंक्शन नहीं है। एक लाइन डेफ़ से शुरू कीजिए, फिर नाम और ब्रैकेट लगाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "function:fix:no-def",
+      "stepId": "function",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-3c0d59aa2ae59303f35f": {
+      "text": "फ़ंक्शन में डेफ़ शब्द होता है, फिर आपका चुना हुआ नाम, फिर ब्रैकेट जिनमें वह चीज़ आती है जो उसे चाहिए, और फिर कॉलन। काम उसके नीचे इंडेंट करके लिखा जाता है।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "function:slower_fix:no-def",
+      "stepId": "function",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-971cb10fc785c700b96c": {
+      "text": "डेफ़ वाली लाइन कॉलन पर खत्म होती है। आखिर में एक कॉलन लगाइए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "function:fix:missing-colon",
+      "stepId": "function",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-484dd91a82318cd127cf": {
+      "text": "फ़ंक्शन लिख तो दिया, पर उसे कभी कॉल नहीं किया। उसे चलाने के लिए उसका नाम ब्रैकेट के साथ लिखिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "function:fix:never-called",
+      "stepId": "function",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-c2d51dee43a72dfbead2": {
+      "text": "डेफ़ के नीचे कुछ भी इंडेंट नहीं है, इसलिए फ़ंक्शन कुछ करता ही नहीं। उसके नीचे वाली लाइन को इंडेंट कीजिए।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "function:fix:nothing-indented",
+      "stepId": "function",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-cf477d6f2c97a9f890f6": {
+      "text": "फ़ंक्शन एक बार लिखा जाता है और कई बार काम आता है। पर उसे चलने के लिए क्या होना ज़रूरी है?",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "function:hint:think",
+      "stepId": "function",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-fd3d58fc9cc053625a36": {
+      "text": "फ़ंक्शन बनाना और उसे कॉल करना, ये दो अलग अलग लाइनें हैं।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "function:hint:whereToLook",
+      "stepId": "function",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-2dae504fd25cdf8c9360": {
+      "text": "लिखिए, डेफ़ ग्रीट ब्रैकेट नेम ब्रैकेट कॉलन, उसके नीचे इंडेंट करके एक प्रिंट, फिर अलग लाइन में ग्रीट और ब्रैकेट में एक नाम।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "function:hint:theFix",
+      "stepId": "function",
+      "lessonIds": [
+        "python-basics"
+      ]
+    },
+    "hi-1a61fdc6b6b3779afdda": {
+      "text": "फ़ंक्शन ऐसे पढ़ा जाता है, डेफ़, एक नाम, ब्रैकेट में जो उसे चाहिए, एक कॉलन, और फिर नीचे इंडेंट किया हुआ काम।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "function:hint:example",
+      "stepId": "function",
+      "lessonIds": [
+        "python-basics"
       ]
     },
     "en-bd33d454bbb04eb8f457": {

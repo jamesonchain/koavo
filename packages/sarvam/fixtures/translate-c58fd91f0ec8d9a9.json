@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:32:35.451Z",
+  "note": "en-IN to hi-IN, 66 characters",
+  "response": {
+    "translated_text": "यहाँ एक चर है। दूसरे मान के लिए एक दूसरा चर बनाओ।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_9e5eced0-6098-4813-80c2-d5f0ac05a81e"
+  }
+}

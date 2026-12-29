@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:52:26.627Z",
+  "note": "hi-IN to en-IN, 91 characters",
+  "response": {
+    "translated_text": "Write, select category comma count bracket star bracket from products group by category.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_0685c921-7fa4-4b68-999b-a274303ac853"
+  }
+}

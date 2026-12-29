@@ -82,6 +82,16 @@ export function SkillsLibrary() {
                   <h3 className="mt-3 text-xl font-bold text-chalk-dim">{t(item.titleKey)}</h3>
                   <p className="mt-2 flex-1 text-sm text-chalk-dim">{t(item.noteKey)}.</p>
                   <p className="mt-4 text-sm text-chalk-dim">{t("skills.notWritten")}</p>
+                  {/* The one thing on an outline you can press. It fills the
+                      Learn anything box and stops there: nothing is asked of a
+                      model until the person presses the button themselves. */}
+                  <Link
+                    href={`/learn-anything?skill=${encodeURIComponent(item.draftRequest)}`}
+                    data-testid={`draft-${item.id}`}
+                    className="mt-3 self-start rounded-workbench border border-chalk-dim/50 px-3 py-2 text-sm font-semibold text-chalk underline-offset-4 transition hover:border-chalk hover:bg-board-soft"
+                  >
+                    {t("skills.seeADraft")}
+                  </Link>
                 </div>
               </li>
             ))}

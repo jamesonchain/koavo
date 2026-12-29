@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:32:37.602Z",
+  "note": "en-IN to hi-IN, 118 characters",
+  "response": {
+    "translated_text": "एक चर एक नाम, एक बराबर का चिह्न और एक मान होता है। अपने नाम के लिए एक और अपनी उम्र के लिए एक लिखें, प्रत्येक को अपनी पंक्ति में।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_4540743f-90bc-45a0-9028-4eb3fca13c83"
+  }
+}

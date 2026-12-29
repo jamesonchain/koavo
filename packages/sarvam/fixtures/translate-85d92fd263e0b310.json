@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:54:18.851Z",
+  "note": "hi-IN to en-IN, 131 characters",
+  "response": {
+    "translated_text": "List, that is, square brackets, the value inside them, and a comma between each value. Also, give it a name with an equal sign, so it can be used later.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_5caae965-0016-444c-9cb8-52af63e30971"
+  }
+}

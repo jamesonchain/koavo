@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:52:07.148Z",
+  "note": "hi-IN to en-IN, 49 characters",
+  "response": {
+    "translated_text": "The count replaces the column list, not the table itself.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_8a03ec81-f5de-4ab2-8c66-d7951501f353"
+  }
+}

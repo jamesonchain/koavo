@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:51:36.316Z",
+  "note": "hi-IN to en-IN, 66 characters",
+  "response": {
+    "translated_text": "Filter on a word looks like this: Where Category equals Kitchen.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_f557f921-72fd-41bc-9f76-7f9f12a4278c"
+  }
+}

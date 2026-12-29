@@ -3,7 +3,18 @@ import tseslint from "typescript-eslint";
 import reactHooks from "eslint-plugin-react-hooks";
 
 export default tseslint.config(
-  { ignores: ["**/dist/**", "**/.next/**", "**/node_modules/**", "**/*.d.ts", "eval/samples/**"] },
+  {
+    ignores: [
+      "**/dist/**",
+      "**/.next/**",
+      "**/node_modules/**",
+      "**/*.d.ts",
+      "eval/samples/**",
+      // Somebody else's build output, copied in at build time by
+      // scripts/vendor-runtimes.mjs. Linting it says nothing about our code.
+      "apps/web/public/runtimes/**",
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
@@ -16,6 +27,20 @@ export default tseslint.config(
     // runs there, so the page's globals are the real ones inside it.
     files: ["scripts/contrast-sweep.mjs"],
     languageOptions: { globals: { document: "readonly", getComputedStyle: "readonly" } },
+  },
+  {
+    // The two workers that run a learner's code. They are served as their own
+    // files rather than bundled, so what runs is exactly what is written
+    // there, and inside a worker the globals are the worker's own.
+    files: ["apps/web/public/*-worker.js"],
+    languageOptions: {
+      globals: {
+        self: "readonly",
+        importScripts: "readonly",
+        initSqlJs: "readonly",
+        MessageEvent: "readonly",
+      },
+    },
   },
   {
     rules: {

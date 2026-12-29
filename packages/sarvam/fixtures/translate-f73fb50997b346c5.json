@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:51:07.636Z",
+  "note": "hi-IN to en-IN, 108 characters",
+  "response": {
+    "translated_text": "Each query needs a table. After the columns you need, write 'from', then the table name, which is 'products' here.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_6aaab0d5-c6e2-4d60-ae7b-e46c70c014b3"
+  }
+}

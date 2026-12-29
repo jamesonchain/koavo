@@ -81,6 +81,17 @@ const en: Dictionary = {
   "coach.builtIt": "You built a web page.",
   "coach.previewNote": "A live preview of the page you are writing.",
   "coach.emptyPage": "Nothing on the page yet. What you write shows up here.",
+  "coach.yourQuery": "Your query",
+  "coach.yourRows": "The rows that came back",
+  "coach.yourPython": "Your Python",
+  "coach.yourOutput": "What it printed",
+  "coach.runtimeLoading": "Starting up",
+  "coach.noRows": "No rows came back yet. Write a query and it runs as you type.",
+  "coach.nothingPrinted": "Nothing printed yet. What your code prints shows up here.",
+  "coach.rowCount": "{n} rows",
+  "coach.loadingPython":
+    "Python is starting. It is about thirteen megabytes and it runs in your browser, so this happens once.",
+  "coach.loadingSql": "The database is starting. It runs in your browser, so this happens once.",
   "lang.machineNote": "Machine translated, and not yet checked by a native speaker.",
   "hero.fixedHeadline": "You fixed it. That is Koavo.",
   "hero.liveCheck": "Checked in your browser, by a real test.",
@@ -158,6 +169,18 @@ const en: Dictionary = {
   "field.practical": "Practical",
   "field.culture": "Culture",
 
+  "lesson.sql-basics.title": "SQL basics",
+  "lesson.sql-basics.can":
+    "Ask a real database real questions: pick out rows, sort them, count them, group them and join two tables together.",
+  "lesson.sql-basics.why": "Measured and proven. Every step is checked by running your query against a real database.",
+  "lesson.sql-basics.need.0": "A laptop",
+  "lesson.sql-basics.need.1": "Nothing to install",
+  "lesson.python-basics.title": "Python basics",
+  "lesson.python-basics.can":
+    "Write real Python that prints, remembers things, makes a decision, repeats itself, keeps a list and wraps work up in a function.",
+  "lesson.python-basics.why": "Measured and proven. Every step is checked by running your code through real Python.",
+  "lesson.python-basics.need.0": "A laptop",
+  "lesson.python-basics.need.1": "Nothing to install",
   "lesson.first-web-page.title": "Your first web page",
   "lesson.first-web-page.can":
     "Write a real web page about yourself, with a heading, a list, an image, a link and a layout that works on a phone.",
@@ -190,10 +213,9 @@ const en: Dictionary = {
   "lesson.tell-me-about-yourself.need.1": "A job you are aiming for, real or made up.",
   "lesson.tell-me-about-yourself.need.2":
     "Practise in your own language first if you like, then in English.",
-  "next.sql.title": "SQL basics",
-  "next.sql.note": "Tests would run on a real database in your browser",
-  "next.python.title": "Python basics",
-  "next.python.note": "Tests would run on your real code",
+  "skills.seeADraft": "See an AI draft",
+  "learn.cameFromOutline":
+    "This came from an outline on the skills page. Nothing has been written yet. Press the button to ask for a draft.",
   "next.git.title": "Git",
   "next.git.note": "Tests would run on a real repository",
   "next.tie.title": "Tie a tie",
@@ -313,7 +335,7 @@ const en: Dictionary = {
   "how.way": "Way",
   "how.fields": "Fields",
   "how.howChecked": "How a step is checked",
-  "how.way.code.fields": "Web pages. SQL and Python are not built yet.",
+  "how.way.code.fields": "Web pages, SQL and Python.",
   "how.way.code.how": "Real tests run on your code, in your own browser. Exact, not an opinion.",
   "how.way.screen.fields": "Spreadsheets, through one budget lesson.",
   "how.way.screen.how": "You share one window. Clef looks at a picture of it.",
@@ -384,7 +406,7 @@ const en: Dictionary = {
     "Answered does not mean right. It means Koavo was willing to say it. Right and Wrong are the grading, and only the four marked wrong were read by a person. The thirty five marked right were not.",
   "results.seeingTitle": "Can it see your work?",
   "results.seeingSub":
-    "Each skill is judged on its own. The bars: at most 5% of wrong work passed, at least 85% of right work passed within two views, and a median check of 2 seconds or less.",
+    "Each skill is judged on its own. The bars: at most 5% of wrong work passed, at least 85% of right work passed within two views, and a median check of 2 seconds or less. The interview is judged from written answers rather than pictures, by the same engine against the same bars.",
   "results.skill": "Skill",
   "results.samples": "Samples",
   "results.samplesLine": "{right} right, {wrong} wrong",
@@ -398,7 +420,7 @@ const en: Dictionary = {
   "results.failed": "failed",
   "results.whereSamples": "Where the samples came from",
   "results.whereSamplesOne":
-    "The seeing test has no samples yet. When it has, they will be photographed and labelled by the person building Koavo, using the capture studio, and half of every state will be held back and only ever measured, never used to tune wording or thresholds.",
+    "We made the samples ourselves. The budget sheet is 49 spreadsheet views rendered by us, and the interview is 50 answers we wrote. Nobody else's sheet and nobody else's interview is in there, so these numbers say whether the checker can tell a finished step from a listed mistake, and nothing about how real learners do. Every sample was labelled before it was run. Half is a tune set, which chose the wording of the checks, and half is a gate set, which was run once and only measured. The paper boat still has no photos at all.",
   "results.whereSamplesTwo":
     "The screenshots for the answers test are rendered from real code with real mistakes, by",
   "results.whereSamplesThree":
@@ -539,6 +561,17 @@ const hi: Dictionary = {
   "coach.builtIt": "आपने एक वेब पेज बना लिया।",
   "coach.previewNote": "आप जो पेज लिख रहे हैं, उसकी लाइव झलक।",
   "coach.emptyPage": "पेज अभी खाली है। आप जो लिखेंगे वह यहाँ दिखेगा।",
+  "coach.yourQuery": "आपकी क्वेरी",
+  "coach.yourRows": "जो रो वापस आईं",
+  "coach.yourPython": "आपका पाइथन",
+  "coach.yourOutput": "इसने क्या प्रिंट किया",
+  "coach.runtimeLoading": "शुरू हो रहा है",
+  "coach.noRows": "अभी कोई रो नहीं आई। क्वेरी लिखिए, लिखते ही चल जाएगी।",
+  "coach.nothingPrinted": "अभी कुछ प्रिंट नहीं हुआ। आपका कोड जो प्रिंट करेगा वह यहाँ दिखेगा।",
+  "coach.rowCount": "{n} रो",
+  "coach.loadingPython":
+    "पाइथन शुरू हो रहा है। यह लगभग तेरह मेगाबाइट का है और आपके ब्राउज़र में ही चलता है, इसलिए यह एक ही बार होता है।",
+  "coach.loadingSql": "डेटाबेस शुरू हो रहा है। यह आपके ब्राउज़र में ही चलता है, इसलिए यह एक ही बार होता है।",
   "lang.machineNote": "मशीन से अनुवाद किया गया है, किसी मातृभाषी ने अभी इसे जाँचा नहीं है।",
   "hero.fixedHeadline": "आपने ठीक कर दिया। यही Koavo है।",
   "hero.liveCheck": "असली टेस्ट ने आपके ब्राउज़र में यह जाँचा।",
@@ -616,6 +649,18 @@ const hi: Dictionary = {
   "field.practical": "रोज़मर्रा",
   "field.culture": "संस्कृति",
 
+  "lesson.sql-basics.title": "SQL की शुरुआत",
+  "lesson.sql-basics.can":
+    "एक असली डेटाबेस से असली सवाल पूछिए: रो छाँटिए, क्रम में लगाइए, गिनिए, समूह बनाइए और दो टेबल को जोड़िए।",
+  "lesson.sql-basics.why": "मापा और परखा गया। हर स्टेप आपकी क्वेरी को असली डेटाबेस पर चलाकर जाँचा जाता है।",
+  "lesson.sql-basics.need.0": "एक लैपटॉप",
+  "lesson.sql-basics.need.1": "कुछ भी इंस्टॉल नहीं करना",
+  "lesson.python-basics.title": "पाइथन की शुरुआत",
+  "lesson.python-basics.can":
+    "असली पाइथन लिखिए जो प्रिंट करे, चीज़ें याद रखे, फ़ैसला करे, दोहराए, लिस्ट रखे और काम को फ़ंक्शन में समेटे।",
+  "lesson.python-basics.why": "मापा और परखा गया। हर स्टेप आपके कोड को असली पाइथन पर चलाकर जाँचा जाता है।",
+  "lesson.python-basics.need.0": "एक लैपटॉप",
+  "lesson.python-basics.need.1": "कुछ भी इंस्टॉल नहीं करना",
   "lesson.first-web-page.title": "आपका पहला वेब पेज",
   "lesson.first-web-page.can":
     "अपने बारे में एक असली वेब पेज लिखिए, जिसमें हेडिंग, लिस्ट, इमेज, लिंक हो और लेआउट फ़ोन पर भी ठीक चले।",
@@ -648,10 +693,9 @@ const hi: Dictionary = {
   "lesson.tell-me-about-yourself.need.1": "कोई नौकरी जिसका आप लक्ष्य रखते हैं, असली या मान लीजिए।",
   "lesson.tell-me-about-yourself.need.2":
     "चाहें तो पहले अपनी भाषा में अभ्यास कीजिए, फिर अंग्रेज़ी में।",
-  "next.sql.title": "SQL की शुरुआत",
-  "next.sql.note": "टेस्ट आपके ब्राउज़र में एक असली डेटाबेस पर चलेंगे",
-  "next.python.title": "पाइथन की शुरुआत",
-  "next.python.note": "टेस्ट आपके असली कोड पर चलेंगे",
+  "skills.seeADraft": "एआई का ड्राफ़्ट देखिए",
+  "learn.cameFromOutline":
+    "यह स्किल्स पेज की एक आउटलाइन से आया है। अभी कुछ लिखा नहीं गया है। ड्राफ़्ट माँगने के लिए बटन दबाइए।",
   "next.git.title": "Git",
   "next.git.note": "टेस्ट एक असली रिपॉज़िटरी पर चलेंगे",
   "next.tie.title": "टाई बाँधना",
@@ -771,7 +815,7 @@ const hi: Dictionary = {
   "how.way": "तरीक़ा",
   "how.fields": "क्षेत्र",
   "how.howChecked": "स्टेप कैसे जाँचा जाता है",
-  "how.way.code.fields": "वेब पेज। SQL और पाइथन अभी बने नहीं हैं।",
+  "how.way.code.fields": "वेब पेज, एसक्यूएल और पाइथन।",
   "how.way.code.how": "आपके कोड पर असली टेस्ट चलते हैं, आपके ही ब्राउज़र में। पक्का जवाब, किसी की राय नहीं।",
   "how.way.screen.fields": "स्प्रेडशीट, एक बजट पाठ के ज़रिए।",
   "how.way.screen.how": "आप एक विंडो शेयर करते हैं। Clef उसकी तस्वीर देखता है।",
@@ -842,7 +886,7 @@ const hi: Dictionary = {
     "जवाब देने का मतलब सही होना नहीं है। इसका मतलब है कि Koavo उसे कहने को तैयार था। सही और ग़लत ही असली जाँच है, और सिर्फ़ उन चार को किसी व्यक्ति ने पढ़ा जो ग़लत निकले। जो पैंतीस सही बताए गए, उन्हें किसी ने नहीं पढ़ा।",
   "results.seeingTitle": "क्या यह आपका काम देख पाता है?",
   "results.seeingSub":
-    "हर कौशल अलग से परखा जाता है। मानक ये हैं: ग़लत काम ज़्यादा से ज़्यादा 5% पास हो, सही काम कम से कम 85% दो बार देखने के अंदर पास हो, और जाँच का औसत समय 2 सेकंड या उससे कम रहे।",
+    "हर कौशल अलग से परखा जाता है। मानक ये हैं: ग़लत काम ज़्यादा से ज़्यादा 5% पास हो, सही काम कम से कम 85% दो बार देखने के अंदर पास हो, और जाँच का औसत समय 2 सेकंड या उससे कम रहे। इंटरव्यू को तस्वीरों से नहीं, लिखे हुए जवाबों से परखा जाता है, उसी इंजन और उन्हीं मानकों पर।",
   "results.skill": "कौशल",
   "results.samples": "सैंपल",
   "results.samplesLine": "{right} सही, {wrong} ग़लत",
@@ -856,7 +900,7 @@ const hi: Dictionary = {
   "results.failed": "फ़ेल",
   "results.whereSamples": "सैंपल कहाँ से आए",
   "results.whereSamplesOne":
-    "देखने वाले टेस्ट के लिए अभी कोई सैंपल नहीं है। जब होंगे, तो उन्हें Koavo बनाने वाला व्यक्ति कैप्चर स्टूडियो से खुद खींचेगा और लेबल करेगा, और हर स्थिति के आधे सैंपल अलग रखे जाएँगे जिन्हें सिर्फ़ मापा जाएगा, शब्द या मानक सुधारने में कभी इस्तेमाल नहीं किया जाएगा।",
+    "सैंपल हमने खुद बनाए हैं। बजट शीट के लिए 49 स्प्रेडशीट व्यू हमने रेंडर किए, और इंटरव्यू के 50 जवाब हमने लिखे। इनमें किसी और की शीट या किसी और का इंटरव्यू नहीं है, इसलिए ये आँकड़े सिर्फ़ यह बताते हैं कि चेकर सही कदम और दर्ज की गई ग़लती में फ़र्क़ कर पाता है या नहीं, असली सीखने वालों के बारे में कुछ नहीं। हर सैंपल को चलाने से पहले लेबल किया गया। आधे ट्यून सेट हैं, जिनसे चेक के शब्द तय हुए, और आधे गेट सेट, जो एक ही बार चलाए गए और सिर्फ़ मापे गए। पेपर बोट की अब भी एक भी फ़ोटो नहीं है।",
   "results.whereSamplesTwo":
     "जवाब वाले टेस्ट के स्क्रीनशॉट असली ग़लतियों वाले असली कोड से बनाए गए हैं, इस फ़ाइल से:",
   "results.whereSamplesThree":

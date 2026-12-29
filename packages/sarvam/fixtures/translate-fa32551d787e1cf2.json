@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:53:50.281Z",
+  "note": "hi-IN to en-IN, 122 characters",
+  "response": {
+    "translated_text": "Write, if age is greater than or equal to eighteen, indent and print one, then an else colon and print another below it.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_b5aba31f-7719-4b43-b027-577fb9628f76"
+  }
+}

@@ -9,3 +9,8 @@ export * from "./adapters/code.js";
 export * from "./adapters/question-ids.js";
 export * from "./adapters/voice.js";
 export * from "./adapters/html-tests.js";
+export * from "./adapters/sql-tests.js";
+export * from "./adapters/sql-mistakes.js";
+export * from "./adapters/python-tests.js";
+export * from "./adapters/python-mistakes.js";
+export * from "./adapters/shop-database.js";

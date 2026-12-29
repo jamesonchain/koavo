@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:31:50.211Z",
+  "note": "en-IN to hi-IN, 99 characters",
+  "response": {
+    "translated_text": "आखिरी। सेल्स टेबल को प्रोडक्ट्स टेबल से जोड़कर दिखाएँ कि वास्तव में कौन से उत्पाद बिके हैं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_46d31a27-72d5-4a21-94f3-fc896fecc095"
+  }
+}

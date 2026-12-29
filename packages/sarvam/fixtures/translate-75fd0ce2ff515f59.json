@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:54:27.146Z",
+  "note": "hi-IN to en-IN, 64 characters",
+  "response": {
+    "translated_text": "For loops can run over a list, so there is no need for a range.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_d705b96d-6f29-44e3-b990-8a01f50b2bd7"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:54:47.518Z",
+  "note": "hi-IN to en-IN, 56 characters",
+  "response": {
+    "translated_text": "Creating the function and calling it are two different lines.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_c69c22e6-870c-42d4-9b49-330e6d44be51"
+  }
+}

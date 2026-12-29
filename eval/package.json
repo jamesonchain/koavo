@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "eval": "tsc -b && node dist/run.js",
-    "build": "tsc -b"
+    "build": "tsc -b",
+    "eval:voice": "tsc -b && node dist/run-voice.js"
   },
   "dependencies": {
     "@koavo/coach": "*",

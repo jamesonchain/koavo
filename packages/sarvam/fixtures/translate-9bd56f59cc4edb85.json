@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:54:04.648Z",
+  "note": "hi-IN to en-IN, 97 characters",
+  "response": {
+    "translated_text": "There are no indents below the 'for', so there's nothing to indent near the loop. Indent the print.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_71ae74aa-5148-4967-83d9-90e726df7d08"
+  }
+}

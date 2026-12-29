@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:52:56.989Z",
+  "note": "hi-IN to en-IN, 94 characters",
+  "response": {
+    "translated_text": "Say hello to Python. Print, and write your greeting in brackets within quotation marks.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_c94418ef-7f79-41af-aff4-516f71919c6d"
+  }
+}

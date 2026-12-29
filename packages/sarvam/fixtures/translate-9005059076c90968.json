@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:53:58.462Z",
+  "note": "hi-IN to en-IN, 153 characters",
+  "response": {
+    "translated_text": "A for loop requires three things: the word \"for\", a name for each value, and the object to loop over. The \"for\" statement is written with an indent below it.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_bf52ff3b-9108-46d6-bc64-05c81083a3df"
+  }
+}

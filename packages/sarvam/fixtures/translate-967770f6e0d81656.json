@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:51:21.017Z",
+  "note": "hi-IN to en-IN, 84 characters",
+  "response": {
+    "translated_text": "Now, only show the products that are priced under one hundred. Add a wear clause for this.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_cc548993-866d-4e7e-b455-61ca4c856102"
+  }
+}

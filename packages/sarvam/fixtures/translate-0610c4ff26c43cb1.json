@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:34:32.646Z",
+  "note": "en-IN to hi-IN, 81 characters",
+  "response": {
+    "translated_text": "आखिरी। एक ऐसा फ़ंक्शन लिखें जो एक नाम ले और एक अभिवादन प्रिंट करे, फिर उसे कॉल करे।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_ab0f43fd-e932-451a-87b6-9006c8d071ed"
+  }
+}

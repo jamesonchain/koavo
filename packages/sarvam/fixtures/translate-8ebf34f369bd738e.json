@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:52:40.995Z",
+  "note": "hi-IN to en-IN, 96 characters",
+  "response": {
+    "translated_text": "The sales table identifies a product by its number. What does that number correspond to in the products?",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_b2f0b32b-1710-4fd8-8187-a109448843df"
+  }
+}

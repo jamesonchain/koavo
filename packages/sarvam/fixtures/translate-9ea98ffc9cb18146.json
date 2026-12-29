@@ -1,11 +1,11 @@
 {
   "endpoint": "translate",
   "model": "sarvam-translate:v1",
-  "recordedAt": "2026-12-26T06:52:06.003Z",
+  "recordedAt": "2026-12-29T20:34:58.941Z",
   "note": "en-IN to hi-IN, 86 characters",
   "response": {
     "translated_text": "मेरा कनेक्शन टूट गया है, इसलिए मैं यह स्टेप नहीं देख पा रही हूँ। पाठ चलता रहेगा।",
     "source_language_code": "en-IN",
-    "request_id": "20261226_079b4c01-7b63-465f-b48b-b57e2f294ac8"
+    "request_id": "20261229_3a65f508-cbb0-449f-b243-5cdd64f7978a"
   }
 }

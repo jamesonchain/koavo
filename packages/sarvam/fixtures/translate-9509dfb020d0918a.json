@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:34:37.272Z",
+  "note": "en-IN to hi-IN, 126 characters",
+  "response": {
+    "translated_text": "एक फ़ंक्शन शब्द def है, एक नाम जो आप चुनती हैं, ब्रैकेट जो उसे चाहिए उसे पकड़ते हैं, और एक कॉलन। काम नीचे इंडेंट किया हुआ है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_135b271d-e98d-4d5d-b1f8-bf7049e2f523"
+  }
+}

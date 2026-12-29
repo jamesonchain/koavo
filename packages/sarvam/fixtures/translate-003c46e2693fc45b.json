@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:54:02.641Z",
+  "note": "hi-IN to en-IN, 81 characters",
+  "response": {
+    "translated_text": "The range stops before the second number. Count from one to six to reach five.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_58ef0378-908c-455d-ae9d-05b4248457a9"
+  }
+}

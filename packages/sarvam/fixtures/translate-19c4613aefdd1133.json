@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:51:55.410Z",
+  "note": "hi-IN to en-IN, 87 characters",
+  "response": {
+    "translated_text": "Instead of singing these, ask the database how many products there are in total. For this, count.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_ae3a1db5-efc4-4d9f-a14c-d27a25510486"
+  }
+}

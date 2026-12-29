@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:30:44.406Z",
+  "note": "en-IN to hi-IN, 82 characters",
+  "response": {
+    "translated_text": "इक्वल्स ठीक वही कीमत मांगती है। आपको उससे कम चाहिए, इसलिए 'से कम' का चिह्न इस्तेमाल करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_209e5df6-9211-4454-b559-4867c6e98e43"
+  }
+}

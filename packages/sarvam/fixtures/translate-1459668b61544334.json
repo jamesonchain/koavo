@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:54:37.553Z",
+  "note": "hi-IN to en-IN, 154 characters",
+  "response": {
+    "translated_text": "In a function, there's the word 'def,' then your chosen name, followed by brackets containing what it needs, and then a colon. The function is written indented below that.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_37aafcde-3ec6-4bff-b9b1-2a76221faf0f"
+  }
+}

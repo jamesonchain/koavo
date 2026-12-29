@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:31:00.526Z",
+  "note": "en-IN to hi-IN, 108 characters",
+  "response": {
+    "translated_text": "छँटाई अपने आप में एक उपवाक्य है और यह अंत में आती है। छाँटने का क्रम लिखें, फिर वह कॉलम जिस पर छाँटना है, जो यहाँ कीमत है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_822118ce-a80c-4a18-8724-605635f664bf"
+  }
+}

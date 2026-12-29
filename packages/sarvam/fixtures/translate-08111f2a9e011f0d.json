@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:30:40.384Z",
+  "note": "en-IN to hi-IN, 77 characters",
+  "response": {
+    "translated_text": "यह अभी भी सब कुछ लौटा रहा है। वह जगह जोड़ें जहाँ कीमत सौ से कम है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_519d7c41-9b12-47b2-a475-4bdb7cc02762"
+  }
+}

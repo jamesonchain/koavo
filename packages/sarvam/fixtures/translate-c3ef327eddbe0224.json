@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:33:13.660Z",
+  "note": "en-IN to hi-IN, 77 characters",
+  "response": {
+    "translated_text": "एक से पाँच तक गिनें, प्रत्येक संख्या को अपनी पंक्ति में प्रिंट करें। एक 'for' लूप का उपयोग करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_16e50eef-d427-43e6-9637-8d5855adec28"
+  }
+}

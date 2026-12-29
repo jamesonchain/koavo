@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:53:07.251Z",
+  "note": "hi-IN to en-IN, 63 characters",
+  "response": {
+    "translated_text": "When a program shows you something, what is it from?",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_d9dc4ccd-bf26-412b-9b8d-963f84abf5d2"
+  }
+}

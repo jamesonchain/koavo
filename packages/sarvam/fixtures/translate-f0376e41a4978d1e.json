@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:51:47.831Z",
+  "note": "hi-IN to en-IN, 53 characters",
+  "response": {
+    "translated_text": "Which column decides the order in which you are asked?",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_8221267d-c94a-492e-a4f0-3ee608263e92"
+  }
+}

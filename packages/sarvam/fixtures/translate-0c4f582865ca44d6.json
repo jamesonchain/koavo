@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:51:17.148Z",
+  "note": "hi-IN to en-IN, 48 characters",
+  "response": {
+    "translated_text": "Write, select name comma price from products.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_a1916ed6-3342-4c0c-9397-1dd27099cb3e"
+  }
+}

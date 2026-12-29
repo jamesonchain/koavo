@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:54:45.565Z",
+  "note": "hi-IN to en-IN, 89 characters",
+  "response": {
+    "translated_text": "A function is written once and used many times. But what is necessary for it to work?",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_673572cc-fefd-4459-be5a-1697acd5689e"
+  }
+}

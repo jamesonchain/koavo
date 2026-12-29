@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:30:42.433Z",
+  "note": "en-IN to hi-IN, 126 characters",
+  "response": {
+    "translated_text": "टेबल के नाम के बाद एक 'where' क्लॉज आता है। 'where' लिखें, फिर कॉलम, फिर तुलना, इसलिए एक सौ से कम कीमत।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_5d29f6d9-a1de-4bb6-bf8a-f6bc8c5227c8"
+  }
+}

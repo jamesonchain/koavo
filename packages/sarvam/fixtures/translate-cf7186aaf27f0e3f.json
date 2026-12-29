@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:53:46.133Z",
+  "note": "hi-IN to en-IN, 66 characters",
+  "response": {
+    "translated_text": "Eighteen or more, or less than eighteen. How many answers are possible?",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_e4b321df-f848-42d0-befe-cd21c862b172"
+  }
+}

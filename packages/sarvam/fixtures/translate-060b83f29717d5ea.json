@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:51:38.236Z",
+  "note": "hi-IN to en-IN, 87 characters",
+  "response": {
+    "translated_text": "Show all products again, but the cheapest first. Add the order by clause for this.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_78402781-ecdc-4c0e-9c5d-c122c632e0ec"
+  }
+}

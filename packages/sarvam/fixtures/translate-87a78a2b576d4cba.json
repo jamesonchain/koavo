@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:53:19.518Z",
+  "note": "hi-IN to en-IN, 132 characters",
+  "response": {
+    "translated_text": "A variable consists of a name, followed by an equals sign, and then a value. Write one for your name and one for your age, both on separate lines.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_2a5ae01e-5f95-45d2-9592-a9f15f568ea9"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:53:05.379Z",
+  "note": "hi-IN to en-IN, 101 characters",
+  "response": {
+    "translated_text": "Without the quotation mark, Python starts looking for a variable of that name. Put quotation marks on both sides of the words.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_5ce593c8-87df-4b91-9913-bf8fed259271"
+  }
+}

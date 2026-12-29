@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:51:13.379Z",
+  "note": "hi-IN to en-IN, 64 characters",
+  "response": {
+    "translated_text": "What two items did the shop ask for, and in what table are they placed?",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_70448c00-0450-4ecc-ac98-043920d4c73e"
+  }
+}

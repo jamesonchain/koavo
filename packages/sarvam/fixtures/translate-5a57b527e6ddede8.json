@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:33:00.209Z",
+  "note": "en-IN to hi-IN, 52 characters",
+  "response": {
+    "translated_text": "एक बराबर का चिह्न एक मान संग्रहीत करता है। तुलना करने के लिए, दो का उपयोग करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_d84c424a-6b38-4cd4-afe7-7d24a2422531"
+  }
+}

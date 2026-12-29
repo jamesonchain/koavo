@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:52:22.779Z",
+  "note": "hi-IN to en-IN, 57 characters",
+  "response": {
+    "translated_text": "Three categories, eight products. How many rows should be returned?",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_0d05b68b-5a6f-461c-bcd9-01d9e0c86f16"
+  }
+}

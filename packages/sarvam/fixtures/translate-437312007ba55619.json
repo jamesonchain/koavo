@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:32:56.341Z",
+  "note": "en-IN to hi-IN, 122 characters",
+  "response": {
+    "translated_text": "एक 'इफ' के तीन भाग होते हैं: 'इफ' शब्द, वह चीज़ जिसकी आप जाँच कर रही हैं, और एक कॉलन। जो कुछ भी होना चाहिए, वह इसके नीचे इंडेंट किया जाता है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_4bedc97d-1f40-4f37-b604-ed6c02fbe1b0"
+  }
+}

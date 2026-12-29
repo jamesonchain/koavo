@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:53:23.568Z",
+  "note": "hi-IN to en-IN, 123 characters",
+  "response": {
+    "translated_text": "This is hiding the variable name, not the value inside it. Put an 'f' before the quotation mark and put the name in curly brackets.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_192dc0d5-01b0-45ef-9ceb-1c8ccf0ab1e6"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:51:28.768Z",
+  "note": "hi-IN to en-IN, 89 characters",
+  "response": {
+    "translated_text": "Applying a quotation mark makes the number into a text. Write the number alone, without a quotation mark.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_15b788de-b6a6-49f5-854f-3fdcb437708c"
+  }
+}

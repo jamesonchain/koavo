@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:31:12.066Z",
+  "note": "en-IN to hi-IN, 53 characters",
+  "response": {
+    "translated_text": "दूसरी तरह से छाँटना कीमत के अनुसार अवरोही क्रम में है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_6d0603d1-e787-4d98-b86f-a9b2e8084a98"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:53:25.706Z",
+  "note": "hi-IN to en-IN, 54 characters",
+  "response": {
+    "translated_text": "Where would Python put the value if it needed to come up twice?",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_339ff1bb-110f-481a-be82-e5215c321848"
+  }
+}

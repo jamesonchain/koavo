@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:54:00.673Z",
+  "note": "hi-IN to en-IN, 60 characters",
+  "response": {
+    "translated_text": "The line containing 'for' ends with a colon. Put a colon at the end.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_6512578d-9436-4887-847d-cb301c42e42e"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:53:54.274Z",
+  "note": "hi-IN to en-IN, 83 characters",
+  "response": {
+    "translated_text": "Count from one to five, and print each number on a separate line. Use a for loop for this.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_3a3f4a03-199a-4930-b9eb-e8b68698769d"
+  }
+}

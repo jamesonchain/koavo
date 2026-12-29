@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:54:08.627Z",
+  "note": "hi-IN to en-IN, 68 characters",
+  "response": {
+    "translated_text": "The two numbers in the range say where the counting begins and where it stops.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_d61698d8-131c-4e93-9974-ae239278bea9"
+  }
+}

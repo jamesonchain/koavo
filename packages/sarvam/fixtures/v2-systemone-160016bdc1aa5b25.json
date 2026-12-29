@@ -1,0 +1,35 @@
+{
+  "endpoint": "v2/systemone",
+  "model": "sarvam-prism",
+  "recordedAt": "2026-12-29T22:10:34.189Z",
+  "note": "sarvam-prism, 3 questions, 0 images",
+  "response": {
+    "model": "sarvam-prism",
+    "answers": {
+      "check_says-why": {
+        "type": "noul",
+        "noul": 0.910376250743866
+      },
+      "check_not-generic": {
+        "type": "noul",
+        "noul": 0.8566522002220154
+      },
+      "mistake": {
+        "type": "choice",
+        "choice": "none",
+        "confidence": 0.3425091356039047,
+        "probabilities": {
+          "no-reason": 0.10896628350019455,
+          "generic-reason": 0.07220222055912018,
+          "all-about-me": 0.17605656385421753,
+          "none": 0.4740073084831238,
+          "other": 0.16876770555973053
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 345,
+      "output_tokens": 0
+    }
+  }
+}

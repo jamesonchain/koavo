@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:53:42.185Z",
+  "note": "hi-IN to en-IN, 61 characters",
+  "response": {
+    "translated_text": "An equals sign holds the value. If you want to compare, then put two.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_fd809a1b-96b3-4fa2-8d96-40a684bdd977"
+  }
+}

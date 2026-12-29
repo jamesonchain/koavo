@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:54:23.152Z",
+  "note": "hi-IN to en-IN, 95 characters",
+  "response": {
+    "translated_text": "This is printing the entire list together, including brackets. Run a loop on it and print each item separately.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_c929f6b8-8252-44d0-87e4-ab219ea0d668"
+  }
+}

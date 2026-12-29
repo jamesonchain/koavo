@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:51:34.421Z",
+  "note": "hi-IN to en-IN, 55 characters",
+  "response": {
+    "translated_text": "After the products, add the wear price less than a hundred.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_f7567328-c3c0-4e1a-ac9d-5fcbb3707cb9"
+  }
+}

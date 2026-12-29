@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:52:03.376Z",
+  "note": "hi-IN to en-IN, 76 characters",
+  "response": {
+    "translated_text": "Ware Clause is still filtering. Remove it to count each product.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_32744673-1009-4ede-88e1-94d72ae1b4d5"
+  }
+}

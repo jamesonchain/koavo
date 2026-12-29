@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:32:00.544Z",
+  "note": "en-IN to hi-IN, 84 characters",
+  "response": {
+    "translated_text": "बिक्री टेबल एक उत्पाद को उसके नंबर से पहचानती है। उत्पादों में वह नंबर किससे मेल खाता है?",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_8fec994b-8d25-411b-a974-8874ee5acc86"
+  }
+}

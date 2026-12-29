@@ -55,11 +55,19 @@ const maturity: Record<string, { readonly level: Maturity; readonly why: string 
   },
   "monthly-budget": {
     level: "beta",
-    why: "Of ten spreadsheet questions in our own answer test, three were right, one was wrong and six were declined. A picture cannot show whether a cell holds a number or a formula.",
+    why: "On 25 sheets we rendered and labelled ourselves, held back as a gate set, 3 of 13 wrong sheets were passed as right, which is 23 percent against a 5 percent bar. Every right sheet passed. A picture cannot show whether a cell holds a number or a formula.",
+  },
+  "sql-basics": {
+    level: "proven",
+    why: "Every step is checked by running the query against a real database, and every step is walked start to finish by an automated browser run.",
+  },
+  "python-basics": {
+    level: "proven",
+    why: "Every step is checked by running the code through real Python, and every step is walked start to finish by an automated browser run.",
   },
   "tell-me-about-yourself": {
     level: "beta",
-    why: "The points are checked by a model reading a transcript, which we have not measured against graded answers.",
+    why: "On 25 answers we wrote and labelled ourselves, held back as a gate set, 2 of 15 wrong answers were passed as right, which is 13 percent against a 5 percent bar. Every right answer passed.",
   },
 };
 
@@ -112,17 +120,36 @@ export const nextInLine: readonly {
   field: Field;
   source: Source;
   noteKey: string;
+  /**
+   * What goes into the Learn anything box when someone asks for a draft of
+   * this one. Written out in English rather than built from the title, so the
+   * model is asked a real question and not a label.
+   */
+  draftRequest: string;
 }[] = [
-  { id: "sql", titleKey: "next.sql.title", field: "tech", source: "code", noteKey: "next.sql.note" },
-  { id: "python", titleKey: "next.python.title", field: "tech", source: "code", noteKey: "next.python.note" },
-  { id: "git", titleKey: "next.git.title", field: "tech", source: "code", noteKey: "next.git.note" },
-  { id: "tie", titleKey: "next.tie.title", field: "practical", source: "camera", noteKey: "next.tie.note" },
+  {
+    id: "git",
+    titleKey: "next.git.title",
+    field: "tech",
+    source: "code",
+    noteKey: "next.git.note",
+    draftRequest: "Use Git: make a repository, commit, branch, merge and undo a mistake",
+  },
+  {
+    id: "tie",
+    titleKey: "next.tie.title",
+    field: "practical",
+    source: "camera",
+    noteKey: "next.tie.note",
+    draftRequest: "Tie a tie, step by step, with my hands in front of a camera",
+  },
   {
     id: "conversation",
     titleKey: "next.conversation.title",
     field: "culture",
     source: "voice",
     noteKey: "next.conversation.note",
+    draftRequest: "Hold a first conversation in a language I am learning, out loud",
   },
 ];
 

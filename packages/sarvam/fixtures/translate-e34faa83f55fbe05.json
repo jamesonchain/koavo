@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:30:26.386Z",
+  "note": "en-IN to hi-IN, 61 characters",
+  "response": {
+    "translated_text": "उस नाम की कोई टेबल नहीं है। टेबल का नाम प्रोडक्ट्स है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_651839e0-32f9-42df-a850-bb385ce7d51a"
+  }
+}

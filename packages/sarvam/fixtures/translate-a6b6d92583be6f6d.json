@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:33:31.314Z",
+  "note": "en-IN to hi-IN, 60 characters",
+  "response": {
+    "translated_text": "n के लिए रेंज (1, 6) में लिखें: इसके नीचे प्रिंट(n) इंडेंट करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_ac830d6c-547f-4f1e-87a2-8eceb6450100"
+  }
+}

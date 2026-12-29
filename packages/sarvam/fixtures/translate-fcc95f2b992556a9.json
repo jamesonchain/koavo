@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:52:16.741Z",
+  "note": "hi-IN to en-IN, 161 characters",
+  "response": {
+    "translated_text": "The group by database tells it what each count is of. Write group by after the table name, then the column for which you want a row for each, which is the category here.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_69d63ef5-3556-4e71-a200-d864be096a4b"
+  }
+}

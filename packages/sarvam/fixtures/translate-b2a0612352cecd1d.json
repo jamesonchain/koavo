@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:54:49.562Z",
+  "note": "hi-IN to en-IN, 122 characters",
+  "response": {
+    "translated_text": "Write: Def greet bracket name bracket colon, indent one print below it, then greet in a separate line, and a name in brackets.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_08be6d90-d04e-43b2-880d-79c6811913d4"
+  }
+}

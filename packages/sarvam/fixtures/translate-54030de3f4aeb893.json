@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:52:32.867Z",
+  "note": "hi-IN to en-IN, 85 characters",
+  "response": {
+    "translated_text": "It's only reading one table. Join the sales to the products, so both can be seen.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_c2b815ab-e8cd-4910-857b-4388ed132412"
+  }
+}

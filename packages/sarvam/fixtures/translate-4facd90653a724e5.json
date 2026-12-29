@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:31:58.588Z",
+  "note": "en-IN to hi-IN, 83 characters",
+  "response": {
+    "translated_text": "ये दो अलग-अलग आईडी हैं। सेल्स टेबल product_id के माध्यम से उत्पादों को इंगित करती है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_5ea03006-e27e-4cbf-b5aa-3c19b5d284a3"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:51:24.898Z",
+  "note": "hi-IN to en-IN, 98 characters",
+  "response": {
+    "translated_text": "The wear clause comes after the table name. Write 'wear', then column, then comparison, meaning the wear price is less than one hundred.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_e961648c-02f2-481a-a8c0-731f8178ecf0"
+  }
+}

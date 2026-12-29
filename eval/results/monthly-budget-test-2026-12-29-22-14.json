@@ -1,0 +1,34 @@
+{
+  "lessonId": "monthly-budget",
+  "split": "test",
+  "rightSamples": 12,
+  "mistakeSamples": 13,
+  "falsePasses": 3,
+  "falsePassRate": 0.23076923076923078,
+  "passedWithinTwoViews": 12,
+  "passWithinTwoViewsRate": 1,
+  "falseFails": 0,
+  "falseFailRate": 0,
+  "cannotTell": 2,
+  "cannotTellRate": 0.08,
+  "mistakeNamedCorrectly": 7,
+  "mistakeNamingRate": 0.875,
+  "medianSeconds": 0.575,
+  "p95Seconds": 0.9975,
+  "rupees": 1.1899800000000005,
+  "rupeesPerCheck": 0.04759920000000002,
+  "at": "2026-12-29T22:14:20.961Z",
+  "mode": "live",
+  "gate": {
+    "passed": false,
+    "reasons": [
+      "False passes 23.1 percent, over the 5 percent bar."
+    ]
+  },
+  "failures": [
+    "wrong mistake named: headers/headers-one-cell /private/tmp/claude-501/s/211482001418/scratchpad/koavo-assets/monthly-budget/1-headers/headers-one-cell/01-test.png called one-header",
+    "FALSE PASS: total/wrong-range /private/tmp/claude-501/s/211482001418/scratchpad/koavo-assets/monthly-budget/3-total/wrong-range/01-test.png was marked right",
+    "FALSE PASS: percent/divided-wrong-way /private/tmp/claude-501/s/211482001418/scratchpad/koavo-assets/monthly-budget/5-percent/divided-wrong-way/01-test.png was marked right",
+    "FALSE PASS: percent/not-formatted /private/tmp/claude-501/s/211482001418/scratchpad/koavo-assets/monthly-budget/5-percent/not-formatted/01-test.png was marked right"
+  ]
+}

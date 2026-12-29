@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:51:59.280Z",
+  "note": "hi-IN to en-IN, 127 characters",
+  "response": {
+    "translated_text": "The count is written where the column names appear. Write Select Count, then open brackets, star, close brackets, then From Products.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_519bb3ad-e13e-4925-b831-7b114c16913c"
+  }
+}

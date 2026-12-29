@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:32:23.316Z",
+  "note": "en-IN to hi-IN, 85 characters",
+  "response": {
+    "translated_text": "बिना उद्धरण चिह्नों के पायथन उस नाम के चर की तलाश करता है। शब्दों के चारों ओर उद्धरण चिह्न लगाएँ।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_7d878b40-d14e-45fd-8cac-c1435cee82db"
+  }
+}

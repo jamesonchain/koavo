@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:30:32.572Z",
+  "note": "en-IN to hi-IN, 58 characters",
+  "response": {
+    "translated_text": "एक क्वेरी के दो भाग होते हैं: आप क्या चाहती हैं, और यह कहाँ रहती है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_632efe95-2a48-4d6d-bba0-fa3014008283"
+  }
+}

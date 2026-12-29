@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:52:44.944Z",
+  "note": "hi-IN to en-IN, 142 characters",
+  "response": {
+    "translated_text": "Write, select products dot name comma sales dot quantity from products join sales on products dot id equals sales dot product id.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_85b0b87f-7cfa-49f6-8c9a-f8c73dec423f"
+  }
+}

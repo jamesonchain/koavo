@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:33:09.701Z",
+  "note": "en-IN to hi-IN, 82 characters",
+  "response": {
+    "translated_text": "यदि उम्र 18 वर्ष से अधिक है तो लिखें: इसके नीचे एक इंडेंटेड प्रिंट के साथ, फिर अन्यथा: एक और प्रिंट के साथ।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_43dafb7c-494e-4bcb-8de6-f275da29701b"
+  }
+}

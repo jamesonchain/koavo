@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:54:33.136Z",
+  "note": "hi-IN to en-IN, 88 characters",
+  "response": {
+    "translated_text": "This is the last one. Write a function that takes a name and prints a greeting, then call it.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_7936120d-0824-4c36-8295-8ac8ec6207eb"
+  }
+}

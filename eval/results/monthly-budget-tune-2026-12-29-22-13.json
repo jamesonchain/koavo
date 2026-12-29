@@ -1,0 +1,27 @@
+{
+  "lessonId": "monthly-budget",
+  "split": "tune",
+  "rightSamples": 12,
+  "mistakeSamples": 12,
+  "falsePasses": 0,
+  "falsePassRate": 0,
+  "passedWithinTwoViews": 12,
+  "passWithinTwoViewsRate": 1,
+  "falseFails": 0,
+  "falseFailRate": 0,
+  "cannotTell": 4,
+  "cannotTellRate": 0.16666666666666666,
+  "mistakeNamedCorrectly": 8,
+  "mistakeNamingRate": 1,
+  "medianSeconds": 0.5555000000000001,
+  "p95Seconds": 1.3027999999999988,
+  "rupees": 1.0979200000000002,
+  "rupeesPerCheck": 0.04574666666666668,
+  "at": "2026-12-29T22:13:55.286Z",
+  "mode": "live",
+  "gate": {
+    "passed": true,
+    "reasons": []
+  },
+  "failures": []
+}

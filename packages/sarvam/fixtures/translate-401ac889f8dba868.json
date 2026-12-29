@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:52:28.578Z",
+  "note": "hi-IN to en-IN, 146 characters",
+  "response": {
+    "translated_text": "Group sales by product looks like this: select product ID comma count bracket star bracket from sales group by product ID.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_77c12748-4011-4e4d-947f-42114d39f913"
+  }
+}

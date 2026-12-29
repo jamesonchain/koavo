@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:32:21.320Z",
+  "note": "en-IN to hi-IN, 68 characters",
+  "response": {
+    "translated_text": "पायथन तीन में प्रिंट को ब्रैकेट की आवश्यकता होती है। अपने टेक्स्ट को ब्रैकेट के अंदर रखें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_3d0921c4-e1e4-4cf9-8b66-b65f894f06e5"
+  }
+}

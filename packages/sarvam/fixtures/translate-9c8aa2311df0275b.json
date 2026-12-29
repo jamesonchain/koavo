@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:52:05.272Z",
+  "note": "hi-IN to en-IN, 65 characters",
+  "response": {
+    "translated_text": "What would you ask for if you could have just one number instead of eight lines?",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_8fc8b24a-ee7a-4c64-91d9-a8a38a45d4a0"
+  }
+}

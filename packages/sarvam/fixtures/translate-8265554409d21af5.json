@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:51:42.125Z",
+  "note": "hi-IN to en-IN, 131 characters",
+  "response": {
+    "translated_text": "Sorting is its own clause and it comes last. Write \"Order by,\" then the column to sort on, which is the price here.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_fdf9ece6-4d07-47c2-b01c-782bb33c1d56"
+  }
+}

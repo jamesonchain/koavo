@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:31:10.142Z",
+  "note": "en-IN to hi-IN, 54 characters",
+  "response": {
+    "translated_text": "उत्पादों से नाम और कीमत चुनें, कीमत के अनुसार क्रमबद्ध करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_edbeb975-7430-4242-b93a-4abe87903964"
+  }
+}

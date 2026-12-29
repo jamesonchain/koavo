@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:31:54.517Z",
+  "note": "en-IN to hi-IN, 127 characters",
+  "response": {
+    "translated_text": "एक जॉइन के लिए तीन चीजें चाहिए: पहली टेबल, दूसरी टेबल के साथ 'जॉइन' शब्द, और 'ऑन', जो बताता है कि कौन सा कॉलम किसके साथ मेल खाता है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_d38814f8-f391-4fd2-baae-f32e1c357592"
+  }
+}

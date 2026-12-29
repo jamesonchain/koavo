@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:53:31.670Z",
+  "note": "hi-IN to en-IN, 116 characters",
+  "response": {
+    "translated_text": "The F string looks like this, print bracket F quotation mark I am curly bracket edge, that is, inside the variable curly bracket.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_211bca19-442e-42a5-a4fc-d0120e08d251"
+  }
+}

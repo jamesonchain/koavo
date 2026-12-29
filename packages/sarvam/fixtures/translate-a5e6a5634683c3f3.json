@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:51:11.438Z",
+  "note": "hi-IN to en-IN, 55 characters",
+  "response": {
+    "translated_text": "There are two queries written here. Keep them the same and run them separately.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_0fa4a096-3841-4185-b3fe-31f6c9519b36"
+  }
+}

@@ -15,8 +15,14 @@
       "id": "opening",
       "say": "Start with who you are and what you do. Two sentences, no more. Go.",
       "checks": [
-        { "id": "says-who", "statement": "Did the learner say who they are, by name or by what they do?" },
-        { "id": "stays-short", "statement": "Did the learner keep the opening to roughly two or three sentences, rather than telling their whole story?" }
+        {
+          "id": "says-who",
+          "statement": "Did the learner say who they are, by name or by what they do?"
+        },
+        {
+          "id": "stays-short",
+          "statement": "Did the learner keep the opening to roughly two or three sentences, rather than telling their whole story?"
+        }
       ],
       "mistakes": [
         {
@@ -49,8 +55,14 @@
       "id": "one-example",
       "say": "Now one real thing you have done. One, not a list. Tell me what it was.",
       "checks": [
-        { "id": "has-example", "statement": "Did the learner describe one specific thing they did, rather than only describing themselves in general?" },
-        { "id": "only-one", "statement": "Did the learner stay with one example, rather than listing several?" }
+        {
+          "id": "has-example",
+          "statement": "Did the learner describe one specific thing they did, rather than only describing themselves in general?"
+        },
+        {
+          "id": "only-one",
+          "statement": "Did the learner stay with one example, rather than listing several?"
+        }
       ],
       "mistakes": [
         {
@@ -83,7 +95,10 @@
       "id": "the-result",
       "say": "What changed because of it? Give me the result, with a number if you have one.",
       "checks": [
-        { "id": "has-result", "statement": "Did the learner say what changed or what came of the work, rather than only what they did?" }
+        {
+          "id": "has-result",
+          "statement": "Did the learner say what changed for someone other than themselves, such as time saved, a figure that moved, or a job that stopped being done by hand? How anyone felt about the work, including praise and pride, does not count as a result."
+        }
       ],
       "mistakes": [
         {
@@ -116,8 +131,14 @@
       "id": "why-this-job",
       "say": "Last part. Why this job, at this place? Keep it to two sentences.",
       "checks": [
-        { "id": "says-why", "statement": "Did the learner give a reason for wanting this particular job or this particular employer?" },
-        { "id": "not-generic", "statement": "Is the reason about this job or this employer specifically, rather than something that would fit any job anywhere?" }
+        {
+          "id": "says-why",
+          "statement": "Did the learner give a reason for wanting this particular job or this particular employer?"
+        },
+        {
+          "id": "not-generic",
+          "statement": "Is the reason about this job or this employer specifically, rather than something that would fit any job anywhere?"
+        }
       ],
       "mistakes": [
         {
@@ -150,10 +171,22 @@
       "id": "all-together",
       "say": "Now the whole answer, start to finish, in about two minutes. Who you are, one example, the result, and why this job.",
       "checks": [
-        { "id": "opening-present", "statement": "Did the answer open with who the learner is and what they do?" },
-        { "id": "example-present", "statement": "Did the answer include one specific thing the learner did?" },
-        { "id": "result-present", "statement": "Did the answer say what changed because of that work?" },
-        { "id": "why-present", "statement": "Did the answer say why this job or this employer?" }
+        {
+          "id": "opening-present",
+          "statement": "Did the answer open with who the learner is and what they do?"
+        },
+        {
+          "id": "example-with-result",
+          "statement": "Did the answer include one specific thing the learner did, and say what changed because of it?"
+        },
+        {
+          "id": "why-present",
+          "statement": "Did the answer say why this job or this employer?"
+        },
+        {
+          "id": "stays-under-two-minutes",
+          "statement": "Could this be said out loud in under two minutes? Speech runs at roughly one hundred and fifty words a minute, so an answer much past three hundred words is too long."
+        }
       ],
       "mistakes": [
         {

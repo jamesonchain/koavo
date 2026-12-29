@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:54:21.000Z",
+  "note": "hi-IN to en-IN, 53 characters",
+  "response": {
+    "translated_text": "A comma is needed between items. Put a comma after each item.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_bf5c4e0b-2d6f-4f17-940a-08367dbebb1f"
+  }
+}

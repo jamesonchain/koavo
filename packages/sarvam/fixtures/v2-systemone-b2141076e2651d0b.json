@@ -1,0 +1,39 @@
+{
+  "endpoint": "v2/systemone",
+  "model": "clef",
+  "recordedAt": "2026-12-29T22:14:05.689Z",
+  "note": "clef, 4 questions, 1 images",
+  "response": {
+    "model": "clef",
+    "answers": {
+      "usable": {
+        "type": "noul",
+        "noul": 0.9658351844920307
+      },
+      "check_two-headers": {
+        "type": "noul",
+        "noul": 0.10123348070699793
+      },
+      "check_headers-are-words": {
+        "type": "noul",
+        "noul": 0.7662936430859597
+      },
+      "mistake": {
+        "type": "choice",
+        "choice": "one-header",
+        "confidence": 0.7986821781197915,
+        "probabilities": {
+          "one-header": 0.8389457424958332,
+          "headers-wrong-row": 0.009920923732151492,
+          "headers-one-cell": 0.11898780812383272,
+          "none": 0.007971686170631249,
+          "other": 0.024173839477551435
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 2256,
+      "output_tokens": 0
+    }
+  }
+}

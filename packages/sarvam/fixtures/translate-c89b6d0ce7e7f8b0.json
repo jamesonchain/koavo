@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:31:15.954Z",
+  "note": "en-IN to hi-IN, 90 characters",
+  "response": {
+    "translated_text": "यह उन्हें गिनने के बजाय सूचीबद्ध करता है। कॉलम के स्थान पर काउंट ब्रैकेट स्टार लगाएँ।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_9a6d2646-a34f-4cb8-90c5-cb12737807a4"
+  }
+}

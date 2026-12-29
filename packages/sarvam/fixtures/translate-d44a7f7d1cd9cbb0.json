@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:30:58.181Z",
+  "note": "en-IN to hi-IN, 60 characters",
+  "response": {
+    "translated_text": "अभी तक इनमें से कुछ भी सॉर्ट नहीं हो रहा है। अंत में कीमत के अनुसार क्रम जोड़ें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_bfcd62a3-4ce2-4cc9-b3c8-5ab2eb481ca5"
+  }
+}

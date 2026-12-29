@@ -1,0 +1,33 @@
+{
+  "lessonId": "tell-me-about-yourself",
+  "split": "tune",
+  "rightSamples": 15,
+  "mistakeSamples": 10,
+  "falsePasses": 2,
+  "falsePassRate": 0.2,
+  "passedWithinTwoViews": 13,
+  "passWithinTwoViewsRate": 0.8666666666666667,
+  "falseFails": 0,
+  "falseFailRate": 0,
+  "cannotTell": 3,
+  "cannotTellRate": 0.12,
+  "mistakeNamedCorrectly": 7,
+  "mistakeNamingRate": 1,
+  "medianSeconds": 0.309,
+  "p95Seconds": 0.4701999999999998,
+  "rupees": 0.037456,
+  "rupeesPerCheck": 0.00149824,
+  "at": "2026-12-29T22:09:53.648Z",
+  "mode": "live",
+  "samplesWrittenByUs": true,
+  "gate": {
+    "passed": false,
+    "reasons": [
+      "False passes 20.0 percent, over the 5 percent bar."
+    ]
+  },
+  "failures": [
+    "FALSE PASS: the-result/result-is-a-feeling (tune) was marked right",
+    "FALSE PASS: all-together/ran-too-long (tune) was marked right"
+  ]
+}
