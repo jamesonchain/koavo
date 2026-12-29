@@ -49,7 +49,7 @@ for (const lessonId of lessons) {
 
 const csvCell = (value: string): string => `"${value.replace(/"/g, '""')}"`;
 const header = ["Lesson", "Line", "English, written", "Hindi", "Hindi back to English", "Meaning moved?"];
-const csv =
+let csv =
   "\uFEFF" +
   [header, ...rows.map((r) => [r.lesson, r.key, r.english, r.hindi, r.back, ""])]
     .map((row) => row.map(csvCell).join(","))
@@ -57,6 +57,23 @@ const csv =
   "\r\n";
 
 const file = `${outDir}koavo-hi-back-translation.csv`;
+
+// Keep the rows for lessons this run did not touch. Writing only the lessons
+// on the command line once wiped the record for the two that were checked
+// first, and paying to produce it again is the only way back.
+let kept = 0;
+try {
+  const previous = (await readFile(file, "utf8")).replace(/^\uFEFF/, "").split("\r\n");
+  const ours = new Set(lessons.map((id) => csvCell(id)));
+  const keep = previous
+    .slice(1)
+    .filter((line) => line.trim() !== "" && !ours.has(line.slice(0, line.indexOf('","') + 1)));
+  kept = keep.length;
+  if (kept > 0) csv = `${csv.trimEnd()}\r\n${keep.join("\r\n")}\r\n`;
+} catch {
+  // No file yet. Nothing to keep.
+}
+
 await writeFile(file, csv, "utf8");
 console.log(`\nwrote ${file}`);
-console.log(`${rows.length} lines checked`);
+console.log(`${rows.length} lines checked, ${kept} earlier rows kept`);
