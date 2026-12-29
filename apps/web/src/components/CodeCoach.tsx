@@ -21,6 +21,8 @@ import { CodeEditor } from "@/components/coach/CodeEditor";
 import { FoldProgress } from "@/components/coach/FoldProgress";
 import { PageSketch } from "@/components/coach/PageSketch";
 import { lineForMistake } from "@/lib/highlight-html";
+import { LeaveLesson } from "@/components/coach/LeaveLesson";
+import { FinishActions } from "@/components/coach/FinishActions";
 import { useLanguageChoice } from "@/lib/language-choice";
 
 const startingHtml = `<!doctype html>
@@ -34,9 +36,32 @@ const startingHtml = `<!doctype html>
 </html>
 `;
 
-type Mark = { readonly kind: "pass" } | { readonly kind: "again"; readonly text: string } | { readonly kind: "none" };
+/**
+ * A line held on screen, stored as the key the engine filed it under plus the
+ * English it came from, never as the rendered sentence.
+ *
+ * Storing the rendered sentence meant a learner who switched to Hindi part way
+ * through kept reading the English instruction until the next thing happened.
+ * Keeping the key means every visible line re-renders in the new language on
+ * the spot, with the code and the step untouched.
+ */
+interface Line {
+  readonly key: string;
+  readonly english: string;
+}
 
-export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; fromMemory?: boolean }) {
+type Mark = { readonly kind: "pass" } | { readonly kind: "again"; readonly line: Line } | { readonly kind: "none" };
+
+export function CodeCoach({
+  lesson,
+  fromMemory = false,
+  onRestart,
+}: {
+  lesson: LessonJson;
+  fromMemory?: boolean;
+  /** Starts the lesson again by remounting, so nothing is carried over. */
+  onRestart?: () => void;
+}) {
   const engineLesson = useMemo(() => toEngineLesson(lesson), [lesson]);
   const [source, setSource] = useState(startingHtml);
   // Empty means nothing a browser would draw, not an empty string. The
@@ -52,12 +77,12 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
     [source],
   );
   const [state, setState] = useState<CoachState>(() => initialState());
-  const [spoken, setSpoken] = useState<string>("");
+  const [spokenLine, setSpokenLine] = useState<Line | undefined>(undefined);
   const [mark, setMark] = useState<Mark>({ kind: "none" });
   /** Held on screen after a step passes, so the tick does not flash past. */
-  const [passedBanner, setPassedBanner] = useState<string>("");
+  const [showPassed, setShowPassed] = useState(false);
   const [results, setResults] = useState<readonly StepResult[]>([]);
-  const [hintText, setHintText] = useState<string>("");
+  const [hintLine, setHintLine] = useState<Line | undefined>(undefined);
   // Which mistake the chalk mark is pointing at, if any.
   const [markedMistake, setMarkedMistake] = useState<string | undefined>(undefined);
   const [muted, setMuted] = useState(false);
@@ -108,17 +133,17 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
           // The instruction line always holds the step. A hint has its own
           // place, and a fix replaces the line only while it is being corrected.
           if (effect.kind === "step") {
-            setSpoken(text);
+            setSpokenLine({ key: effect.lineKey, english: effect.text });
             // A new step has nothing wrong in it yet, so the chalk goes.
             setMarkedMistake(undefined);
           }
           if (effect.kind === "fix") {
-            setMark({ kind: "again", text });
+            setMark({ kind: "again", line: { key: effect.lineKey, english: effect.text } });
             // The engine files a fix under `stepId:fix:mistakeId`, so the id
             // comes from the key rather than from guessing at the words.
             setMarkedMistake(effect.lineKey.split(":")[2]);
           }
-          if (effect.kind === "hint") setHintText(text);
+          if (effect.kind === "hint") setHintLine({ key: effect.lineKey, english: effect.text });
           void speakerRef.current?.say(text, languageId);
         }
         if (effect.type === "play_sound") playSound(effect.sound, muted);
@@ -140,15 +165,26 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
         if (effect.type === "record_result") {
           setResults((previous) => [...previous, effect.result]);
           saveStepResult(lesson.id, effect.result);
-          if (effect.result.outcome === "passed") setPassedBanner(t("coach.checkedCorrect"));
+          if (effect.result.outcome === "passed") setShowPassed(true);
         }
       }
     },
-    [lesson.id, lesson.steps, fromMemory, languageId, muted, t],
+    [lesson.id, lesson.steps, fromMemory, languageId, muted],
   );
 
-  // Start the lesson once.
+  /*
+   * Start the lesson once, and mean once.
+   *
+   * `apply` is rebuilt whenever the language changes, and this effect used to
+   * depend on it, so picking Hindi half way through threw the learner back to
+   * step one with their work still on screen. The guard is a ref rather than
+   * an empty dependency list so the rule that catches missing dependencies
+   * stays on.
+   */
+  const startedLesson = useRef(false);
   useEffect(() => {
+    if (startedLesson.current) return;
+    startedLesson.current = true;
     const first = reduce(engineLesson, initialState(), { type: "start" });
     setState(first.state);
     apply(first.effects);
@@ -159,15 +195,15 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
   useEffect(() => {
     stepStartedAt.current = Date.now();
     setMark({ kind: "none" });
-    setHintText("");
+    setHintLine(undefined);
   }, [state.stepIndex]);
 
   // Hold the pass on screen long enough to be read, then clear it.
   useEffect(() => {
-    if (passedBanner === "") return;
-    const timer = setTimeout(() => setPassedBanner(""), 4000);
+    if (!showPassed) return;
+    const timer = setTimeout(() => setShowPassed(false), 4000);
     return () => clearTimeout(timer);
-  }, [passedBanner]);
+  }, [showPassed]);
 
   // Run the tests shortly after typing stops, the way the camera waits for
   // hands to settle. Running on every keystroke would correct half a tag.
@@ -202,6 +238,32 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
     apply(next.effects);
   }, [engineLesson, state, apply]);
 
+  /** A held line, rendered in whatever language is chosen right now. */
+  const say = useCallback(
+    (line: Line | undefined): string => (line === undefined ? "" : lineIn(languageId, lesson.id, line.key, line.english)),
+    [languageId, lesson.id],
+  );
+
+  /*
+   * Switching language in the middle of a lesson.
+   *
+   * The voice stops first: a Hindi clip starting over an English sentence is
+   * two coaches talking at once. Then the instruction is said again in the new
+   * language, because a learner who has just asked for Hindi should hear Hindi
+   * rather than silence. The code they have typed and the step they are on are
+   * not touched by any of this.
+   */
+  const spokenKey = spokenLine?.key;
+  const spokenEnglish = spokenLine?.english;
+  const firstLanguage = useRef(languageId);
+  useEffect(() => {
+    if (languageId === firstLanguage.current) return;
+    firstLanguage.current = languageId;
+    speakerRef.current?.stop();
+    if (spokenKey === undefined || spokenEnglish === undefined) return;
+    void speakerRef.current?.say(lineIn(languageId, lesson.id, spokenKey, spokenEnglish), languageId);
+  }, [languageId, lesson.id, spokenKey, spokenEnglish]);
+
   const outcomes = step ? runHtml(step.id, source).outcomes : [];
   const finished = state.phase === "finished";
 
@@ -223,6 +285,9 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
               .replace("{total}", String(lesson.steps.length))}
           </p>
           <div className="flex items-center gap-3">
+            {/* On screen the whole way through, so leaving never means
+                hunting for the browser's back button. */}
+            <LeaveLesson unfinished={!finished && source !== startingHtml} />
             <button
               type="button"
               onClick={() => setMuted((m) => !m)}
@@ -250,7 +315,7 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
       <section className="order-1 flex flex-1 flex-col lg:order-2">
         <div
           className={`border-b px-4 py-4 ${
-            passedBanner !== ""
+            showPassed
               ? "border-pass bg-pass-soft"
               : mark.kind === "again"
                 ? "border-again bg-again-soft text-chalk"
@@ -264,16 +329,19 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
             <div>
               <p className="text-instruction">{t("coach.builtIt")}</p>
               <p className="mt-1 text-sm text-chalk-dim">
-                {results.filter((r) => r.outcome === "passed").length} of {lesson.steps.length} steps checked by a real
-                test. {results.filter((r) => r.hintsUsed === 0).length} with no help at all.
+                {t("finish.howMany")
+                  .replace("{passed}", String(results.filter((r) => r.outcome === "passed").length))
+                  .replace("{total}", String(lesson.steps.length))
+                  .replace("{unaided}", String(results.filter((r) => r.hintsUsed === 0).length))}
               </p>
+              <FinishActions className="mt-4" onAgain={() => onRestart?.()} />
             </div>
           ) : (
             <>
-              {passedBanner !== "" && (
+              {showPassed && (
                 <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-pass">
                   <span aria-hidden>✓</span>
-                  {passedBanner}
+                  {t("coach.checkedCorrect")}
                 </p>
               )}
               <p
@@ -281,7 +349,7 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
                 className="flex items-start gap-2 text-instruction text-chalk motion-safe:animate-riseIn"
               >
                 {mark.kind === "again" && <span aria-hidden className="text-again">○</span>}
-                <span>{mark.kind === "again" ? mark.text : spoken}</span>
+                <span>{say(mark.kind === "again" ? mark.line : spokenLine)}</span>
               </p>
 
               <ul className="mt-3 space-y-1 text-sm">
@@ -311,9 +379,9 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
                 })}
               </ul>
 
-              {hintText !== "" && (
+              {hintLine !== undefined && (
                 <p className="mt-3 rounded-workbench border border-screen/40 bg-board-deep px-3 py-2 text-sm text-screen">
-                  {hintText}
+                  {say(hintLine)}
                 </p>
               )}
 

@@ -10,6 +10,9 @@ import {
   languageInstruction,
   screenAnswerInstruction,
   screenAnswerSchema,
+  confirmLine,
+  placeToLook,
+  withoutLineNumbers,
   type ScreenAnswer,
 } from "@koavo/shared";
 
@@ -76,6 +79,11 @@ export interface AskResult {
   readonly needsFormulaBar: boolean;
   readonly model: TokenModel;
   readonly milliseconds: number;
+  /**
+   * Whether the line number in `answer.lookAt` was checked against real code.
+   * False means no number is being shown, not that one is being shown unsure.
+   */
+  readonly lineConfirmed: boolean;
   /**
    * How long each stage took, in milliseconds. Measured rather than guessed,
    * because the first real answers took 6 to 7 seconds and nothing in the code
@@ -150,7 +158,7 @@ export async function askAboutScreen(input: AskInput): Promise<AskResult> {
   const cellRule = aboutCells ? `\n\n${formulaBarInstruction}` : "";
 
   const modelStartedAt = Date.now();
-  const answer = await chatJson(
+  const raw = await chatJson(
     {
       model,
       // Reasoning tokens come out of this budget, so it is never small.
@@ -174,6 +182,23 @@ export async function askAboutScreen(input: AskInput): Promise<AskResult> {
   );
 
   const modelMs = Date.now() - modelStartedAt;
+
+  /*
+   * Settle the line number before anything else reads the answer.
+   *
+   * The model quotes the line it means; we check that quote against the code
+   * the learner connected. Confirmed, and the file and line are named as fact.
+   * Not confirmed, and the number goes and the code stays: naming the wrong
+   * line sends someone hunting in the wrong place and trusting us while they
+   * do it. A picture of an editor is not evidence of a line number.
+   */
+  const verdict = confirmLine(raw.lineNumber, raw.lineText, input.files);
+  const place = placeToLook(raw.lookAt, verdict);
+  const answer: ScreenAnswer = {
+    ...raw,
+    lookAt: place.text,
+    answer: verdict.kind === "confirmed" ? raw.answer : withoutLineNumbers(raw.answer),
+  };
 
   // Check it against the same picture before anybody hears it.
   const checkStartedAt = Date.now();
@@ -291,6 +316,7 @@ export async function askAboutScreen(input: AskInput): Promise<AskResult> {
     model,
     milliseconds: Date.now() - started,
     stages: { model: modelMs, check: checkMs, speak: spokenResult.ms, speakFirst: firstMs },
+    lineConfirmed: verdict.kind === "confirmed",
     rupees: check.rupees,
   };
 }

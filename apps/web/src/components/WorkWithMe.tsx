@@ -1,8 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { ScreenAnswer } from "@koavo/shared";
-import { filesForQuestion, type ConnectedFile } from "@koavo/shared";
+import { filesForQuestion, type ConnectedFile, textFor } from "@koavo/shared";
 import { screenFrameOptions } from "@/lib/frames";
 import { grabFrame } from "@/lib/watcher";
 import { stageLine, startStageTimer, type StageTimes } from "@/lib/stage-timer";
@@ -15,6 +15,7 @@ import { FloatingCoach } from "./FloatingCoach";
 import { canFloat } from "@/lib/floating-panel";
 import { useSessionId } from "@/lib/session-id";
 import { HeadsUp } from "@/lib/heads-up";
+import { useLanguageChoice } from "@/lib/language-choice";
 
 type Style = "teach" | "tell";
 
@@ -32,7 +33,8 @@ export function WorkWithMe() {
   const [times, setTimes] = useState<StageTimes | undefined>(undefined);
   const [sharing, setSharing] = useState(false);
   const [listening, setListening] = useState(false);
-  const [languageId, setLanguageId] = useState("en");
+  const [languageId, setLanguageId] = useLanguageChoice();
+  const t = useMemo(() => textFor(languageId), [languageId]);
   const [style, setStyle] = useState<Style>("teach");
   const [context, setContext] = useState("");
   const [turns, setTurns] = useState<readonly Turn[]>([]);
@@ -77,11 +79,11 @@ export function WorkWithMe() {
       sessionId,
       // Busy means the learner is talking or the coach already is.
       isBusy: () => thinkingRef.current || partialRef.current.trim() !== "" || audioRef.current !== undefined,
-      onError: () => setNudge("I can see an error. Want help with it?"),
+      onError: () => setNudge(t("work.sawError")),
     });
     watcher.start();
     return () => watcher.stop();
-  }, [headsUp, sharing, sessionId]);
+  }, [headsUp, sharing, sessionId, t]);
 
   /** Ends the session. One path, so the floating Stop does exactly the same. */
   const stopSession = useCallback(() => {
@@ -121,7 +123,7 @@ export function WorkWithMe() {
       clock.mark("frame", Date.now() - frameStartedAt);
       if (!frame) {
         setThinking(false);
-        setTrouble("I cannot see your screen. Share a window first.");
+        setTrouble(t("work.noScreen"));
         return;
       }
 
@@ -148,11 +150,11 @@ export function WorkWithMe() {
 
         if (response.status === 429 || response.status === 503) {
           const data = (await response.json()) as { error?: string };
-          setTrouble(data.error ?? "That is paused for now.");
+          setTrouble(data.error ?? t("work.pausedToday"));
           return;
         }
         if (!response.ok) {
-          setTrouble("I could not work that out just now.");
+          setTrouble(t("work.couldNot"));
           return;
         }
 
@@ -216,12 +218,12 @@ export function WorkWithMe() {
           });
         }
       } catch {
-        if (!controller.signal.aborted) setTrouble("I lost the connection. Try again in a moment.");
+        if (!controller.signal.aborted) setTrouble(t("work.lostConnection"));
       } finally {
         setThinking(false);
       }
     },
-    [context, files, hush, languageId, muted, sessionId, style, turns],
+    [context, files, hush, languageId, muted, sessionId, style, turns, t],
   );
 
   // The preview only exists once sharing is on, so attach the stream then.
@@ -245,11 +247,9 @@ export function WorkWithMe() {
       // If they stop sharing from the browser's own bar, follow them.
       stream.getVideoTracks()[0]?.addEventListener("ended", () => setSharing(false));
     } catch {
-      setTrouble(
-        "Screen sharing did not start. Phone browsers cannot share a screen, so open this on a laptop, or type your question.",
-      );
+      setTrouble(t("work.noSharing"));
     }
-  }, []);
+  }, [t]);
 
   const startListening = useCallback(async () => {
     const listener = new Listener({
@@ -286,35 +286,26 @@ export function WorkWithMe() {
 
   return (
     <main id="main" className="mx-auto max-w-6xl px-4 py-8">
-      <h1 className="text-slab-sm text-chalk">Work with me</h1>
-      <p className="mt-2 max-w-2xl text-lg text-chalk-dim">
-        Share a window and talk to me while you work. I will look and answer out loud.
-      </p>
+      <h1 className="text-slab-sm text-chalk">{t("work.title")}</h1>
+      <p className="mt-2 max-w-2xl text-lg text-chalk-dim">{t("work.intro")}</p>
 
       {/* Measured and graded, not guessed. The working is on /results.
           It misses its own bar, and saying so here is the point: somebody about
           to share their screen should know before they do, not after. */}
       <p className="mt-4 max-w-3xl text-sm text-chalk-dim">
-        <span className="font-semibold text-chalk">Best at code, terminals and design tools.</span> 50 test
-        questions: <span className="font-semibold text-chalk">35 right, 4 wrong, 11 where it said it was not
-        sure</span> rather than guess. Spreadsheets are the weak one, at 3 right out of 10.
+        <span className="font-semibold text-chalk">{t("work.bestAt")}</span> {t("work.bestAtBody")}
       </p>
       <p className="mt-2 max-w-3xl rounded-workbench border border-again bg-again-soft p-3 text-sm text-chalk-dim">
-        <span className="font-semibold text-again">Check anything it tells you.</span> 4 wrong answers out of
-        50 is 8 percent, and we wanted 5 percent or less, so this misses our own bar. Each of those four was
-        said confidently. How it was graded: first pass by an AI, the wrong ones checked by James.{" "}
+        <span className="font-semibold text-again">{t("work.checkIt")}</span> {t("work.checkItBody")}{" "}
         <a href="/results" className="text-chalk underline underline-offset-4">
-          See the numbers
+          {t("work.seeNumbers")}
         </a>
         .
       </p>
 
       <div className="mt-5 max-w-3xl rounded-workbench border border-board-edge bg-board-soft p-4 text-sm">
-        <p className="font-semibold text-chalk">What I can and cannot do</p>
-        <p className="mt-1 text-chalk-dim">
-          I can look at the window you share and talk to you. I cannot click, type or change anything on your computer.
-          Pictures of your screen are looked at and then dropped. Share one window or tab, never your whole screen.
-        </p>
+        <p className="font-semibold text-chalk">{t("work.canCannot")}</p>
+        <p className="mt-1 text-chalk-dim">{t("work.canCannotBody")}</p>
       </div>
 
       {showRecap ? (
@@ -336,20 +327,20 @@ export function WorkWithMe() {
         <div className="mt-6 space-y-5">
           <div>
             <label htmlFor="context" className="block text-sm font-semibold text-chalk">
-              What are you working on? This helps a lot.
+              {t("work.whatWorkingOn")}
             </label>
             <input
               id="context"
               value={context}
               onChange={(event) => setContext(event.target.value)}
-              placeholder="A React form that will not submit"
+              placeholder={t("work.contextPlaceholder")}
               className="mt-2 w-full max-w-xl rounded-workbench border border-chalk-dim/50 bg-board-soft px-3 py-3 text-chalk placeholder:text-chalk-dim/60"
             />
           </div>
 
           <div>
-            <p className="text-sm font-semibold text-chalk">How should I help?</p>
-            <div className="mt-2 flex gap-2" role="group" aria-label="How should I help">
+            <p className="text-sm font-semibold text-chalk">{t("work.howHelp")}</p>
+            <div className="mt-2 flex gap-2" role="group" aria-label={t("work.howHelp")}>
               {(["teach", "tell"] as const).map((value) => (
                 <button
                   key={value}
@@ -362,14 +353,14 @@ export function WorkWithMe() {
                       : "border-chalk-dim/50 text-chalk hover:border-chalk"
                   }`}
                 >
-                  {value === "teach" ? "Teach me" : "Just tell me"}
+                  {value === "teach" ? t("work.teachMe") : t("work.justTell")}
                 </button>
               ))}
             </div>
           </div>
 
           <div>
-            <p className="text-sm font-semibold text-chalk">Which language should I speak?</p>
+            <p className="text-sm font-semibold text-chalk">{t("home.whichLanguage")}</p>
             {/* Live speech, not stored clips, so every language is spoken. */}
             <LanguagePicker value={languageId} onChange={setLanguageId} voice="live" className="mt-2" />
           </div>
@@ -379,7 +370,7 @@ export function WorkWithMe() {
             onClick={() => void startSharing()}
             className="rounded-workbench bg-chalk px-8 py-5 text-xl font-bold text-board shadow-card transition hover:bg-chalk-bright"
           >
-            Share a window and start
+            {t("work.shareAndStart")}
           </button>
 
           {/* This has to live here, not only in the live panel. A browser that
@@ -399,7 +390,7 @@ export function WorkWithMe() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-pass opacity-70 motion-reduce:hidden" />
                 <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-pass" />
               </span>
-              Watching one window
+              {t("work.watchingOne")}
             </span>
             {!listening && (
               <button
@@ -407,7 +398,7 @@ export function WorkWithMe() {
                 onClick={() => void startListening()}
                 className="rounded-workbench bg-chalk px-4 py-2 text-sm font-semibold text-board"
               >
-                Let me talk
+                {t("work.letMeTalk")}
               </button>
             )}
             <button
@@ -416,7 +407,7 @@ export function WorkWithMe() {
               aria-pressed={muted}
               className="rounded-workbench border border-chalk-dim/50 px-3 py-2 text-sm text-chalk transition hover:border-chalk"
             >
-              {muted ? "Unmute" : "Mute"}
+              {muted ? t("work.unmute") : t("work.mute")}
             </button>
             {canConnectFolder() && (
               <button
@@ -424,7 +415,9 @@ export function WorkWithMe() {
                 onClick={() => void connectFolder()}
                 className="rounded-workbench border border-chalk-dim/50 px-3 py-2 text-sm text-chalk transition hover:border-chalk"
               >
-                {files.length > 0 ? `${files.length} files connected` : "Connect my folder"}
+                {files.length > 0
+                  ? t("work.filesConnected").replace("{n}", String(files.length))
+                  : t("work.connectFolder")}
               </button>
             )}
             {floatable && (
@@ -433,7 +426,7 @@ export function WorkWithMe() {
                 onClick={() => setFloating(true)}
                 className="rounded-workbench border border-chalk-dim/50 px-3 py-2 text-sm text-chalk transition hover:border-chalk"
               >
-                Float the panel
+                {t("work.floatPanel")}
               </button>
             )}
             <label className="flex cursor-pointer items-center gap-2 rounded-workbench border border-chalk-dim/50 px-3 py-2 text-sm text-chalk">
@@ -446,14 +439,14 @@ export function WorkWithMe() {
                 }}
                 className="accent-chalk"
               />
-              Watch quietly
+              {t("work.watchQuietly")}
             </label>
             <button
               type="button"
               onClick={stopSession}
               className="rounded-workbench border border-again/60 bg-again-soft px-3 py-2 text-sm font-semibold text-again"
             >
-              Stop
+              {t("work.stop")}
             </button>
           </div>
 
@@ -467,26 +460,29 @@ export function WorkWithMe() {
                 type="button"
                 onClick={() => {
                   setNudge("");
-                  void ask("I can see an error on my screen. What is wrong and how do I fix it?");
+                  void ask(t("work.askAboutError"));
                 }}
                 className="rounded-workbench bg-chalk px-4 py-2 text-sm font-semibold text-board"
               >
-                Yes, help
+                {t("work.yesHelp")}
               </button>
               <button
                 type="button"
                 onClick={() => setNudge("")}
                 className="rounded-workbench border border-chalk-dim/50 px-4 py-2 text-sm font-semibold text-chalk"
               >
-                No thanks
+                {t("work.noThanks")}
               </button>
             </div>
           )}
 
           {skipped.length > 0 && (
             <p className="text-xs text-chalk-dim">
-              Left alone on purpose: {skipped.slice(0, 5).join(", ")}
-              {skipped.length > 5 && ` and ${skipped.length - 5} more`}. Keys and ignored files are never read.
+              {t("work.leftAlone").replace(
+                "{files}",
+                skipped.slice(0, 5).join(", ") +
+                  (skipped.length > 5 ? ` ${t("work.andMore").replace("{n}", String(skipped.length - 5))}` : ""),
+              )}
             </p>
           )}
 
@@ -514,7 +510,7 @@ export function WorkWithMe() {
                     <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-screen opacity-70 motion-reduce:hidden" />
                     <span className="relative inline-flex h-3 w-3 rounded-full bg-screen" />
                   </span>
-                  Looking at your screen
+                  {t("work.looking")}
                 </p>
               )}
             </div>
@@ -534,7 +530,7 @@ export function WorkWithMe() {
               honest confirmation there is. */}
           {last?.role === "assistant" && last.trustworthy === true && last.confirmed !== true && (
             <div className="flex flex-wrap items-center gap-3 text-sm">
-              <span className="text-chalk-dim">Did that work?</span>
+              <span className="text-chalk-dim">{t("work.didThatWork")}</span>
               <button
                 type="button"
                 onClick={() =>
@@ -546,9 +542,9 @@ export function WorkWithMe() {
                 }
                 className="rounded-workbench border border-pass px-3 py-1 font-semibold text-pass"
               >
-                Yes, that fixed it
+                {t("work.yesFixed")}
               </button>
-              <span className="text-chalk-dim">Or just ask me again.</span>
+              <span className="text-chalk-dim">{t("work.orAskAgain")}</span>
             </div>
           )}
 
@@ -573,25 +569,29 @@ export function WorkWithMe() {
             className="flex gap-2"
           >
             <label className="sr-only" htmlFor="typed">
-              Type a question
+              {t("work.typeQuestion")}
             </label>
             <input
               id="typed"
               value={typed}
               onChange={(event) => setTyped(event.target.value)}
-              placeholder="Why is this not working?"
+              placeholder={t("work.askPlaceholder")}
               className="flex-1 rounded-workbench border border-chalk-dim/50 bg-board-soft px-4 py-3 text-chalk placeholder:text-chalk-dim/60"
             />
             <button type="submit" className="rounded-workbench bg-chalk px-5 py-3 font-bold text-board">
-              Ask
+              {t("work.ask")}
             </button>
           </form>
 
           {times && (
             <p className="text-xs text-chalk-dim">
-              Answered in {(times.total / 1000).toFixed(1)}s · frame {(times.frame / 1000).toFixed(2)}s · sending{" "}
-              {(times.upload / 1000).toFixed(2)}s · reading your screen {(times.model / 1000).toFixed(2)}s · checking{" "}
-              {(times.check / 1000).toFixed(2)}s · speaking {(times.speak / 1000).toFixed(2)}s
+              {t("work.timings")
+                .replace("{total}", (times.total / 1000).toFixed(1))
+                .replace("{frame}", (times.frame / 1000).toFixed(2))
+                .replace("{upload}", (times.upload / 1000).toFixed(2))
+                .replace("{model}", (times.model / 1000).toFixed(2))
+                .replace("{check}", (times.check / 1000).toFixed(2))
+                .replace("{speak}", (times.speak / 1000).toFixed(2))}
             </p>
           )}
         </div>

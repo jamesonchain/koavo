@@ -18,17 +18,32 @@ Source: `packages/shared/src/interface-text.ts`
 | Language | Written | Checked by a native speaker | Where it shows |
 |---|---|---|---|
 | English | yes | not needed | everywhere |
-| Hindi, हिन्दी | yes | **no** | header, footer, home page |
-| Tamil, தமிழ் | yes | **no** | header, footer, home page |
+| Hindi, हिन्दी | yes, all of it | **no** | every page but Privacy and Terms |
+| Tamil, தமிழ் | part of it | **no** | nowhere, see below |
+| The other eight | no | not yet | nowhere |
 
-Pages not yet translated, which show English whatever the language is set to:
-Skills, Skill, Today, Progress, Work with me, Learn anything, Results, How it
-works, Privacy, Terms, Contact, Sign in. English is shown rather than a blank
-or a key, because English a learner can read beats a gap they cannot.
+Translated on 29 December 2026: the header, the footer, Skills, the skill
+pages, Work with me, Results, How it works, Today, Progress, Learn anything,
+the lesson chrome and the finish screen. Written by Claude, in the same
+register as the lesson text, keeping the words a Hindi speaking developer
+actually says: हेडिंग, not शीर्षक. Nobody who speaks Hindi has read it.
 
-Two tests in `packages/shared/src/interface-text.test.ts` fail the build if a
-key is missing from a language, or if a Hindi or Tamil line has been left as
-the English one, which is how a forgotten translation usually hides.
+Privacy and Terms stay in English on purpose. They are the two pages where a
+wrong word is a wrong promise, and we have no Hindi speaker to check them.
+
+**A language is used only when it covers everything.** Tamil covers the pages
+it was written for and not the ones added since, so a Tamil learner now gets
+English pages and a one line note saying so, rather than a Tamil menu over an
+English page. The Tamil that exists is kept in the file and switches back on
+by itself the moment it is finished. `uiCoverage` in
+`packages/shared/src/interface-text.ts` is what decides this.
+
+Falling back whole rather than key by key is the point: a page half in one
+language reads worse than a page in English, and it hides how much is missing.
+
+Four tests in `packages/shared/src/interface-text.test.ts` fail the build if
+Hindi is missing a key, if a Hindi line has been left as the English one, or if
+an unfinished language is used instead of falling back.
 
 ## Lesson text
 
@@ -130,17 +145,15 @@ None of this replaces a native speaker. It is what could be done without one.
 ### What a Hindi learner still reads in English
 
 The spoken coaching is Hindi: the step line, every fix, every hint and the
-slower explanation, both heard and shown on screen. Three things around it are
-not, and a learner sees them in English:
+slower explanation, both heard and shown on screen. As of 29 December the
+pages around it are Hindi too, and so are the coach's own buttons and the check
+list. What is left in English:
 
-- **The check list** under the instruction, such as "Is there a p element on
-  the page?". These are never spoken, so they were never in the recorded set
-  and were never translated.
-- **The coach page's own buttons**, such as "I am stuck" and "Sound on".
-- **Every page but the home page**, as the interface text table above says.
-
-None of these stop the lesson being taught in Hindi, and leaving them in
-English is a gap rather than a lie, but it is a gap.
+- **Privacy and Terms**, deliberately, as above.
+- **The needs list on a skill page** is translated, but a lesson's own `needs`
+  text in `content/lessons/*.json` is still the English source: the Hindi lives
+  in the interface dictionary beside it, so adding a lesson means adding both.
+- **Sign in and Contact**, which are small pages with nothing to teach.
 
 ## What a native speaker needs to check
 

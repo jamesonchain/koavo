@@ -122,6 +122,9 @@ export function HomeHero() {
           <div>
             <p className="text-sm font-medium text-chalk-dim">{t("home.whichLanguage")}</p>
             <LanguagePicker value={languageId} onChange={setLanguageId} className="mt-3" />
+            {/* What each language really gets. Nine of them have no lesson
+                written in them, and the picker used to imply they did. */}
+            <p className="mt-2 text-xs text-chalk-dim">{t("home.languageTruth")}</p>
           </div>
           <ChalkDoodle kind="voice" colour="#8CC6EC" className="hidden h-12 w-12 shrink-0 opacity-70 sm:block" />
         </div>

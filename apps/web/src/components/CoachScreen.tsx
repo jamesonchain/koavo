@@ -15,9 +15,19 @@ import { useLanguageChoice } from "@/lib/language-choice";
 export function CoachScreen({ lesson, fromMemory = false }: { lesson: LessonJson; fromMemory?: boolean }) {
   const [languageId, setLanguageId] = useLanguageChoice();
   const [started, setStarted] = useState(lesson.source === "code");
+  /*
+   * Bumped by "Do it again", and used as the coach's React key.
+   *
+   * Remounting is how a second run really starts from nothing: a camera
+   * watcher, a socket, a timer and a dozen pieces of state all reset together,
+   * and no new field can be forgotten here later.
+   */
+  const [runId, setRunId] = useState(0);
+  const again = () => setRunId((n) => n + 1);
   // A shared window is a laptop thing, which the start screen says.
 
-  if (lesson.source === "code") return <CodeCoach lesson={lesson} fromMemory={fromMemory} />;
+  if (lesson.source === "code")
+    return <CodeCoach key={runId} lesson={lesson} fromMemory={fromMemory} onRestart={again} />;
 
   if (!started) {
     return (
@@ -81,13 +91,17 @@ export function CoachScreen({ lesson, fromMemory = false }: { lesson: LessonJson
   }
 
   if (lesson.source === "voice") {
-    return <VoiceCoach lesson={lesson} languageId={languageId} fromMemory={fromMemory} />;
+    return (
+      <VoiceCoach key={runId} lesson={lesson} languageId={languageId} fromMemory={fromMemory} onRestart={again} />
+    );
   }
 
   return (
     <CameraCoach
+      key={runId}
       lesson={lesson}
       languageId={languageId}
+      onRestart={again}
       source={lesson.source === "screen" ? "screen" : "camera"}
       fromMemory={fromMemory}
     />

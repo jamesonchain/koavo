@@ -1,7 +1,7 @@
 "use client";
 
 import { languages, textFor } from "@koavo/shared";
-import { hasTextFor, hasVoiceFor } from "@/lib/lesson-text";
+import { hasTextFor, hasVoiceFor, hasAnyLessonText } from "@/lib/lesson-text";
 
 /**
  * Every language is written in its own script, so none of them reads like a
@@ -45,11 +45,15 @@ export function LanguagePicker({
     <div className={className}>
       <div className="flex flex-wrap gap-2" role="group" aria-label="Language">
       {languages.map((language) => {
-        const ready = lessonId === undefined || hasTextFor(language.id, lessonId);
+        // With no lesson in hand, "ready" means some lesson exists in this
+        // language, not that every one does.
+        const ready = lessonId === undefined ? hasAnyLessonText(language.id) : hasTextFor(language.id, lessonId);
         const voiced = voice === "live" || hasVoiceFor(language.id, lessonId);
         const selected = value === language.id;
         const note = !ready
-          ? "Not written in this language yet"
+          ? voice === "live"
+            ? "Not written as a lesson yet. Koavo still answers you in it here."
+            : "No lesson is written in this language yet"
           : !voiced
             ? "Written, but not recorded yet. You will read it, not hear it."
             : undefined;
@@ -71,7 +75,12 @@ export function LanguagePicker({
                 text only
               </span>
             )}
-            {!ready && <span className="sr-only"> (not ready yet)</span>}
+            {!ready && (
+              <span aria-hidden className="ml-1 text-xs opacity-70">
+                no lesson yet
+              </span>
+            )}
+            {!ready && <span className="sr-only"> (no lesson is written in this language yet)</span>}
             {ready && !voiced && <span className="sr-only"> (written, not recorded yet)</span>}
           </button>
         );

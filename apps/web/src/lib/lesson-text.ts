@@ -31,6 +31,19 @@ export function hasTextFor(languageId: string, lessonId: string): boolean {
 }
 
 /**
+ * Whether any lesson at all is written in this language.
+ *
+ * The home page picker has no lesson in hand, and used to treat that as "every
+ * language is ready", which put "text only" beside nine languages no lesson
+ * has ever been written in. "Written but not recorded" and "not written" are
+ * different promises and only one of them was true.
+ */
+export function hasAnyLessonText(languageId: string): boolean {
+  if (languageId === "en") return true;
+  return Object.keys(texts).some((key) => key.endsWith(`.${languageId}`));
+}
+
+/**
  * Whether we can actually say this lesson's words, as opposed to only showing
  * them.
  *
