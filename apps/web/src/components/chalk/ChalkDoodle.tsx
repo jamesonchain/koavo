@@ -50,6 +50,16 @@ const drawings: Record<Kind, readonly string[]> = {
   swirl: ["M4 40c10-16 24-24 36-18 9 5 6 18-3 20-10 2-14-10-6-18 8-9 22-10 31-4"],
 };
 
+/**
+ * Most drawings sit in a square. A rule and an arrow do not, and letting them
+ * keep the square box left each one as a small blob in the middle of a wide
+ * gap, which is what the first screenshots showed.
+ */
+const boxes: Partial<Record<Kind, string>> = {
+  underline: "0 22 108 16",
+  arrow: "0 2 64 46",
+};
+
 export function ChalkDoodle({
   kind,
   className = "",
@@ -64,7 +74,7 @@ export function ChalkDoodle({
 }) {
   return (
     <svg
-      viewBox="0 0 64 64"
+      viewBox={boxes[kind] ?? "0 0 64 64"}
       fill="none"
       aria-hidden={label === undefined}
       role={label === undefined ? undefined : "img"}

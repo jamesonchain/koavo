@@ -37,7 +37,7 @@ export function Promises() {
     <section className={`mx-auto max-w-5xl px-5 py-16 ${script}`}>
       <div className="max-w-2xl">
         <h2 className="balance text-slab-sm text-chalk">{t("home.willNotPass")}</h2>
-        <ChalkDoodle kind="underline" colour="#F5CF6B" className="mt-1 h-4 w-44" />
+        <ChalkDoodle kind="underline" colour="#F5CF6B" className="mt-1 h-5 w-48" />
       </div>
 
       <ul className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
@@ -51,7 +51,7 @@ export function Promises() {
       </ul>
 
       <div className="mt-12 flex flex-wrap items-center gap-5 text-sm text-chalk">
-        <ChalkDoodle kind="arrow" colour="#8CC6EC" className="h-6 w-6 shrink-0 rotate-[18deg]" />
+        <ChalkDoodle kind="arrow" colour="#8CC6EC" className="h-7 w-7 shrink-0 rotate-[18deg]" />
         <Link href="/how-it-works" className="underline underline-offset-4">
           How it works
         </Link>
