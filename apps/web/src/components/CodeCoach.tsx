@@ -19,6 +19,7 @@ import { playSound } from "@/lib/sounds";
 import { lineIn } from "@/lib/lesson-text";
 import { CodeEditor } from "@/components/coach/CodeEditor";
 import { FoldProgress } from "@/components/coach/FoldProgress";
+import { PageSketch } from "@/components/coach/PageSketch";
 import { lineForMistake } from "@/lib/highlight-html";
 import { useLanguageChoice } from "@/lib/language-choice";
 
@@ -38,6 +39,18 @@ type Mark = { readonly kind: "pass" } | { readonly kind: "again"; readonly text:
 export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; fromMemory?: boolean }) {
   const engineLesson = useMemo(() => toEngineLesson(lesson), [lesson]);
   const [source, setSource] = useState(startingHtml);
+  // Empty means nothing a browser would draw, not an empty string. The
+  // starting file already has a doctype, a head and a title in it, and none
+  // of that puts a mark on the page.
+  const pageIsEmpty = useMemo(
+    () =>
+      source
+        .replace(/<!--[\s\S]*?-->/g, "")
+        .replace(/<(head|script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, "")
+        .replace(/<[^>]*>/g, "")
+        .trim() === "",
+    [source],
+  );
   const [state, setState] = useState<CoachState>(() => initialState());
   const [spoken, setSpoken] = useState<string>("");
   const [mark, setMark] = useState<Mark>({ kind: "none" });
@@ -200,7 +213,6 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
             <FoldProgress
               total={lesson.steps.length}
               done={results.filter((r) => r.outcome === "passed").length}
-              current={state.stepIndex}
             />
           </div>
           <div className="flex items-center gap-3">
@@ -305,12 +317,22 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
               <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-pass/70" />
               <span className="ml-2 text-xs text-chalk-dim">{t("coach.yourPage")}</span>
             </div>
-            <iframe
-              title={t("coach.yourPage")}
-              sandbox=""
-              srcDoc={previewDocument(source)}
-              className="h-64 w-full flex-1 border-0 bg-paper lg:h-auto"
-            />
+            <div className="relative flex min-h-0 flex-1 flex-col bg-paper">
+              <iframe
+                title={t("coach.yourPage")}
+                sandbox=""
+                srcDoc={previewDocument(source)}
+                className="h-64 w-full flex-1 border-0 bg-paper lg:h-auto"
+              />
+              {/* An empty preview is just a white rectangle, which reads as a
+                  fault. A sketch says what the space is for. */}
+              {pageIsEmpty && (
+                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 bg-paper px-6">
+                  <PageSketch className="w-full max-w-[18rem]" />
+                  <p className="text-center text-sm text-ink-faint">{t("coach.emptyPage")}</p>
+                </div>
+              )}
+            </div>
           </div>
           <p className="sr-only">{t("coach.previewNote")}</p>
         </div>

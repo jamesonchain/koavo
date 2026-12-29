@@ -13,6 +13,12 @@ import { highlightHtml, type TokenKind } from "@/lib/highlight-html";
  * reimplemented. The two layers share every font and spacing value, and the
  * highlighter is tested to never change a character, because either of those
  * going wrong makes the text drift away from the cursor.
+ *
+ * Lines do not wrap. They scroll sideways, the way they do in every editor a
+ * learner will meet later. Wrapping broke the line numbers on a phone: one
+ * long line took three rows in the text and one row in the gutter, so every
+ * number below it pointed at the wrong line, which is worse than useless when
+ * the coach is naming a line.
  */
 
 const colours: Record<TokenKind, string> = {
@@ -81,6 +87,7 @@ export function CodeEditor({
           {Array.from({ length: Math.max(rows, 40) }, (_, index) => (
             <li
               key={index}
+              data-gutter-line={index + 1}
               className={`px-3 leading-6 ${
                 markedLine === index + 1 ? "font-bold text-[#B4531A]" : "text-ink-faint"
               }`}
@@ -96,11 +103,12 @@ export function CodeEditor({
           <div
             ref={behind}
             aria-hidden
-            className="pointer-events-none absolute inset-0 overflow-hidden whitespace-pre-wrap break-words px-3 py-3"
+            className="pointer-events-none absolute inset-0 overflow-hidden whitespace-pre px-3 py-3"
           >
             {lines.map((tokens, index) => (
               <div
                 key={index}
+                data-code-line={index + 1}
                 className={`relative leading-6 ${
                   markedLine === index + 1 ? "bg-[#B4531A]/10" : ""
                 }`}
@@ -154,7 +162,8 @@ export function CodeEditor({
             spellCheck={false}
             autoCapitalize="off"
             autoCorrect="off"
-            className="absolute inset-0 h-full w-full resize-none whitespace-pre-wrap break-words bg-transparent px-3 py-3 leading-6 text-transparent caret-ink outline-none"
+            wrap="off"
+            className="absolute inset-0 h-full w-full resize-none overflow-auto whitespace-pre bg-transparent px-3 py-3 leading-6 text-transparent caret-ink outline-none"
           />
         </div>
       </div>

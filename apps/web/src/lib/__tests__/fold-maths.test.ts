@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { creaseAmount, foldAmount, foldTransform, ramp, riseTransform, showsBack } from "../fold-maths.ts";
+import { foldAfterSteps, foldFrame } from "../paper-fold.ts";
 
 test("a ramp is flat outside its range", () => {
   assert.equal(ramp(-1, 0, 1), 0);
@@ -64,3 +65,28 @@ function applyMatrix(transform: string, x: number, y: number): { x: number; y: n
   }
   return point;
 }
+
+test("the folding is flat at the start and a boat at the end", () => {
+  const start = foldFrame(0);
+  assert.equal(start.sheetHidden, false);
+  assert.equal(start.boatHidden, true);
+  assert.ok(start.pieces.every((piece) => piece.transform === ""));
+  // Nothing is outlined on a sheet that has not been folded, or it looks
+  // creased before anybody has touched it.
+  assert.ok(start.pieces.every((piece) => piece.stroke === piece.fill));
+
+  const end = foldFrame(1);
+  assert.equal(end.sheetHidden, true);
+  assert.equal(end.boatHidden, false);
+  assert.equal(end.waterOpacity, 1);
+});
+
+test("every lesson step moves the paper", () => {
+  const total = 8;
+  const seen = Array.from({ length: total + 1 }, (_, done) => foldAfterSteps(done, total));
+  assert.equal(seen[0], 0);
+  assert.equal(seen[total], 1);
+  for (let i = 1; i <= total; i += 1) {
+    assert.ok((seen[i] ?? 0) > (seen[i - 1] ?? 0), `step ${i} folded nothing`);
+  }
+});
