@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:31:38.092Z",
+  "note": "en-IN to hi-IN, 77 characters",
+  "response": {
+    "translated_text": "हर नाम अलग है, इसलिए आठ पंक्तियाँ मिलती हैं। इसके बजाय श्रेणी के अनुसार समूहीकृत करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_649335b7-12bd-4f19-9679-07a7e19eaca2"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:34:39.203Z",
+  "note": "en-IN to hi-IN, 51 characters",
+  "response": {
+    "translated_text": "def लाइन एक कॉलन के साथ समाप्त होती है। अंत में एक और जोड़ें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_80e12bd5-8c33-4294-977f-2e2acfeae1f7"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:30:46.331Z",
+  "note": "en-IN to hi-IN, 76 characters",
+  "response": {
+    "translated_text": "उद्धरण एक संख्या को पाठ में बदलते हैं। संख्या को बिना उद्धरणों के, अपने आप लिखें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_9feff7c5-586d-4e3f-ab29-aeb5f3edf150"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:52:09.023Z",
+  "note": "hi-IN to en-IN, 60 characters",
+  "response": {
+    "translated_text": "Write, select count bracket star bracket from products.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_99a10dc4-7ec8-4775-a56a-7530969e8238"
+  }
+}

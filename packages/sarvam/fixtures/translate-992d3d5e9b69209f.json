@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:54:16.731Z",
+  "note": "hi-IN to en-IN, 91 characters",
+  "response": {
+    "translated_text": "There is no list right now. Put all three of your items inside square brackets, with a comma in the middle.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_fc6f8b49-744a-48c2-81e0-6b4845102ac0"
+  }
+}

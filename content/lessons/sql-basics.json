@@ -1,0 +1,261 @@
+{
+  "id": "sql-basics",
+  "title": "SQL basics",
+  "field": "tech",
+  "source": "code",
+  "runtime": "sql",
+  "youWillBeAbleTo": "Ask a real database real questions: pick out rows, sort them, count them, group them and join two tables together.",
+  "minutes": 20,
+  "needs": [
+    "A laptop",
+    "Nothing to install"
+  ],
+  "steps": [
+    {
+      "id": "select",
+      "say": "Ask the shop for every product's name and price. Use select, then from, then the table.",
+      "checks": [
+        {
+          "id": "every-product",
+          "statement": "Did the query return all eight products?"
+        },
+        {
+          "id": "has-name",
+          "statement": "Is there a column of product names?"
+        },
+        {
+          "id": "has-price",
+          "statement": "Is there a column of prices?"
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "no-from",
+          "looksLike": "A select with no from clause, so the database does not know which table to read",
+          "spokenFix": "You have said what to select but not where from. Add from products at the end.",
+          "slowerFix": "Every query needs a table. After the columns you want, write from, then the name of the table, which here is products."
+        },
+        {
+          "id": "wrong-table",
+          "looksLike": "A table name that does not exist in this shop",
+          "spokenFix": "There is no table by that name. The table is called products."
+        },
+        {
+          "id": "no-semicolon-needed",
+          "looksLike": "Two queries at once, so only the last one is shown",
+          "spokenFix": "There are two queries here. Keep one, and run it on its own."
+        }
+      ],
+      "minSeconds": 5,
+      "hints": {
+        "think": "Which two things did the shop ask you for, and which table holds them?",
+        "whereToLook": "A query has two halves: what you want, and where it lives.",
+        "theFix": "Write select name, price from products.",
+        "example": "Asking a table for one column looks like select name from products."
+      }
+    },
+    {
+      "id": "where",
+      "say": "Now show only the products that cost less than one hundred. Add a where clause.",
+      "checks": [
+        {
+          "id": "only-cheap",
+          "statement": "Does the result hold only the products priced under one hundred?"
+        },
+        {
+          "id": "has-name",
+          "statement": "Is there a column of product names?"
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "no-where",
+          "looksLike": "Every product is still coming back, so nothing is filtering them",
+          "spokenFix": "This is still returning everything. Add where price is less than one hundred.",
+          "slowerFix": "A where clause goes after the table name. Write where, then the column, then the comparison, so where price under one hundred."
+        },
+        {
+          "id": "equals-not-less",
+          "looksLike": "Price compared with equals, which asks for exactly that price",
+          "spokenFix": "Equals asks for exactly that price. You want less than, so use the less than sign."
+        },
+        {
+          "id": "quoted-number",
+          "looksLike": "A number written inside quotes, which makes it text",
+          "spokenFix": "Quotes turn a number into text. Write the number on its own, with no quotes."
+        }
+      ],
+      "minSeconds": 5,
+      "hints": {
+        "think": "Out of eight products, how many cost under a hundred?",
+        "whereToLook": "A filter goes after the table, in its own clause.",
+        "theFix": "Add where price < 100 after from products.",
+        "example": "Filtering on a word looks like where category = 'kitchen'."
+      }
+    },
+    {
+      "id": "order-by",
+      "say": "Show every product again, cheapest first. Add an order by clause.",
+      "checks": [
+        {
+          "id": "every-product",
+          "statement": "Did the query return all eight products?"
+        },
+        {
+          "id": "cheapest-first",
+          "statement": "Is the cheapest product the first row and the dearest the last?"
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "no-order-by",
+          "looksLike": "No order by clause, so the rows come back in whatever order the table holds them",
+          "spokenFix": "Nothing is sorting these yet. Add order by price at the end.",
+          "slowerFix": "Sorting is its own clause and it goes last. Write order by, then the column to sort on, which here is price."
+        },
+        {
+          "id": "sorted-backwards",
+          "looksLike": "Sorted from the most expensive down, which is the other way round",
+          "spokenFix": "That is dearest first. Take off desc to get cheapest first."
+        },
+        {
+          "id": "ordered-by-name",
+          "looksLike": "Sorted alphabetically by name rather than by price",
+          "spokenFix": "That sorts by name. Sort by price instead."
+        }
+      ],
+      "minSeconds": 5,
+      "hints": {
+        "think": "Which column decides the order you were asked for?",
+        "whereToLook": "Order by goes at the very end of the query.",
+        "theFix": "Write select name, price from products order by price.",
+        "example": "Sorting the other way looks like order by price desc."
+      }
+    },
+    {
+      "id": "count",
+      "say": "Instead of listing them, ask the database how many products there are. Use count.",
+      "checks": [
+        {
+          "id": "one-row",
+          "statement": "Did the query come back as a single row?"
+        },
+        {
+          "id": "counts-eight",
+          "statement": "Does that row hold the number eight?"
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "no-count",
+          "looksLike": "The products are still being listed one by one instead of counted",
+          "spokenFix": "This lists them instead of counting them. Put count brackets star in place of the columns.",
+          "slowerFix": "Count is written where the column names would go. Write select count, then open bracket, star, close bracket, then from products."
+        },
+        {
+          "id": "counted-nothing",
+          "looksLike": "Empty brackets after count, so there is nothing to count",
+          "spokenFix": "The brackets are empty. Put a star inside them."
+        },
+        {
+          "id": "counted-with-where",
+          "looksLike": "A filter is still in place, so this counts some of the products, not all",
+          "spokenFix": "The where clause is still filtering. Take it off to count every product."
+        }
+      ],
+      "minSeconds": 5,
+      "hints": {
+        "think": "If you wanted one number back instead of eight rows, what would you ask for?",
+        "whereToLook": "Count replaces the list of columns, not the table.",
+        "theFix": "Write select count(*) from products.",
+        "example": "Counting one category looks like select count(*) from products where category = 'kitchen'."
+      }
+    },
+    {
+      "id": "group-by",
+      "say": "Now count the products in each category. Select the category with the count, and group by category.",
+      "checks": [
+        {
+          "id": "one-row-per-category",
+          "statement": "Is there one row for each of the three categories?"
+        },
+        {
+          "id": "has-category",
+          "statement": "Is there a column holding the category names?"
+        },
+        {
+          "id": "right-counts",
+          "statement": "Does each category show the right number of products?"
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "no-group-by",
+          "looksLike": "A count with no group by, so one number comes back instead of one per category",
+          "spokenFix": "This counts everything together. Add group by category.",
+          "slowerFix": "Group by tells the database what each count is about. After the table name, write group by, then the column you want one row for, which here is category."
+        },
+        {
+          "id": "grouped-by-name",
+          "looksLike": "Grouped by name, which gives one row per product rather than per category",
+          "spokenFix": "Every name is different, so that gives eight rows. Group by category instead."
+        },
+        {
+          "id": "category-not-selected",
+          "looksLike": "The category is grouped by but never selected, so the numbers have no labels",
+          "spokenFix": "The counts have nothing naming them. Add category to the columns you select."
+        }
+      ],
+      "minSeconds": 5,
+      "hints": {
+        "think": "Three categories, eight products. How many rows should come back?",
+        "whereToLook": "You need the category in two places: what you select, and what you group by.",
+        "theFix": "Write select category, count(*) from products group by category.",
+        "example": "Grouping sales by product looks like select product_id, count(*) from sales group by product_id."
+      }
+    },
+    {
+      "id": "join",
+      "say": "Last one. Show which products have actually sold, by joining the sales table to the products table.",
+      "checks": [
+        {
+          "id": "is-a-join",
+          "statement": "Does the query really join the two tables?"
+        },
+        {
+          "id": "only-sold-products",
+          "statement": "Does the result hold only the products that have sales against them?"
+        },
+        {
+          "id": "has-quantity",
+          "statement": "Is the quantity sold in the result?"
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "no-join",
+          "looksLike": "Only one table is being read, so the other one's rows cannot appear",
+          "spokenFix": "This reads one table. Join sales to products so you can see both.",
+          "slowerFix": "A join needs three things: the first table, the word join with the second table, and on, which says which column matches which."
+        },
+        {
+          "id": "join-with-no-on",
+          "looksLike": "A join with no on clause, so every row is paired with every other row",
+          "spokenFix": "The join has no on clause, so it pairs everything with everything. Add on, then the matching columns."
+        },
+        {
+          "id": "joined-on-the-wrong-column",
+          "looksLike": "Joined on the two id columns, which are different things that happen to share a name",
+          "spokenFix": "Those are two different ids. The sales table points at products through product_id."
+        }
+      ],
+      "minSeconds": 5,
+      "hints": {
+        "think": "The sales table knows a product by its number. What in products matches that number?",
+        "whereToLook": "On is where you say which column lines up with which.",
+        "theFix": "Write select products.name, sales.quantity from products join sales on products.id = sales.product_id.",
+        "example": "A join reads as: from one table, join the other, on the column they share."
+      }
+    }
+  ]
+}

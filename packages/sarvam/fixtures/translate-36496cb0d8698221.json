@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:52:43.006Z",
+  "note": "hi-IN to en-IN, 62 characters",
+  "response": {
+    "translated_text": "On the same page, note down which column corresponds to which item.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_38165a68-162b-44d3-8398-a99a573b24e3"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:51:09.532Z",
+  "note": "hi-IN to en-IN, 54 characters",
+  "response": {
+    "translated_text": "There is no table by this name. The table is named Products.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_2e16ab00-df46-4bd7-a00b-a9ad3f91af11"
+  }
+}

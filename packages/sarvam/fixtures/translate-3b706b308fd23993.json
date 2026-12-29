@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:51:22.932Z",
+  "note": "hi-IN to en-IN, 61 characters",
+  "response": {
+    "translated_text": "It's still returning everything. The price is less than a hundred, add this.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_576b9be7-2c4e-4fd1-bd1d-c98a44e273ee"
+  }
+}

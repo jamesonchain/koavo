@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:32:54.061Z",
+  "note": "en-IN to hi-IN, 80 characters",
+  "response": {
+    "translated_text": "यहाँ अभी तक कोई निर्णय नहीं है। यदि है, तो आप जो जाँच कर रही हैं, उससे एक पंक्ति शुरू करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_8fd2ca46-2875-4a08-9b09-4fe97660cba8"
+  }
+}

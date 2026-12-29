@@ -55,6 +55,8 @@ Written and recorded are two different things, so they are two columns.
 | Lesson | English text | English voice | Hindi text | Hindi voice | Tamil | Other eight |
 |---|---|---|---|---|---|---|
 | Your first web page | yes | yes | rewritten by hand | yes | **no** | **no** |
+| SQL basics | yes | yes | rewritten by hand | yes | **no** | **no** |
+| Python basics | yes | yes | rewritten by hand | yes | **no** | **no** |
 | A paper boat | yes | yes | rewritten by hand | yes | **no** | **no** |
 | A monthly budget | yes | yes | machine only | **no** | **no** | **no** |
 | Tell me about yourself | yes | yes | machine only | **no** | **no** | **no** |
@@ -65,6 +67,15 @@ translated for ₹40.84.
 Done on 28 December 2026: the 162 Hindi lines of the two lessons we lead with
 were rewritten by hand, checked by translating them back to English, and then
 recorded.
+
+Done on 29 December 2026: SQL basics and Python basics were translated into
+Hindi for ₹18.16, every one of their 119 lines was rewritten by hand, the
+rewrite was checked by translating it back to English for ₹20.23, and both
+lessons were recorded in English and Hindi for ₹37.13. The round trip caught
+twenty lines whose meaning had moved. Four of those became tests in
+`scripts/check-hindi-words.test.ts`: छप heard as छिप, hidden; गिनाने heard as
+गाने, singing; नेम heard as नियम, a rule; and डेस्क heard as a desk rather than
+`desc`.
 
 **The other two lessons are deliberately not recorded in Hindi.** They are
 machine translation nobody has read, and recording those would mean paying to

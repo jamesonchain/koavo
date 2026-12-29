@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:34:16.460Z",
+  "note": "en-IN to hi-IN, 84 characters",
+  "response": {
+    "translated_text": "अभी तक कोई सूची नहीं है। अपनी तीन चीजें को वर्ग कोष्ठक में अल्पविरामों से अलग करके रखें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_cab66bdc-6fbd-4409-9d95-f03e24ae85e0"
+  }
+}

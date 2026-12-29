@@ -57,6 +57,14 @@ const maturity: Record<string, { readonly level: Maturity; readonly why: string 
     level: "beta",
     why: "Of ten spreadsheet questions in our own answer test, three were right, one was wrong and six were declined. A picture cannot show whether a cell holds a number or a formula.",
   },
+  "sql-basics": {
+    level: "proven",
+    why: "Every step is checked by running the query against a real database, and every step is walked start to finish by an automated browser run.",
+  },
+  "python-basics": {
+    level: "proven",
+    why: "Every step is checked by running the code through real Python, and every step is walked start to finish by an automated browser run.",
+  },
   "tell-me-about-yourself": {
     level: "beta",
     why: "The points are checked by a model reading a transcript, which we have not measured against graded answers.",
@@ -113,8 +121,6 @@ export const nextInLine: readonly {
   source: Source;
   noteKey: string;
 }[] = [
-  { id: "sql", titleKey: "next.sql.title", field: "tech", source: "code", noteKey: "next.sql.note" },
-  { id: "python", titleKey: "next.python.title", field: "tech", source: "code", noteKey: "next.python.note" },
   { id: "git", titleKey: "next.git.title", field: "tech", source: "code", noteKey: "next.git.note" },
   { id: "tie", titleKey: "next.tie.title", field: "practical", source: "camera", noteKey: "next.tie.note" },
   {

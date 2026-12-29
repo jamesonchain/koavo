@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:54:12.640Z",
+  "note": "hi-IN to en-IN, 103 characters",
+  "response": {
+    "translated_text": "A loop on three things looks like this: for item in square brackets one comma two comma three, and print item below.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_c5dd76ef-09a2-4f65-966f-7bbbeb331f06"
+  }
+}

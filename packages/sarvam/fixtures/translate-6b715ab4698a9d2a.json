@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:52:20.885Z",
+  "note": "hi-IN to en-IN, 109 characters",
+  "response": {
+    "translated_text": "The counts are in, but it's unclear whose it is. Add the category to the columns you're selecting.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_893c7012-13d2-408f-9757-5dd674f0cb71"
+  }
+}

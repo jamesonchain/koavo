@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:32:27.464Z",
+  "note": "en-IN to hi-IN, 53 characters",
+  "response": {
+    "translated_text": "आप जो कुछ भी छापना चाहती हैं, वह ब्रैकेट के अंदर जाता है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_09783779-0b18-455a-829e-4f83be9b24f4"
+  }
+}

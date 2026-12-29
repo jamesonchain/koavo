@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:34:51.114Z",
+  "note": "en-IN to hi-IN, 104 characters",
+  "response": {
+    "translated_text": "एक फ़ंक्शन इस प्रकार पढ़ता है: def, एक नाम, कोष्ठक जिसमें उसे क्या चाहिए, एक कोलन, फिर उसके नीचे इंडेंट किया गया काम।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_f677d0ed-52e4-44a8-bb76-0dc9be6475af"
+  }
+}

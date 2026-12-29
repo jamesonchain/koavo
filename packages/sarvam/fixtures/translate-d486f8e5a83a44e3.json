@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:31:52.443Z",
+  "note": "en-IN to hi-IN, 65 characters",
+  "response": {
+    "translated_text": "यह एक टेबल पढ़ता है। बिक्री को उत्पादों से जोड़ें ताकि आप दोनों को देख सकें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_751d2eb0-c916-47a8-8649-fd22fdcefe78"
+  }
+}

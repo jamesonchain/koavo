@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:32:33.405Z",
+  "note": "en-IN to hi-IN, 85 characters",
+  "response": {
+    "translated_text": "अपना नाम और अपनी उम्र दो चर में रखें, फिर एक वाक्य छापें जिसमें दोनों का उपयोग किया गया हो।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_c490a997-9e1d-4f42-87dd-fa0c9ea21318"
+  }
+}

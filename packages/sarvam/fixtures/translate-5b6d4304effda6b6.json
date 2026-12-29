@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:53:38.067Z",
+  "note": "hi-IN to en-IN, 130 characters",
+  "response": {
+    "translated_text": "An 'if' statement consists of three things: the word 'if', what you are testing, and a colon. Then, what should happen is written indented below it.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_aebedde9-0e31-4258-8b32-8a328227ed40"
+  }
+}

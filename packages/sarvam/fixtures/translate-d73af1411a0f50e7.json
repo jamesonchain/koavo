@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:51:49.705Z",
+  "note": "hi-IN to en-IN, 44 characters",
+  "response": {
+    "translated_text": "The order comes at the very end of the query.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_3c2ed740-f7ba-49c2-b599-9066e177b4f1"
+  }
+}

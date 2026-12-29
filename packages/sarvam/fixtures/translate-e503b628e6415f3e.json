@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:52:24.719Z",
+  "note": "hi-IN to en-IN, 87 characters",
+  "response": {
+    "translated_text": "You'll need two categories, one for you to select from, and one you'll use for grouping.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_c05a85a8-7c3e-4e75-af7b-88d752e62372"
+  }
+}

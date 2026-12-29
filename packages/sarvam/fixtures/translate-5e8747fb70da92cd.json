@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:31:36.142Z",
+  "note": "en-IN to hi-IN, 153 characters",
+  "response": {
+    "translated_text": "`group by` डेटाबेस को बताता है कि प्रत्येक गिनती किस बारे में है। टेबल के नाम के बाद, `group by` लिखें, फिर वह कॉलम जिसके लिए आप एक पंक्ति चाहते हैं, जो यहाँ श्रेणी है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_60d60901-c5e0-45fc-9851-40fe7dfd2a00"
+  }
+}

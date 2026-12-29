@@ -1,11 +1,11 @@
 {
   "endpoint": "translate",
   "model": "sarvam-translate:v1",
-  "recordedAt": "2026-12-28T21:00:35.109Z",
+  "recordedAt": "2026-12-29T21:54:59.381Z",
   "note": "hi-IN to en-IN, 68 characters",
   "response": {
     "translated_text": "The connection has been lost, so I cannot check this step. The text will continue.",
     "source_language_code": "hi-IN",
-    "request_id": "20261228_7d350d48-86f5-4622-bae6-b1f355cc1b90"
+    "request_id": "20261229_d55f8c39-bc50-4fd7-ae78-18d718704504"
   }
 }

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:34:18.520Z",
+  "note": "en-IN to hi-IN, 126 characters",
+  "response": {
+    "translated_text": "एक सूची चौकोर कोष्ठक में मानों के साथ होती है, जो अल्पविरामों से अलग होते हैं। इसे बराबर चिह्न के साथ एक नाम दें ताकि आप इसे फिर से उपयोग कर सकें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_be2e9122-afb6-4a9e-b5ed-892054427d7e"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:52:37.065Z",
+  "note": "hi-IN to en-IN, 114 characters",
+  "response": {
+    "translated_text": "There is no ON clause in join, so it is connecting each row to every row. Apply ON, then the columns that match.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_3d1b36f7-8c87-4410-b630-924f9bd0f12b"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:33:27.369Z",
+  "note": "en-IN to hi-IN, 97 characters",
+  "response": {
+    "translated_text": "रेंज शून्य से शुरू होती है और आपके द्वारा दी गई संख्या से पहले रुक जाती है। कौन सी दो संख्याएँ एक से पाँच तक पहुँचती हैं?",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_84314cc2-bc6d-4518-a2a3-879f1a6e95d6"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:32:45.896Z",
+  "note": "en-IN to hi-IN, 62 characters",
+  "response": {
+    "translated_text": "एक एफ स्ट्रिंग आपको एक चर को सीधे एक वाक्य में डालने देती है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_ecbb9b07-ef0b-4bfb-9b1a-2987245d1ac7"
+  }
+}

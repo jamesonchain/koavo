@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:54:51.536Z",
+  "note": "hi-IN to en-IN, 107 characters",
+  "response": {
+    "translated_text": "A function is read as a def, a name, a colon, and then a work indented.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_8bf2f8bb-b984-4e5d-b61a-82084015831b"
+  }
+}

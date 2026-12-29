@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:52:10.934Z",
+  "note": "hi-IN to en-IN, 110 characters",
+  "response": {
+    "translated_text": "Counting a category looks like this: Select count bracket star bracket from products where category equals kitchen.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_35b68ebb-08a4-4262-8a09-a334f95cd86d"
+  }
+}

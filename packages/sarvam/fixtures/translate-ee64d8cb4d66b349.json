@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:32:19.281Z",
+  "note": "en-IN to hi-IN, 114 characters",
+  "response": {
+    "translated_text": "प्रिंटिंग में तीन भाग होते हैं: वर्ड प्रिंट, ब्रैकेट का एक जोड़ा, और आपके टेक्स्ट को कोट्स के अंदर।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_0a5d0154-7d9e-45b8-a89c-57b3cd10bc83"
+  }
+}

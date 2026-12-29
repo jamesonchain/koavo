@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:31:56.556Z",
+  "note": "en-IN to hi-IN, 101 characters",
+  "response": {
+    "translated_text": "जॉइन में कोई ऑन क्लॉज नहीं है, इसलिए यह हर चीज को हर चीज के साथ जोड़ती है। ऑन जोड़ें, फिर मिलान करने वाले कॉलम।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_abec9917-f911-4230-a9b9-94da192fb457"
+  }
+}

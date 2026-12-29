@@ -1,11 +1,11 @@
 {
   "endpoint": "translate",
   "model": "sarvam-translate:v1",
-  "recordedAt": "2026-12-26T06:52:02.075Z",
+  "recordedAt": "2026-12-29T20:34:55.142Z",
   "note": "en-IN to hi-IN, 24 characters",
   "response": {
     "translated_text": "रुका हुआ। जारी रखने के लिए टैप करें।",
     "source_language_code": "en-IN",
-    "request_id": "20261226_356e5d90-7104-4c46-976c-1b5c5c5cfef6"
+    "request_id": "20261229_16692eec-143c-45be-be8b-397482cd49ff"
   }
 }

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:53:01.130Z",
+  "note": "hi-IN to en-IN, 123 characters",
+  "response": {
+    "translated_text": "Printing involves three things: the word \"print,\" a pair of brackets, and your text inside those brackets in quotation marks.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_82bc940f-8ca9-4232-8b2a-6bd7fe35717d"
+  }
+}

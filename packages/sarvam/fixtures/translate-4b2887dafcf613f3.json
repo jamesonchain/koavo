@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:33:04.328Z",
+  "note": "en-IN to hi-IN, 67 characters",
+  "response": {
+    "translated_text": "अठारह या उससे अधिक, या अठारह से कम। कितने उत्तर हो सकते हैं?",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_ea8a9426-d136-4ba2-ad45-5557b68d21ea"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:32:39.579Z",
+  "note": "en-IN to hi-IN, 81 characters",
+  "response": {
+    "translated_text": "पायथन किसी संख्या में टेक्स्ट नहीं जोड़ेगा। एक f स्ट्रिंग का उपयोग करें, या संख्या को str में रैप करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_74961921-3d09-4034-873a-fee1d4cf989b"
+  }
+}

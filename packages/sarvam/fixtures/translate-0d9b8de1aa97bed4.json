@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:53:17.412Z",
+  "note": "hi-IN to en-IN, 59 characters",
+  "response": {
+    "translated_text": "There is only one variable here. Create another one for the second value.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_552478fa-36a4-47dc-89df-800432eef7e4"
+  }
+}

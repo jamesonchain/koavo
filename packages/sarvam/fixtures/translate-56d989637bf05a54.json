@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:52:01.156Z",
+  "note": "hi-IN to en-IN, 43 characters",
+  "response": {
+    "translated_text": "The brackets are empty. Put a star inside them.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_5b8e89ff-d543-424e-8bf9-dfc4e4aba47e"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:53:13.110Z",
+  "note": "hi-IN to en-IN, 116 characters",
+  "response": {
+    "translated_text": "Printing a number looks like this: print bracket seven bracket, without quotation marks, because numbers are not text.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_5673040a-bcbf-4ee7-b6bc-4bcbe5e17ae4"
+  }
+}

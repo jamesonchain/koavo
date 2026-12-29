@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:53:33.999Z",
+  "note": "hi-IN to en-IN, 113 characters",
+  "response": {
+    "translated_text": "Now, get a decision made. Check whether the age is eighteen or older, and print out the different results in both cases.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_fbecabc7-95a8-4325-bb96-c253a931fe30"
+  }
+}

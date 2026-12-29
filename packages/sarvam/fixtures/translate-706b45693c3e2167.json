@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:54:10.614Z",
+  "note": "hi-IN to en-IN, 107 characters",
+  "response": {
+    "translated_text": "Write, for an in range bracket one comma six bracket colon, and below that, indent and print bracket n bracket.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_d1a16205-4c1a-43e1-a7a7-fc8c136f9d39"
+  }
+}

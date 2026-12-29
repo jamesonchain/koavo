@@ -10,8 +10,9 @@ import {
   type CoachState,
   type Effect,
   type StepResult,
+  type TestOutcome,
 } from "@koavo/coach";
-import { previewDocument, runHtml } from "@/lib/run-html";
+import { previewDocument, runtimeFor, type CodeOutput, type CodeRunResult } from "@/lib/code-runtimes";
 import { toEngineLesson } from "@/lib/engine-lesson";
 import { saveFinished, saveStepResult } from "@/lib/record-progress";
 import { Speaker } from "@/lib/speaker";
@@ -19,22 +20,11 @@ import { playSound } from "@/lib/sounds";
 import { lineIn } from "@/lib/lesson-text";
 import { CodeEditor } from "@/components/coach/CodeEditor";
 import { FoldProgress } from "@/components/coach/FoldProgress";
-import { PageSketch } from "@/components/coach/PageSketch";
+import { CodeOutputPanel } from "@/components/coach/CodeOutputPanel";
 import { lineForMistake } from "@/lib/highlight-html";
 import { LeaveLesson } from "@/components/coach/LeaveLesson";
 import { FinishActions } from "@/components/coach/FinishActions";
 import { useLanguageChoice } from "@/lib/language-choice";
-
-const startingHtml = `<!doctype html>
-<html>
-  <head>
-    <title>About me</title>
-  </head>
-  <body>
-    <!-- Write your page here. The coach is watching. -->
-  </body>
-</html>
-`;
 
 /**
  * A line held on screen, stored as the key the engine filed it under plus the
@@ -63,19 +53,29 @@ export function CodeCoach({
   onRestart?: () => void;
 }) {
   const engineLesson = useMemo(() => toEngineLesson(lesson), [lesson]);
-  const [source, setSource] = useState(startingHtml);
-  // Empty means nothing a browser would draw, not an empty string. The
-  // starting file already has a doctype, a head and a title in it, and none
-  // of that puts a mark on the page.
-  const pageIsEmpty = useMemo(
-    () =>
-      source
-        .replace(/<!--[\s\S]*?-->/g, "")
-        .replace(/<(head|script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, "")
-        .replace(/<[^>]*>/g, "")
-        .trim() === "",
-    [source],
+  /*
+   * One runtime per mounted lesson: the starter file, the thing that runs the
+   * code, the tests, the mistake rules and the output panel all come from it.
+   * HTML is read in this thread; SQL and Python are run in a worker that is
+   * thrown away after five seconds.
+   */
+  const runtime = useMemo(() => runtimeFor(lesson.runtime), [lesson.runtime]);
+  useEffect(() => () => runtime.stop(), [runtime]);
+
+  const [source, setSource] = useState(runtime.startingSource);
+  const [output, setOutput] = useState<CodeOutput>(() =>
+    lesson.runtime === "html"
+      ? { kind: "page", html: previewDocument(runtime.startingSource) }
+      : lesson.runtime === "sql"
+        ? { kind: "table", columns: [], rows: [] }
+        : { kind: "text", text: "" },
   );
+  const [outputError, setOutputError] = useState<string | undefined>(undefined);
+  /** The last run's raw results, so the tick list and the coach agree. */
+  const [outcomes, setOutcomes] = useState<readonly TestOutcome[]>([]);
+  // True until the runtime has answered once. Python is thirteen megabytes, so
+  // a learner who is told nothing thinks the lesson is broken.
+  const [starting, setStarting] = useState(runtime.loads);
   const [state, setState] = useState<CoachState>(() => initialState());
   const [spokenLine, setSpokenLine] = useState<Line | undefined>(undefined);
   const [mark, setMark] = useState<Mark>({ kind: "none" });
@@ -205,32 +205,57 @@ export function CodeCoach({
     return () => clearTimeout(timer);
   }, [showPassed]);
 
-  // Run the tests shortly after typing stops, the way the camera waits for
-  // hands to settle. Running on every keystroke would correct half a tag.
+  /*
+   * Run the code shortly after typing stops, the way the camera waits for
+   * hands to settle. Running on every keystroke would correct half a tag.
+   *
+   * SQL and Python run in a worker, so this is asynchronous, and an answer can
+   * arrive after the learner has already typed something else or moved on. The
+   * run is stamped with the step and the exact source it was for, and a stale
+   * answer is dropped rather than used, so nobody is corrected for code they
+   * have already fixed.
+   */
+  const latestRun = useRef(0);
   useEffect(() => {
     if (!step) return;
     const timer = setTimeout(() => {
       const thisOne = `${step.id}\u0000${source}`;
       if (lastJudged.current === thisOne) return;
-      const run = runHtml(step.id, source);
       const engineStep = engineLesson.steps[state.stepIndex];
       if (!engineStep) return;
       lastJudged.current = thisOne;
-      const evidence = readCodeRun(engineStep, { ran: run.ran, outcomes: run.outcomes, source: run.source });
-      const secondsOnStep = (Date.now() - stepStartedAt.current) / 1000;
+      const runId = (latestRun.current += 1);
 
-      const verdict = decide({ step: engineStep, evidence, secondsOnStep, seenMistakes: state.seenMistakes });
-      // Nothing to say while the learner is still part way through.
-      if (verdict.kind === "ask_better_view" || verdict.kind === "cannot_tell" || verdict.kind === "too_soon") {
-        setMark({ kind: "none" });
-        return;
-      }
-      const next = reduce(engineLesson, state, { type: "evidence", evidence, secondsOnStep });
-      setState(next.state);
-      apply(next.effects);
+      void runtime.run(step.id, source).then((run: CodeRunResult) => {
+        // Something newer has been asked for, so this answer is about code
+        // that is no longer on screen.
+        if (latestRun.current !== runId) return;
+
+        setStarting(false);
+        setOutput(run.output);
+        setOutputError(run.error);
+        setOutcomes(run.outcomes);
+
+        const evidence = readCodeRun(
+          engineStep,
+          { ran: run.ran, outcomes: run.outcomes, source: run.source },
+          runtime.mistakeRules(step.id),
+        );
+        const secondsOnStep = (Date.now() - stepStartedAt.current) / 1000;
+
+        const verdict = decide({ step: engineStep, evidence, secondsOnStep, seenMistakes: state.seenMistakes });
+        // Nothing to say while the learner is still part way through.
+        if (verdict.kind === "ask_better_view" || verdict.kind === "cannot_tell" || verdict.kind === "too_soon") {
+          setMark({ kind: "none" });
+          return;
+        }
+        const next = reduce(engineLesson, state, { type: "evidence", evidence, secondsOnStep });
+        setState(next.state);
+        apply(next.effects);
+      });
     }, 700);
     return () => clearTimeout(timer);
-  }, [source, step, state, engineLesson, apply]);
+  }, [source, step, state, engineLesson, apply, runtime]);
 
   const askForHint = useCallback(() => {
     const next = reduce(engineLesson, state, { type: "hint_requested" });
@@ -264,7 +289,6 @@ export function CodeCoach({
     void speakerRef.current?.say(lineIn(languageId, lesson.id, spokenKey, spokenEnglish), languageId);
   }, [languageId, lesson.id, spokenKey, spokenEnglish]);
 
-  const outcomes = step ? runHtml(step.id, source).outcomes : [];
   const finished = state.phase === "finished";
 
   // Written down once, when the lesson is actually over.
@@ -287,7 +311,7 @@ export function CodeCoach({
           <div className="flex items-center gap-3">
             {/* On screen the whole way through, so leaving never means
                 hunting for the browser's back button. */}
-            <LeaveLesson unfinished={!finished && source !== startingHtml} />
+            <LeaveLesson unfinished={!finished && source !== runtime.startingSource} />
             <button
               type="button"
               onClick={() => setMuted((m) => !m)}
@@ -304,7 +328,7 @@ export function CodeCoach({
           <CodeEditor
             value={source}
             onChange={setSource}
-            label={t("coach.yourHtml")}
+            label={t(runtime.editorLabelKey)}
             markedLine={lineForMistake(source, markedMistake)}
           />
         </div>
@@ -406,33 +430,16 @@ export function CodeCoach({
           </div>
         </div>
 
-        {/* The learner's page, in a browser frame, so it reads as a page and
-            not as a blank area of the app. */}
+        {/* What their code produced, in a browser frame, so it reads as the
+            result of their work and not as a blank area of the app. A page, a
+            table of rows or printed text, depending on the runtime. */}
         <div className="flex flex-1 flex-col p-4">
-          <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-workbench border border-board-edge shadow-sheet">
-            <div className="flex items-center gap-1.5 bg-board-deep px-3 py-2">
-              <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-camera/70" />
-              <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-code/70" />
-              <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-pass/70" />
-              <span className="ml-2 text-xs text-chalk-dim">{t("coach.yourPage")}</span>
-            </div>
-            <div className="relative flex min-h-0 flex-1 flex-col bg-paper">
-              <iframe
-                title={t("coach.yourPage")}
-                sandbox=""
-                srcDoc={previewDocument(source)}
-                className="h-64 w-full flex-1 border-0 bg-paper lg:h-auto"
-              />
-              {/* An empty preview is just a white rectangle, which reads as a
-                  fault. A sketch says what the space is for. */}
-              {pageIsEmpty && (
-                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 bg-paper px-6">
-                  <PageSketch className="w-full max-w-[18rem]" />
-                  <p className="text-center text-sm text-ink-faint">{t("coach.emptyPage")}</p>
-                </div>
-              )}
-            </div>
-          </div>
+          <CodeOutputPanel
+            output={output}
+            error={outputError}
+            loading={starting}
+            labelKey={runtime.outputLabelKey}
+          />
           <p className="sr-only">{t("coach.previewNote")}</p>
         </div>
       </section>

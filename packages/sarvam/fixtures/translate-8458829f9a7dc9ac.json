@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:54:29.144Z",
+  "note": "hi-IN to en-IN, 124 characters",
+  "response": {
+    "translated_text": "Write, things equals your three things in square brackets, then for thing in things colon, and print brackets thing brackets below.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_aec3484b-1669-4966-b31e-87a279fe717b"
+  }
+}

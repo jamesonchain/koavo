@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:32:48.047Z",
+  "note": "en-IN to hi-IN, 87 characters",
+  "response": {
+    "translated_text": "नाम = उद्धरण चिह्नों में अपना नाम, उम्र = अपनी संख्या लिखें, फिर दोनों का उपयोग करके एक 'f' स्ट्रिंग प्रिंट करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_cb580a0e-de6c-46b9-be24-2d776e20446d"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:34:41.158Z",
+  "note": "en-IN to hi-IN, 81 characters",
+  "response": {
+    "translated_text": "फंक्शन लिखा गया है लेकिन कभी कॉल नहीं किया गया। इसे चलाने के लिए ब्रैकेट के साथ इसका नाम लिखें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_e19e3245-f4c9-43f5-8560-9f790ff0a595"
+  }
+}

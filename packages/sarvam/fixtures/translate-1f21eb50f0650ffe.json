@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:30:20.290Z",
+  "note": "en-IN to hi-IN, 87 characters",
+  "response": {
+    "translated_text": "दुकान से हर उत्पाद का नाम और कीमत पूछें। 'सिलेक्ट' का उपयोग करें, फिर 'फ्रॉम', फिर 'टेबल'।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_3e3814dd-0917-4ab8-b815-4535b7e0f77a"
+  }
+}

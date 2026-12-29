@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:34:24.483Z",
+  "note": "en-IN to hi-IN, 92 characters",
+  "response": {
+    "translated_text": "तुम्हें पता है कि सूची कैसे बनाते हैं, और तुम्हें पता है कि किसी चीज़ को कैसे दोहराना है। वे एक साथ कैसे फिट होते हैं?",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_5ab9e905-810a-4ba9-88ca-36093492a46f"
+  }
+}

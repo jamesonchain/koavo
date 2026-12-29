@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:32:17.327Z",
+  "note": "en-IN to hi-IN, 63 characters",
+  "response": {
+    "translated_text": "कुछ भी मुद्रित नहीं हो रहा है। अपने अभिवादन को प्रिंट ब्रैकेट में लपेटें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_149004a8-11a4-456c-bb64-fbd375d10dec"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:31:40.044Z",
+  "note": "en-IN to hi-IN, 76 characters",
+  "response": {
+    "translated_text": "गिनती में उनका नाम नहीं है। आपके द्वारा चुने गए कॉलम में श्रेणी जोड़ें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_40a21571-153f-4920-a2f0-33d4f6a5a49f"
+  }
+}

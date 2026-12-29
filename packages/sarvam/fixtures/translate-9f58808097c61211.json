@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:33:11.700Z",
+  "note": "en-IN to hi-IN, 70 characters",
+  "response": {
+    "translated_text": "एक निर्णय इस प्रकार है: यदि कुछ सत्य है, तो यह करें, अन्यथा वह करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_ce5d1d38-9dc8-49da-9284-fa16bd8caa00"
+  }
+}

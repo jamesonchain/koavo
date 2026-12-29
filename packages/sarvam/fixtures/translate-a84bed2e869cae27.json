@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:32:58.275Z",
+  "note": "en-IN to hi-IN, 61 characters",
+  "response": {
+    "translated_text": "एक 'इफ' लाइन एक कॉलन के साथ समाप्त होती है। लाइन के अंत में एक और जोड़ें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_498c3c0f-59f2-4e34-b7d7-891b4381dedc"
+  }
+}

@@ -1,0 +1,276 @@
+{
+  "id": "python-basics",
+  "title": "Python basics",
+  "field": "tech",
+  "source": "code",
+  "runtime": "python",
+  "youWillBeAbleTo": "Write real Python that prints, remembers things, makes a decision, repeats itself, keeps a list and wraps work up in a function.",
+  "minutes": 20,
+  "needs": [
+    "A laptop",
+    "Nothing to install"
+  ],
+  "steps": [
+    {
+      "id": "print",
+      "say": "Make Python say hello. Use print, with your greeting in brackets and quotes.",
+      "checks": [
+        {
+          "id": "printed-something",
+          "statement": "Did the program print anything at all?"
+        },
+        {
+          "id": "printed-words",
+          "statement": "Does what it printed contain words, not just a number?"
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "no-print",
+          "looksLike": "Nothing is printed, so the program runs and says nothing",
+          "spokenFix": "Nothing is being printed. Wrap your greeting in print brackets.",
+          "slowerFix": "Printing takes three parts: the word print, a pair of brackets, and your text inside quotes within those brackets."
+        },
+        {
+          "id": "print-without-brackets",
+          "looksLike": "Print written without brackets, which older Python allowed and this one does not",
+          "spokenFix": "Print needs brackets in Python three. Put your text inside brackets."
+        },
+        {
+          "id": "no-quotes",
+          "looksLike": "Text without quotes, so Python reads it as the name of something that does not exist",
+          "spokenFix": "Without quotes Python looks for a variable by that name. Put quotes around the words."
+        }
+      ],
+      "minSeconds": 5,
+      "hints": {
+        "think": "What is the one thing that makes a program show you something?",
+        "whereToLook": "Everything you want printed goes inside the brackets.",
+        "theFix": "Write print, then brackets, with your greeting in quotes inside them.",
+        "example": "Printing a number looks like print(7), with no quotes, because a number is not text."
+      }
+    },
+    {
+      "id": "variables",
+      "say": "Keep your name and your age in two variables, then print one sentence that uses both.",
+      "checks": [
+        {
+          "id": "two-variables",
+          "statement": "Are there at least two variables?"
+        },
+        {
+          "id": "printed-a-number",
+          "statement": "Does the output contain a number?"
+        },
+        {
+          "id": "one-line-with-both",
+          "statement": "Is there one line holding both words and a number?"
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "only-one-variable",
+          "looksLike": "Only one thing is being remembered, so the sentence cannot hold both",
+          "spokenFix": "There is one variable here. Make a second one for the other value.",
+          "slowerFix": "A variable is a name, an equals sign, and a value. Write one for your name and one for your age, each on its own line."
+        },
+        {
+          "id": "joined-text-and-number",
+          "looksLike": "Text added to a number with a plus, which Python refuses",
+          "spokenFix": "Python will not add text to a number. Use an f string, or wrap the number in str."
+        },
+        {
+          "id": "quoted-the-variable",
+          "looksLike": "The variable name printed as text rather than its value",
+          "spokenFix": "That prints the name instead of what it holds. Put an f before the quotes and the name in curly brackets."
+        }
+      ],
+      "minSeconds": 5,
+      "hints": {
+        "think": "Where would Python keep a value so you can use it twice?",
+        "whereToLook": "An f string lets you drop a variable straight into a sentence.",
+        "theFix": "Write name = your name in quotes, age = your number, then print an f string using both.",
+        "example": "An f string looks like print(f\"I am {age}\"), with the variable in curly brackets."
+      }
+    },
+    {
+      "id": "if",
+      "say": "Now make a decision. Check whether the age is eighteen or more, and print something different either way.",
+      "checks": [
+        {
+          "id": "has-an-if",
+          "statement": "Is there an if in the code?"
+        },
+        {
+          "id": "has-an-else",
+          "statement": "Is there an else or an elif?"
+        },
+        {
+          "id": "printed-one-answer",
+          "statement": "Did one of the two answers get printed?"
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "no-if",
+          "looksLike": "No if at all, so nothing is being decided",
+          "spokenFix": "There is no decision here yet. Start a line with if, then what you are checking.",
+          "slowerFix": "An if is three parts: the word if, the thing you are checking, and a colon. Whatever should happen goes indented under it."
+        },
+        {
+          "id": "missing-colon",
+          "looksLike": "A line that opens a block with no colon at the end",
+          "spokenFix": "An if line ends with a colon. Add one at the end of the line."
+        },
+        {
+          "id": "single-equals",
+          "looksLike": "One equals sign where a comparison was meant",
+          "spokenFix": "One equals sign stores a value. To compare, use two."
+        },
+        {
+          "id": "nothing-indented",
+          "looksLike": "A block opened with nothing indented under it, so there is no body to run",
+          "spokenFix": "Nothing is indented under the if, so it has nothing to do. Indent the next line."
+        }
+      ],
+      "minSeconds": 5,
+      "hints": {
+        "think": "Eighteen or more, or under eighteen. How many answers can there be?",
+        "whereToLook": "The if line asks the question. The indented lines under it are the answer.",
+        "theFix": "Write if age >= 18: with a print indented under it, then else: with another print.",
+        "example": "A decision reads as: if something is true, do this, otherwise do that."
+      }
+    },
+    {
+      "id": "for-loop",
+      "say": "Count from one to five, printing each number on its own line. Use a for loop.",
+      "checks": [
+        {
+          "id": "five-lines",
+          "statement": "Are there exactly five lines of output?"
+        },
+        {
+          "id": "counted-one-to-five",
+          "statement": "Are they one, two, three, four and five, in that order?"
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "no-loop",
+          "looksLike": "No loop, so the numbers are being written out one by one or not at all",
+          "spokenFix": "There is no loop here. Use for, with range, to do it five times.",
+          "slowerFix": "A for loop needs three things: the word for, a name for each value, and the word in with what you are looping over. The work goes indented under it."
+        },
+        {
+          "id": "missing-colon",
+          "looksLike": "A for line with no colon at the end",
+          "spokenFix": "The for line ends with a colon. Add one at the end."
+        },
+        {
+          "id": "off-by-one",
+          "looksLike": "A range that stops one short, so the last number never arrives",
+          "spokenFix": "Range stops before the second number. To reach five, count from one to six."
+        },
+        {
+          "id": "nothing-indented",
+          "looksLike": "A loop with nothing indented under it, so it repeats nothing",
+          "spokenFix": "Nothing is indented under the for, so the loop has no work to do. Indent the print."
+        }
+      ],
+      "minSeconds": 5,
+      "hints": {
+        "think": "Range starts at zero and stops before the number you give it. What two numbers reach one to five?",
+        "whereToLook": "The two numbers in range are where it starts and where it stops.",
+        "theFix": "Write for n in range(1, 6): with print(n) indented under it.",
+        "example": "A loop over three things looks like for item in [1, 2, 3]: then print(item) underneath."
+      }
+    },
+    {
+      "id": "list",
+      "say": "Make a list of three things you want to learn, then print each one on its own line.",
+      "checks": [
+        {
+          "id": "has-a-list",
+          "statement": "Is there a list with more than one thing in it?"
+        },
+        {
+          "id": "printed-three-things",
+          "statement": "Are there at least three lines of output?"
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "no-list",
+          "looksLike": "No list, so there is nothing to go through",
+          "spokenFix": "There is no list yet. Put your three things in square brackets, separated by commas.",
+          "slowerFix": "A list is square brackets with values inside, separated by commas. Give it a name with an equals sign so you can use it again."
+        },
+        {
+          "id": "no-commas",
+          "looksLike": "Items in the brackets with no commas between them",
+          "spokenFix": "The items need commas between them. Put a comma after each one."
+        },
+        {
+          "id": "printed-the-whole-list",
+          "looksLike": "The whole list printed at once, brackets and all, instead of one line each",
+          "spokenFix": "That prints the list in one go, brackets included. Loop over it and print each item."
+        }
+      ],
+      "minSeconds": 5,
+      "hints": {
+        "think": "You know how to make a list, and you know how to repeat something. How do they fit together?",
+        "whereToLook": "A for loop can go over a list directly, with no range at all.",
+        "theFix": "Write things = with your three items in square brackets, then for thing in things: and print(thing).",
+        "example": "Going through a list looks like for name in names: then print(name) underneath."
+      }
+    },
+    {
+      "id": "function",
+      "say": "Last one. Write a function that takes a name and prints a greeting, then call it.",
+      "checks": [
+        {
+          "id": "defines-a-function",
+          "statement": "Is a function defined with def?"
+        },
+        {
+          "id": "calls-it",
+          "statement": "Is that function actually called?"
+        },
+        {
+          "id": "printed-a-result",
+          "statement": "Did the call print anything?"
+        }
+      ],
+      "mistakes": [
+        {
+          "id": "no-def",
+          "looksLike": "No function defined, so the work is written out in the open",
+          "spokenFix": "There is no function here yet. Start a line with def, then a name and brackets.",
+          "slowerFix": "A function is the word def, a name you choose, brackets holding what it needs, and a colon. The work goes indented underneath."
+        },
+        {
+          "id": "missing-colon",
+          "looksLike": "A def line with no colon at the end",
+          "spokenFix": "The def line ends with a colon. Add one at the end."
+        },
+        {
+          "id": "never-called",
+          "looksLike": "A function written and never called, so none of it runs",
+          "spokenFix": "The function is written but never called. Write its name with brackets to run it."
+        },
+        {
+          "id": "nothing-indented",
+          "looksLike": "A function with nothing indented under it, so it has no body",
+          "spokenFix": "Nothing is indented under the def, so the function does nothing. Indent the line under it."
+        }
+      ],
+      "minSeconds": 5,
+      "hints": {
+        "think": "A function is written once and used many times. What has to happen for it to run at all?",
+        "whereToLook": "Defining and calling are two separate lines.",
+        "theFix": "Write def greet(name): with a print indented under it, then greet with a name in brackets on its own line.",
+        "example": "A function reads as: def, a name, brackets with what it needs, a colon, then the work indented under it."
+      }
+    }
+  ]
+}

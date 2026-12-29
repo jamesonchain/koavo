@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:34:34.618Z",
+  "note": "en-IN to hi-IN, 79 characters",
+  "response": {
+    "translated_text": "यहाँ अभी तक कोई फ़ंक्शन नहीं है। पहले def से एक लाइन शुरू करें, फिर एक नाम और ब्रैकेट।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_e44dfa73-367d-4448-868a-2b41c044f775"
+  }
+}

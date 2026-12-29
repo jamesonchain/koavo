@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:54:06.673Z",
+  "note": "hi-IN to en-IN, 119 characters",
+  "response": {
+    "translated_text": "The range starts from zero and stops before the number you give. So, which two numbers will be used for one to five?",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_9c01ace9-71df-4c17-9036-162881759fe2"
+  }
+}

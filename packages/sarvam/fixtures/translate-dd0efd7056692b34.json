@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:53:29.665Z",
+  "note": "hi-IN to en-IN, 108 characters",
+  "response": {
+    "translated_text": "Write down the name equal to your age in quotation marks, then print an 'F' string by combining both.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_a822070d-f0f6-45dc-869e-e14f0c850d86"
+  }
+}

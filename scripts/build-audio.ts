@@ -31,7 +31,14 @@ const outDir = new URL("../apps/web/public/audio/", import.meta.url).pathname;
 await mkdir(outDir, { recursive: true });
 const alreadyThere = new Set(await readdir(outDir).catch(() => []));
 
-const allLessonIds = ["first-web-page", "paper-boat", "monthly-budget", "tell-me-about-yourself"];
+const allLessonIds = [
+  "first-web-page",
+  "sql-basics",
+  "python-basics",
+  "paper-boat",
+  "monthly-budget",
+  "tell-me-about-yourself",
+];
 /**
  * Lines the interface says out loud, which belong to no lesson.
  *

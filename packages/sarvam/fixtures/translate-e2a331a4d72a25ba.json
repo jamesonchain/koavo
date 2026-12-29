@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:32:43.747Z",
+  "note": "en-IN to hi-IN, 56 characters",
+  "response": {
+    "translated_text": "पाइथन एक मान को कहाँ रखेगा ताकि आप इसे दो बार उपयोग कर सकें?",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_c9b48b8a-808a-4a71-a263-3c436e25882a"
+  }
+}

@@ -48,3 +48,6 @@ docs/shots/
 # to 44 MB, and the lesson audio they duplicate is already stored as real mp3
 # files in apps/web/public/audio. Nothing in the tests replays speech.
 packages/sarvam/fixtures/text-to-speech-*.json
+
+# Vendored at build time by scripts/vendor-runtimes.mjs, never committed.
+apps/web/public/runtimes/

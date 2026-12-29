@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:31:04.404Z",
+  "note": "en-IN to hi-IN, 42 characters",
+  "response": {
+    "translated_text": "यह नाम के अनुसार छाँटता है। इसके बजाय कीमत के अनुसार छाँटें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_d1e3e175-d9d4-4419-9959-5cdaba2cf1f0"
+  }
+}

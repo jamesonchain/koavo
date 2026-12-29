@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:33:02.183Z",
+  "note": "en-IN to hi-IN, 80 characters",
+  "response": {
+    "translated_text": "इफ के नीचे कुछ भी इंडेंट नहीं है, इसलिए इसका कोई मतलब नहीं है। अगली पंक्ति को इंडेंट करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_2d948404-12e3-41d5-a915-e541a69f880a"
+  }
+}

@@ -35,7 +35,7 @@ win on that. It wins on four things, and each one is in the code:
 
 | Way | Fields | How a step is checked | Where |
 |---|---|---|---|
-| Code | Web pages. SQL and Python are not built yet. | Real tests run in your browser. Exact, not an opinion. | [`adapters/html-tests.ts`](packages/coach/src/adapters/html-tests.ts) |
+| Code | Web pages, SQL and Python. | Real tests run in your browser. Exact, not an opinion. | [`adapters/html-tests.ts`](packages/coach/src/adapters/html-tests.ts), [`sql-tests.ts`](packages/coach/src/adapters/sql-tests.ts), [`python-tests.ts`](packages/coach/src/adapters/python-tests.ts) |
 | Screen | Spreadsheets, design tools | You share one window. Clef checks a picture of it. | [`adapters/vision.ts`](packages/coach/src/adapters/vision.ts) |
 | Camera | Craft, repair, handwriting | Clef checks a picture of the work. | [`lib/watcher.ts`](apps/web/src/lib/watcher.ts) |
 | Voice | Interviews, speaking | Saaras writes it down. Prism checks each point. | [`adapters/voice.ts`](packages/coach/src/adapters/voice.ts) |

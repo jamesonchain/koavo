@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:51:40.150Z",
+  "note": "hi-IN to en-IN, 71 characters",
+  "response": {
+    "translated_text": "Right now, no one is sorting them in order. Finally, add the order by price.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_039ff868-feef-4a01-bfbd-2be1990bff75"
+  }
+}

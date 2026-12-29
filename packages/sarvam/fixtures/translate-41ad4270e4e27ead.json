@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:32:50.043Z",
+  "note": "en-IN to hi-IN, 81 characters",
+  "response": {
+    "translated_text": "एक एफ स्ट्रिंग प्रिंट(एफ\"आई एम {एज}\") की तरह दिखता है, जिसमें चर घुंघराले कोष्ठक में होता है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_7368b9f4-05d1-4e8f-b930-60c24497cfd7"
+  }
+}

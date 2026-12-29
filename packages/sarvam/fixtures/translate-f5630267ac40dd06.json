@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:52:46.885Z",
+  "note": "hi-IN to en-IN, 91 characters",
+  "response": {
+    "translated_text": "Join is read as, join one table to another, on the column that is common to both.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_b5b95f10-e73e-4b04-89ad-59a5034910f1"
+  }
+}

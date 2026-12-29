@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:34:47.082Z",
+  "note": "en-IN to hi-IN, 44 characters",
+  "response": {
+    "translated_text": "परिभाषित करना और कॉल करना दो अलग-अलग लाइनें हैं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_f270d6aa-46af-47e0-895e-de3ad49ab5e8"
+  }
+}

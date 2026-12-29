@@ -20,6 +20,8 @@
     "zod": "^3.23.8"
   },
   "devDependencies": {
-    "linkedom": "^0.18.5"
+    "linkedom": "^0.18.5",
+    "pyodide": "^314.0.8",
+    "sql.js": "^1.17.0"
   }
 }

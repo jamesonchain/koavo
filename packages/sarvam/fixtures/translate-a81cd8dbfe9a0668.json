@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:51:26.818Z",
+  "note": "hi-IN to en-IN, 88 characters",
+  "response": {
+    "translated_text": "The number after equals the price. You want less than that, so you put a less than sign.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_cb7d833c-4152-4c2d-9f0f-771a1e883da0"
+  }
+}

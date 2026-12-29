@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:30:52.152Z",
+  "note": "en-IN to hi-IN, 42 characters",
+  "response": {
+    "translated_text": "उत्पादों से बाद में जहाँ कीमत 100 से कम है, वहाँ जोड़ें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_25a166d3-9357-455c-930f-d18626bddcee"
+  }
+}

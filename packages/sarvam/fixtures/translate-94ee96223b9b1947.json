@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:31:43.961Z",
+  "note": "en-IN to hi-IN, 76 characters",
+  "response": {
+    "translated_text": "आपको दो स्थानों पर श्रेणी की आवश्यकता हैः जो आप चुनती हैं, और जिसे आप समूहित करती हैं।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_6b79fdff-64c3-4562-aeff-a054a9266415"
+  }
+}

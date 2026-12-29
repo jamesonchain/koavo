@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:53:52.288Z",
+  "note": "hi-IN to en-IN, 70 characters",
+  "response": {
+    "translated_text": "A judgment reads, If you are right, then do this, otherwise do that.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_271b596f-3d65-4f9e-9d18-e8d2eeea715a"
+  }
+}

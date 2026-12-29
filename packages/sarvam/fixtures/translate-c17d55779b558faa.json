@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:32:41.629Z",
+  "note": "en-IN to hi-IN, 105 characters",
+  "response": {
+    "translated_text": "यह जो दिखाता है उसके बजाय नाम प्रिंट करता है। उद्धरण चिह्नों से पहले एक 'f' और नाम को घुंघराले कोष्ठक में रखें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_504b2291-34ca-4e32-90cb-8b750f4ab065"
+  }
+}

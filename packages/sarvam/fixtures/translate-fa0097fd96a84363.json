@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:51:05.649Z",
+  "note": "hi-IN to en-IN, 85 characters",
+  "response": {
+    "translated_text": "You have stated what you need, but not from where. Finally, add the products.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_145bfcf4-4db2-411c-8179-8c5173323371"
+  }
+}

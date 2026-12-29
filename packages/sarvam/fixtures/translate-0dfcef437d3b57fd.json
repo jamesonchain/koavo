@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:53:35.980Z",
+  "note": "hi-IN to en-IN, 82 characters",
+  "response": {
+    "translated_text": "There are no decisions here yet. Start with a line if, then write what you want to check.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_ff53b363-fd10-45a6-9918-d5933eec466c"
+  }
+}

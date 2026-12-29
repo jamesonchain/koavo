@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:30:24.480Z",
+  "note": "en-IN to hi-IN, 118 characters",
+  "response": {
+    "translated_text": "हर क्वेरी के लिए एक टेबल की आवश्यकता होती है। जिन कॉलमों के बाद आप चाहते हैं, उनसे लिखने के बाद, फिर टेबल का नाम लिखें, जो यहाँ प्रोडक्ट्स है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_12525951-d6cf-4477-ac27-090134373c93"
+  }
+}

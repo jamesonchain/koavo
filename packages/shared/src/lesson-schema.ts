@@ -40,6 +40,16 @@ export const lessonStepSchema = z.object({
 
 export const evidenceSourceSchema = z.enum(["code", "screen", "camera", "voice"]);
 
+/**
+ * Which language a code lesson is written in, and so which runtime runs it,
+ * which starter file it opens with, which tests judge it and what its output
+ * panel looks like.
+ *
+ * Only a code lesson has one. It defaults to html so the web page lesson,
+ * written before there was more than one runtime, needs no change at all.
+ */
+export const codeRuntimeSchema = z.enum(["html", "sql", "python"]);
+
 export const lessonSchema = z
   .object({
     id: z.string().regex(/^[a-z0-9-]+$/),
@@ -50,9 +60,18 @@ export const lessonSchema = z
     youWillBeAbleTo: z.string().min(10),
     minutes: z.number().int().min(1).max(120),
     needs: z.array(z.string()),
+    runtime: codeRuntimeSchema.default("html"),
     steps: z.array(lessonStepSchema).min(1),
   })
   .superRefine((lesson, ctx) => {
+    // A runtime is meaningless on anything but code, and quietly ignoring one
+    // would let a camera lesson claim to run Python.
+    if (lesson.source !== "code" && lesson.runtime !== "html") {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: `${lesson.id} is watched through a ${lesson.source}, so it cannot have the ${lesson.runtime} runtime.`,
+      });
+    }
     const needsViewHint = lesson.source === "camera" || lesson.source === "screen";
     const stepIds = new Set<string>();
     for (const step of lesson.steps) {
@@ -84,6 +103,7 @@ export const lessonSchema = z
   });
 
 export type LessonJson = z.infer<typeof lessonSchema>;
+export type CodeRuntime = z.infer<typeof codeRuntimeSchema>;
 export type LessonStepJson = z.infer<typeof lessonStepSchema>;
 
 export function parseLesson(input: unknown): LessonJson {

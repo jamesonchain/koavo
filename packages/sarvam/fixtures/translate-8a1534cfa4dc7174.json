@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:34:28.765Z",
+  "note": "en-IN to hi-IN, 100 characters",
+  "response": {
+    "translated_text": "चीज़ें लिखें = अपने तीन आइटमों को वर्ग कोष्ठक में, फिर चीज़ के लिए चीज़ में: और प्रिंट(चीज़)।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_cf64cb38-f608-4861-9f94-f18d40f53711"
+  }
+}

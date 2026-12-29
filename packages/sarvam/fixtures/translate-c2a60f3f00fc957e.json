@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:33:33.408Z",
+  "note": "en-IN to hi-IN, 87 characters",
+  "response": {
+    "translated_text": "तीन चीज़ों पर एक लूप [1, 2, 3] में आइटम के लिए इस तरह दिखता है: फिर नीचे print(item) प्रिंट करें।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_f7475f85-c23c-44f1-a3b3-1a147ab254ef"
+  }
+}

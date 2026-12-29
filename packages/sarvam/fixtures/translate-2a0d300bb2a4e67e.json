@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T21:52:14.743Z",
+  "note": "hi-IN to en-IN, 52 characters",
+  "response": {
+    "translated_text": "It is counting everyone together. Add group by category.",
+    "source_language_code": "hi-IN",
+    "request_id": "20261229_6e2975f7-d39a-4dba-8e9a-b7b875bb48ab"
+  }
+}

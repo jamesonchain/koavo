@@ -1,0 +1,11 @@
+{
+  "endpoint": "translate",
+  "model": "sarvam-translate:v1",
+  "recordedAt": "2026-12-29T20:33:17.845Z",
+  "note": "en-IN to hi-IN, 148 characters",
+  "response": {
+    "translated_text": "एक 'ए' फॉर लूप को तीन चीजों की आवश्यकता होती है: 'ए' शब्द, प्रत्येक मान के लिए एक नाम, और 'इन' शब्द जिसके ऊपर आप लूप कर रहे हैं। काम इसके नीचे इंडेंट किया जाता है।",
+    "source_language_code": "en-IN",
+    "request_id": "20261229_c025918f-90c9-4cf8-91b5-f94c7e6c9ed0"
+  }
+}

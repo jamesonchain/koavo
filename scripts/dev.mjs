@@ -27,6 +27,11 @@ function run(command, args) {
 console.log("Building the packages and the API");
 run("npx", ["tsc", "-b", "apps/api"]);
 
+//    The SQL and Python lessons load their engines from our own site, out of
+//    apps/web/public/runtimes. Those files are copied in rather than committed,
+//    and next dev will not run a prebuild step, so copy them here too.
+run("node", ["scripts/vendor-runtimes.mjs"]);
+
 // 2. The environment. Read here rather than relying on a shell, so one command
 //    behaves the same for everybody.
 const envFile = join(root, ".env");
