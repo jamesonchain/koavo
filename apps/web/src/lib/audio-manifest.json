@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T21:11:03.202Z",
+  "generatedAt": "2026-12-29T11:52:20.414Z",
   "model": "bulbul:v4-flash",
   "clips": {
     "en-7746372b218e64b00c51": {
@@ -4256,6 +4256,26 @@
       "stepId": "all-together",
       "lessonIds": [
         "tell-me-about-yourself"
+      ]
+    },
+    "en-3347e468b78583c2c003": {
+      "text": "That is it. You just fixed a real bug.",
+      "languageId": "en",
+      "speaker": "ritu_en_edtech",
+      "key": "hero.wellDone",
+      "stepId": "hero.wellDone",
+      "lessonIds": [
+        "interface"
+      ]
+    },
+    "hi-f4a9fc9c0c22bd5676ed": {
+      "text": "बस यही था। आपने एक असली बग ठीक कर दिया।",
+      "languageId": "hi",
+      "speaker": "ritu_hi_edtech",
+      "key": "hero.wellDone",
+      "stepId": "hero.wellDone",
+      "lessonIds": [
+        "interface"
       ]
     }
   }

@@ -9,16 +9,38 @@ import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
+import { textFor } from "@koavo/shared";
 
 const repoRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
 const audioDir = join(repoRoot, "apps", "web", "public", "audio");
 
-function manifestClips(): Record<string, { readonly languageId: string }> {
+function manifestClips(): Record<string, { readonly languageId: string; readonly text: string }> {
   const raw: unknown = JSON.parse(
     readFileSync(join(repoRoot, "apps", "web", "src", "lib", "audio-manifest.json"), "utf8"),
   );
-  return (raw as { readonly clips: Record<string, { readonly languageId: string }> }).clips;
+  return (raw as { readonly clips: Record<string, { readonly languageId: string; readonly text: string }> }).clips;
 }
+
+/**
+ * Lines the interface says out loud. They belong to no lesson, so building
+ * audio for the lessons never recorded them: the home page asked for a clip
+ * that was not there and simply stayed silent, with nothing to show for it.
+ */
+const spokenInterfaceKeys = ["hero.wellDone"];
+
+test("every line the interface speaks has a clip to play", () => {
+  const spoken = new Set(
+    Object.values(manifestClips()).map((clip) => `${clip.languageId}\u0000${clip.text}`),
+  );
+  const silent: string[] = [];
+  for (const languageId of ["en", "hi"]) {
+    const t = textFor(languageId);
+    for (const key of spokenInterfaceKeys) {
+      if (!spoken.has(`${languageId}\u0000${t(key)}`)) silent.push(`${key} in ${languageId}`);
+    }
+  }
+  assert.deepEqual(silent, [], `these spoken lines have no clip, so nothing is said: ${silent.join(", ")}`);
+});
 
 test("every stored clip is in the manifest", () => {
   const onDisk = readdirSync(audioDir).filter((name) => name.endsWith(".mp3"));
