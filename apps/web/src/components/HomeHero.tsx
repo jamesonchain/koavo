@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { brand, textFor, uiScript, isUiLanguage } from "@koavo/shared";
 import { useLanguageChoice } from "@/lib/language-choice";
@@ -23,15 +23,17 @@ import { ChalkDoodle } from "./chalk/ChalkDoodle";
 export function HomeHero() {
   const [languageId, setLanguageId] = useLanguageChoice();
   const [won, setWon] = useState(false);
+  const board = useRef<HTMLElement>(null);
   const t = useMemo(() => textFor(languageId), [languageId]);
   const script = isUiLanguage(languageId) ? uiScript[languageId] : "font-sans";
 
   const celebrate = useCallback(() => setWon(true), []);
 
   return (
-    <section className={`relative overflow-hidden ${script}`}>
-      {/* Drawn across the whole board, behind the words, never over them. */}
-      <ChalkSweep play={won} />
+    <section ref={board} className={`relative overflow-hidden ${script}`}>
+      {/* Drawn across the whole board, in the gaps between the words. Where
+          the gaps are is measured, never guessed: see ChalkSweep. */}
+      <ChalkSweep play={won} within={board} />
 
       <div className="relative mx-auto max-w-5xl px-5 pb-14 pt-10 sm:pt-16">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-chalk-dim">
@@ -102,12 +104,17 @@ export function HomeHero() {
           >
             {t("home.helpWithWork")}
           </Link>
-          <Link
-            href="/skills"
-            className="rounded-workbench px-6 py-5 text-center text-lg font-medium text-chalk-dim underline underline-offset-4 transition hover:text-chalk"
-          >
-            {t("hero.skip")}
-          </Link>
+          {/* A way past the puzzle, for as long as there is a puzzle. Once it
+              is fixed there is nothing to skip, and the two ways in should not
+              be competing with a third thing to read. */}
+          {!won && (
+            <Link
+              href="/skills"
+              className="rounded-workbench px-6 py-5 text-center text-lg font-medium text-chalk-dim underline underline-offset-4 transition hover:text-chalk"
+            >
+              {t("hero.skip")}
+            </Link>
+          )}
         </div>
         <p className="mt-3 text-sm text-chalk-dim">{t("home.laptopNote")}</p>
 

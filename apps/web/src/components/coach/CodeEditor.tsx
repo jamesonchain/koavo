@@ -74,7 +74,7 @@ export function CodeEditor({
 
   return (
     <div
-      className="on-paper relative flex-1 overflow-hidden rounded-workbench bg-paper font-mono text-sm leading-6 shadow-sheet"
+      className="focus-box on-paper relative flex-1 overflow-hidden rounded-workbench bg-paper font-mono text-sm leading-6 shadow-sheet"
       style={{ minHeight: `calc(${rows} * 1.5rem + 1.5rem)` }}
     >
       <div className="flex h-full">
@@ -163,7 +163,7 @@ export function CodeEditor({
             autoCapitalize="off"
             autoCorrect="off"
             wrap="off"
-            className="absolute inset-0 h-full w-full resize-none overflow-auto whitespace-pre bg-transparent px-3 py-3 leading-6 text-transparent caret-ink outline-none"
+            className="absolute inset-0 h-full w-full resize-none overflow-auto whitespace-pre bg-transparent px-3 py-3 leading-6 text-transparent caret-ink outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
           />
         </div>
       </div>

@@ -22,13 +22,15 @@
   :lang(hi), :lang(mr), :lang(bn), :lang(ta), :lang(te), :lang(kn), :lang(ml), :lang(gu), :lang(pa), :lang(or) {
     line-height: 1.7;
   }
-  /* Thick enough to find on a bright phone screen outdoors. */
+  /* One focus style everywhere: a chalk blue ring, thick enough to find on a
+     bright phone screen outdoors. */
   :focus-visible {
-    @apply outline-none ring-2 ring-chalk ring-offset-2 ring-offset-board;
+    @apply outline-none ring-2 ring-screen ring-offset-2 ring-offset-board;
   }
-  /* On the sheet of paper the ring has to show against white, not the board. */
+  /* On the sheet of paper, sky blue chalk would be too faint to see. The same
+     blue, darkened until it clears four and a half to one on white. */
   .on-paper :focus-visible {
-    @apply ring-ink ring-offset-paper;
+    @apply ring-[#1A6AAE] ring-offset-paper;
   }
   /* A form control's edge carries meaning, so it needs 3 to 1, not the soft
      decorative border a card uses. */
@@ -56,6 +58,13 @@
 /* A sheet of paper on the board. The hero object, used nowhere decorative. */
 .sheet {
   @apply bg-paper text-ink shadow-sheet;
+}
+
+/* A box that shows focus for the control inside it. For a control whose own
+   ring would be clipped by the box it sits in: the ring goes inside instead,
+   where nothing can cut it off. */
+.focus-box:focus-within {
+  @apply ring-2 ring-inset ring-[#1A6AAE];
 }
 
 /* Chalk is drawn, so its edges are soft and never perfectly straight. */

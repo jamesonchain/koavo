@@ -1,114 +1,229 @@
 "use client";
 
+import { useCallback, useEffect, useState, type RefObject } from "react";
+import { freeBands, freeColumns, type Box } from "@/lib/free-space";
+
 /**
  * The board drawn on, all at once, when somebody fixes the broken page.
  *
- * Chalk in all three colours sweeps across the whole board and a few small
- * drawings land around it, each one drawing itself in turn so it reads as a
- * hand moving rather than a picture appearing. The whole thing is done in
- * about two seconds.
+ * Chalk in all three colours sweeps across the board and a few small drawings
+ * land around it, each one drawing itself in turn so it reads as a hand moving
+ * rather than a picture appearing. The whole thing is done in about two
+ * seconds.
  *
- * There are two arrangements, not one stretched to fit. A wide board has room
- * across the middle; a phone has almost none, so there the chalk runs down the
- * margins beside the work instead of across it. Stretching one drawing to both
- * turned gentle arcs into great swoops that cut straight through the words.
+ * Where the chalk goes is measured, never guessed. A sweep placed by eye
+ * against one screen width ran straight through the language buttons at
+ * another and made three languages look crossed out, which is the one thing a
+ * page offering eleven languages must never do. So the gaps between the words
+ * are measured at the moment the chalk is drawn, every stroke is kept inside
+ * one of them, and the whole thing is measured again if the window changes.
  *
- * Nothing here is interactive or carries meaning on its own, so it is hidden
- * from screen readers and cannot be hit by a pointer. Under reduced motion the
- * strokes are simply already drawn: no sweep, no movement, same board.
+ * Under reduced motion the strokes are simply already drawn: no sweep, no
+ * movement, same board.
  */
-
-type Stroke = {
-  readonly d: string;
-  readonly colour: string;
-  readonly length: number;
-  readonly delayMs: number;
-  readonly drawMs: number;
-  readonly width?: number;
-};
 
 const CODE = "#F5CF6B";
 const CAMERA = "#F2A3BD";
 const SCREEN = "#8CC6EC";
 const PASS = "#8ED6A4";
+const COLOURS = [CODE, SCREEN, CAMERA, PASS] as const;
 
-/* A wide board, 1000 by 600. The three sweeps pass behind the words; every
-   small drawing sits out in the margins where there is nothing to cover. */
-const wide: readonly Stroke[] = [
-  { d: "M20 86c180-30 360-22 520 10 120 24 280 32 440 2", colour: CODE, length: 1040, delayMs: 0, drawMs: 760, width: 4 },
-  { d: "M8 524c200 36 380 30 540-10 130-32 290-40 444-12", colour: SCREEN, length: 1060, delayMs: 180, drawMs: 780, width: 4 },
-  { d: "M40 318c150 56 300 56 450 4 140-50 300-52 470 8", colour: CAMERA, length: 1000, delayMs: 340, drawMs: 820, width: 3 },
+/** Anything the chalk must not cross. */
+const SOLID = "h1,h2,h3,p,a,button,input,textarea,select,label,li,img,iframe,[data-solid]";
 
-  // Small drawings, out at the edges, in the order a hand would make them.
-  { d: "M944 54l22 26 40-48", colour: PASS, length: 120, delayMs: 760, drawMs: 300, width: 5 },
-  { d: "M78 236c-20-3-40 5-41 16 0 12 20 18 41 18 20 0 36-8 36-17 0-11-16-17-36-17", colour: CODE, length: 250, delayMs: 880, drawMs: 400 },
-  { d: "M962 404v-44M940 382h44M950 368l24 28M974 368l-24 28", colour: CAMERA, length: 200, delayMs: 1000, drawMs: 340 },
-  { d: "M22 470c28-14 52-14 78 0", colour: SCREEN, length: 110, delayMs: 1080, drawMs: 260, width: 4 },
-  { d: "M930 548l-12 34M950 542l2 36M972 550l10 32", colour: CAMERA, length: 130, delayMs: 1160, drawMs: 300 },
-];
+type Stroke = {
+  readonly d: string;
+  readonly colour: string;
+  readonly width: number;
+  readonly delayMs: number;
+  readonly drawMs: number;
+  readonly length: number;
+};
 
-/* A phone, 400 by 900. The work fills the width, so the chalk runs down both
-   margins instead. Kept nearly flat across, because this box is stretched
-   hard vertically and anything curved becomes a swoop. */
-const tall: readonly Stroke[] = [
-  { d: "M14 60c-5 150-5 300 1 450 5 130 5 260 0 330", colour: CODE, length: 790, delayMs: 0, drawMs: 820, width: 4 },
-  { d: "M386 120c6 160 6 320 0 470-4 110-4 200 1 250", colour: SCREEN, length: 740, delayMs: 200, drawMs: 820, width: 4 },
-  { d: "M30 254c44-9 88-9 132 0M238 254c44-9 88-9 130 0", colour: CAMERA, length: 270, delayMs: 520, drawMs: 420, width: 3 },
-
-  { d: "M24 700l16 18 28-32", colour: PASS, length: 90, delayMs: 820, drawMs: 300, width: 5 },
-  { d: "M372 690v-34M355 673h34M362 662l18 22M380 662l-18 22", colour: CAMERA, length: 150, delayMs: 950, drawMs: 320 },
-  { d: "M20 846c20-10 38-10 58 0", colour: SCREEN, length: 80, delayMs: 1060, drawMs: 260, width: 4 },
-];
-
-function Sweep({
-  strokes,
-  box,
-  className,
-}: {
-  readonly strokes: readonly Stroke[];
-  readonly box: string;
-  readonly className: string;
-}) {
-  return (
-    <svg
-      viewBox={box}
-      preserveAspectRatio="none"
-      fill="none"
-      aria-hidden
-      className={`pointer-events-none absolute inset-0 h-full w-full ${className}`}
-    >
-      {strokes.map((stroke, index) => (
-        <path
-          key={index}
-          d={stroke.d}
-          stroke={stroke.colour}
-          strokeWidth={stroke.width ?? 3}
-          opacity={0.72}
-          className="chalk-stroke motion-safe:animate-chalkIn"
-          style={
-            {
-              strokeDasharray: stroke.length,
-              // Reduced motion runs no animation, so the mark sits finished.
-              strokeDashoffset: 0,
-              animationDuration: `${stroke.drawMs}ms`,
-              animationDelay: `${stroke.delayMs}ms`,
-              animationFillMode: "backwards",
-              "--chalk-length": stroke.length,
-            } as React.CSSProperties
-          }
-        />
-      ))}
-    </svg>
-  );
+/** A line with the waver of a hand in it, kept inside a band `amp` high. */
+function across(y: number, amp: number, width: number): string {
+  const steps = 6;
+  let d = `M${Math.round(width * 0.02)} ${Math.round(y)}`;
+  for (let i = 1; i <= steps; i += 1) {
+    const x = width * (0.02 + (0.96 * i) / steps);
+    const cx = width * (0.02 + (0.96 * (i - 0.5)) / steps);
+    const cy = y + (i % 2 === 0 ? amp : -amp);
+    d += ` Q${Math.round(cx)} ${Math.round(cy)} ${Math.round(x)} ${Math.round(y + (i % 2 === 0 ? amp : -amp) * 0.25)}`;
+  }
+  return d;
 }
 
-export function ChalkSweep({ play }: { readonly play: boolean }) {
-  if (!play) return null;
+/**
+ * The same, running down a margin instead of across the board. Each one
+ * covers part of the height, not all of it: two full length margins and two
+ * sweeps across turned the board into a drawn box round the words.
+ */
+function down(x: number, amp: number, height: number, from: number, to: number): string {
+  const steps = 5;
+  const run = to - from;
+  let d = `M${Math.round(x)} ${Math.round(height * from)}`;
+  for (let i = 1; i <= steps; i += 1) {
+    const y = height * (from + (run * i) / steps);
+    const cy = height * (from + (run * (i - 0.5)) / steps);
+    const cx = x + (i % 2 === 0 ? amp : -amp);
+    d += ` Q${Math.round(cx)} ${Math.round(cy)} ${Math.round(x + (i % 2 === 0 ? amp : -amp) * 0.25)} ${Math.round(y)}`;
+  }
+  return d;
+}
+
+/** A tick, a star and a loop, each drawn to fit a box `size` across. */
+function doodle(kind: number, cx: number, cy: number, size: number): string {
+  const s = size / 2;
+  if (kind % 3 === 0) return `M${cx - s} ${cy} L${cx - s * 0.2} ${cy + s * 0.7} L${cx + s} ${cy - s * 0.8}`;
+  if (kind % 3 === 1) {
+    return `M${cx} ${cy - s} L${cx + s * 0.35} ${cy - s * 0.2} L${cx + s} ${cy - s * 0.1} L${cx + s * 0.45} ${cy + s * 0.35} L${cx + s * 0.6} ${cy + s} L${cx} ${cy + s * 0.55} L${cx - s * 0.6} ${cy + s} L${cx - s * 0.45} ${cy + s * 0.35} L${cx - s} ${cy - s * 0.1} L${cx - s * 0.35} ${cy - s * 0.2}Z`;
+  }
+  return `M${cx - s} ${cy + s * 0.6}c${s * 0.4} -${s * 1.2} ${s * 1.1} -${s * 1.2} ${s * 1.3} -${s * 0.2}c${s * 0.15} ${s * 0.8} -${s * 0.9} ${s * 0.9} -${s * 0.7} ${s * 0.1}`;
+}
+
+function measure(root: HTMLElement): { strokes: Stroke[]; width: number; height: number } {
+  const frame = root.getBoundingClientRect();
+  const occupied: Box[] = [];
+  for (const node of root.querySelectorAll<HTMLElement>(SOLID)) {
+    if (node.closest("[data-chalk]")) continue;
+    const box = node.getBoundingClientRect();
+    if (box.width < 2 || box.height < 2) continue;
+    occupied.push({ x: box.x - frame.x, y: box.y - frame.y, width: box.width, height: box.height });
+  }
+
+  const strokes: Stroke[] = [];
+  let at = 0;
+  const add = (d: string, length: number, width: number) => {
+    strokes.push({
+      d,
+      length,
+      width,
+      colour: COLOURS[at % COLOURS.length] ?? CODE,
+      delayMs: at * 150,
+      drawMs: 620 + (at % 3) * 90,
+    });
+    at += 1;
+  };
+
+  // Down the empty margins first: on a wide board they are the longest run of
+  // nothing there is.
+  const runs = [
+    [0.04, 0.58],
+    [0.36, 0.95],
+  ] as const;
+  freeColumns(occupied, frame.width, 54)
+    .slice(0, 2)
+    .forEach((column, index) => {
+      const middle = (column.from + column.to) / 2;
+      const amp = Math.min(14, (column.to - column.from) / 2 - 6);
+      const run = runs[index] ?? runs[0];
+      add(down(middle, amp, frame.height, run[0], run[1]), frame.height, 5);
+    });
+
+  // Then across the gaps between the words, widest gap first.
+  for (const band of freeBands(occupied, frame.height, 26).slice(0, 3)) {
+    const middle = (band.from + band.to) / 2;
+    const amp = Math.min(9, (band.to - band.from) / 2 - 5);
+    add(across(middle, amp, frame.width), frame.width * 1.2, 5);
+  }
+
+  // Small drawings go in the margins, which are free the whole way down.
+  const columns = freeColumns(occupied, frame.width, 54);
+  columns.forEach((column, index) => {
+    const size = Math.min(34, column.to - column.from - 16);
+    if (size < 16) return;
+    const middle = (column.from + column.to) / 2;
+    for (const [n, where] of [0.18, 0.56, 0.86].entries()) {
+      add(doodle(index + n, middle, frame.height * where, size), size * 4, 4);
+    }
+  });
+
+  return { strokes, width: frame.width, height: frame.height };
+}
+
+export function ChalkSweep({
+  play,
+  within,
+}: {
+  readonly play: boolean;
+  /** The box to draw in. Its gaps decide where every stroke goes. */
+  readonly within: RefObject<HTMLElement | null>;
+}) {
+  const [drawing, setDrawing] = useState<{ strokes: Stroke[]; width: number; height: number } | null>(null);
+
+  const remeasure = useCallback(() => {
+    const root = within.current;
+    if (!root) return;
+    setDrawing(measure(root));
+  }, [within]);
+
+  useEffect(() => {
+    if (!play) {
+      setDrawing(null);
+      return;
+    }
+    remeasure();
+    // A window that changes shape moves every word, so the chalk is put away
+    // and drawn again rather than left lying across the new layout.
+    window.addEventListener("resize", remeasure);
+    return () => window.removeEventListener("resize", remeasure);
+  }, [play, remeasure]);
+
+  if (!play || !drawing) return null;
 
   return (
-    <>
-      <Sweep strokes={tall} box="0 0 400 900" className="sm:hidden" />
-      <Sweep strokes={wide} box="0 0 1000 600" className="hidden sm:block" />
-    </>
+    <svg
+      data-chalk
+      viewBox={`0 0 ${Math.round(drawing.width)} ${Math.round(drawing.height)}`}
+      fill="none"
+      aria-hidden
+      className="pointer-events-none absolute inset-0 h-full w-full"
+    >
+      {drawing.strokes.map((stroke, index) => (
+        // A phone gets the cheap filter. It is the edge and the uneven
+        // weight that read as chalk; the holes a dry stick leaves are the
+        // expensive part and the one a mid range Android can do without.
+        <g key={index} className="[filter:url(#chalk-rough)] sm:[filter:url(#chalk-dusty)]">
+          <path
+            d={stroke.d}
+            stroke={stroke.colour}
+            strokeWidth={stroke.width}
+            opacity={0.78}
+            className="chalk-stroke motion-safe:animate-chalkIn"
+            style={
+              {
+                strokeDasharray: stroke.length,
+                // Reduced motion runs no animation, so the mark sits finished.
+                strokeDashoffset: 0,
+                animationDuration: `${stroke.drawMs}ms`,
+                animationDelay: `${stroke.delayMs}ms`,
+                animationFillMode: "backwards",
+                "--chalk-length": stroke.length,
+              } as React.CSSProperties
+            }
+          />
+          {/* A second, thinner pass over the same line. A hand does not press
+              evenly, and one flat stroke is the thing that reads as vector
+              rather than chalk. */}
+          <path
+            d={stroke.d}
+            stroke={stroke.colour}
+            strokeWidth={stroke.width * 0.42}
+            opacity={0.5}
+            className="chalk-stroke motion-safe:animate-chalkIn"
+            style={
+              {
+                strokeDasharray: stroke.length,
+                strokeDashoffset: 0,
+                animationDuration: `${stroke.drawMs * 1.1}ms`,
+                animationDelay: `${stroke.delayMs + 60}ms`,
+                animationFillMode: "backwards",
+                "--chalk-length": stroke.length,
+              } as React.CSSProperties
+            }
+          />
+        </g>
+      ))}
+    </svg>
   );
 }

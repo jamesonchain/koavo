@@ -69,6 +69,7 @@ export function BrokenHero({
   return (
     <div className="relative">
       <div
+        data-solid
         className={`on-paper sheet relative max-w-xl rounded-sm p-5 transition-[transform,box-shadow,filter] duration-700 ease-out sm:p-7 ${
           fixed ? "shadow-sheet-lift" : ""
         }`}
@@ -96,7 +97,7 @@ export function BrokenHero({
           {t("hero.editorLabel")}
         </label>
         <div className="relative mt-3">
-          <div className="flex items-start gap-3 rounded-workbench bg-paper-sunk p-3 font-mono text-sm sm:text-base">
+          <div className="focus-box flex items-start gap-3 rounded-workbench bg-paper-sunk p-3 font-mono text-sm sm:text-base">
             <span aria-hidden className="select-none pt-[2px] text-ink-faint">
               1
             </span>
@@ -106,7 +107,7 @@ export function BrokenHero({
               onChange={(event) => change(event.target.value)}
               spellCheck={false}
               rows={2}
-              className="w-full resize-none border-0 bg-transparent p-0 font-mono text-ink outline-none"
+              className="w-full resize-none border-0 bg-transparent p-0 font-mono text-ink outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
             />
           </div>
 
@@ -153,6 +154,7 @@ export function BrokenHero({
 
       {/* The page they are building, so the fix has a visible result. */}
       <div
+        data-solid
         className={`mx-auto mt-4 max-w-xl overflow-hidden rounded-workbench border transition-colors duration-700 ${
           fixed ? "border-pass bg-paper" : "border-chalk-dim/30 bg-board-soft"
         }`}
