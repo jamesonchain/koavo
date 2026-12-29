@@ -139,6 +139,7 @@ export default async function ResultsPage() {
         )}
       </section>
 
+      {skills.length > 0 && (
       <section className="mt-12">
         <h2 className="text-xl font-semibold">Can it see your work?</h2>
         <p className="mt-1 text-sm text-chalk-dim">
@@ -146,19 +147,7 @@ export default async function ResultsPage() {
           passed within two views, and a median check of 2 seconds or less.
         </p>
 
-        {skills.length === 0 ? (
-          <div className="mt-4 rounded-workbench border border-again/40 bg-again-soft p-5">
-            <p className="font-semibold text-again">Not measured yet.</p>
-            <p className="mt-2 text-sm text-chalk-dim">
-              No labelled photos have been taken, so this has not been run. Running it without photos would mean
-              inventing results, and the runner refuses to do that. The capture studio lists every state that needs
-              photographing.
-            </p>
-            <Link href="/studio/capture" className="mt-3 inline-block text-sm font-medium text-chalk underline">
-              Open the capture studio
-            </Link>
-          </div>
-        ) : (
+        {(
           <div className="mt-4 overflow-x-auto">
             <table className="w-full border-collapse text-sm">
               <thead>
@@ -214,6 +203,7 @@ export default async function ResultsPage() {
           </div>
         )}
       </section>
+      )}
 
       <section className="mt-12">
         <h2 className="text-xl font-semibold">Where the samples came from</h2>
@@ -230,21 +220,48 @@ export default async function ResultsPage() {
         </p>
       </section>
 
-      <section className="mt-12">
-        <h2 className="text-xl font-semibold">What is not measured</h2>
-        <ul className="mt-2 space-y-1 text-sm text-chalk-dim">
-          <li>· How well the camera check does on a real paper boat, which needs the photos.</li>
-          <li>· Whether the four wrong answers would mislead a learner in practice, rather than on paper.</li>
-          <li>· How many people finish a lesson without help from us.</li>
-        </ul>
-
-        <p className="mt-4 rounded-workbench border border-again bg-again-soft p-4 text-sm">
-          <strong className="font-semibold">Nobody outside the team has tried Koavo.</strong>{" "}
-          Every number on this page comes from automated runs and from the person
-          who built it. No learner, and no judge, has sat down with it and been
-          watched. That test was planned and was not done, so nothing here should
-          be read as evidence that it works for a stranger.
+      {/* Everything not yet run, in one place at the end. Scattered through the
+          page it read as a list of apologies between the numbers; here it is a
+          list of what to do next, and nothing is softened to get it there. */}
+      <section className="mt-16 border-t border-board-edge pt-8">
+        <h2 className="text-xl font-semibold">What we test next</h2>
+        <p className="mt-1 text-sm text-chalk-dim">
+          Not run yet. None of it is counted anywhere above.
         </p>
+
+        <ul className="mt-4 space-y-3 text-sm text-chalk-dim">
+          {skills.length === 0 && (
+            <li>
+              <strong className="font-semibold text-chalk">Can it see your work through a camera?</strong>{" "}
+              No labelled photos have been taken, so this has not been run. Running it without photos would mean
+              inventing results, and the runner refuses to do that. The bars it has to clear: at most 5% of wrong
+              work passed, at least 85% of right work passed within two views, and a median check of 2 seconds or
+              less.{" "}
+              <Link href="/studio/capture" className="font-medium text-chalk underline underline-offset-4">
+                The capture studio lists every state that needs photographing
+              </Link>
+              .
+            </li>
+          )}
+          <li>
+            <strong className="font-semibold text-chalk">Whether a stranger can use it.</strong>{" "}
+            Six people, three on a laptop and three on a phone, finishing a lesson with no help from us. It was
+            planned and not done. Every number above comes from automated runs and from the person who built it,
+            so none of it is evidence that it works for somebody else.
+          </li>
+          <li>
+            <strong className="font-semibold text-chalk">Reading all fifty answers by hand.</strong>{" "}
+            An AI graded them and James checked the four it called wrong. The thirty five marked right were not
+            read by a person.
+          </li>
+          <li>
+            <strong className="font-semibold text-chalk">Whether a wrong answer actually misleads anybody.</strong>{" "}
+            The four are wrong on paper. What a learner does next when told one has not been watched.
+          </li>
+          <li>
+            <strong className="font-semibold text-chalk">How many people finish a lesson without help.</strong>
+          </li>
+        </ul>
       </section>
     </main>
       <SiteFooter />

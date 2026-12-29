@@ -198,16 +198,6 @@ was wrong. Clef scored the screen as contradicting the answer at 0.58, so Koavo
 said it was not sure instead of saying it out loud. That is the guard working,
 and it is also an answer we did not get right.
 
-**Nobody outside the team has tried Koavo.** Gate 2 was six people, three on
-a laptop and three on a phone, finishing a lesson with no help from us. It was
-not run. Every number here comes from automated runs and from the person who
-built it, so none of it is evidence that a stranger can use this.
-
-**Gate 1, seeing work through a camera, has not run.** It needs labelled
-photos of a real paper boat and real budget sheets, and those have not been
-taken. The runner refuses to produce numbers without them rather than invent
-any, and `/results` says "not measured yet" instead of showing a figure.
-
 ## How fast an answer is
 
 Measured on 14 real questions on 28 December 2026, to the first spoken word.
@@ -239,10 +229,26 @@ identical requests. Written up in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 Every beta thing says so on its own page, with that reason, not just a badge.
 
-## What is not done yet
+## What we test next
 
-- Gate 1: no labelled photos, so no camera accuracy numbers.
-- Gate 2 and Gate 3: not run.
+Not run yet. None of it is counted in any number above.
+
+- **Can it see your work through a camera?** It needs labelled photos of a real
+  paper boat and real budget sheets, and those have not been taken. The runner
+  refuses to produce numbers without them rather than invent any, and
+  `/results` says so instead of showing a figure.
+- **Whether a stranger can use it.** Six people, three on a laptop and three on
+  a phone, finishing a lesson with no help from us. Planned, not done. Every
+  number above comes from automated runs and from the person who built it, so
+  none of it is evidence that it works for somebody else.
+- **Reading all fifty answers by hand.** An AI graded them and James checked
+  the four it called wrong. The thirty five marked right were not read by a
+  person.
+- **Ten full runs in a row on the live site**, to know it is solid rather than
+  lucky.
+
+## What is not built yet
+
 - The API is set up in the Railway dashboard, not from a file in this repo, so
   a fresh clone deploys only after you set the variables listed above.
 - Google sign in. Everything works as a guest, kept in your own browser.
