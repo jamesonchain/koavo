@@ -20,7 +20,10 @@ type Kind =
   | "checklist"
   | "ladder"
   | "question"
-  | "star";
+  | "star"
+  | "underline"
+  | "arrow"
+  | "swirl";
 
 const drawings: Record<Kind, readonly string[]> = {
   // Angle brackets and a slash: what code looks like from across a room.
@@ -39,6 +42,12 @@ const drawings: Record<Kind, readonly string[]> = {
   question: ["M21 22c0-8 6-14 13-14 7 0 12 5 12 12 0 9-11 10-11 19", "M35 50v2"],
   // A star for the last task, done from memory.
   star: ["M32 7l7 16 18 2-13 12 4 18-16-9-16 9 4-18L7 25l18-2z"],
+  // Two passes of a hand under a line of writing, the way chalk underlines.
+  underline: ["M3 26c14-5 30-7 58-7 18 0 30 1 40 3", "M6 33c16-4 34-6 56-6 18 0 32 1 40 3"],
+  // A short arrow pointing on to whatever comes next.
+  arrow: ["M4 42C18 24 36 12 58 8", "M58 8L44 16", "M58 8L56 24"],
+  // A loop, for the places a plain line would be too stiff.
+  swirl: ["M4 40c10-16 24-24 36-18 9 5 6 18-3 20-10 2-14-10-6-18 8-9 22-10 31-4"],
 };
 
 export function ChalkDoodle({
