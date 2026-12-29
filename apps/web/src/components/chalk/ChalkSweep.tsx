@@ -92,8 +92,11 @@ function measure(root: HTMLElement): { strokes: Stroke[]; width: number; height:
   }
 
   const strokes: Stroke[] = [];
+  // Where chalk has already been laid. A drawing that lands on a sweep reads
+  // as a smudge rather than as two marks, so each one keeps clear of these.
+  const drawn: Box[] = [];
   let at = 0;
-  const add = (d: string, length: number, width: number) => {
+  const add = (d: string, length: number, width: number, covers?: Box) => {
     strokes.push({
       d,
       length,
@@ -102,8 +105,18 @@ function measure(root: HTMLElement): { strokes: Stroke[]; width: number; height:
       delayMs: at * 150,
       drawMs: 620 + (at % 3) * 90,
     });
+    if (covers) drawn.push(covers);
     at += 1;
   };
+
+  const clashes = (box: Box, boxes: readonly Box[]): boolean =>
+    boxes.some(
+      (other) =>
+        box.x < other.x + other.width &&
+        other.x < box.x + box.width &&
+        box.y < other.y + other.height &&
+        other.y < box.y + box.height,
+    );
 
   // Down the empty margins first: on a wide board they are the longest run of
   // nothing there is.
@@ -117,24 +130,44 @@ function measure(root: HTMLElement): { strokes: Stroke[]; width: number; height:
       const middle = (column.from + column.to) / 2;
       const amp = Math.min(14, (column.to - column.from) / 2 - 6);
       const run = runs[index] ?? runs[0];
-      add(down(middle, amp, frame.height, run[0], run[1]), frame.height, 5);
+      add(down(middle, amp, frame.height, run[0], run[1]), frame.height, 5, {
+        x: middle - amp - 6,
+        y: frame.height * run[0],
+        width: amp * 2 + 12,
+        height: frame.height * (run[1] - run[0]),
+      });
     });
 
   // Then across the gaps between the words, widest gap first.
   for (const band of freeBands(occupied, frame.height, 26).slice(0, 3)) {
     const middle = (band.from + band.to) / 2;
     const amp = Math.min(9, (band.to - band.from) / 2 - 5);
-    add(across(middle, amp, frame.width), frame.width * 1.2, 5);
+    add(across(middle, amp, frame.width), frame.width * 1.2, 5, {
+      x: 0,
+      y: middle - amp - 6,
+      width: frame.width,
+      height: amp * 2 + 12,
+    });
   }
 
-  // Small drawings go in the margins, which are free the whole way down.
+  // Small drawings go in the margins, which are free the whole way down. The
+  // sweeps run down those same margins, so a height is taken only where no
+  // chalk has been laid yet: a star drawn over a squiggle is one smudge, not
+  // two marks. Candidates are tried in order and the first clear one wins.
+  const heights = [0.1, 0.24, 0.4, 0.56, 0.72, 0.86];
   const columns = freeColumns(occupied, frame.width, 54);
   columns.forEach((column, index) => {
     const size = Math.min(34, column.to - column.from - 16);
     if (size < 16) return;
     const middle = (column.from + column.to) / 2;
-    for (const [n, where] of [0.18, 0.56, 0.86].entries()) {
-      add(doodle(index + n, middle, frame.height * where, size), size * 4, 4);
+    let placed = 0;
+    for (const where of heights) {
+      if (placed >= 2) break;
+      const cy = frame.height * where;
+      const box = { x: middle - size, y: cy - size, width: size * 2, height: size * 2 };
+      if (clashes(box, drawn) || clashes(box, occupied)) continue;
+      add(doodle(index + placed, middle, cy, size), size * 4, 4, box);
+      placed += 1;
     }
   });
 
