@@ -41,7 +41,7 @@ export default function SignInPage() {
           </p>
         </section>
 
-        <p className="mt-6 text-sm text-chalk-dim/80">
+        <p className="mt-6 text-sm text-chalk-dim">
           Read{" "}
           <Link href="/privacy" className="underline underline-offset-4">
             what Koavo keeps and what it drops

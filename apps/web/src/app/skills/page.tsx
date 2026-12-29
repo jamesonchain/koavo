@@ -84,8 +84,8 @@ export default function SkillsPage() {
                         </span>
                       </div>
                       <h3 className="mt-3 text-xl font-bold text-chalk-dim">{item.title}</h3>
-                      <p className="mt-2 flex-1 text-sm text-chalk-dim/80">{item.note}.</p>
-                      <p className="mt-4 text-sm text-chalk-dim/80">Not written yet.</p>
+                      <p className="mt-2 flex-1 text-sm text-chalk-dim">{item.note}.</p>
+                      <p className="mt-4 text-sm text-chalk-dim">Not written yet.</p>
                     </div>
                   </li>
                 ))}

@@ -33,7 +33,7 @@ export default function LearnAnythingPage() {
           <LearnAnything />
         </div>
 
-        <p className="mt-10 text-sm text-chalk-dim/80">
+        <p className="mt-10 text-sm text-chalk-dim">
           Some requests are refused. Koavo does not coach anything medical or legal, anything where being
           wrong could hurt you, or anything aimed at another person. Read{" "}
           <Link href="/terms" className="underline underline-offset-4">

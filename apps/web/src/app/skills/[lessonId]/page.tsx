@@ -33,7 +33,7 @@ export default async function SkillPage({ params }: { params: Promise<{ lessonId
     <>
       <SiteHeader />
       <main id="main" className="mx-auto max-w-3xl px-5 py-10">
-        <p className="text-sm font-medium uppercase tracking-widest text-chalk-dim/80">{skill.fieldLabel}</p>
+        <p className="text-sm font-medium uppercase tracking-widest text-chalk-dim">{skill.fieldLabel}</p>
         <div className="mt-2 flex flex-wrap items-center gap-3">
           <h1 className="text-slab-sm text-chalk">{skill.lesson.title}</h1>
           {skill.maturity === "beta" && <BetaMark />}
@@ -50,15 +50,15 @@ export default async function SkillPage({ params }: { params: Promise<{ lessonId
 
         <dl className="mt-6 grid gap-4 rounded-workbench border border-board-edge bg-board-soft p-5 sm:grid-cols-3">
           <div>
-            <dt className="text-sm text-chalk-dim/80">Time</dt>
+            <dt className="text-sm text-chalk-dim">Time</dt>
             <dd className="font-medium">about {skill.lesson.minutes} minutes</dd>
           </div>
           <div>
-            <dt className="text-sm text-chalk-dim/80">Steps</dt>
+            <dt className="text-sm text-chalk-dim">Steps</dt>
             <dd className="font-medium">{skill.stepCount}, {skill.checkCount} checks</dd>
           </div>
           <div>
-            <dt className="text-sm text-chalk-dim/80">Where</dt>
+            <dt className="text-sm text-chalk-dim">Where</dt>
             <dd className="font-medium">{skill.laptopOnly ? "Laptop" : "Phone or laptop"}</dd>
           </div>
         </dl>
@@ -95,21 +95,21 @@ export default async function SkillPage({ params }: { params: Promise<{ lessonId
           </p>
         ) : numbers ? (
           <div className="mt-3 rounded-workbench border border-board-edge bg-board-soft p-5 shadow-card">
-            <p className="text-sm text-chalk-dim/80">
+            <p className="text-sm text-chalk-dim">
               Measured on {numbers.rightSamples + numbers.mistakeSamples} labelled samples that the coach
               had never seen.
             </p>
             <dl className="mt-3 grid gap-3 sm:grid-cols-3">
               <div>
-                <dt className="text-sm text-chalk-dim/80">Marked right when wrong</dt>
+                <dt className="text-sm text-chalk-dim">Marked right when wrong</dt>
                 <dd className="text-xl font-semibold">{(numbers.falsePassRate * 100).toFixed(1)}%</dd>
               </div>
               <div>
-                <dt className="text-sm text-chalk-dim/80">Right work passed</dt>
+                <dt className="text-sm text-chalk-dim">Right work passed</dt>
                 <dd className="text-xl font-semibold">{(numbers.passWithinTwoViewsRate * 100).toFixed(1)}%</dd>
               </div>
               <div>
-                <dt className="text-sm text-chalk-dim/80">Said it could not tell</dt>
+                <dt className="text-sm text-chalk-dim">Said it could not tell</dt>
                 <dd className="text-xl font-semibold">{(numbers.cannotTellRate * 100).toFixed(1)}%</dd>
               </div>
             </dl>

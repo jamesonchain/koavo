@@ -542,7 +542,7 @@ export function WorkWithMe() {
               >
                 Yes, that fixed it
               </button>
-              <span className="text-chalk-dim/80">Or just ask me again.</span>
+              <span className="text-chalk-dim">Or just ask me again.</span>
             </div>
           )}
 
@@ -582,7 +582,7 @@ export function WorkWithMe() {
           </form>
 
           {times && (
-            <p className="text-xs text-chalk-dim/80">
+            <p className="text-xs text-chalk-dim">
               Answered in {(times.total / 1000).toFixed(1)}s · frame {(times.frame / 1000).toFixed(2)}s · sending{" "}
               {(times.upload / 1000).toFixed(2)}s · reading your screen {(times.model / 1000).toFixed(2)}s · checking{" "}
               {(times.check / 1000).toFixed(2)}s · speaking {(times.speak / 1000).toFixed(2)}s

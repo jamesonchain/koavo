@@ -43,7 +43,7 @@ export function SiteFooter() {
             </li>
           ))}
         </ul>
-        <p className="mt-6 max-w-2xl text-chalk-dim/80">{t("footer.cannotTouch")}</p>
+        <p className="mt-6 max-w-2xl text-chalk-dim">{t("footer.cannotTouch")}</p>
       </div>
     </footer>
   );

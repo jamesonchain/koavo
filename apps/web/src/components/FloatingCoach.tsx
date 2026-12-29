@@ -62,7 +62,7 @@ export function FloatingCoach({
   return createPortal(
     <div className="flex min-h-dvh flex-col gap-3 p-4">
       <div className="flex items-center justify-between gap-2">
-        <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-chalk-dim/80">
+        <span className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-chalk-dim">
           <span aria-hidden className="h-2 w-2 rounded-full bg-pass" />
           Watching
         </span>
@@ -88,7 +88,7 @@ export function FloatingCoach({
         <LivePanel turns={turns} partial={partial} thinking={thinking} trouble={trouble} compact />
       </div>
 
-      <p className="text-xs text-chalk-dim/80">
+      <p className="text-xs text-chalk-dim">
         Koavo cannot click or type. Every change is yours.
       </p>
     </div>,

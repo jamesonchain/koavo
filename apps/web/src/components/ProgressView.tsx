@@ -18,7 +18,7 @@ export function ProgressView() {
     refresh();
   }, [refresh]);
 
-  if (!state) return <p className="text-chalk-dim/80">Reading your progress from this browser.</p>;
+  if (!state) return <p className="text-chalk-dim">Reading your progress from this browser.</p>;
 
   const { progress, summary } = state;
   const nothingYet = progress.steps.length === 0 && progress.proven.length === 0;
@@ -52,7 +52,7 @@ export function ProgressView() {
           { label: "Days in a row", value: summary.streak.current },
         ].map((tile) => (
           <div key={tile.label} className="rounded-workbench border border-board-edge bg-board-soft p-4 shadow-card">
-            <p className="text-sm text-chalk-dim/80">{tile.label}</p>
+            <p className="text-sm text-chalk-dim">{tile.label}</p>
             <p className="mt-1 text-2xl font-semibold">{tile.value}</p>
           </div>
         ))}
@@ -145,7 +145,7 @@ export function ProgressView() {
               <ul className="mt-2 space-y-1 text-sm text-chalk-dim">
                 {open.map((m) => (
                   <li key={`${m.lessonId}-${m.stepId}-${m.mistakeId}`}>
-                    {describe(m)} <span className="text-chalk-dim/80">due {m.dueOn}</span>
+                    {describe(m)} <span className="text-chalk-dim">due {m.dueOn}</span>
                   </li>
                 ))}
               </ul>
@@ -166,7 +166,7 @@ export function ProgressView() {
         </section>
       ) : null}
 
-      <details className="text-sm text-chalk-dim/80">
+      <details className="text-sm text-chalk-dim">
         <summary className="cursor-pointer">Delete everything</summary>
         <p className="mt-2">
           This removes your progress from this browser. We hold no copy, so it cannot be undone.

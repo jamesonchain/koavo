@@ -191,7 +191,7 @@ export function CaptureStudio({ lessons }: { lessons: readonly LessonJson[] }) {
         <button type="button" onClick={pickFolder} className="rounded-workbench border border-chalk-dim/50 px-4 py-2 font-medium">
           {folder ? `Folder: ${folder.name}` : "Choose the assets folder"}
         </button>
-        <span className="text-sm text-chalk-dim/80">
+        <span className="text-sm text-chalk-dim">
           {done} of {wanted} saved
         </span>
       </div>
@@ -208,7 +208,7 @@ export function CaptureStudio({ lessons }: { lessons: readonly LessonJson[] }) {
 
           {target && (
             <div className="mt-4 rounded-workbench border border-board-edge bg-board-soft p-4">
-              <p className="text-xs font-semibold uppercase tracking-widest text-chalk-dim/80">
+              <p className="text-xs font-semibold uppercase tracking-widest text-chalk-dim">
                 Step {target.stepNumber} · {target.kind === "right" ? "Correct" : "Mistake"} · {target.label}
               </p>
               <p className="mt-2 text-lg font-medium">{target.describe}</p>
@@ -243,7 +243,7 @@ export function CaptureStudio({ lessons }: { lessons: readonly LessonJson[] }) {
           )}
 
           {lastFrame && (
-            <p className="mt-2 text-xs text-chalk-dim/80">
+            <p className="mt-2 text-xs text-chalk-dim">
               Last frame {lastFrame.width} by {lastFrame.height}, sharpness {Math.round(lastFrame.sharpness)}. Under
               about 60 usually means blurred.
             </p>
@@ -266,7 +266,7 @@ export function CaptureStudio({ lessons }: { lessons: readonly LessonJson[] }) {
                   <span className="truncate">
                     {t.stepNumber}. {t.label}
                   </span>
-                  <span className={complete ? "font-semibold text-pass" : "text-chalk-dim/80"}>
+                  <span className={complete ? "font-semibold text-pass" : "text-chalk-dim"}>
                     {complete ? "done" : `${count}/${t.wanted}`}
                   </span>
                 </button>

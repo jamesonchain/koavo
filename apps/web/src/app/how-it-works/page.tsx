@@ -126,7 +126,7 @@ export default function HowItWorksPage() {
             <li key={row.product} className="flex flex-wrap items-baseline gap-x-2">
               <span className="font-semibold">{row.product}</span>
               <span className="text-chalk-dim">{row.job}</span>
-              <a href={`${repo}/${row.file}`} className="text-chalk-dim/80 underline underline-offset-4">
+              <a href={`${repo}/${row.file}`} className="text-chalk-dim underline underline-offset-4">
                 {row.file}
               </a>
             </li>

@@ -40,7 +40,7 @@ export default function ErrorPage({
         </Link>
       </div>
       {error.digest ? (
-        <p className="mt-8 text-sm text-chalk-dim/80">
+        <p className="mt-8 text-sm text-chalk-dim">
           If you report this, the reference is {error.digest}.
         </p>
       ) : null}

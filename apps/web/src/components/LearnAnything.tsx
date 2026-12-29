@@ -115,15 +115,15 @@ export function LearnAnything() {
 
           <dl className="mt-5 grid gap-3 rounded-workbench border border-board-edge bg-board-soft p-4 sm:grid-cols-3">
             <div>
-              <dt className="text-sm text-chalk-dim/80">How it would be checked</dt>
+              <dt className="text-sm text-chalk-dim">How it would be checked</dt>
               <dd className="font-medium">{sourceLabels[outcome.lesson.source]}</dd>
             </div>
             <div>
-              <dt className="text-sm text-chalk-dim/80">Steps</dt>
+              <dt className="text-sm text-chalk-dim">Steps</dt>
               <dd className="font-medium">{outcome.lesson.steps.length}</dd>
             </div>
             <div>
-              <dt className="text-sm text-chalk-dim/80">Time</dt>
+              <dt className="text-sm text-chalk-dim">Time</dt>
               <dd className="font-medium">about {outcome.lesson.minutes} minutes</dd>
             </div>
           </dl>
@@ -139,9 +139,9 @@ export function LearnAnything() {
           <ol className="mt-3 space-y-4">
             {outcome.lesson.steps.map((step, index) => (
               <li key={step.id} className="rounded-workbench border border-board-edge bg-board-soft p-4">
-                <p className="text-sm font-semibold text-chalk-dim/80">Step {index + 1}</p>
+                <p className="text-sm font-semibold text-chalk-dim">Step {index + 1}</p>
                 <p className="mt-1 font-medium">{step.say}</p>
-                <p className="mt-3 text-sm font-semibold uppercase tracking-widest text-chalk-dim/80">
+                <p className="mt-3 text-sm font-semibold uppercase tracking-widest text-chalk-dim">
                   What it would check
                 </p>
                 <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-chalk-dim">

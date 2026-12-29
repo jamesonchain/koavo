@@ -78,7 +78,7 @@ export function LanguagePicker({
       })}
       </div>
       {anyMachineTranslated && (
-        <p className="mt-2 text-xs text-chalk-dim/80">{textFor(value)(noteKey)}</p>
+        <p className="mt-2 text-xs text-chalk-dim">{textFor(value)(noteKey)}</p>
       )}
     </div>
   );

@@ -121,11 +121,11 @@ export function WorkRecap({
 
       <dl className="mt-4 space-y-4">
         <div>
-          <dt className="text-sm font-semibold uppercase tracking-widest text-chalk-dim/80">What was wrong</dt>
+          <dt className="text-sm font-semibold uppercase tracking-widest text-chalk-dim">What was wrong</dt>
           <dd className="mt-1 text-chalk-dim">{state.recap.wasWrong}</dd>
         </div>
         <div>
-          <dt className="text-sm font-semibold uppercase tracking-widest text-chalk-dim/80">
+          <dt className="text-sm font-semibold uppercase tracking-widest text-chalk-dim">
             {state.recap.fixConfirmed ? "What fixed it" : "What to try"}
           </dt>
           <dd className="mt-1 text-chalk-dim">{state.recap.whatFixed}</dd>
@@ -166,7 +166,7 @@ export function WorkRecap({
         </button>
       </div>
 
-      <p className="mt-4 text-sm text-chalk-dim/80">
+      <p className="mt-4 text-sm text-chalk-dim">
         Text only. Nothing from your screen or your files is in it.
       </p>
     </section>

@@ -222,10 +222,10 @@ export function VoiceCoach({
   return (
     <main id="main" className="flex min-h-dvh flex-col px-5 py-6">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-xs font-semibold uppercase tracking-widest text-chalk-dim/80">
+        <p className="text-xs font-semibold uppercase tracking-widest text-chalk-dim">
           Part {Math.min(state.stepIndex + 1, lesson.steps.length)} of {lesson.steps.length}
         </p>
-        <span className="flex items-center gap-2 text-xs text-chalk-dim/80">
+        <span className="flex items-center gap-2 text-xs text-chalk-dim">
           {listening ? (
             <>
               <span aria-hidden className="h-2 w-2 rounded-full bg-pass" />
@@ -249,22 +249,22 @@ export function VoiceCoach({
       ) : null}
 
       <section className="mt-8 flex-1">
-        <h2 className="text-sm font-semibold uppercase tracking-widest text-chalk-dim/80">What I heard</h2>
+        <h2 className="text-sm font-semibold uppercase tracking-widest text-chalk-dim">What I heard</h2>
         <p className="mt-2 min-h-24 whitespace-pre-wrap rounded-workbench border border-board-edge bg-board-soft p-4 text-xl leading-relaxed">
           {spoken === "" ? (
-            <span className="text-chalk-dim/80">Start talking whenever you are ready.</span>
+            <span className="text-chalk-dim">Start talking whenever you are ready.</span>
           ) : (
             spoken
           )}
         </p>
-        <p className="mt-2 text-sm text-chalk-dim/80">
+        <p className="mt-2 text-sm text-chalk-dim">
           {wordCount} {wordCount === 1 ? "word" : "words"}
         </p>
       </section>
 
       {step && !fromMemory ? (
         <section className="mt-6">
-          <h2 className="text-sm font-semibold uppercase tracking-widest text-chalk-dim/80">
+          <h2 className="text-sm font-semibold uppercase tracking-widest text-chalk-dim">
             What this part needs
           </h2>
           <ul className="mt-3 space-y-2">
@@ -277,7 +277,7 @@ export function VoiceCoach({
                   <span
                     aria-hidden
                     className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                      done ? "bg-pass text-board" : missing ? "bg-again text-board" : "bg-board-edge text-chalk-dim/80"
+                      done ? "bg-pass text-board" : missing ? "bg-again text-board" : "bg-board-edge text-chalk-dim"
                     }`}
                   >
                     {done ? "✓" : missing ? "!" : ""}
@@ -345,7 +345,7 @@ export function VoiceCoach({
         </form>
       ) : null}
 
-      <p className="mt-6 text-sm text-chalk-dim/80">
+      <p className="mt-6 text-sm text-chalk-dim">
         Koavo checks whether each point is there. It never judges your accent.
       </p>
     </main>

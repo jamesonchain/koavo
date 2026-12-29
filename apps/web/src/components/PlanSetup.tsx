@@ -50,7 +50,7 @@ export function PlanSetup({ onSaved }: { onSaved: () => void }) {
       </p>
 
       <fieldset className="mt-6">
-        <legend className="text-sm font-semibold uppercase tracking-widest text-chalk-dim/80">
+        <legend className="text-sm font-semibold uppercase tracking-widest text-chalk-dim">
           What are you after
         </legend>
         <div className="mt-3 space-y-2">
@@ -74,7 +74,7 @@ export function PlanSetup({ onSaved }: { onSaved: () => void }) {
       </fieldset>
 
       <fieldset className="mt-6">
-        <legend className="text-sm font-semibold uppercase tracking-widest text-chalk-dim/80">
+        <legend className="text-sm font-semibold uppercase tracking-widest text-chalk-dim">
           Minutes a day
         </legend>
         <div className="mt-3 flex flex-wrap gap-2">
@@ -103,7 +103,7 @@ export function PlanSetup({ onSaved }: { onSaved: () => void }) {
       >
         Start my 30 days
       </button>
-      <p className="mt-3 text-sm text-chalk-dim/80">
+      <p className="mt-3 text-sm text-chalk-dim">
         Kept in this browser. No sign up, and nothing is sent to us.
       </p>
     </form>

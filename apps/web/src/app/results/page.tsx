@@ -70,13 +70,13 @@ export default async function ResultsPage() {
                   <tr key={`${run.lessonId}-${run.split}`} className="border-b border-board-edge">
                     <td className="py-2 pr-4">
                       {run.lessonId}
-                      <span className="ml-1 text-chalk-dim/80">({run.split})</span>
+                      <span className="ml-1 text-chalk-dim">({run.split})</span>
                     </td>
                     <td className="py-2 pr-4">
                       {run.rightSamples} right, {run.mistakeSamples} wrong
                     </td>
                     <td className="py-2 pr-4">
-                      {percent(run.falsePassRate)} <span className="text-chalk-dim/80">({run.falsePasses})</span>
+                      {percent(run.falsePassRate)} <span className="text-chalk-dim">({run.falsePasses})</span>
                     </td>
                     <td className="py-2 pr-4">{percent(run.passWithinTwoViewsRate)}</td>
                     <td className="py-2 pr-4">{percent(run.cannotTellRate)}</td>
@@ -121,23 +121,23 @@ export default async function ResultsPage() {
           <>
             <dl className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
               <div className="rounded-workbench border border-board-edge p-4">
-                <dt className="text-sm text-chalk-dim/80">Questions</dt>
+                <dt className="text-sm text-chalk-dim">Questions</dt>
                 <dd className="text-2xl font-semibold">{gate.length}</dd>
               </div>
               <div className="rounded-workbench border border-board-edge p-4">
-                <dt className="text-sm text-chalk-dim/80">Answered rather than declined</dt>
+                <dt className="text-sm text-chalk-dim">Answered rather than declined</dt>
                 <dd className="text-2xl font-semibold">
                   {percent(gate.filter((r) => r.trustworthy).length / gate.length)}
                 </dd>
               </div>
               <div className="rounded-workbench border border-board-edge p-4">
-                <dt className="text-sm text-chalk-dim/80">Median time</dt>
+                <dt className="text-sm text-chalk-dim">Median time</dt>
                 <dd className="text-2xl font-semibold">
                   {median(gate.map((r) => r.seconds)).toFixed(1)}s
                 </dd>
               </div>
               <div className="rounded-workbench border border-board-edge p-4">
-                <dt className="text-sm text-chalk-dim/80">Graded by hand</dt>
+                <dt className="text-sm text-chalk-dim">Graded by hand</dt>
                 <dd className="text-2xl font-semibold">
                   {gate.filter((r) => r.grade !== "").length} of {gate.length}
                 </dd>

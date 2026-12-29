@@ -7,7 +7,7 @@ export default function NotFound() {
     <>
       <SiteHeader />
       <main id="main" className="mx-auto max-w-xl px-5 py-20">
-        <p className="text-sm font-medium uppercase tracking-widest text-chalk-dim/80">Nothing here</p>
+        <p className="text-sm font-medium uppercase tracking-widest text-chalk-dim">Nothing here</p>
         <h1 className="mt-3 text-3xl font-semibold sm:text-4xl">This page does not exist</h1>
         <p className="mt-3 text-lg text-chalk-dim">
           The link may be old, or the skill may not be live yet. We only list skills that have passed

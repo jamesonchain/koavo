@@ -23,7 +23,7 @@ export function TodayView() {
   }, [refresh]);
 
   if (!state) {
-    return <p className="text-chalk-dim/80">Reading your progress from this browser.</p>;
+    return <p className="text-chalk-dim">Reading your progress from this browser.</p>;
   }
 
   const { progress, summary } = state;
@@ -38,7 +38,7 @@ export function TodayView() {
   return (
     <div className="space-y-8">
       <section>
-        <p className="text-sm text-chalk-dim/80">Your goal</p>
+        <p className="text-sm text-chalk-dim">Your goal</p>
         <p className="text-lg font-medium">{progress.plan.goal}</p>
       </section>
 
@@ -55,7 +55,7 @@ export function TodayView() {
               ? "A new task, no help, and the coach stays silent. Finish this with nothing spoken and the skill is yours."
               : skill.lesson.youWillBeAbleTo}
           </p>
-          <p className="mt-3 text-sm text-chalk-dim/80">About {todayPlan.minutes} minutes</p>
+          <p className="mt-3 text-sm text-chalk-dim">About {todayPlan.minutes} minutes</p>
           <Link
             href={todayPlan.fromMemory ? `/coach/${skill.lesson.id}?fromMemory=1` : `/coach/${skill.lesson.id}`}
             className="mt-5 inline-block rounded-workbench bg-chalk px-6 py-4 text-lg font-semibold text-board transition hover:bg-chalk-bright"
@@ -91,7 +91,7 @@ export function TodayView() {
                   <Link href={`/coach/${entry.lessonId}`} className="font-medium underline underline-offset-4">
                     {workSkill.lesson.title}
                   </Link>
-                  <span className="text-chalk-dim/80"> added {entry.day}</span>
+                  <span className="text-chalk-dim"> added {entry.day}</span>
                 </li>
               );
             })}
@@ -124,15 +124,15 @@ export function TodayView() {
 
       <section className="flex flex-wrap gap-6 rounded-workbench border border-board-edge bg-board-soft p-6">
         <div>
-          <p className="text-sm text-chalk-dim/80">Days in a row</p>
+          <p className="text-sm text-chalk-dim">Days in a row</p>
           <p className="text-2xl font-semibold">{summary.streak.current}</p>
         </div>
         <div>
-          <p className="text-sm text-chalk-dim/80">Longest</p>
+          <p className="text-sm text-chalk-dim">Longest</p>
           <p className="text-2xl font-semibold">{summary.streak.longest}</p>
         </div>
         <div>
-          <p className="text-sm text-chalk-dim/80">Days you can miss this week</p>
+          <p className="text-sm text-chalk-dim">Days you can miss this week</p>
           <p className="text-2xl font-semibold">{summary.streak.missesLeft}</p>
         </div>
       </section>
@@ -181,7 +181,7 @@ export function TodayView() {
         </div>
       </section>
 
-      <details className="text-sm text-chalk-dim/80">
+      <details className="text-sm text-chalk-dim">
         <summary className="cursor-pointer">Start a different plan</summary>
         <button
           type="button"
