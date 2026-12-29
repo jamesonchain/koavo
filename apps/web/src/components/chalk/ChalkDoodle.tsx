@@ -56,7 +56,10 @@ const drawings: Record<Kind, readonly string[]> = {
  * gap, which is what the first screenshots showed.
  */
 const boxes: Partial<Record<Kind, string>> = {
-  underline: "0 22 108 16",
+  // The first stroke rises to about y 19 and both run to x 102, and the stroke
+  // itself is 2.5 wide on top of that. A box that stopped at 22 cut the top off
+  // the curve and clipped the right hand end.
+  underline: "-2 16 110 24",
   arrow: "0 2 64 46",
 };
 

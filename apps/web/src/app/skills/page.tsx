@@ -31,7 +31,7 @@ export default function SkillsPage() {
         <p className="mt-3 max-w-2xl text-lg text-chalk-dim">
           Pick one and start doing it. Koavo watches each step and tells you when it is wrong.
         </p>
-        <ChalkDoodle kind="underline" colour="#F5CF6B" className="mt-2 h-5 w-32" />
+        <ChalkDoodle kind="underline" colour="#F5CF6B" className="mt-2 h-7 w-32" />
 
         {groups.map((group) => {
           return (
@@ -95,19 +95,20 @@ export default function SkillsPage() {
         })}
 
         <section className="mt-14 rounded-workbench border border-board-edge bg-board-deep p-6">
-          <h2 className="text-lg font-bold text-chalk">How a skill gets out of outline</h2>
+          <h2 className="text-lg font-bold text-chalk">About the dashed ones</h2>
           <p className="mt-2 max-w-2xl text-chalk-dim">
-            The outlines above are planned, not written. Not one of them has a step, a check or a test
-            behind it. A skill goes live only once it passes its own accuracy test, and you can read
-            those numbers on{" "}
+            The dashed cards are ideas. Nobody has written the steps yet, so there is nothing to
+            start. We show them so you can see what is coming, and so a field with nothing in it yet
+            does not quietly disappear and make this library look bigger than it is.
+          </p>
+          <p className="mt-3 max-w-2xl text-chalk-dim">
+            A skill moves off the dashed list when it can be checked. Somebody writes the steps, then
+            we test whether Koavo can really tell right work from wrong on each one. If it cannot, the
+            skill stays an idea. The scores are on{" "}
             <Link href="/results" className="text-chalk underline underline-offset-4">
               the results page
             </Link>
-            .
-          </p>
-          <p className="mt-3 text-sm text-chalk-dim">
-            A field with nothing live in it still appears, as outlines. Hiding it would make the
-            library look complete when it is four skills.
+            , including the ones we are not happy with.
           </p>
         </section>
       </main>

@@ -98,12 +98,12 @@ export const nextInLine: readonly { title: string; field: Field; source: Source;
   { title: "SQL basics", field: "tech", source: "code", note: "Tests would run on a real database in your browser" },
   { title: "Python basics", field: "tech", source: "code", note: "Tests would run on your real code" },
   { title: "Git", field: "tech", source: "code", note: "Tests would run on a real repository" },
-  { title: "Tie a tie", field: "practical", source: "camera", note: "Camera" },
+  { title: "Tie a tie", field: "practical", source: "camera", note: "The camera would watch your hands" },
   {
     title: "A first conversation in a new language",
     field: "culture",
     source: "voice",
-    note: "Voice",
+    note: "Koavo would listen to you speak it",
   },
 ];
 
