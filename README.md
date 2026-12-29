@@ -220,9 +220,11 @@ identical requests. Written up in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 |---|---|---|
 | Your first web page | **proven** | Every step checked by real tests on the real page, and the whole eight step lesson walked by an automated browser run |
 | Work with me | **measured, misses its bar** | 50 questions: 35 right, 4 wrong, 11 not sure. First pass by an AI, the wrong ones checked by James |
+| SQL basics | **proven** | Every step checked by running the query against real SQLite, and the whole six step lesson walked by an automated browser run |
+| Python basics | **proven** | Every step checked by running the code through real Python, and the whole six step lesson walked by an automated browser run |
 | A paper boat | beta | Runs end to end, but the camera check has no labelled photos yet |
-| A monthly budget | beta | 3 of 10 spreadsheet questions right, 1 wrong, 6 declined |
-| Tell me about yourself | beta | Not measured against graded answers |
+| A monthly budget | **measured, misses its bar** | 49 sheets we rendered and labelled. On the 25 held back as a gate set, 3 of 13 wrong sheets were passed as right: 23 percent against a 5 percent bar. Every right sheet passed |
+| Tell me about yourself | **measured, misses its bar** | 50 answers we wrote and labelled. On the 25 held back as a gate set, 2 of 15 wrong answers were passed as right: 13 percent against a 5 percent bar. Every right answer passed |
 | Learn anything | beta | A lesson written by a model and never tried on a learner |
 
 Every beta thing says so on its own page, with that reason, not just a badge.
@@ -231,10 +233,12 @@ Every beta thing says so on its own page, with that reason, not just a badge.
 
 Not run yet. None of it is counted in any number above.
 
-- **Can it see your work through a camera?** It needs labelled photos of a real
-  paper boat and real budget sheets, and those have not been taken. The runner
-  refuses to produce numbers without them rather than invent any, and
-  `/results` says so instead of showing a figure.
+- **Can it see your work through a camera?** The paper boat needs labelled
+  photos of a real fold, and those have not been taken. The runner refuses to
+  produce numbers without them rather than invent any, and `/results` says so
+  instead of showing a figure. The budget sheet has been measured, but on
+  spreadsheet views we rendered ourselves, not on photographs of anyone's real
+  sheet, so it says nothing about how a phone camera copes with a screen.
 - **Whether a stranger can use it.** Six people, three on a laptop and three on
   a phone, finishing a lesson with no help from us. Planned, not done. Every
   number above comes from automated runs and from the person who built it, so

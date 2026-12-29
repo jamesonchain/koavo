@@ -26,3 +26,30 @@ KOAVO_ASSETS=../koavo-assets SARVAM_MODE=live npm run eval -w @koavo/eval
 
 Live mode spends credits. Every answer is saved as a fixture, so a second run
 over the same photos costs nothing.
+
+## Skills with no photographs
+
+Two lessons are measured without anyone photographing anything, because their
+samples can be written or drawn exactly:
+
+```
+npm run build -w @koavo/eval
+# 49 spreadsheet views, rendered into the same folder layout as photos
+KOAVO_ASSETS=../koavo-assets node eval/dist/make-budget-screens.js
+KOAVO_ASSETS=../koavo-assets SARVAM_MODE=live node eval/dist/run.js monthly-budget tune
+KOAVO_ASSETS=../koavo-assets SARVAM_MODE=live node eval/dist/run.js monthly-budget test
+
+# 50 written interview answers, judged from a transcript rather than an image
+SARVAM_MODE=live node eval/dist/run-voice.js tell-me-about-yourself tune
+SARVAM_MODE=live node eval/dist/run-voice.js tell-me-about-yourself test
+```
+
+The samples live in `src/budget-sheets.ts` and `src/interview-answers.ts`, each
+labelled in the file before it is ever run. **We wrote and rendered them
+ourselves.** They say whether the checker can tell a finished step from a
+listed mistake. They say nothing about how real learners do, and `/results`
+says so too.
+
+The tune half chose the wording of the checks. The gate half was run once and
+only measured. Neither skill cleared the bar, and neither the thresholds nor
+the samples were changed to make it. Both keep their Beta badge.

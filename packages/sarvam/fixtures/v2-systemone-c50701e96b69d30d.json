@@ -1,0 +1,40 @@
+{
+  "endpoint": "v2/systemone",
+  "model": "clef",
+  "recordedAt": "2026-12-29T22:13:20.897Z",
+  "note": "clef, 4 questions, 1 images",
+  "response": {
+    "model": "clef",
+    "answers": {
+      "usable": {
+        "type": "noul",
+        "noul": 0.9505029467671967
+      },
+      "check_percent-column": {
+        "type": "noul",
+        "noul": 0.9094255214176165
+      },
+      "check_percent-is-formula": {
+        "type": "noul",
+        "noul": 0.292595299011739
+      },
+      "mistake": {
+        "type": "choice",
+        "choice": "reference-slides",
+        "confidence": 0.3077770088074544,
+        "probabilities": {
+          "percent-typed": 0.329547610070751,
+          "reference-slides": 0.42314750733954537,
+          "divided-wrong-way": 0.04747583455493132,
+          "not-formatted": 0.02010253316780939,
+          "none": 0.12508216425091148,
+          "other": 0.05464435061605152
+        }
+      }
+    },
+    "usage": {
+      "input_tokens": 2301,
+      "output_tokens": 0
+    }
+  }
+}

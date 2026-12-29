@@ -403,7 +403,7 @@ const en: Dictionary = {
     "Answered does not mean right. It means Koavo was willing to say it. Right and Wrong are the grading, and only the four marked wrong were read by a person. The thirty five marked right were not.",
   "results.seeingTitle": "Can it see your work?",
   "results.seeingSub":
-    "Each skill is judged on its own. The bars: at most 5% of wrong work passed, at least 85% of right work passed within two views, and a median check of 2 seconds or less.",
+    "Each skill is judged on its own. The bars: at most 5% of wrong work passed, at least 85% of right work passed within two views, and a median check of 2 seconds or less. The interview is judged from written answers rather than pictures, by the same engine against the same bars.",
   "results.skill": "Skill",
   "results.samples": "Samples",
   "results.samplesLine": "{right} right, {wrong} wrong",
@@ -417,7 +417,7 @@ const en: Dictionary = {
   "results.failed": "failed",
   "results.whereSamples": "Where the samples came from",
   "results.whereSamplesOne":
-    "The seeing test has no samples yet. When it has, they will be photographed and labelled by the person building Koavo, using the capture studio, and half of every state will be held back and only ever measured, never used to tune wording or thresholds.",
+    "We made the samples ourselves. The budget sheet is 49 spreadsheet views rendered by us, and the interview is 50 answers we wrote. Nobody else's sheet and nobody else's interview is in there, so these numbers say whether the checker can tell a finished step from a listed mistake, and nothing about how real learners do. Every sample was labelled before it was run. Half is a tune set, which chose the wording of the checks, and half is a gate set, which was run once and only measured. The paper boat still has no photos at all.",
   "results.whereSamplesTwo":
     "The screenshots for the answers test are rendered from real code with real mistakes, by",
   "results.whereSamplesThree":
@@ -880,7 +880,7 @@ const hi: Dictionary = {
     "जवाब देने का मतलब सही होना नहीं है। इसका मतलब है कि Koavo उसे कहने को तैयार था। सही और ग़लत ही असली जाँच है, और सिर्फ़ उन चार को किसी व्यक्ति ने पढ़ा जो ग़लत निकले। जो पैंतीस सही बताए गए, उन्हें किसी ने नहीं पढ़ा।",
   "results.seeingTitle": "क्या यह आपका काम देख पाता है?",
   "results.seeingSub":
-    "हर कौशल अलग से परखा जाता है। मानक ये हैं: ग़लत काम ज़्यादा से ज़्यादा 5% पास हो, सही काम कम से कम 85% दो बार देखने के अंदर पास हो, और जाँच का औसत समय 2 सेकंड या उससे कम रहे।",
+    "हर कौशल अलग से परखा जाता है। मानक ये हैं: ग़लत काम ज़्यादा से ज़्यादा 5% पास हो, सही काम कम से कम 85% दो बार देखने के अंदर पास हो, और जाँच का औसत समय 2 सेकंड या उससे कम रहे। इंटरव्यू को तस्वीरों से नहीं, लिखे हुए जवाबों से परखा जाता है, उसी इंजन और उन्हीं मानकों पर।",
   "results.skill": "कौशल",
   "results.samples": "सैंपल",
   "results.samplesLine": "{right} सही, {wrong} ग़लत",
@@ -894,7 +894,7 @@ const hi: Dictionary = {
   "results.failed": "फ़ेल",
   "results.whereSamples": "सैंपल कहाँ से आए",
   "results.whereSamplesOne":
-    "देखने वाले टेस्ट के लिए अभी कोई सैंपल नहीं है। जब होंगे, तो उन्हें Koavo बनाने वाला व्यक्ति कैप्चर स्टूडियो से खुद खींचेगा और लेबल करेगा, और हर स्थिति के आधे सैंपल अलग रखे जाएँगे जिन्हें सिर्फ़ मापा जाएगा, शब्द या मानक सुधारने में कभी इस्तेमाल नहीं किया जाएगा।",
+    "सैंपल हमने खुद बनाए हैं। बजट शीट के लिए 49 स्प्रेडशीट व्यू हमने रेंडर किए, और इंटरव्यू के 50 जवाब हमने लिखे। इनमें किसी और की शीट या किसी और का इंटरव्यू नहीं है, इसलिए ये आँकड़े सिर्फ़ यह बताते हैं कि चेकर सही कदम और दर्ज की गई ग़लती में फ़र्क़ कर पाता है या नहीं, असली सीखने वालों के बारे में कुछ नहीं। हर सैंपल को चलाने से पहले लेबल किया गया। आधे ट्यून सेट हैं, जिनसे चेक के शब्द तय हुए, और आधे गेट सेट, जो एक ही बार चलाए गए और सिर्फ़ मापे गए। पेपर बोट की अब भी एक भी फ़ोटो नहीं है।",
   "results.whereSamplesTwo":
     "जवाब वाले टेस्ट के स्क्रीनशॉट असली ग़लतियों वाले असली कोड से बनाए गए हैं, इस फ़ाइल से:",
   "results.whereSamplesThree":

@@ -1,0 +1,35 @@
+{
+  "lessonId": "tell-me-about-yourself",
+  "split": "test",
+  "rightSamples": 10,
+  "mistakeSamples": 15,
+  "falsePasses": 2,
+  "falsePassRate": 0.13333333333333333,
+  "passedWithinTwoViews": 10,
+  "passWithinTwoViewsRate": 1,
+  "falseFails": 0,
+  "falseFailRate": 0,
+  "cannotTell": 4,
+  "cannotTellRate": 0.16,
+  "mistakeNamedCorrectly": 7,
+  "mistakeNamingRate": 0.7777777777777778,
+  "medianSeconds": 0.287,
+  "p95Seconds": 0.40659999999999963,
+  "rupees": 0.038512,
+  "rupeesPerCheck": 0.0015404799999999999,
+  "at": "2026-12-29T22:10:52.640Z",
+  "mode": "live",
+  "samplesWrittenByUs": true,
+  "gate": {
+    "passed": false,
+    "reasons": [
+      "False passes 13.3 percent, over the 5 percent bar."
+    ]
+  },
+  "failures": [
+    "FALSE PASS: opening/only-a-job-title (test) was marked right",
+    "FALSE PASS: the-result/invented-number (test) was marked right",
+    "wrong mistake named: why-this-job/all-about-me (test) called generic-reason",
+    "wrong mistake named: all-together/back-to-life-story (test) called missing-a-part"
+  ]
+}

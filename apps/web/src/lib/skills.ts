@@ -55,7 +55,7 @@ const maturity: Record<string, { readonly level: Maturity; readonly why: string 
   },
   "monthly-budget": {
     level: "beta",
-    why: "Of ten spreadsheet questions in our own answer test, three were right, one was wrong and six were declined. A picture cannot show whether a cell holds a number or a formula.",
+    why: "On 25 sheets we rendered and labelled ourselves, held back as a gate set, 3 of 13 wrong sheets were passed as right, which is 23 percent against a 5 percent bar. Every right sheet passed. A picture cannot show whether a cell holds a number or a formula.",
   },
   "sql-basics": {
     level: "proven",
@@ -67,7 +67,7 @@ const maturity: Record<string, { readonly level: Maturity; readonly why: string 
   },
   "tell-me-about-yourself": {
     level: "beta",
-    why: "The points are checked by a model reading a transcript, which we have not measured against graded answers.",
+    why: "On 25 answers we wrote and labelled ourselves, held back as a gate set, 2 of 15 wrong answers were passed as right, which is 13 percent against a 5 percent bar. Every right answer passed.",
   },
 };
 
