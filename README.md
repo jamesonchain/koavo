@@ -12,9 +12,7 @@ Live: **https://koavo.vercel.app** · Said koh AH voh.
 
 Built for the Sarvam Year End Hackathon, track "Learn a New Skill".
 
-> **Demo video:** not recorded yet. It is the last thing to be made, and this
-> line will hold the link. Nothing in this README is aspirational: where
-> something is not done, it says so.
+**Demo video:** https://youtu.be/KaSZmVovDF0
 
 ## What makes it different
 
