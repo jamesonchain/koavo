@@ -208,9 +208,9 @@ export default async function ResultsPage() {
       <section className="mt-12">
         <h2 className="text-xl font-semibold">Where the samples came from</h2>
         <p className="mt-2 text-sm text-chalk-dim">
-          The photos and screenshots for the seeing test are taken and labelled by the person building Koavo, using the
-          capture studio. Half of every state is held back and only ever measured, never used to tune wording or
-          thresholds.
+          The seeing test has no samples yet. When it has, they will be photographed and labelled by the person
+          building Koavo, using the capture studio, and half of every state will be held back and only ever
+          measured, never used to tune wording or thresholds.
         </p>
         <p className="mt-2 text-sm text-chalk-dim">
           The screenshots for the answers test are rendered from real code with real mistakes, by{" "}
