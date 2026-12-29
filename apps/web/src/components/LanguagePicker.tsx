@@ -61,7 +61,7 @@ export function LanguagePicker({
             onClick={() => onChange(language.id)}
             aria-pressed={selected}
             className={`rounded-workbench border px-3 py-2 text-base ${
-              selected ? "border-ink bg-ink text-paper" : "border-ink-faint/40 hover:border-ink"
+              selected ? "border-chalk bg-chalk text-board" : "border-chalk-dim/50 hover:border-chalk"
             } ${ready ? "" : "opacity-50"}`}
             title={note}
           >
@@ -78,7 +78,7 @@ export function LanguagePicker({
       })}
       </div>
       {anyMachineTranslated && (
-        <p className="mt-2 text-xs text-ink-faint">{textFor(value)(noteKey)}</p>
+        <p className="mt-2 text-xs text-chalk-dim/80">{textFor(value)(noteKey)}</p>
       )}
     </div>
   );

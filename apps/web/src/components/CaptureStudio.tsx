@@ -147,7 +147,7 @@ export function CaptureStudio({ lessons }: { lessons: readonly LessonJson[] }) {
   return (
     <main id="main" className="mx-auto max-w-5xl px-4 py-8">
       <h1 className="text-2xl font-semibold">Capture studio</h1>
-      <p className="mt-1 text-ink-soft">
+      <p className="mt-1 text-chalk-dim">
         Take the reference photos and the mistake photos. Half of each state is held back for testing, so shoot each
         one a different way.
       </p>
@@ -161,7 +161,7 @@ export function CaptureStudio({ lessons }: { lessons: readonly LessonJson[] }) {
               setLessonId(event.target.value);
               setTargetIndex(0);
             }}
-            className="rounded-workbench border border-ink-faint/40 bg-paper px-3 py-2"
+            className="rounded-workbench border border-chalk-dim/50 bg-board-soft px-3 py-2"
           >
             {lessons.map((l) => (
               <option key={l.id} value={l.id}>
@@ -171,48 +171,48 @@ export function CaptureStudio({ lessons }: { lessons: readonly LessonJson[] }) {
           </select>
         </label>
 
-        <div className="flex rounded-workbench border border-ink-faint/40 p-1" role="group" aria-label="What to capture">
+        <div className="flex rounded-workbench border border-chalk-dim/50 p-1" role="group" aria-label="What to capture">
           {(["camera", "screen"] as const).map((value) => (
             <button
               key={value}
               type="button"
               onClick={() => setSource(value)}
               aria-pressed={source === value}
-              className={`rounded px-3 py-1.5 text-sm font-medium ${source === value ? "bg-ink text-paper" : ""}`}
+              className={`rounded px-3 py-1.5 text-sm font-medium ${source === value ? "bg-chalk text-board" : ""}`}
             >
               {value === "camera" ? "Camera" : "Screen"}
             </button>
           ))}
         </div>
 
-        <button type="button" onClick={streaming ? stop : start} className="rounded-workbench bg-ink px-4 py-2 font-medium text-paper">
+        <button type="button" onClick={streaming ? stop : start} className="rounded-workbench bg-chalk px-4 py-2 font-medium text-board">
           {streaming ? "Stop" : "Start"}
         </button>
-        <button type="button" onClick={pickFolder} className="rounded-workbench border border-ink-faint/40 px-4 py-2 font-medium">
+        <button type="button" onClick={pickFolder} className="rounded-workbench border border-chalk-dim/50 px-4 py-2 font-medium">
           {folder ? `Folder: ${folder.name}` : "Choose the assets folder"}
         </button>
-        <span className="text-sm text-ink-faint">
+        <span className="text-sm text-chalk-dim/80">
           {done} of {wanted} saved
         </span>
       </div>
 
       {message !== "" && (
-        <p className="mt-3 rounded-workbench bg-chalk-soft px-4 py-2 text-sm text-chalk">{message}</p>
+        <p className="mt-3 rounded-workbench bg-board-edge px-4 py-2 text-sm text-chalk">{message}</p>
       )}
 
       <div className="mt-6 grid gap-6 lg:grid-cols-[2fr_1fr]">
         <div>
-          <div className="overflow-hidden rounded-workbench border border-ink-faint/30 bg-ink-faint/10">
+          <div className="overflow-hidden rounded-workbench border border-board-edge bg-chalk-faint/10">
             <video ref={videoRef} muted playsInline className="aspect-video w-full object-contain" />
           </div>
 
           {target && (
-            <div className="mt-4 rounded-workbench border border-ink-faint/30 bg-paper-sunk p-4">
-              <p className="text-xs font-semibold uppercase tracking-widest text-ink-faint">
+            <div className="mt-4 rounded-workbench border border-board-edge bg-board-soft p-4">
+              <p className="text-xs font-semibold uppercase tracking-widest text-chalk-dim/80">
                 Step {target.stepNumber} · {target.kind === "right" ? "Correct" : "Mistake"} · {target.label}
               </p>
               <p className="mt-2 text-lg font-medium">{target.describe}</p>
-              <p className="mt-2 text-sm text-ink-soft">
+              <p className="mt-2 text-sm text-chalk-dim">
                 Shot {counted} of {target.wanted}. Try: {variantsFor(source)[counted % variantsFor(source).length]}.
               </p>
               <div className="mt-4 flex flex-wrap gap-2">
@@ -220,21 +220,21 @@ export function CaptureStudio({ lessons }: { lessons: readonly LessonJson[] }) {
                   type="button"
                   onClick={shoot}
                   disabled={!streaming}
-                  className="rounded-workbench bg-chalk px-5 py-3 text-lg font-semibold text-paper disabled:opacity-40"
+                  className="rounded-workbench bg-chalk px-5 py-3 text-lg font-semibold text-board disabled:opacity-40"
                 >
                   Take photo
                 </button>
                 <button
                   type="button"
                   onClick={() => setTargetIndex((i) => Math.max(0, i - 1))}
-                  className="rounded-workbench border border-ink-faint/40 px-4 py-3"
+                  className="rounded-workbench border border-chalk-dim/50 px-4 py-3"
                 >
                   Previous
                 </button>
                 <button
                   type="button"
                   onClick={() => setTargetIndex((i) => Math.min(targets.length - 1, i + 1))}
-                  className="rounded-workbench border border-ink-faint/40 px-4 py-3"
+                  className="rounded-workbench border border-chalk-dim/50 px-4 py-3"
                 >
                   Next state
                 </button>
@@ -243,14 +243,14 @@ export function CaptureStudio({ lessons }: { lessons: readonly LessonJson[] }) {
           )}
 
           {lastFrame && (
-            <p className="mt-2 text-xs text-ink-faint">
+            <p className="mt-2 text-xs text-chalk-dim/80">
               Last frame {lastFrame.width} by {lastFrame.height}, sharpness {Math.round(lastFrame.sharpness)}. Under
               about 60 usually means blurred.
             </p>
           )}
         </div>
 
-        <ol className="max-h-[32rem] space-y-1 overflow-y-auto rounded-workbench border border-ink-faint/30 p-2 text-sm">
+        <ol className="max-h-[32rem] space-y-1 overflow-y-auto rounded-workbench border border-board-edge p-2 text-sm">
           {targets.map((t, index) => {
             const count = saved[`${t.stepId}/${t.label}`] ?? 0;
             const complete = count >= t.wanted;
@@ -260,13 +260,13 @@ export function CaptureStudio({ lessons }: { lessons: readonly LessonJson[] }) {
                   type="button"
                   onClick={() => setTargetIndex(index)}
                   className={`flex w-full items-center justify-between gap-2 rounded px-2 py-1.5 text-left ${
-                    index === targetIndex ? "bg-ink text-paper" : "hover:bg-paper-sunk"
+                    index === targetIndex ? "bg-chalk text-board" : "hover:bg-board-edge"
                   }`}
                 >
                   <span className="truncate">
                     {t.stepNumber}. {t.label}
                   </span>
-                  <span className={complete ? "font-semibold text-pass" : "text-ink-faint"}>
+                  <span className={complete ? "font-semibold text-pass" : "text-chalk-dim/80"}>
                     {complete ? "done" : `${count}/${t.wanted}`}
                   </span>
                 </button>

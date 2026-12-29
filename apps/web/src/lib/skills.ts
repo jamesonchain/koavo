@@ -86,21 +86,50 @@ export function skillByLessonId(lessonId: string): SkillCard | undefined {
   return skills.find((skill) => skill.lesson.id === lessonId);
 }
 
-export function skillsByField(): readonly { field: Field; label: string; skills: readonly SkillCard[] }[] {
+/**
+ * Skills that are planned and not written. Not one of these exists as a
+ * lesson: there is no step, no check and no test behind any of them. They are
+ * listed so the library shows what it is for, and they are drawn as outlines
+ * rather than cards so nobody can mistake one for something they can start.
+ *
+ * The page used to call them written but not yet proven. They are not written.
+ */
+export const nextInLine: readonly { title: string; field: Field; source: Source; note: string }[] = [
+  { title: "SQL basics", field: "tech", source: "code", note: "Tests would run on a real database in your browser" },
+  { title: "Python basics", field: "tech", source: "code", note: "Tests would run on your real code" },
+  { title: "Git", field: "tech", source: "code", note: "Tests would run on a real repository" },
+  { title: "Tie a tie", field: "practical", source: "camera", note: "Camera" },
+  {
+    title: "A first conversation in a new language",
+    field: "culture",
+    source: "voice",
+    note: "Voice",
+  },
+];
+
+/** The planned skills in one field, for the outlines under its live ones. */
+export function plannedInField(field: Field): readonly (typeof nextInLine)[number][] {
+  return nextInLine.filter((item) => item.field === field);
+}
+
+/**
+ * The whole library, field by field: what is live and what is only planned.
+ *
+ * A field with nothing live in it still appears, as outlines. Hiding it would
+ * make the library look complete when it is four skills.
+ */
+export function libraryByField(): readonly {
+  field: Field;
+  label: string;
+  live: readonly SkillCard[];
+  planned: readonly (typeof nextInLine)[number][];
+}[] {
   return fieldsInOrder
     .map((field) => ({
       field,
       label: fieldLabels[field],
-      skills: skills.filter((skill) => skill.lesson.field === field),
+      live: skills.filter((skill) => skill.lesson.field === field),
+      planned: plannedInField(field),
     }))
-    .filter((group) => group.skills.length > 0);
+    .filter((group) => group.live.length > 0 || group.planned.length > 0);
 }
-
-/** Skills we have written but not yet proven. Listed so nobody is misled. */
-export const nextInLine: readonly { title: string; field: Field; note: string }[] = [
-  { title: "SQL basics", field: "tech", note: "Tests run on a real database in your browser" },
-  { title: "Python basics", field: "tech", note: "Tests run on your real code" },
-  { title: "Git", field: "tech", note: "Tests run on a real repository" },
-  { title: "Tie a tie", field: "practical", note: "Camera" },
-  { title: "A first conversation in a new language", field: "culture", note: "Voice" },
-];

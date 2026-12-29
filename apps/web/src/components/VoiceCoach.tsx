@@ -203,10 +203,10 @@ export function VoiceCoach({
     return (
       <main id="main" className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center px-5 py-12">
         <h1 className="text-3xl font-semibold">That is the whole answer</h1>
-        <p className="mt-3 text-lg text-ink-soft">
+        <p className="mt-3 text-lg text-chalk-dim">
           {confirmed} of {lesson.steps.length} parts were confirmed from what you said.
         </p>
-        <p className="mt-3 text-ink-soft">
+        <p className="mt-3 text-chalk-dim">
           Say it once more tomorrow. The parts you dropped today are the ones to watch.
         </p>
         <a href="/progress" className="mt-6 underline underline-offset-4">
@@ -222,10 +222,10 @@ export function VoiceCoach({
   return (
     <main id="main" className="flex min-h-dvh flex-col px-5 py-6">
       <div className="flex items-center justify-between gap-3">
-        <p className="text-xs font-semibold uppercase tracking-widest text-ink-faint">
+        <p className="text-xs font-semibold uppercase tracking-widest text-chalk-dim/80">
           Part {Math.min(state.stepIndex + 1, lesson.steps.length)} of {lesson.steps.length}
         </p>
-        <span className="flex items-center gap-2 text-xs text-ink-faint">
+        <span className="flex items-center gap-2 text-xs text-chalk-dim/80">
           {listening ? (
             <>
               <span aria-hidden className="h-2 w-2 rounded-full bg-pass" />
@@ -242,29 +242,29 @@ export function VoiceCoach({
       {trouble !== "none" ? (
         <p
           role="status"
-          className="mt-4 rounded-workbench border border-again/40 bg-again-soft p-4 text-ink-soft"
+          className="mt-4 rounded-workbench border border-again/40 bg-again-soft p-4 text-chalk-dim"
         >
           {troubleMessage}
         </p>
       ) : null}
 
       <section className="mt-8 flex-1">
-        <h2 className="text-sm font-semibold uppercase tracking-widest text-ink-faint">What I heard</h2>
-        <p className="mt-2 min-h-24 whitespace-pre-wrap rounded-workbench border border-paper-edge bg-paper-sunk p-4 text-xl leading-relaxed">
+        <h2 className="text-sm font-semibold uppercase tracking-widest text-chalk-dim/80">What I heard</h2>
+        <p className="mt-2 min-h-24 whitespace-pre-wrap rounded-workbench border border-board-edge bg-board-soft p-4 text-xl leading-relaxed">
           {spoken === "" ? (
-            <span className="text-ink-faint">Start talking whenever you are ready.</span>
+            <span className="text-chalk-dim/80">Start talking whenever you are ready.</span>
           ) : (
             spoken
           )}
         </p>
-        <p className="mt-2 text-sm text-ink-faint">
+        <p className="mt-2 text-sm text-chalk-dim/80">
           {wordCount} {wordCount === 1 ? "word" : "words"}
         </p>
       </section>
 
       {step && !fromMemory ? (
         <section className="mt-6">
-          <h2 className="text-sm font-semibold uppercase tracking-widest text-ink-faint">
+          <h2 className="text-sm font-semibold uppercase tracking-widest text-chalk-dim/80">
             What this part needs
           </h2>
           <ul className="mt-3 space-y-2">
@@ -277,12 +277,12 @@ export function VoiceCoach({
                   <span
                     aria-hidden
                     className={`mt-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                      done ? "bg-pass text-paper" : missing ? "bg-again text-paper" : "bg-paper-edge text-ink-faint"
+                      done ? "bg-pass text-board" : missing ? "bg-again text-board" : "bg-board-edge text-chalk-dim/80"
                     }`}
                   >
                     {done ? "✓" : missing ? "!" : ""}
                   </span>
-                  <span className={done ? "text-ink-soft line-through" : "text-ink-soft"}>
+                  <span className={done ? "text-chalk-dim line-through" : "text-chalk-dim"}>
                     {check.statement}
                     <span className="sr-only">
                       {done ? " (met)" : missing ? " (not there yet)" : " (not checked yet)"}
@@ -300,7 +300,7 @@ export function VoiceCoach({
           type="button"
           disabled={wordCount === 0 || checking}
           onClick={() => void checkRef.current(spoken)}
-          className="rounded-workbench bg-ink px-6 py-5 text-lg font-semibold text-paper transition hover:bg-ink-soft disabled:opacity-40"
+          className="rounded-workbench bg-chalk px-6 py-5 text-lg font-semibold text-board transition hover:bg-chalk-bright disabled:opacity-40"
         >
           {checking ? "Checking" : "I have finished, check it"}
         </button>
@@ -311,7 +311,7 @@ export function VoiceCoach({
             setPartial("");
             setMet({});
           }}
-          className="rounded-workbench border border-ink-faint/40 px-6 py-5 text-lg font-semibold transition hover:border-ink"
+          className="rounded-workbench border border-chalk-dim/50 px-6 py-5 text-lg font-semibold transition hover:border-chalk"
         >
           Start this part again
         </button>
@@ -333,19 +333,19 @@ export function VoiceCoach({
             id="typed"
             name="typed"
             rows={4}
-            className="mt-2 w-full rounded-workbench border border-paper-edge bg-paper p-3"
+            className="mt-2 w-full rounded-workbench border border-board-edge bg-board-soft p-3"
             placeholder="Write what you would have said."
           />
           <button
             type="submit"
-            className="mt-2 rounded-workbench border border-ink-faint/40 px-5 py-3 font-semibold transition hover:border-ink"
+            className="mt-2 rounded-workbench border border-chalk-dim/50 px-5 py-3 font-semibold transition hover:border-chalk"
           >
             Check what I typed
           </button>
         </form>
       ) : null}
 
-      <p className="mt-6 text-sm text-ink-faint">
+      <p className="mt-6 text-sm text-chalk-dim/80">
         Koavo checks whether each point is there. It never judges your accent.
       </p>
     </main>

@@ -7,7 +7,7 @@
     color-scheme: dark;
   }
   body {
-    @apply bg-board text-chalk antialiased;
+    @apply flex min-h-dvh flex-col bg-board text-chalk antialiased;
     /* The faint grain of a real board, so the green is not a flat fill. It is
        two repeating gradients, not an image, so it costs nothing to load. */
     /* Chalk dust, not a spotlight. Small soft patches that tile, so there is
@@ -17,6 +17,11 @@
       radial-gradient(ellipse 60% 55% at 80% 78%, rgba(255, 255, 255, 0.022), transparent 72%);
     background-repeat: no-repeat;
     background-attachment: fixed;
+  }
+  /* A short page still puts the footer at the bottom of the screen, instead of
+     leaving it stranded halfway up with board below it. */
+  body > main {
+    @apply flex-1;
   }
   /* Indian scripts need more room above and below than Latin does. */
   :lang(hi), :lang(mr), :lang(bn), :lang(ta), :lang(te), :lang(kn), :lang(ml), :lang(gu), :lang(pa), :lang(or) {

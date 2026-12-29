@@ -11,7 +11,9 @@ import { ChalkDoodle } from "@/components/chalk/ChalkDoodle";
  * The home page gets the three links somebody arriving actually wants: the
  * library, the other mode, and the numbers behind the claims. Everywhere else
  * carries the full set, because by then you are inside the product and Today
- * and Progress are the pages you move between.
+ * and Progress are the pages you move between. On a phone that second set is
+ * held back until there is room, because three wrapped rows of links pushed
+ * the page itself off the screen.
  */
 
 const main: readonly { href: string; key: string }[] = [
@@ -31,7 +33,9 @@ export function SiteHeader({ short = false }: { readonly short?: boolean }) {
   const t = textFor(languageId);
   // Each Indian script has its own cut of Anek, and taller lines to breathe.
   const script = isUiLanguage(languageId) ? uiScript[languageId] : "font-sans";
-  const links = short ? main : [...main, ...rest];
+  const links = short
+    ? main.map((link) => ({ ...link, wide: false }))
+    : [...main.map((link) => ({ ...link, wide: false })), ...rest.map((link) => ({ ...link, wide: true }))];
 
   return (
     <header className="border-b border-board-edge bg-board-deep">
@@ -45,7 +49,7 @@ export function SiteHeader({ short = false }: { readonly short?: boolean }) {
         </Link>
         <ul className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm leading-relaxed">
           {links.map((link) => (
-            <li key={link.href}>
+            <li key={link.href} className={link.wide ? "hidden sm:block" : undefined}>
               <Link
                 href={link.href}
                 className="text-chalk-dim underline-offset-4 transition hover:text-chalk hover:underline"
