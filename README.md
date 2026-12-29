@@ -137,25 +137,37 @@ served to a real learner.
 
 Measured, and published weak numbers included, at **[/results](https://koavo.vercel.app/results)**.
 
-**Gate 1B, answering questions about your own screen.** 50 questions, run live
-on 25 December. Median 1.42 seconds, ₹0.74 for the whole run.
+**Answering questions about your own screen.** 50 questions, run live on 25
+December, graded by hand. Median 1.42 seconds, ₹0.74 for the whole run.
 
-| Kind | Asked | Answered | Said it was not sure |
-|---|---|---|---|
-| Code | 23 | 20 | 3 |
-| Terminal | 7 | 6 | 1 |
-| Design tool | 10 | 9 | 1 |
-| Spreadsheet | 10 | 4 | 6 |
+**35 right, 4 wrong, 11 not sure.**
 
-Answered means Koavo was willing to say it, not that it was right. The hand
-grading is still to be done, and the sheet for it is in `eval/results/`.
+| Kind | Asked | Right | Wrong | Said it was not sure |
+|---|---|---|---|---|
+| Code | 23 | 17 | 3 | 3 |
+| Terminal | 7 | 6 | 0 | 1 |
+| Design tool | 10 | 9 | 0 | 1 |
+| Spreadsheet | 10 | 3 | 1 | 6 |
+
+**4 confident wrong answers out of 50 is 8 percent. The bar was 5 percent or
+less, so this misses it.** A wrong answer said plainly is worse than no answer,
+and this is the number to fix before the promise on the front page gets any
+wider. The 11 not sure are answers Koavo refused to stand behind; they are not
+counted as wrong, because saying so is the behaviour we want, and not as right
+either.
+
+How it was graded: first pass by an AI, the wrong ones checked by James. The
+full sheet, with every question and answer, is in
+[`eval/results/answers-2026-12-25-07-34.md`](eval/results/answers-2026-12-25-07-34.md).
 
 **Limits we know about.** Spreadsheets are the weak kind, and the page says so
-rather than hiding it. One answer in the run was confidently wrong: a total
-that had been typed by hand looked correct in a picture, because a picture
-cannot show whether a cell holds a number or a formula. Both findings, and why
-we are deliberately not retuning the thresholds to make them go away, are
-written up in [`docs/DECISIONS.md`](docs/DECISIONS.md).
+rather than hiding it: 3 right out of 10, with 6 of them declined. Of the four
+wrong answers, one is a total that had been typed by hand and looked correct in
+a picture, because a picture cannot show whether a cell holds a number or a
+formula. The other three are code: a loose equality comparison, a fetch with no
+status check, and a label not linked to its input. All four findings, and why we
+are deliberately not retuning the thresholds to make them go away, are written
+up in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 
 **Checked against the deployed site on 28 December.** The browser tests run
 against production, not only a local build, which is the only way to know a
@@ -218,9 +230,9 @@ identical requests. Written up in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 | | State | Why |
 |---|---|---|
 | Your first web page | **proven** | Every step checked by real tests on the real page, and the whole eight step lesson walked by an automated browser run |
-| Work with me | **proven** | 50 question answer test, graded per kind of screen |
+| Work with me | **measured, misses its bar** | 50 questions graded by hand: 35 right, 4 wrong, 11 not sure |
 | A paper boat | beta | Runs end to end, but the camera check has no labelled photos yet |
-| A monthly budget | beta | 4 of 10 spreadsheet questions answered |
+| A monthly budget | beta | 3 of 10 spreadsheet questions right, 1 wrong, 6 declined |
 | Tell me about yourself | beta | Not measured against graded answers |
 | Learn anything | beta | A lesson written by a model and never tried on a learner |
 

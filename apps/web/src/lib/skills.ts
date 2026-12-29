@@ -50,7 +50,7 @@ const maturity: Record<string, { readonly level: Maturity; readonly why: string 
   },
   "monthly-budget": {
     level: "beta",
-    why: "Of ten spreadsheet questions in our own answer test, only four were answered. A picture cannot show whether a cell holds a number or a formula.",
+    why: "Of ten spreadsheet questions in our own answer test, three were right, one was wrong and six were declined. A picture cannot show whether a cell holds a number or a formula.",
   },
   "tell-me-about-yourself": {
     level: "beta",

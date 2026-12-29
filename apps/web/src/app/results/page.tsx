@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { byKind, gateRows, loadAnswerRuns, loadSkillRuns } from "@/lib/results";
+import { byKind, gateRows, grades, loadAnswerRuns, loadSkillRuns } from "@/lib/results";
 
 export const metadata = { title: "Results" };
 export const dynamic = "force-static";
@@ -18,6 +18,7 @@ export default async function ResultsPage() {
   // scoring ourselves on it would mean nothing.
   const gate = latestAnswers === undefined ? [] : gateRows(latestAnswers);
   const kinds = latestAnswers === undefined ? [] : byKind(latestAnswers);
+  const marks = latestAnswers === undefined ? undefined : grades(latestAnswers);
 
   return (
     <>
@@ -45,9 +46,34 @@ export default async function ResultsPage() {
           <>
             <dl className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
               <div className="rounded-workbench border border-board-edge p-4">
-                <dt className="text-sm text-chalk-dim">Questions</dt>
+                <dt className="text-sm text-chalk-dim">Questions asked</dt>
                 <dd className="text-2xl font-semibold">{gate.length}</dd>
               </div>
+              <div className="rounded-workbench border border-pass/40 bg-pass-soft p-4">
+                <dt className="text-sm text-chalk-dim">Right</dt>
+                <dd className="text-2xl font-semibold text-pass">{marks?.right ?? 0}</dd>
+              </div>
+              <div className="rounded-workbench border border-again bg-again-soft p-4">
+                <dt className="text-sm text-chalk-dim">Wrong, and confident</dt>
+                <dd className="text-2xl font-semibold text-again">{marks?.wrong ?? 0}</dd>
+              </div>
+              <div className="rounded-workbench border border-board-edge p-4">
+                <dt className="text-sm text-chalk-dim">Said it was not sure</dt>
+                <dd className="text-2xl font-semibold">{marks?.unsure ?? 0}</dd>
+              </div>
+            </dl>
+
+            {marks !== undefined && marks.wrong > 0 && (
+              <p className="mt-4 rounded-workbench border border-again bg-again-soft p-4 text-sm">
+                <strong className="font-semibold text-again">This misses the bar.</strong>{" "}
+                {marks.wrong} confident wrong answers out of {marks.total} is{" "}
+                <strong className="font-semibold">{percent(marks.wrongRate)}</strong>. The bar was 5 percent or
+                less. A wrong answer said plainly is worse than no answer, so this is the number to fix before
+                the promise on the front page gets any wider.
+              </p>
+            )}
+
+            <dl className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3">
               <div className="rounded-workbench border border-board-edge p-4">
                 <dt className="text-sm text-chalk-dim">Answered rather than declined</dt>
                 <dd className="text-2xl font-semibold">
@@ -63,10 +89,14 @@ export default async function ResultsPage() {
               <div className="rounded-workbench border border-board-edge p-4">
                 <dt className="text-sm text-chalk-dim">Graded by hand</dt>
                 <dd className="text-2xl font-semibold">
-                  {gate.filter((r) => r.grade !== "").length} of {gate.length}
+                  {marks?.graded ?? 0} of {gate.length}
                 </dd>
               </div>
             </dl>
+
+            <p className="mt-3 text-sm text-chalk-dim">
+              How it was graded: first pass by an AI, the wrong ones checked by James.
+            </p>
             <h3 className="mt-8 text-lg font-semibold">By kind of work</h3>
             <p className="mt-1 text-sm text-chalk-dim">
               This is the number that decides what Koavo should promise, so the weak one is here too.
@@ -77,7 +107,8 @@ export default async function ResultsPage() {
                   <tr className="border-b border-board-edge">
                     <th scope="col" className="py-2 pr-4 font-semibold">Kind</th>
                     <th scope="col" className="py-2 pr-4 font-semibold">Asked</th>
-                    <th scope="col" className="py-2 pr-4 font-semibold">Answered</th>
+                    <th scope="col" className="py-2 pr-4 font-semibold">Right</th>
+                    <th scope="col" className="py-2 pr-4 font-semibold">Wrong</th>
                     <th scope="col" className="py-2 font-semibold">Said it was not sure</th>
                   </tr>
                 </thead>
@@ -86,8 +117,11 @@ export default async function ResultsPage() {
                     <tr key={row.kind} className="border-b border-board-edge">
                       <th scope="row" className="py-2 pr-4 font-medium capitalize">{row.kind}</th>
                       <td className="py-2 pr-4">{row.asked}</td>
-                      <td className="py-2 pr-4">{row.answered}</td>
-                      <td className="py-2">{row.declined}</td>
+                      <td className="py-2 pr-4">{row.right}</td>
+                      <td className={`py-2 pr-4 ${row.wrong > 0 ? "font-semibold text-again" : ""}`}>
+                        {row.wrong}
+                      </td>
+                      <td className="py-2">{row.unsure}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -99,7 +133,7 @@ export default async function ResultsPage() {
             </p>
             <p className="mt-3 text-sm text-chalk-dim">
               Answered does not mean right. It means Koavo was willing to say it. Whether it was right is the hand
-              grading, and that column is the one to trust.
+              grading, and that is what the Right and Wrong columns hold.
             </p>
           </>
         )}
@@ -200,7 +234,7 @@ export default async function ResultsPage() {
         <h2 className="text-xl font-semibold">What is not measured</h2>
         <ul className="mt-2 space-y-1 text-sm text-chalk-dim">
           <li>· How well the camera check does on a real paper boat, which needs the photos.</li>
-          <li>· The answers test graded by hand. The answers are run; the grading column is still empty.</li>
+          <li>· Whether the four wrong answers would mislead a learner in practice, rather than on paper.</li>
           <li>· How many people finish a lesson without help from us.</li>
         </ul>
 
