@@ -34,8 +34,8 @@ export default async function ResultsPage() {
       <section className="mt-10">
         <h2 className="text-xl font-semibold">Does it give right answers?</h2>
         <p className="mt-1 text-sm text-chalk-dim">
-          Questions asked about a screenshot, through the real answer path. Whether an answer is right is a
-          judgement, so a person grades every one by hand. Nothing here is self scored.
+          Questions asked about a screenshot, through the real answer path. First pass by an AI, the wrong ones
+          checked by James.
         </p>
 
         {latestAnswers === undefined || gate.length === 0 ? (
@@ -87,9 +87,9 @@ export default async function ResultsPage() {
                 </dd>
               </div>
               <div className="rounded-workbench border border-board-edge p-4">
-                <dt className="text-sm text-chalk-dim">Graded by hand</dt>
+                <dt className="text-sm text-chalk-dim">Checked by James</dt>
                 <dd className="text-2xl font-semibold">
-                  {marks?.graded ?? 0} of {gate.length}
+                  {marks?.wrong ?? 0} of {gate.length}
                 </dd>
               </div>
             </dl>
@@ -132,8 +132,8 @@ export default async function ResultsPage() {
               would need. That is counted above as declined, not as a wrong answer.
             </p>
             <p className="mt-3 text-sm text-chalk-dim">
-              Answered does not mean right. It means Koavo was willing to say it. Whether it was right is the hand
-              grading, and that is what the Right and Wrong columns hold.
+              Answered does not mean right. It means Koavo was willing to say it. Right and Wrong are the grading,
+              and only the four marked wrong were read by a person. The thirty five marked right were not.
             </p>
           </>
         )}

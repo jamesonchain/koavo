@@ -129,7 +129,7 @@ export interface Grades {
 }
 
 /**
- * What the hand grading came to.
+ * What the grading came to.
  *
  * An unsure answer is one Koavo refused to stand behind. It is not counted as
  * wrong, because saying so is the behaviour we want, and not as right either.

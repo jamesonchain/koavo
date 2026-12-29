@@ -291,13 +291,13 @@ export function WorkWithMe() {
         Share a window and talk to me while you work. I will look and answer out loud.
       </p>
 
-      {/* Measured and graded by hand, not guessed. The working is on /results.
+      {/* Measured and graded, not guessed. The working is on /results.
           It misses its own bar, and saying so here is the point: somebody about
           to share their screen should know before they do, not after. */}
       <p className="mt-4 max-w-3xl text-sm text-chalk-dim">
         <span className="font-semibold text-chalk">Best at code, terminals and design tools.</span> 50 test
-        questions, graded by hand: <span className="font-semibold text-chalk">35 right, 4 wrong, 11 where it
-        said it was not sure</span> rather than guess. Spreadsheets are the weak one, at 3 right out of 10.
+        questions: <span className="font-semibold text-chalk">35 right, 4 wrong, 11 where it said it was not
+        sure</span> rather than guess. Spreadsheets are the weak one, at 3 right out of 10.
       </p>
       <p className="mt-2 max-w-3xl rounded-workbench border border-again bg-again-soft p-3 text-sm text-chalk-dim">
         <span className="font-semibold text-again">Check anything it tells you.</span> 4 wrong answers out of

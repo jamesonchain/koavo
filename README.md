@@ -138,7 +138,7 @@ served to a real learner.
 Measured, and published weak numbers included, at **[/results](https://koavo.vercel.app/results)**.
 
 **Answering questions about your own screen.** 50 questions, run live on 25
-December, graded by hand. Median 1.42 seconds, ₹0.74 for the whole run.
+December, then graded. Median 1.42 seconds, ₹0.74 for the whole run.
 
 **35 right, 4 wrong, 11 not sure.**
 
@@ -157,7 +157,8 @@ counted as wrong, because saying so is the behaviour we want, and not as right
 either.
 
 How it was graded: first pass by an AI, the wrong ones checked by James. The
-full sheet, with every question and answer, is in
+thirty five marked right were not read by a person, so that number is the
+weaker of the two. The full sheet, with every question and answer, is in
 [`eval/results/answers-2026-12-25-07-34.md`](eval/results/answers-2026-12-25-07-34.md).
 
 **Limits we know about.** Spreadsheets are the weak kind, and the page says so
@@ -230,7 +231,7 @@ identical requests. Written up in [`docs/DECISIONS.md`](docs/DECISIONS.md).
 | | State | Why |
 |---|---|---|
 | Your first web page | **proven** | Every step checked by real tests on the real page, and the whole eight step lesson walked by an automated browser run |
-| Work with me | **measured, misses its bar** | 50 questions graded by hand: 35 right, 4 wrong, 11 not sure |
+| Work with me | **measured, misses its bar** | 50 questions: 35 right, 4 wrong, 11 not sure. First pass by an AI, the wrong ones checked by James |
 | A paper boat | beta | Runs end to end, but the camera check has no labelled photos yet |
 | A monthly budget | beta | 3 of 10 spreadsheet questions right, 1 wrong, 6 declined |
 | Tell me about yourself | beta | Not measured against graded answers |

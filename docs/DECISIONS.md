@@ -219,9 +219,15 @@ write fresh spreadsheet cases into the tune set and tune against those. Either
 way the 50 gate questions stay untouched.
 
 On the evidence here, Work with me is strong on code, terminals and design tools,
-and should say plainly that spreadsheets are weaker. Grading by hand is still
-needed: `eval/results/answers-2026-12-25-07-34.md` is the sheet, and "trusted"
-only means Koavo was willing to say it, not that it was right.
+and should say plainly that spreadsheets are weaker. `eval/results/answers-2026-12-25-07-34.md`
+is the sheet, and "trusted" only means Koavo was willing to say it, not that it
+was right.
+
+**Graded 29 December.** 35 right, 4 wrong, 11 not sure, by an AI first with the
+four wrong ones checked by James. The thirty five marked right were not read by
+a person. Four confident wrong answers out of fifty is 8 percent against a bar
+of 5, so the answer test does not pass, and the pages say so. Reading all fifty
+by hand is the next thing that would make this number trustworthy.
 
 ## 26 December 2026: Sarvam Translate takes only `formal`
 
