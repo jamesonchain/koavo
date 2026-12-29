@@ -77,9 +77,19 @@ export function FoldProgress({
   return (
     <div className={`flex flex-col items-center gap-1 ${className}`}>
       <div className="relative">
-        <svg viewBox="76 56 248 348" fill="none" aria-hidden className="h-24 w-auto sm:h-40">
+        {/* A shadow, so an unfolded sheet reads as paper lying on the board
+            rather than as a white rectangle that failed to load. */}
+        <svg
+          viewBox="76 56 248 348"
+          fill="none"
+          aria-hidden
+          className="h-24 w-auto [filter:drop-shadow(0_3px_8px_rgba(0,0,0,0.6))] sm:h-40"
+        >
           {!frame.sheetHidden && (
             <g transform={frame.sheetTransform}>
+              {/* The edge of the sheet. Without it an unfolded sheet is a
+                  white rectangle with nothing to say it is paper. */}
+              <rect x={110} y={70} width={180} height={260} fill="none" stroke="#DED7C7" strokeWidth={4} />
               {frame.pieces.slice(0, 2).map((piece) => (
                 <Piece key={piece.id} piece={piece} />
               ))}
