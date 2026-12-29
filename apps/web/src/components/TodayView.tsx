@@ -23,7 +23,7 @@ export function TodayView() {
   }, [refresh]);
 
   if (!state) {
-    return <p className="text-ink-faint">Reading your progress from this browser.</p>;
+    return <p className="text-chalk-dim">Reading your progress from this browser.</p>;
   }
 
   const { progress, summary } = state;
@@ -38,35 +38,35 @@ export function TodayView() {
   return (
     <div className="space-y-8">
       <section>
-        <p className="text-sm text-ink-faint">Your goal</p>
+        <p className="text-sm text-chalk-dim">Your goal</p>
         <p className="text-lg font-medium">{progress.plan.goal}</p>
       </section>
 
       {todayPlan && skill ? (
-        <section className="rounded-workbench border border-paper-edge bg-paper p-6 shadow-card">
+        <section className="rounded-workbench border border-board-edge bg-board-soft p-6 shadow-card">
           {todayPlan.fromMemory ? (
-            <p className="inline-block rounded-workbench bg-chalk-soft px-3 py-1 text-sm font-semibold text-chalk">
+            <p className="inline-block rounded-workbench bg-board-edge px-3 py-1 text-sm font-semibold text-chalk">
               From memory today
             </p>
           ) : null}
           <h2 className="mt-3 text-2xl font-semibold">{skill.lesson.title}</h2>
-          <p className="mt-2 text-ink-soft">
+          <p className="mt-2 text-chalk-dim">
             {todayPlan.fromMemory
               ? "A new task, no help, and the coach stays silent. Finish this with nothing spoken and the skill is yours."
               : skill.lesson.youWillBeAbleTo}
           </p>
-          <p className="mt-3 text-sm text-ink-faint">About {todayPlan.minutes} minutes</p>
+          <p className="mt-3 text-sm text-chalk-dim">About {todayPlan.minutes} minutes</p>
           <Link
             href={todayPlan.fromMemory ? `/coach/${skill.lesson.id}?fromMemory=1` : `/coach/${skill.lesson.id}`}
-            className="mt-5 inline-block rounded-workbench bg-ink px-6 py-4 text-lg font-semibold text-paper transition hover:bg-ink-soft"
+            className="mt-5 inline-block rounded-workbench bg-chalk px-6 py-4 text-lg font-semibold text-board transition hover:bg-chalk-bright"
           >
             {todayPlan.fromMemory ? "Show me what I can do" : "Start today's session"}
           </Link>
         </section>
       ) : (
-        <section className="rounded-workbench border border-paper-edge bg-paper-sunk p-6">
+        <section className="rounded-workbench border border-board-edge bg-board-soft p-6">
           <h2 className="text-xl font-semibold">Nothing planned for today</h2>
-          <p className="mt-2 text-ink-soft">
+          <p className="mt-2 text-chalk-dim">
             Your 30 days started on {progress.plan.startedOn} and ran to{" "}
             {progress.plan.days[progress.plan.days.length - 1]?.day}. Pick any skill whenever you like.
           </p>
@@ -77,9 +77,9 @@ export function TodayView() {
       )}
 
       {progress.workSkills.length > 0 ? (
-        <section className="rounded-workbench border border-chalk/30 bg-chalk-soft p-6">
+        <section className="rounded-workbench border border-chalk/30 bg-board-edge p-6">
           <h2 className="text-xl font-semibold text-chalk">From your own work</h2>
-          <p className="mt-2 text-ink-soft">
+          <p className="mt-2 text-chalk-dim">
             Picked out while Koavo was helping you with something real.
           </p>
           <ul className="mt-4 space-y-2">
@@ -91,7 +91,7 @@ export function TodayView() {
                   <Link href={`/coach/${entry.lessonId}`} className="font-medium underline underline-offset-4">
                     {workSkill.lesson.title}
                   </Link>
-                  <span className="text-ink-faint"> added {entry.day}</span>
+                  <span className="text-chalk-dim"> added {entry.day}</span>
                 </li>
               );
             })}
@@ -102,7 +102,7 @@ export function TodayView() {
       {summary.review.length > 0 ? (
         <section className="rounded-workbench border border-again/40 bg-again-soft p-6">
           <h2 className="text-xl font-semibold text-again">Coming back today</h2>
-          <p className="mt-2 text-ink-soft">
+          <p className="mt-2 text-chalk-dim">
             Mistakes you made before. They come back after one day, then three, seven and fourteen, until
             they stop being mistakes.
           </p>
@@ -112,8 +112,8 @@ export function TodayView() {
               const step = reviewSkill?.lesson.steps.find((s) => s.id === memory.stepId);
               const mistake = step?.mistakes.find((m) => m.id === memory.mistakeId);
               return (
-                <li key={`${memory.lessonId}-${memory.stepId}-${memory.mistakeId}`} className="text-ink-soft">
-                  <span className="font-medium text-ink">{reviewSkill?.lesson.title ?? memory.lessonId}</span>
+                <li key={`${memory.lessonId}-${memory.stepId}-${memory.mistakeId}`} className="text-chalk-dim">
+                  <span className="font-medium text-chalk">{reviewSkill?.lesson.title ?? memory.lessonId}</span>
                   {mistake ? `: ${mistake.looksLike}` : `: ${memory.mistakeId}`}
                 </li>
               );
@@ -122,24 +122,24 @@ export function TodayView() {
         </section>
       ) : null}
 
-      <section className="flex flex-wrap gap-6 rounded-workbench border border-paper-edge bg-paper-sunk p-6">
+      <section className="flex flex-wrap gap-6 rounded-workbench border border-board-edge bg-board-soft p-6">
         <div>
-          <p className="text-sm text-ink-faint">Days in a row</p>
+          <p className="text-sm text-chalk-dim">Days in a row</p>
           <p className="text-2xl font-semibold">{summary.streak.current}</p>
         </div>
         <div>
-          <p className="text-sm text-ink-faint">Longest</p>
+          <p className="text-sm text-chalk-dim">Longest</p>
           <p className="text-2xl font-semibold">{summary.streak.longest}</p>
         </div>
         <div>
-          <p className="text-sm text-ink-faint">Days you can miss this week</p>
+          <p className="text-sm text-chalk-dim">Days you can miss this week</p>
           <p className="text-2xl font-semibold">{summary.streak.missesLeft}</p>
         </div>
       </section>
 
-      <section className="rounded-workbench border border-paper-edge p-5">
+      <section className="rounded-workbench border border-board-edge p-5">
         <h2 className="text-lg font-semibold">Put it in your calendar</h2>
-        <p className="mt-2 text-ink-soft">
+        <p className="mt-2 text-chalk-dim">
           One repeating reminder, at a time you choose, for the whole 30 days. It goes into your own
           calendar. We send no email and we have no address to send one to.
         </p>
@@ -149,7 +149,7 @@ export function TodayView() {
             <select
               value={hour}
               onChange={(event) => setHour(Number(event.target.value))}
-              className="mt-1 rounded-workbench border bg-paper px-3 py-2"
+              className="mt-1 rounded-workbench border bg-board-soft px-3 py-2"
             >
               {Array.from({ length: 24 }, (_, h) => (
                 <option key={h} value={h}>
@@ -174,18 +174,18 @@ export function TodayView() {
               link.click();
               URL.revokeObjectURL(url);
             }}
-            className="rounded-workbench border border-ink-faint/40 px-5 py-2 font-semibold transition hover:border-ink"
+            className="rounded-workbench border border-chalk-dim/50 px-5 py-2 font-semibold transition hover:border-chalk"
           >
             Download the reminder
           </button>
         </div>
       </section>
 
-      <details className="text-sm text-ink-faint">
+      <details className="text-sm text-chalk-dim">
         <summary className="cursor-pointer">Start a different plan</summary>
         <button
           type="button"
-          className="mt-3 rounded-workbench border border-paper-edge px-4 py-2 font-medium text-ink transition hover:border-ink"
+          className="mt-3 rounded-workbench border border-board-edge px-4 py-2 font-medium text-chalk transition hover:border-chalk"
           onClick={() => {
             clearPlan();
             refresh();

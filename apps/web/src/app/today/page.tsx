@@ -14,7 +14,7 @@ export default function TodayPage() {
       <SiteHeader />
       <main id="main" className="mx-auto max-w-2xl px-5 py-10">
         <h1 className="text-3xl font-semibold sm:text-4xl">Today</h1>
-        <p className="mt-3 text-lg text-ink-soft">One thing to do. Nothing else.</p>
+        <p className="mt-3 text-lg text-chalk-dim">One thing to do. Nothing else.</p>
         <div className="mt-8">
           <TodayView />
         </div>

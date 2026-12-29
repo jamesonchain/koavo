@@ -12,6 +12,12 @@ export default tseslint.config(
     languageOptions: { globals: { process: "readonly", console: "readonly", setTimeout: "readonly", clearTimeout: "readonly", NodeJS: "readonly", URL: "readonly", fetch: "readonly", AbortController: "readonly" } },
   },
   {
+    // This script's audit function is handed to the browser as a string and
+    // runs there, so the page's globals are the real ones inside it.
+    files: ["scripts/contrast-sweep.mjs"],
+    languageOptions: { globals: { document: "readonly", getComputedStyle: "readonly" } },
+  },
+  {
     rules: {
       // Outside data is checked with zod, never trusted as a type.
       "@typescript-eslint/no-explicit-any": "error",

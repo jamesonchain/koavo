@@ -13,6 +13,7 @@
 import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { characterCount, lineKey, type LessonText, type SpokenLine } from "@koavo/coach";
+import { textFor } from "@koavo/shared";
 import { clipFileName, speak, ttsCostRupees, ttsModel, voiceForLine, type AudioManifest } from "@koavo/sarvam";
 import { allLines, loadLesson } from "./lesson-lines.ts";
 
@@ -31,11 +32,20 @@ await mkdir(outDir, { recursive: true });
 const alreadyThere = new Set(await readdir(outDir).catch(() => []));
 
 const allLessonIds = ["first-web-page", "paper-boat", "monthly-budget", "tell-me-about-yourself"];
+/**
+ * Lines the interface says out loud, which belong to no lesson.
+ *
+ * The home page speaks one line when you fix the bug. It was reaching for a
+ * clip that was never recorded, so it said nothing at all. These are stored
+ * the same way lesson lines are, under a lesson id of its own.
+ */
+const spokenInterfaceKeys = ["hero.wellDone"] as const;
+const interfaceLessonId = "interface";
 // Every language any lesson has ever been recorded in, so rebuilding the
 // manifest cannot forget one.
 const allLanguageIds = ["en", "hi"];
 
-const ids = lessonIds.length > 0 ? lessonIds : allLessonIds;
+const ids = lessonIds.length > 0 ? lessonIds : [...allLessonIds, interfaceLessonId];
 
 const textDir = new URL("../content/text/", import.meta.url).pathname;
 
@@ -61,6 +71,25 @@ interface Wanted {
 
 const untranslated: string[] = [];
 
+/** The interface's own spoken lines, in one language. */
+function interfaceWanted(languageId: string): Wanted[] {
+  const t = textFor(languageId);
+  return spokenInterfaceKeys.flatMap((key) => {
+    const spokenText = t(key);
+    if (spokenText.trim() === "") return [];
+    const voice = voiceForLine(languageId, spokenText);
+    return [{
+      line: { stepId: key, role: "note", text: spokenText } as SpokenLine,
+      languageId,
+      lessonId: interfaceLessonId,
+      file: clipFileName({ text: spokenText, languageId, speaker: voice.speaker, model: ttsModel }),
+      speaker: voice.speaker,
+      languageCode: voice.languageCode,
+      key,
+    }];
+  });
+}
+
 /** Every clip these lessons would need in these languages, translated or not. */
 async function collect(
   lessonIds: readonly string[],
@@ -69,6 +98,10 @@ async function collect(
 ): Promise<Wanted[]> {
   const out: Wanted[] = [];
   for (const id of lessonIds) {
+    if (id === interfaceLessonId) {
+      for (const languageId of languages) out.push(...interfaceWanted(languageId));
+      continue;
+    }
     const lesson = await loadLesson(id);
     const lines = allLines(lesson);
     for (const languageId of languages) {
@@ -155,7 +188,7 @@ if (toMake.length === 0) {
 // manifest to the run once dropped all 267 English clips when only Hindi was
 // recorded: the files stayed, but nothing could find them.
 const stored = new Set(await readdir(outDir).catch(() => []));
-const everything = await collect(allLessonIds, allLanguageIds, false);
+const everything = await collect([...allLessonIds, interfaceLessonId], allLanguageIds, false);
 const clips = new Map<string, AudioManifest["clips"][string]>();
 const lessonsPerClip = new Map<string, Set<string>>();
 for (const w of everything) {

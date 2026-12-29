@@ -23,18 +23,18 @@ export function CoachScreen({ lesson, fromMemory = false }: { lesson: LessonJson
     return (
       <main id="main" className="mx-auto flex min-h-dvh max-w-xl flex-col justify-center px-5 py-12">
         {fromMemory ? (
-          <p className="inline-block rounded-workbench bg-chalk-soft px-3 py-1 text-sm font-semibold text-chalk">
+          <p className="inline-block rounded-workbench bg-board-edge px-3 py-1 text-sm font-semibold text-chalk">
             From memory
           </p>
         ) : null}
         <h1 className="mt-3 text-3xl font-semibold">{lesson.title}</h1>
-        <p className="mt-3 text-lg text-ink-soft">
+        <p className="mt-3 text-lg text-chalk-dim">
           {fromMemory
             ? "This time the coach says nothing. It only watches, and tells you at the end whether every step was right. No hints, no corrections along the way."
             : lesson.youWillBeAbleTo}
         </p>
 
-        <ul className="mt-6 space-y-1 text-ink-soft">
+        <ul className="mt-6 space-y-1 text-chalk-dim">
           {lesson.needs.map((need) => (
             <li key={need} className="flex gap-2">
               <span aria-hidden>·</span>
@@ -48,8 +48,8 @@ export function CoachScreen({ lesson, fromMemory = false }: { lesson: LessonJson
           <LanguagePicker value={languageId} onChange={setLanguageId} className="mt-2" />
         </div>
 
-        <div className="mt-8 rounded-workbench border border-ink-faint/30 bg-paper-sunk p-4 text-sm text-ink-soft">
-          <p className="font-medium text-ink">
+        <div className="mt-8 rounded-workbench border border-board-edge bg-board-soft p-4 text-sm text-chalk-dim">
+          <p className="font-medium text-chalk">
             {lesson.source === "camera"
               ? "Before the camera opens"
               : lesson.source === "voice"
@@ -68,7 +68,7 @@ export function CoachScreen({ lesson, fromMemory = false }: { lesson: LessonJson
         <button
           type="button"
           onClick={() => setStarted(true)}
-          className="mt-6 rounded-workbench bg-ink px-6 py-4 text-lg font-semibold text-paper"
+          className="mt-6 rounded-workbench bg-chalk px-6 py-4 text-lg font-semibold text-board"
         >
           {lesson.source === "camera"
             ? "Open the camera and start"

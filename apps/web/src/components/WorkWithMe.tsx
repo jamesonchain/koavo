@@ -285,27 +285,33 @@ export function WorkWithMe() {
   const last = turns[turns.length - 1];
 
   return (
-    <main id="main" className="mx-auto max-w-3xl px-4 py-8">
-      <h1 className="text-2xl font-semibold">Work with me</h1>
-      <p className="mt-1 text-ink-soft">
+    <main id="main" className="mx-auto max-w-6xl px-4 py-8">
+      <h1 className="text-slab-sm text-chalk">Work with me</h1>
+      <p className="mt-2 max-w-2xl text-lg text-chalk-dim">
         Share a window and talk to me while you work. I will look and answer out loud.
       </p>
 
-      {/* Measured, not guessed. The numbers behind this are on /results. */}
-      <p className="mt-3 text-sm text-ink-soft">
-        <span className="font-medium text-ink">Best at code, terminals and design tools.</span> On 50 test
-        questions it answered 20 of 23 code questions, 6 of 7 terminal errors and 9 of 10 design tool
-        questions, but only 4 of 10 spreadsheet questions: on the rest it said it was not sure rather than
-        guess. Spreadsheets are the weak one, and that is measured, not a feeling.{" "}
-        <a href="/results" className="underline underline-offset-4">
+      {/* Measured and graded, not guessed. The working is on /results.
+          It misses its own bar, and saying so here is the point: somebody about
+          to share their screen should know before they do, not after. */}
+      <p className="mt-4 max-w-3xl text-sm text-chalk-dim">
+        <span className="font-semibold text-chalk">Best at code, terminals and design tools.</span> 50 test
+        questions: <span className="font-semibold text-chalk">35 right, 4 wrong, 11 where it said it was not
+        sure</span> rather than guess. Spreadsheets are the weak one, at 3 right out of 10.
+      </p>
+      <p className="mt-2 max-w-3xl rounded-workbench border border-again bg-again-soft p-3 text-sm text-chalk-dim">
+        <span className="font-semibold text-again">Check anything it tells you.</span> 4 wrong answers out of
+        50 is 8 percent, and we wanted 5 percent or less, so this misses our own bar. Each of those four was
+        said confidently. How it was graded: first pass by an AI, the wrong ones checked by James.{" "}
+        <a href="/results" className="text-chalk underline underline-offset-4">
           See the numbers
         </a>
         .
       </p>
 
-      <div className="mt-4 rounded-workbench border border-ink-faint/30 bg-paper-sunk p-4 text-sm">
-        <p className="font-medium">What I can and cannot do</p>
-        <p className="mt-1 text-ink-soft">
+      <div className="mt-5 max-w-3xl rounded-workbench border border-board-edge bg-board-soft p-4 text-sm">
+        <p className="font-semibold text-chalk">What I can and cannot do</p>
+        <p className="mt-1 text-chalk-dim">
           I can look at the window you share and talk to you. I cannot click, type or change anything on your computer.
           Pictures of your screen are looked at and then dropped. Share one window or tab, never your whole screen.
         </p>
@@ -329,7 +335,7 @@ export function WorkWithMe() {
       {!sharing ? (
         <div className="mt-6 space-y-5">
           <div>
-            <label htmlFor="context" className="text-sm font-medium">
+            <label htmlFor="context" className="block text-sm font-semibold text-chalk">
               What are you working on? This helps a lot.
             </label>
             <input
@@ -337,12 +343,12 @@ export function WorkWithMe() {
               value={context}
               onChange={(event) => setContext(event.target.value)}
               placeholder="A React form that will not submit"
-              className="mt-2 w-full rounded-workbench border border-ink-faint/40 bg-paper px-3 py-2"
+              className="mt-2 w-full max-w-xl rounded-workbench border border-chalk-dim/50 bg-board-soft px-3 py-3 text-chalk placeholder:text-chalk-dim/60"
             />
           </div>
 
           <div>
-            <p className="text-sm font-medium">How should I help?</p>
+            <p className="text-sm font-semibold text-chalk">How should I help?</p>
             <div className="mt-2 flex gap-2" role="group" aria-label="How should I help">
               {(["teach", "tell"] as const).map((value) => (
                 <button
@@ -350,8 +356,10 @@ export function WorkWithMe() {
                   type="button"
                   onClick={() => setStyle(value)}
                   aria-pressed={style === value}
-                  className={`rounded-workbench border px-4 py-2 ${
-                    style === value ? "border-ink bg-ink text-paper" : "border-ink-faint/40"
+                  className={`rounded-workbench border px-5 py-3 font-semibold transition ${
+                    style === value
+                      ? "border-chalk bg-chalk text-board"
+                      : "border-chalk-dim/50 text-chalk hover:border-chalk"
                   }`}
                 >
                   {value === "teach" ? "Teach me" : "Just tell me"}
@@ -361,7 +369,7 @@ export function WorkWithMe() {
           </div>
 
           <div>
-            <p className="text-sm font-medium">Which language should I speak?</p>
+            <p className="text-sm font-semibold text-chalk">Which language should I speak?</p>
             {/* Live speech, not stored clips, so every language is spoken. */}
             <LanguagePicker value={languageId} onChange={setLanguageId} voice="live" className="mt-2" />
           </div>
@@ -369,7 +377,7 @@ export function WorkWithMe() {
           <button
             type="button"
             onClick={() => void startSharing()}
-            className="rounded-workbench bg-ink px-6 py-4 text-lg font-semibold text-paper"
+            className="rounded-workbench bg-chalk px-8 py-5 text-xl font-bold text-board shadow-card transition hover:bg-chalk-bright"
           >
             Share a window and start
           </button>
@@ -378,7 +386,7 @@ export function WorkWithMe() {
               cannot share a screen never reaches the live panel, so a message
               shown only there is a message nobody can read. */}
           {trouble !== "" && (
-            <p role="status" className="rounded-workbench border border-again bg-again-soft p-4 text-sm">
+            <p role="status" className="max-w-xl rounded-workbench border border-again bg-again-soft p-4 text-sm text-again">
               {trouble}
             </p>
           )}
@@ -386,15 +394,18 @@ export function WorkWithMe() {
       ) : (
         <div className="mt-6 space-y-4">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="flex items-center gap-2 text-sm font-medium">
-              <span aria-hidden className="inline-block h-2.5 w-2.5 rounded-full bg-chalk-bright" />
+            <span className="flex items-center gap-2 rounded-workbench border border-pass/50 bg-pass-soft px-3 py-2 text-sm font-semibold text-pass">
+              <span aria-hidden className="relative flex h-2.5 w-2.5 shrink-0">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-pass opacity-70 motion-reduce:hidden" />
+                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-pass" />
+              </span>
               Watching one window
             </span>
             {!listening && (
               <button
                 type="button"
                 onClick={() => void startListening()}
-                className="rounded-workbench bg-chalk px-4 py-2 text-sm font-semibold text-paper"
+                className="rounded-workbench bg-chalk px-4 py-2 text-sm font-semibold text-board"
               >
                 Let me talk
               </button>
@@ -403,7 +414,7 @@ export function WorkWithMe() {
               type="button"
               onClick={() => setMuted((m) => !m)}
               aria-pressed={muted}
-              className="rounded-workbench border border-ink-faint/40 px-3 py-2 text-sm"
+              className="rounded-workbench border border-chalk-dim/50 px-3 py-2 text-sm text-chalk transition hover:border-chalk"
             >
               {muted ? "Unmute" : "Mute"}
             </button>
@@ -411,7 +422,7 @@ export function WorkWithMe() {
               <button
                 type="button"
                 onClick={() => void connectFolder()}
-                className="rounded-workbench border border-ink-faint/40 px-3 py-2 text-sm"
+                className="rounded-workbench border border-chalk-dim/50 px-3 py-2 text-sm text-chalk transition hover:border-chalk"
               >
                 {files.length > 0 ? `${files.length} files connected` : "Connect my folder"}
               </button>
@@ -420,12 +431,12 @@ export function WorkWithMe() {
               <button
                 type="button"
                 onClick={() => setFloating(true)}
-                className="rounded-workbench border border-ink-faint/40 px-3 py-2 text-sm"
+                className="rounded-workbench border border-chalk-dim/50 px-3 py-2 text-sm text-chalk transition hover:border-chalk"
               >
                 Float the panel
               </button>
             )}
-            <label className="flex cursor-pointer items-center gap-2 rounded-workbench border border-ink-faint/40 px-3 py-2 text-sm">
+            <label className="flex cursor-pointer items-center gap-2 rounded-workbench border border-chalk-dim/50 px-3 py-2 text-sm text-chalk">
               <input
                 type="checkbox"
                 checked={headsUp}
@@ -440,7 +451,7 @@ export function WorkWithMe() {
             <button
               type="button"
               onClick={stopSession}
-              className="rounded-workbench bg-paper-sunk px-3 py-2 text-sm font-semibold"
+              className="rounded-workbench border border-again/60 bg-again-soft px-3 py-2 text-sm font-semibold text-again"
             >
               Stop
             </button>
@@ -449,23 +460,23 @@ export function WorkWithMe() {
           {nudge !== "" && (
             <div
               role="status"
-              className="flex flex-wrap items-center gap-3 rounded-workbench border border-chalk/40 bg-chalk-soft p-3"
+              className="flex flex-wrap items-center gap-3 rounded-workbench border border-screen/50 bg-board-deep p-3"
             >
-              <p className="flex-1 font-medium text-chalk">{nudge}</p>
+              <p className="flex-1 font-semibold text-screen">{nudge}</p>
               <button
                 type="button"
                 onClick={() => {
                   setNudge("");
                   void ask("I can see an error on my screen. What is wrong and how do I fix it?");
                 }}
-                className="rounded-workbench bg-ink px-4 py-2 text-sm font-semibold text-paper"
+                className="rounded-workbench bg-chalk px-4 py-2 text-sm font-semibold text-board"
               >
                 Yes, help
               </button>
               <button
                 type="button"
                 onClick={() => setNudge("")}
-                className="rounded-workbench border border-ink-faint/40 px-4 py-2 text-sm font-semibold"
+                className="rounded-workbench border border-chalk-dim/50 px-4 py-2 text-sm font-semibold text-chalk"
               >
                 No thanks
               </button>
@@ -473,27 +484,57 @@ export function WorkWithMe() {
           )}
 
           {skipped.length > 0 && (
-            <p className="text-xs text-ink-faint">
+            <p className="text-xs text-chalk-dim">
               Left alone on purpose: {skipped.slice(0, 5).join(", ")}
               {skipped.length > 5 && ` and ${skipped.length - 5} more`}. Keys and ignored files are never read.
             </p>
           )}
 
-          <video ref={videoRef} muted playsInline className="w-full rounded-workbench border border-ink-faint/30" />
+          {/* The screen you are working on, as big as the page allows, with
+              the answer beside it rather than under it. Scrolling away from
+              your own work to read the answer about it was the thing that
+              made this feel like a chat window instead of somebody sitting
+              next to you. */}
+          <div className="grid gap-5 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:items-start">
+            <div
+              className={`relative overflow-hidden rounded-workbench border-2 transition-colors ${
+                thinking ? "border-screen" : "border-board-edge"
+              }`}
+            >
+              <video ref={videoRef} muted playsInline className="block w-full bg-board-deep" />
 
-          <LivePanel
-            turns={turns}
-            partial={partial}
-            thinking={thinking}
-            trouble={trouble}
-          />
+              {/* Unmistakable, from across a desk: while it is looking, the
+                  screen itself is framed and said to be looked at. */}
+              {thinking && (
+                <p
+                  role="status"
+                  className="absolute left-3 top-3 flex items-center gap-2 rounded-workbench bg-board-deep/90 px-3 py-2 text-sm font-semibold text-screen"
+                >
+                  <span aria-hidden className="relative flex h-3 w-3 shrink-0">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-screen opacity-70 motion-reduce:hidden" />
+                    <span className="relative inline-flex h-3 w-3 rounded-full bg-screen" />
+                  </span>
+                  Looking at your screen
+                </p>
+              )}
+            </div>
+
+            <div className="lg:sticky lg:top-4">
+              <LivePanel
+                turns={turns}
+                partial={partial}
+                thinking={thinking}
+                trouble={trouble}
+              />
+            </div>
+          </div>
 
           {/* Without this nothing can ever confirm a fix, so the recap would
               always have to say "not confirmed yet". Asking is the cheapest
               honest confirmation there is. */}
           {last?.role === "assistant" && last.trustworthy === true && last.confirmed !== true && (
             <div className="flex flex-wrap items-center gap-3 text-sm">
-              <span className="text-ink-soft">Did that work?</span>
+              <span className="text-chalk-dim">Did that work?</span>
               <button
                 type="button"
                 onClick={() =>
@@ -507,7 +548,7 @@ export function WorkWithMe() {
               >
                 Yes, that fixed it
               </button>
-              <span className="text-ink-faint">Or just ask me again.</span>
+              <span className="text-chalk-dim">Or just ask me again.</span>
             </div>
           )}
 
@@ -539,15 +580,15 @@ export function WorkWithMe() {
               value={typed}
               onChange={(event) => setTyped(event.target.value)}
               placeholder="Why is this not working?"
-              className="flex-1 rounded-workbench border border-ink-faint/40 bg-paper px-3 py-2"
+              className="flex-1 rounded-workbench border border-chalk-dim/50 bg-board-soft px-4 py-3 text-chalk placeholder:text-chalk-dim/60"
             />
-            <button type="submit" className="rounded-workbench bg-ink px-4 py-2 font-semibold text-paper">
+            <button type="submit" className="rounded-workbench bg-chalk px-5 py-3 font-bold text-board">
               Ask
             </button>
           </form>
 
           {times && (
-            <p className="text-xs text-ink-faint">
+            <p className="text-xs text-chalk-dim">
               Answered in {(times.total / 1000).toFixed(1)}s · frame {(times.frame / 1000).toFixed(2)}s · sending{" "}
               {(times.upload / 1000).toFixed(2)}s · reading your screen {(times.model / 1000).toFixed(2)}s · checking{" "}
               {(times.check / 1000).toFixed(2)}s · speaking {(times.speak / 1000).toFixed(2)}s

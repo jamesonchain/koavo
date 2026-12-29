@@ -80,8 +80,8 @@ export function WorkRecap({
 
   if (state.kind === "working") {
     return (
-      <section className="rounded-workbench border border-paper-edge bg-paper-sunk p-5">
-        <p role="status" className="text-ink-soft">
+      <section className="rounded-workbench border border-board-edge bg-board-soft p-5">
+        <p role="status" className="text-chalk-dim">
           Writing a short recap of what we just did.
         </p>
       </section>
@@ -90,8 +90,8 @@ export function WorkRecap({
 
   if (state.kind === "none") {
     return (
-      <section className="rounded-workbench border border-paper-edge bg-paper-sunk p-5">
-        <p className="text-ink-soft">
+      <section className="rounded-workbench border border-board-edge bg-board-soft p-5">
+        <p className="text-chalk-dim">
           No recap this time. I did not give you an answer I could stand behind, so there is nothing
           honest to write down. Nothing was saved.
         </p>
@@ -104,8 +104,8 @@ export function WorkRecap({
 
   if (state.kind === "deleted") {
     return (
-      <section className="rounded-workbench border border-paper-edge bg-paper-sunk p-5">
-        <p className="text-ink-soft">Deleted. It is gone from this browser, and we never had a copy.</p>
+      <section className="rounded-workbench border border-board-edge bg-board-soft p-5">
+        <p className="text-chalk-dim">Deleted. It is gone from this browser, and we never had a copy.</p>
         <button type="button" onClick={onClose} className="mt-3 underline underline-offset-4">
           Close
         </button>
@@ -116,19 +116,19 @@ export function WorkRecap({
   const skill = state.recap.practiseSkill === "" ? undefined : skillByLessonId(state.recap.practiseSkill);
 
   return (
-    <section className="rounded-workbench border border-paper-edge bg-paper p-6 shadow-card">
+    <section className="rounded-workbench border border-board-edge bg-board-soft p-6 shadow-card">
       <h2 className="text-xl font-semibold">What we just did</h2>
 
       <dl className="mt-4 space-y-4">
         <div>
-          <dt className="text-sm font-semibold uppercase tracking-widest text-ink-faint">What was wrong</dt>
-          <dd className="mt-1 text-ink-soft">{state.recap.wasWrong}</dd>
+          <dt className="text-sm font-semibold uppercase tracking-widest text-chalk-dim">What was wrong</dt>
+          <dd className="mt-1 text-chalk-dim">{state.recap.wasWrong}</dd>
         </div>
         <div>
-          <dt className="text-sm font-semibold uppercase tracking-widest text-ink-faint">
+          <dt className="text-sm font-semibold uppercase tracking-widest text-chalk-dim">
             {state.recap.fixConfirmed ? "What fixed it" : "What to try"}
           </dt>
-          <dd className="mt-1 text-ink-soft">{state.recap.whatFixed}</dd>
+          <dd className="mt-1 text-chalk-dim">{state.recap.whatFixed}</dd>
           {!state.recap.fixConfirmed && (
             <p className="mt-2 flex items-start gap-2 rounded-workbench bg-again-soft px-3 py-2 text-sm text-again">
               <span aria-hidden>○</span>
@@ -139,11 +139,11 @@ export function WorkRecap({
       </dl>
 
       {skill ? (
-        <div className="mt-6 rounded-workbench border border-chalk/30 bg-chalk-soft p-4">
+        <div className="mt-6 rounded-workbench border border-chalk/30 bg-board-edge p-4">
           <p className="text-sm font-semibold text-chalk">One skill to practise</p>
           <p className="mt-1 font-medium">{skill.lesson.title}</p>
-          <p className="mt-1 text-sm text-ink-soft">{skill.lesson.youWillBeAbleTo}</p>
-          <p className="mt-3 text-sm text-ink-soft">
+          <p className="mt-1 text-sm text-chalk-dim">{skill.lesson.youWillBeAbleTo}</p>
+          <p className="mt-3 text-sm text-chalk-dim">
             Added to{" "}
             <Link href="/today" className="underline underline-offset-4">
               Today
@@ -166,7 +166,7 @@ export function WorkRecap({
         </button>
       </div>
 
-      <p className="mt-4 text-sm text-ink-faint">
+      <p className="mt-4 text-sm text-chalk-dim">
         Text only. Nothing from your screen or your files is in it.
       </p>
     </section>

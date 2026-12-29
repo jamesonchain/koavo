@@ -34,7 +34,7 @@ export function PlanSetup({ onSaved }: { onSaved: () => void }) {
 
   return (
     <form
-      className="rounded-workbench border border-paper-edge bg-paper p-6 shadow-card"
+      className="rounded-workbench border border-board-edge bg-board-soft p-6 shadow-card"
       onSubmit={(event) => {
         event.preventDefault();
         if (!goal || lessonIds.length === 0) return;
@@ -43,21 +43,21 @@ export function PlanSetup({ onSaved }: { onSaved: () => void }) {
       }}
     >
       <h2 className="text-xl font-semibold">Make it a 30 day resolution</h2>
-      <p className="mt-2 text-ink-soft">
+      <p className="mt-2 text-chalk-dim">
         Pick what you are after and how long you have each day. Koavo lays out short sessions that mix
         fields, because code on Monday and interview practice on Tuesday sticks better than four days of
         code.
       </p>
 
       <fieldset className="mt-6">
-        <legend className="text-sm font-semibold uppercase tracking-widest text-ink-faint">
+        <legend className="text-sm font-semibold uppercase tracking-widest text-chalk-dim">
           What are you after
         </legend>
         <div className="mt-3 space-y-2">
           {goals.map((entry) => (
             <label
               key={entry.id}
-              className="flex cursor-pointer items-start gap-3 rounded-workbench border border-paper-edge p-3 has-[:checked]:border-chalk has-[:checked]:bg-chalk-soft"
+              className="flex cursor-pointer items-start gap-3 rounded-workbench border border-board-edge p-3 has-[:checked]:border-chalk has-[:checked]:bg-board-edge"
             >
               <input
                 type="radio"
@@ -74,14 +74,14 @@ export function PlanSetup({ onSaved }: { onSaved: () => void }) {
       </fieldset>
 
       <fieldset className="mt-6">
-        <legend className="text-sm font-semibold uppercase tracking-widest text-ink-faint">
+        <legend className="text-sm font-semibold uppercase tracking-widest text-chalk-dim">
           Minutes a day
         </legend>
         <div className="mt-3 flex flex-wrap gap-2">
           {minuteChoices.map((choice) => (
             <label
               key={choice}
-              className="cursor-pointer rounded-workbench border border-paper-edge px-4 py-2 font-medium has-[:checked]:border-chalk has-[:checked]:bg-chalk-soft"
+              className="cursor-pointer rounded-workbench border border-board-edge px-4 py-2 font-medium has-[:checked]:border-chalk has-[:checked]:bg-board-edge"
             >
               <input
                 type="radio"
@@ -99,11 +99,11 @@ export function PlanSetup({ onSaved }: { onSaved: () => void }) {
 
       <button
         type="submit"
-        className="mt-6 w-full rounded-workbench bg-ink px-6 py-4 text-lg font-semibold text-paper transition hover:bg-ink-soft sm:w-auto"
+        className="mt-6 w-full rounded-workbench bg-chalk px-6 py-4 text-lg font-semibold text-board transition hover:bg-chalk-bright sm:w-auto"
       >
         Start my 30 days
       </button>
-      <p className="mt-3 text-sm text-ink-faint">
+      <p className="mt-3 text-sm text-chalk-dim">
         Kept in this browser. No sign up, and nothing is sent to us.
       </p>
     </form>

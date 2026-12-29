@@ -56,7 +56,7 @@ export function WakeApi() {
     <div
       role="status"
       aria-live="polite"
-      className={`fixed bottom-4 left-1/2 z-40 -translate-x-1/2 rounded-full border border-paper-line bg-paper px-4 py-2 text-sm text-ink-soft shadow-sm ${script}`}
+      className={`fixed bottom-4 left-1/2 z-40 -translate-x-1/2 rounded-full border border-board-edge bg-board-soft px-4 py-2 text-sm text-chalk-dim shadow-sm ${script}`}
     >
       {t("wake.slow")}
     </div>

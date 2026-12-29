@@ -42,6 +42,8 @@ export interface AnswerRun {
     readonly model: string;
     readonly grade: string;
   }[];
+  /** Who graded it, shown on the page so nobody has to guess. */
+  readonly gradedBy?: string;
 }
 
 function resultsDir(): string {
@@ -84,6 +86,9 @@ export interface KindNumbers {
   readonly asked: number;
   readonly answered: number;
   readonly declined: number;
+  readonly right: number;
+  readonly wrong: number;
+  readonly unsure: number;
 }
 
 /**
@@ -96,10 +101,52 @@ export function byKind(run: AnswerRun): KindNumbers[] {
   return kinds.map((kind) => {
     const rows = gate.filter((row) => row.kind === kind);
     const answered = rows.filter((row) => row.trustworthy).length;
-    return { kind, asked: rows.length, answered, declined: rows.length - answered };
+    const graded = (name: string) => rows.filter((row) => row.grade === name).length;
+    return {
+      kind,
+      asked: rows.length,
+      answered,
+      declined: rows.length - answered,
+      right: graded("right"),
+      wrong: graded("wrong"),
+      unsure: graded("unsure"),
+    };
   });
 }
 
 export function gateRows(run: AnswerRun): AnswerRun["rows"] {
   return run.rows.filter((row) => row.split === "gate");
+}
+
+export interface Grades {
+  readonly graded: number;
+  readonly right: number;
+  readonly wrong: number;
+  readonly unsure: number;
+  readonly total: number;
+  /** Confidently wrong answers as a share of every question asked. */
+  readonly wrongRate: number;
+}
+
+/**
+ * What the grading came to.
+ *
+ * An unsure answer is one Koavo refused to stand behind. It is not counted as
+ * wrong, because saying so is the behaviour we want, and not as right either.
+ * The rate that matters is the confidently wrong one, measured against every
+ * question asked rather than against the ones it chose to answer, because a
+ * learner asks all fifty.
+ */
+export function grades(run: AnswerRun): Grades {
+  const rows = gateRows(run);
+  const of = (name: string) => rows.filter((row) => row.grade === name).length;
+  const wrong = of("wrong");
+  return {
+    graded: rows.filter((row) => row.grade !== "").length,
+    right: of("right"),
+    wrong,
+    unsure: of("unsure"),
+    total: rows.length,
+    wrongRate: rows.length === 0 ? 0 : wrong / rows.length,
+  };
 }

@@ -17,6 +17,10 @@ import { saveFinished, saveStepResult } from "@/lib/record-progress";
 import { Speaker } from "@/lib/speaker";
 import { playSound } from "@/lib/sounds";
 import { lineIn } from "@/lib/lesson-text";
+import { CodeEditor } from "@/components/coach/CodeEditor";
+import { FoldProgress } from "@/components/coach/FoldProgress";
+import { PageSketch } from "@/components/coach/PageSketch";
+import { lineForMistake } from "@/lib/highlight-html";
 import { useLanguageChoice } from "@/lib/language-choice";
 
 const startingHtml = `<!doctype html>
@@ -35,6 +39,18 @@ type Mark = { readonly kind: "pass" } | { readonly kind: "again"; readonly text:
 export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; fromMemory?: boolean }) {
   const engineLesson = useMemo(() => toEngineLesson(lesson), [lesson]);
   const [source, setSource] = useState(startingHtml);
+  // Empty means nothing a browser would draw, not an empty string. The
+  // starting file already has a doctype, a head and a title in it, and none
+  // of that puts a mark on the page.
+  const pageIsEmpty = useMemo(
+    () =>
+      source
+        .replace(/<!--[\s\S]*?-->/g, "")
+        .replace(/<(head|script|style)\b[^>]*>[\s\S]*?<\/\1\s*>/gi, "")
+        .replace(/<[^>]*>/g, "")
+        .trim() === "",
+    [source],
+  );
   const [state, setState] = useState<CoachState>(() => initialState());
   const [spoken, setSpoken] = useState<string>("");
   const [mark, setMark] = useState<Mark>({ kind: "none" });
@@ -42,6 +58,8 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
   const [passedBanner, setPassedBanner] = useState<string>("");
   const [results, setResults] = useState<readonly StepResult[]>([]);
   const [hintText, setHintText] = useState<string>("");
+  // Which mistake the chalk mark is pointing at, if any.
+  const [markedMistake, setMarkedMistake] = useState<string | undefined>(undefined);
   const [muted, setMuted] = useState(false);
   const stepStartedAt = useRef<number>(Date.now());
   const speakerRef = useRef<Speaker | undefined>(undefined);
@@ -79,8 +97,17 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
           const text = lineIn(languageId, lesson.id, effect.lineKey, effect.text);
           // The instruction line always holds the step. A hint has its own
           // place, and a fix replaces the line only while it is being corrected.
-          if (effect.kind === "step") setSpoken(text);
-          if (effect.kind === "fix") setMark({ kind: "again", text });
+          if (effect.kind === "step") {
+            setSpoken(text);
+            // A new step has nothing wrong in it yet, so the chalk goes.
+            setMarkedMistake(undefined);
+          }
+          if (effect.kind === "fix") {
+            setMark({ kind: "again", text });
+            // The engine files a fix under `stepId:fix:mistakeId`, so the id
+            // comes from the key rather than from guessing at the words.
+            setMarkedMistake(effect.lineKey.split(":")[2]);
+          }
           if (effect.kind === "hint") setHintText(text);
           void speakerRef.current?.say(text, languageId);
         }
@@ -175,9 +202,9 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
 
   return (
     <main id="main" className="flex min-h-dvh flex-col lg:flex-row">
-      <section className="flex flex-1 flex-col border-b border-ink-faint/20 lg:border-b-0 lg:border-r">
-        <div className="flex items-center justify-between gap-3 px-4 py-3">
-          <p className="text-xs font-semibold uppercase tracking-widest text-ink-faint">
+      <section className="order-2 flex flex-1 flex-col border-b border-board-edge bg-board lg:order-1 lg:border-b-0 lg:border-r">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-chalk-dim">
             {t("coach.stepOf")
               .replace("{n}", String(Math.min(state.stepIndex + 1, lesson.steps.length)))
               .replace("{total}", String(lesson.steps.length))}
@@ -187,42 +214,43 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
               type="button"
               onClick={() => setMuted((m) => !m)}
               aria-pressed={muted}
-              className="rounded-workbench border border-paper-line px-3 py-1 text-xs font-medium text-ink-soft"
+              className="rounded-workbench border border-chalk-dim/40 px-3 py-1 text-xs font-medium text-chalk-dim"
             >
               {muted ? t("coach.soundOff") : t("coach.soundOn")}
             </button>
-            <span className="text-xs text-ink-faint">{lesson.title}</span>
+            <span className="text-xs text-chalk-dim">{lesson.title}</span>
           </div>
         </div>
-        <label className="sr-only" htmlFor="editor">
-          {t("coach.yourHtml")}
-        </label>
-        <textarea
-          id="editor"
-          value={source}
-          onChange={(event) => setSource(event.target.value)}
-          spellCheck={false}
-          className="h-72 flex-1 resize-none bg-paper-sunk px-4 py-3 font-mono text-sm leading-relaxed outline-none lg:h-auto"
-        />
+
+        <div className="flex flex-1 flex-col px-4 pb-4">
+          <CodeEditor
+            value={source}
+            onChange={setSource}
+            label={t("coach.yourHtml")}
+            markedLine={lineForMistake(source, markedMistake)}
+          />
+        </div>
       </section>
 
       {/* The instruction comes first, above the preview. What to do must be the
           first thing seen, not something found under an empty white page. */}
-      <section className="flex flex-1 flex-col">
+      <section className="order-1 flex flex-1 flex-col lg:order-2">
         <div
           className={`border-b px-4 py-4 ${
             passedBanner !== ""
               ? "border-pass bg-pass-soft"
               : mark.kind === "again"
-                ? "border-again bg-again-soft"
-                : "border-ink-faint/20 bg-paper"
+                ? "border-again bg-again-soft text-chalk"
+                : "border-board-edge bg-board-soft"
           }`}
           aria-live="polite"
         >
+          <div className="flex items-start gap-4">
+            <div className="min-w-0 flex-1">
           {finished ? (
             <div>
               <p className="text-instruction">{t("coach.builtIt")}</p>
-              <p className="mt-1 text-sm text-ink-soft">
+              <p className="mt-1 text-sm text-chalk-dim">
                 {results.filter((r) => r.outcome === "passed").length} of {lesson.steps.length} steps checked by a real
                 test. {results.filter((r) => r.hintsUsed === 0).length} with no help at all.
               </p>
@@ -235,7 +263,10 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
                   {passedBanner}
                 </p>
               )}
-              <p className="flex items-start gap-2 text-instruction">
+              <p
+                key={state.stepIndex}
+                className="flex items-start gap-2 text-instruction text-chalk motion-safe:animate-riseIn"
+              >
                 {mark.kind === "again" && <span aria-hidden className="text-again">○</span>}
                 <span>{mark.kind === "again" ? mark.text : spoken}</span>
               </p>
@@ -246,10 +277,10 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
                   const passed = outcome?.passed === true;
                   return (
                     <li key={check.id} className="flex items-start gap-2">
-                      <span aria-hidden className={passed ? "text-pass" : "text-ink-faint"}>
+                      <span aria-hidden className={passed ? "text-pass" : "text-chalk-dim"}>
                         {passed ? "✓" : "·"}
                       </span>
-                      <span className={passed ? "text-pass" : "text-ink-soft"}>
+                      <span className={passed ? "text-pass" : "text-chalk-dim"}>
                         {lineIn(languageId, lesson.id, `${step.id}:check:${check.id}`, check.statement)}
                         <span className="sr-only">{passed ? " Passed." : " Not yet."}</span>
                       </span>
@@ -259,27 +290,59 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
               </ul>
 
               {hintText !== "" && (
-                <p className="mt-3 rounded-workbench bg-chalk-soft px-3 py-2 text-sm text-chalk">{hintText}</p>
+                <p className="mt-3 rounded-workbench border border-screen/40 bg-board-deep px-3 py-2 text-sm text-screen">
+                  {hintText}
+                </p>
               )}
 
               <button
                 type="button"
                 onClick={askForHint}
-                className="mt-3 rounded-workbench border border-ink-faint/40 px-4 py-2 text-sm font-medium"
+                className="mt-3 rounded-workbench border border-chalk-dim/50 px-4 py-2 text-sm font-semibold text-chalk transition hover:border-chalk"
               >
                 {state.hintsUsed === 0 ? t("coach.stuck") : t("coach.anotherHint")}
               </button>
             </>
           )}
+            </div>
+
+            {/* The sheet folds here, beside what you are being asked to do,
+                where there is room for it to be seen. */}
+            <FoldProgress
+              className="shrink-0"
+              total={lesson.steps.length}
+              done={results.filter((r) => r.outcome === "passed").length}
+            />
+          </div>
         </div>
 
-        <div className="flex-1 bg-white">
-          <iframe
-            title="Your page"
-            sandbox=""
-            srcDoc={previewDocument(source)}
-            className="h-64 w-full border-0 lg:h-full"
-          />
+        {/* The learner's page, in a browser frame, so it reads as a page and
+            not as a blank area of the app. */}
+        <div className="flex flex-1 flex-col p-4">
+          <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-workbench border border-board-edge shadow-sheet">
+            <div className="flex items-center gap-1.5 bg-board-deep px-3 py-2">
+              <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-camera/70" />
+              <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-code/70" />
+              <span aria-hidden className="h-2.5 w-2.5 rounded-full bg-pass/70" />
+              <span className="ml-2 text-xs text-chalk-dim">{t("coach.yourPage")}</span>
+            </div>
+            <div className="relative flex min-h-0 flex-1 flex-col bg-paper">
+              <iframe
+                title={t("coach.yourPage")}
+                sandbox=""
+                srcDoc={previewDocument(source)}
+                className="h-64 w-full flex-1 border-0 bg-paper lg:h-auto"
+              />
+              {/* An empty preview is just a white rectangle, which reads as a
+                  fault. A sketch says what the space is for. */}
+              {pageIsEmpty && (
+                <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-3 bg-paper px-6">
+                  <PageSketch className="w-full max-w-[18rem]" />
+                  <p className="text-center text-sm text-ink-faint">{t("coach.emptyPage")}</p>
+                </div>
+              )}
+            </div>
+          </div>
           <p className="sr-only">{t("coach.previewNote")}</p>
         </div>
       </section>
