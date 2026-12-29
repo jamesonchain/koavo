@@ -4,20 +4,25 @@ import { lessons } from "./lessons";
 export type Field = LessonJson["field"];
 export type Source = LessonJson["source"];
 
-/** How a step is checked, in the learner's words rather than ours. */
-export const sourceLabels: Record<Source, string> = {
-  code: "Real tests run on your code",
-  screen: "Koavo looks at the one window you share",
-  camera: "Koavo looks at your work through the camera",
-  voice: "Koavo writes down what you said and checks each point",
+/**
+ * Labels are keys now, not sentences.
+ *
+ * They used to be English strings baked into the card, so a Hindi learner got
+ * a Hindi page with an English label on every skill in it.
+ */
+export const sourceKeys: Record<Source, string> = {
+  code: "source.code",
+  screen: "source.screen",
+  camera: "source.camera",
+  voice: "source.voice",
 };
 
-export const fieldLabels: Record<Field, string> = {
-  tech: "Tech",
-  work: "Work",
-  career: "Career",
-  practical: "Practical",
-  culture: "Culture",
+export const fieldKeys: Record<Field, string> = {
+  tech: "field.tech",
+  work: "field.work",
+  career: "field.career",
+  practical: "field.practical",
+  culture: "field.culture",
 };
 
 export const fieldsInOrder: readonly Field[] = ["tech", "work", "career", "practical", "culture"];
@@ -60,8 +65,8 @@ const maturity: Record<string, { readonly level: Maturity; readonly why: string 
 
 export interface SkillCard {
   readonly lesson: LessonJson;
-  readonly fieldLabel: string;
-  readonly sourceLabel: string;
+  readonly fieldKey: string;
+  readonly sourceKey: string;
   /** Sharing a window and typing code both want a real keyboard. */
   readonly laptopOnly: boolean;
   readonly stepCount: number;
@@ -69,12 +74,19 @@ export interface SkillCard {
   readonly maturity: Maturity;
   /** Why it is marked that way, in one sentence a learner can read. */
   readonly maturityWhy: string;
+  /** The same sentence as a text key, so it can be read in Hindi. */
+  readonly maturityWhyKey: string;
+  readonly titleKey: string;
+  readonly canKey: string;
 }
 
 export const skills: readonly SkillCard[] = lessons.map((lesson) => ({
   lesson,
-  fieldLabel: fieldLabels[lesson.field],
-  sourceLabel: sourceLabels[lesson.source],
+  fieldKey: fieldKeys[lesson.field],
+  sourceKey: sourceKeys[lesson.source],
+  titleKey: `lesson.${lesson.id}.title`,
+  canKey: `lesson.${lesson.id}.can`,
+  maturityWhyKey: `lesson.${lesson.id}.why`,
   laptopOnly: lesson.source === "screen" || lesson.source === "code",
   stepCount: lesson.steps.length,
   checkCount: lesson.steps.reduce((total, step) => total + step.checks.length, 0),
@@ -94,16 +106,23 @@ export function skillByLessonId(lessonId: string): SkillCard | undefined {
  *
  * The page used to call them written but not yet proven. They are not written.
  */
-export const nextInLine: readonly { title: string; field: Field; source: Source; note: string }[] = [
-  { title: "SQL basics", field: "tech", source: "code", note: "Tests would run on a real database in your browser" },
-  { title: "Python basics", field: "tech", source: "code", note: "Tests would run on your real code" },
-  { title: "Git", field: "tech", source: "code", note: "Tests would run on a real repository" },
-  { title: "Tie a tie", field: "practical", source: "camera", note: "The camera would watch your hands" },
+export const nextInLine: readonly {
+  id: string;
+  titleKey: string;
+  field: Field;
+  source: Source;
+  noteKey: string;
+}[] = [
+  { id: "sql", titleKey: "next.sql.title", field: "tech", source: "code", noteKey: "next.sql.note" },
+  { id: "python", titleKey: "next.python.title", field: "tech", source: "code", noteKey: "next.python.note" },
+  { id: "git", titleKey: "next.git.title", field: "tech", source: "code", noteKey: "next.git.note" },
+  { id: "tie", titleKey: "next.tie.title", field: "practical", source: "camera", noteKey: "next.tie.note" },
   {
-    title: "A first conversation in a new language",
+    id: "conversation",
+    titleKey: "next.conversation.title",
     field: "culture",
     source: "voice",
-    note: "Koavo would listen to you speak it",
+    noteKey: "next.conversation.note",
   },
 ];
 
@@ -120,14 +139,14 @@ export function plannedInField(field: Field): readonly (typeof nextInLine)[numbe
  */
 export function libraryByField(): readonly {
   field: Field;
-  label: string;
+  labelKey: string;
   live: readonly SkillCard[];
   planned: readonly (typeof nextInLine)[number][];
 }[] {
   return fieldsInOrder
     .map((field) => ({
       field,
-      label: fieldLabels[field],
+      labelKey: fieldKeys[field],
       live: skills.filter((skill) => skill.lesson.field === field),
       planned: plannedInField(field),
     }))

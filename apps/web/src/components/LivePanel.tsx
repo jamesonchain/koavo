@@ -1,6 +1,7 @@
 "use client";
 
-import type { ScreenAnswer } from "@koavo/shared";
+import { textFor, type ScreenAnswer } from "@koavo/shared";
+import { useLanguageChoice } from "@/lib/language-choice";
 
 export interface PanelTurn {
   readonly role: "user" | "assistant";
@@ -29,6 +30,9 @@ export function LivePanel({
   trouble: string;
   compact?: boolean;
 }) {
+  const [languageId] = useLanguageChoice();
+  const t = textFor(languageId);
+
   return (
     <div className={compact ? "space-y-2" : "space-y-3"}>
       {trouble !== "" && (
@@ -60,7 +64,9 @@ export function LivePanel({
               {turn.content}
             </p>
             {turn.answer?.lookAt !== undefined && turn.answer.lookAt !== "" && (
-              <p className="mt-2 text-sm font-semibold text-code">Look at: {turn.answer.lookAt}</p>
+              <p className="mt-2 text-sm font-semibold text-code">
+                {t("panel.lookAt")} {turn.answer.lookAt}
+              </p>
             )}
             {turn.answer?.snippet !== undefined && turn.answer.snippet !== "" && (
               <div className="mt-2">
@@ -72,18 +78,18 @@ export function LivePanel({
                   onClick={() => void navigator.clipboard.writeText(turn.answer?.snippet ?? "")}
                   className="mt-1 text-xs font-semibold text-chalk underline underline-offset-2"
                 >
-                  Copy
+                  {t("panel.copy")}
                 </button>
               </div>
             )}
             {turn.answer?.risky === true && (
               <p className="mt-2 rounded border border-again/50 bg-again-soft px-3 py-2 text-sm font-semibold text-again">
-                Careful: this changes or removes things. Read it before you run it.
+                {t("panel.careful")}
               </p>
             )}
             {turn.role === "assistant" && turn.trustworthy === false && (
               <p className="mt-2 text-sm text-again">
-                I could not confirm this against your screen, so treat it as a guess.
+                {t("panel.notConfirmed")}
               </p>
             )}
           </div>

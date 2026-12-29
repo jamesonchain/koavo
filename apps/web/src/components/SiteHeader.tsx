@@ -4,6 +4,7 @@ import Link from "next/link";
 import { brand, textFor, uiScript, isUiLanguage } from "@koavo/shared";
 import { useLanguageChoice } from "@/lib/language-choice";
 import { ChalkDoodle } from "@/components/chalk/ChalkDoodle";
+import { HeaderLanguage, EnglishInsteadNote } from "@/components/HeaderLanguage";
 
 /**
  * The way back out of wherever you are, on a board rather than on paper.
@@ -59,7 +60,9 @@ export function SiteHeader({ short = false }: { readonly short?: boolean }) {
             </li>
           ))}
         </ul>
+        <HeaderLanguage className="ms-auto" />
       </nav>
+      <EnglishInsteadNote className="mx-auto max-w-5xl px-5 pb-2" />
     </header>
   );
 }

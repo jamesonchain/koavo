@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { LessonJson } from "@koavo/shared";
+import { textFor, type LessonJson } from "@koavo/shared";
 import {
   initialState,
   mergeViews,
@@ -21,6 +21,8 @@ import { lineIn } from "@/lib/lesson-text";
 import { toEngineLesson } from "@/lib/engine-lesson";
 import { saveFinished, saveStepResult } from "@/lib/record-progress";
 import { useSessionId } from "@/lib/session-id";
+import { LeaveLesson } from "@/components/coach/LeaveLesson";
+import { FinishActions } from "@/components/coach/FinishActions";
 
 type Trouble = "none" | "no-camera" | "paused" | "limit" | "offline" | "error";
 
@@ -29,6 +31,7 @@ export function CameraCoach({
   languageId,
   source = "camera",
   fromMemory = false,
+  onRestart,
 }: {
   lesson: LessonJson;
   languageId: string;
@@ -36,7 +39,10 @@ export function CameraCoach({
   source?: "camera" | "screen";
   /** The coach stays silent and nothing counts unless it is done unaided. */
   fromMemory?: boolean;
+  /** Starts the lesson again by remounting, so nothing is carried over. */
+  onRestart?: () => void;
 }) {
+  const t = useMemo(() => textFor(languageId), [languageId]);
   const engineLesson: Lesson = useMemo(() => toEngineLesson(lesson), [lesson]);
   const [state, setState] = useState<CoachState>(() => initialState());
   const [caption, setCaption] = useState("");
@@ -205,7 +211,7 @@ export function CameraCoach({
             : // One window or tab, chosen by the learner. Never the whole screen.
               await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: 5 }, audio: false });
         if (cancelled) {
-          stream.getTracks().forEach((t) => t.stop());
+          stream.getTracks().forEach((track) => track.stop());
           return;
         }
         streamRef.current = stream;
@@ -242,7 +248,7 @@ export function CameraCoach({
       watcherRef.current?.stop();
       inFlight.current?.abort();
       speaker.stop();
-      streamRef.current?.getTracks().forEach((t) => t.stop());
+      streamRef.current?.getTracks().forEach((track) => track.stop());
     };
     // Runs once on purpose: re-opening the camera would restart the stream in
     // the middle of a step. The two callbacks it needs come from refs above,
@@ -302,6 +308,7 @@ export function CameraCoach({
           )}
         </p>
         <div className="flex items-center gap-2">
+          <LeaveLesson unfinished={!finished && results.length > 0} />
           <button
             type="button"
             onClick={() => send({ type: state.phase === "paused" ? "resume" : "pause" })}
@@ -313,7 +320,7 @@ export function CameraCoach({
             type="button"
             onClick={() => {
               watcherRef.current?.stop();
-              streamRef.current?.getTracks().forEach((t) => t.stop());
+              streamRef.current?.getTracks().forEach((track) => track.stop());
               send({ type: "stop" });
             }}
             className="rounded-workbench bg-paper px-3 py-1.5 text-sm font-semibold text-ink"
@@ -337,10 +344,13 @@ export function CameraCoach({
         >
           {finished ? (
             <>
-              <p className="text-instruction-lg">That is the last step.</p>
+              <p className="text-instruction-lg">{t("finish.lastStep")}</p>
               <p className="mt-2 text-base opacity-90">
-                {confirmed} of {lesson.steps.length} steps checked by {source === "camera" ? "camera" : "looking at your screen"}.
+                {(source === "camera" ? t("finish.byCamera") : t("finish.byScreen"))
+                  .replace("{passed}", String(confirmed))
+                  .replace("{total}", String(lesson.steps.length))}
               </p>
+              <FinishActions className="mt-4" onAgain={() => onRestart?.()} />
             </>
           ) : (
             <>

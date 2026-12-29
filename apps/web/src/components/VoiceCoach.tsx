@@ -18,6 +18,8 @@ import { lineIn } from "@/lib/lesson-text";
 import { toEngineLesson } from "@/lib/engine-lesson";
 import { saveFinished, saveStepResult } from "@/lib/record-progress";
 import { useSessionId } from "@/lib/session-id";
+import { LeaveLesson } from "@/components/coach/LeaveLesson";
+import { FinishActions } from "@/components/coach/FinishActions";
 
 type Trouble = "none" | "no-microphone" | "paused" | "limit" | "offline" | "error";
 
@@ -29,10 +31,13 @@ export function VoiceCoach({
   lesson,
   languageId,
   fromMemory = false,
+  onRestart,
 }: {
   lesson: LessonJson;
   languageId: string;
   fromMemory?: boolean;
+  /** Starts the lesson again by remounting, so nothing is carried over. */
+  onRestart?: () => void;
 }) {
   const engineLesson: Lesson = useMemo(() => toEngineLesson(lesson), [lesson]);
   const [state, setState] = useState<CoachState>(() => initialState());
@@ -212,6 +217,7 @@ export function VoiceCoach({
         <a href="/progress" className="mt-6 underline underline-offset-4">
           See what this added to your progress
         </a>
+        <FinishActions className="mt-6" onAgain={() => onRestart?.()} />
       </main>
     );
   }
@@ -225,6 +231,7 @@ export function VoiceCoach({
         <p className="text-xs font-semibold uppercase tracking-widest text-chalk-dim">
           Part {Math.min(state.stepIndex + 1, lesson.steps.length)} of {lesson.steps.length}
         </p>
+        <LeaveLesson unfinished={results.length > 0} />
         <span className="flex items-center gap-2 text-xs text-chalk-dim">
           {listening ? (
             <>

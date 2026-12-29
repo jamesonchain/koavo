@@ -76,6 +76,7 @@ export function workRouter(): Router {
         model: result.model,
         milliseconds: result.milliseconds,
         stages: result.stages,
+        lineConfirmed: result.lineConfirmed,
       });
     } catch (error) {
       if (error instanceof DailyCapReachedError) {

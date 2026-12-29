@@ -2,16 +2,19 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { calendarFileName, reminderCalendar } from "@koavo/shared";
+import { calendarFileName, reminderCalendar, textFor } from "@koavo/shared";
 import { clearPlan, readProgress, summarise, type Progress, type Summary } from "@/lib/progress";
 import { skillByLessonId } from "@/lib/skills";
 import { PlanSetup } from "./PlanSetup";
+import { useLanguageChoice } from "@/lib/language-choice";
 
 export function TodayView() {
   // Progress lives in localStorage, which the server cannot see, so the first
   // paint says loading rather than guessing at an empty day.
   const [state, setState] = useState<{ progress: Progress; summary: Summary } | undefined>();
   const [hour, setHour] = useState(19);
+  const [languageId] = useLanguageChoice();
+  const t = textFor(languageId);
 
   const refresh = useCallback(() => {
     const progress = readProgress();
@@ -23,7 +26,7 @@ export function TodayView() {
   }, [refresh]);
 
   if (!state) {
-    return <p className="text-chalk-dim">Reading your progress from this browser.</p>;
+    return <p className="text-chalk-dim">{t("today.reading")}</p>;
   }
 
   const { progress, summary } = state;
@@ -38,7 +41,7 @@ export function TodayView() {
   return (
     <div className="space-y-8">
       <section>
-        <p className="text-sm text-chalk-dim">Your goal</p>
+        <p className="text-sm text-chalk-dim">{t("today.yourGoal")}</p>
         <p className="text-lg font-medium">{progress.plan.goal}</p>
       </section>
 
@@ -46,42 +49,41 @@ export function TodayView() {
         <section className="rounded-workbench border border-board-edge bg-board-soft p-6 shadow-card">
           {todayPlan.fromMemory ? (
             <p className="inline-block rounded-workbench bg-board-edge px-3 py-1 text-sm font-semibold text-chalk">
-              From memory today
+              {t("today.fromMemoryToday")}
             </p>
           ) : null}
-          <h2 className="mt-3 text-2xl font-semibold">{skill.lesson.title}</h2>
+          <h2 className="mt-3 text-2xl font-semibold">{t(skill.titleKey)}</h2>
           <p className="mt-2 text-chalk-dim">
-            {todayPlan.fromMemory
-              ? "A new task, no help, and the coach stays silent. Finish this with nothing spoken and the skill is yours."
-              : skill.lesson.youWillBeAbleTo}
+            {todayPlan.fromMemory ? t("today.fromMemoryBody") : t(skill.canKey)}
           </p>
-          <p className="mt-3 text-sm text-chalk-dim">About {todayPlan.minutes} minutes</p>
+          <p className="mt-3 text-sm text-chalk-dim">
+            {t("today.aboutMinutes").replace("{n}", String(todayPlan.minutes))}
+          </p>
           <Link
             href={todayPlan.fromMemory ? `/coach/${skill.lesson.id}?fromMemory=1` : `/coach/${skill.lesson.id}`}
             className="mt-5 inline-block rounded-workbench bg-chalk px-6 py-4 text-lg font-semibold text-board transition hover:bg-chalk-bright"
           >
-            {todayPlan.fromMemory ? "Show me what I can do" : "Start today's session"}
+            {todayPlan.fromMemory ? t("today.showMe") : t("today.startSession")}
           </Link>
         </section>
       ) : (
         <section className="rounded-workbench border border-board-edge bg-board-soft p-6">
-          <h2 className="text-xl font-semibold">Nothing planned for today</h2>
+          <h2 className="text-xl font-semibold">{t("today.nothingPlanned")}</h2>
           <p className="mt-2 text-chalk-dim">
-            Your 30 days started on {progress.plan.startedOn} and ran to{" "}
-            {progress.plan.days[progress.plan.days.length - 1]?.day}. Pick any skill whenever you like.
+            {t("today.ranFromTo")
+              .replace("{from}", progress.plan.startedOn)
+              .replace("{to}", progress.plan.days[progress.plan.days.length - 1]?.day ?? "")}
           </p>
           <Link href="/skills" className="mt-4 inline-block underline underline-offset-4">
-            Browse the skills
+            {t("today.browse")}
           </Link>
         </section>
       )}
 
       {progress.workSkills.length > 0 ? (
         <section className="rounded-workbench border border-chalk/30 bg-board-edge p-6">
-          <h2 className="text-xl font-semibold text-chalk">From your own work</h2>
-          <p className="mt-2 text-chalk-dim">
-            Picked out while Koavo was helping you with something real.
-          </p>
+          <h2 className="text-xl font-semibold text-chalk">{t("today.fromYourWork")}</h2>
+          <p className="mt-2 text-chalk-dim">{t("today.fromYourWorkBody")}</p>
           <ul className="mt-4 space-y-2">
             {progress.workSkills.slice(-3).reverse().map((entry) => {
               const workSkill = skillByLessonId(entry.lessonId);
@@ -89,9 +91,9 @@ export function TodayView() {
               return (
                 <li key={`${entry.lessonId}-${entry.day}`}>
                   <Link href={`/coach/${entry.lessonId}`} className="font-medium underline underline-offset-4">
-                    {workSkill.lesson.title}
+                    {t(workSkill.titleKey)}
                   </Link>
-                  <span className="text-chalk-dim"> added {entry.day}</span>
+                  <span className="text-chalk-dim"> {t("today.added").replace("{day}", entry.day)}</span>
                 </li>
               );
             })}
@@ -101,11 +103,8 @@ export function TodayView() {
 
       {summary.review.length > 0 ? (
         <section className="rounded-workbench border border-again/40 bg-again-soft p-6">
-          <h2 className="text-xl font-semibold text-again">Coming back today</h2>
-          <p className="mt-2 text-chalk-dim">
-            Mistakes you made before. They come back after one day, then three, seven and fourteen, until
-            they stop being mistakes.
-          </p>
+          <h2 className="text-xl font-semibold text-again">{t("today.comingBack")}</h2>
+          <p className="mt-2 text-chalk-dim">{t("today.comingBackBody")}</p>
           <ul className="mt-4 space-y-2">
             {summary.review.map((memory) => {
               const reviewSkill = skillByLessonId(memory.lessonId);
@@ -113,7 +112,9 @@ export function TodayView() {
               const mistake = step?.mistakes.find((m) => m.id === memory.mistakeId);
               return (
                 <li key={`${memory.lessonId}-${memory.stepId}-${memory.mistakeId}`} className="text-chalk-dim">
-                  <span className="font-medium text-chalk">{reviewSkill?.lesson.title ?? memory.lessonId}</span>
+                  <span className="font-medium text-chalk">
+                    {reviewSkill ? t(reviewSkill.titleKey) : memory.lessonId}
+                  </span>
                   {mistake ? `: ${mistake.looksLike}` : `: ${memory.mistakeId}`}
                 </li>
               );
@@ -124,28 +125,25 @@ export function TodayView() {
 
       <section className="flex flex-wrap gap-6 rounded-workbench border border-board-edge bg-board-soft p-6">
         <div>
-          <p className="text-sm text-chalk-dim">Days in a row</p>
+          <p className="text-sm text-chalk-dim">{t("today.daysInARow")}</p>
           <p className="text-2xl font-semibold">{summary.streak.current}</p>
         </div>
         <div>
-          <p className="text-sm text-chalk-dim">Longest</p>
+          <p className="text-sm text-chalk-dim">{t("today.longest")}</p>
           <p className="text-2xl font-semibold">{summary.streak.longest}</p>
         </div>
         <div>
-          <p className="text-sm text-chalk-dim">Days you can miss this week</p>
+          <p className="text-sm text-chalk-dim">{t("today.missesLeft")}</p>
           <p className="text-2xl font-semibold">{summary.streak.missesLeft}</p>
         </div>
       </section>
 
       <section className="rounded-workbench border border-board-edge p-5">
-        <h2 className="text-lg font-semibold">Put it in your calendar</h2>
-        <p className="mt-2 text-chalk-dim">
-          One repeating reminder, at a time you choose, for the whole 30 days. It goes into your own
-          calendar. We send no email and we have no address to send one to.
-        </p>
+        <h2 className="text-lg font-semibold">{t("today.calendar")}</h2>
+        <p className="mt-2 text-chalk-dim">{t("today.calendarBody")}</p>
         <div className="mt-4 flex flex-wrap items-end gap-3">
           <label className="text-sm">
-            <span className="block font-medium">Remind me at</span>
+            <span className="block font-medium">{t("today.remindAt")}</span>
             <select
               value={hour}
               onChange={(event) => setHour(Number(event.target.value))}
@@ -176,13 +174,13 @@ export function TodayView() {
             }}
             className="rounded-workbench border border-chalk-dim/50 px-5 py-2 font-semibold transition hover:border-chalk"
           >
-            Download the reminder
+            {t("today.downloadReminder")}
           </button>
         </div>
       </section>
 
       <details className="text-sm text-chalk-dim">
-        <summary className="cursor-pointer">Start a different plan</summary>
+        <summary className="cursor-pointer">{t("today.differentPlan")}</summary>
         <button
           type="button"
           className="mt-3 rounded-workbench border border-board-edge px-4 py-2 font-medium text-chalk transition hover:border-chalk"
@@ -191,9 +189,9 @@ export function TodayView() {
             refresh();
           }}
         >
-          Clear this plan and pick again
+          {t("today.clearPlan")}
         </button>
-        <p className="mt-2">Everything you have already proven is kept.</p>
+        <p className="mt-2">{t("today.keptAnyway")}</p>
       </details>
     </div>
   );

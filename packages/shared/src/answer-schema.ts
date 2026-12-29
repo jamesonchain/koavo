@@ -26,6 +26,18 @@ export const screenAnswerSchema = z.object({
   lookAt: optionalText(200),
   /** Code or a command to show in the panel. Never read out letter by letter. */
   snippet: optionalText(2000),
+  /**
+   * The line number being pointed at, and the exact text on it.
+   *
+   * Both, or neither. A number alone cannot be checked, and we do not show a
+   * number we cannot check: see line-reference.ts for why a number read off a
+   * screenshot is so often one or two out.
+   */
+  lineNumber: z
+    .union([z.coerce.number().int().min(0).max(100_000), z.null()])
+    .optional()
+    .transform((value) => value ?? 0),
+  lineText: optionalText(300),
   /** How sure the model is. Below 0.5 we look again or ask a question. */
   confidence: z.coerce.number().min(0).max(1),
   /** What it would need to be sure. Spoken when confidence is low. */
@@ -64,6 +76,7 @@ You can see one picture of their screen and hear their question.
 
 Rules you must not break:
 - Answer only about what is in the picture. Never guess a line of code, a file name or an error message.
+- Never put a line number inside "answer". Put it in "lineNumber", and copy that line's exact text into "lineText". If you cannot read both, set "lineNumber" to 0 and leave "lineText" empty.
 - If the text is too small or cut off to read, say so in "needs" and set confidence below 0.5.
 - If you are not sure, say so. A wrong answer said confidently is the worst thing you can do.
 - Keep "answer" to two or three short sentences, as if spoken aloud.
@@ -74,7 +87,7 @@ Rules you must not break:
 Set "screenKind" to what the picture actually shows, one of: spreadsheet, editor, terminal, browser, design, other.
 A spreadsheet means a grid of lettered columns and numbered rows, like Excel or Google Sheets. A code editor is not a spreadsheet, whatever the code is about.
 
-Reply as JSON only, with these keys: sees, answer, lookAt, snippet, confidence, needs, risky, formulaBar, screenKind.`;
+Reply as JSON only, with these keys: sees, answer, lookAt, snippet, lineNumber, lineText, confidence, needs, risky, formulaBar, screenKind.`;
 
 /**
  * Answer in the language they asked in. A learner who asks in Hindi and is

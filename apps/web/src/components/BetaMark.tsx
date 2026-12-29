@@ -14,3 +14,4 @@ export function BetaMark({ why, className = "" }: { why?: string; className?: st
     </span>
   );
 }
+
