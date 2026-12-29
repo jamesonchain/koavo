@@ -31,83 +31,7 @@ export default async function ResultsPage() {
       </p>
 
       <section className="mt-10">
-        <h2 className="text-xl font-semibold">Can it see? Gate 1</h2>
-        <p className="mt-1 text-sm text-chalk-dim">
-          Each skill is judged on its own. The bars: at most 5% of wrong work passed, at least 85% of right work
-          passed within two views, and a median check of 2 seconds or less.
-        </p>
-
-        {skills.length === 0 ? (
-          <div className="mt-4 rounded-workbench border border-again/40 bg-again-soft p-5">
-            <p className="font-semibold text-again">Not measured yet.</p>
-            <p className="mt-2 text-sm text-chalk-dim">
-              No labelled photos have been taken, so this has not been run. Running it without photos would mean
-              inventing results, and the runner refuses to do that. The capture studio lists every state that needs
-              photographing.
-            </p>
-            <Link href="/studio/capture" className="mt-3 inline-block text-sm font-medium text-chalk underline">
-              Open the capture studio
-            </Link>
-          </div>
-        ) : (
-          <div className="mt-4 overflow-x-auto">
-            <table className="w-full border-collapse text-sm">
-              <thead>
-                <tr className="border-b border-board-edge text-left">
-                  <th className="py-2 pr-4 font-semibold">Skill</th>
-                  <th className="py-2 pr-4 font-semibold">Samples</th>
-                  <th className="py-2 pr-4 font-semibold">Passed wrong work</th>
-                  <th className="py-2 pr-4 font-semibold">Passed right work</th>
-                  <th className="py-2 pr-4 font-semibold">Said cannot tell</th>
-                  <th className="py-2 pr-4 font-semibold">Median</th>
-                  <th className="py-2 pr-4 font-semibold">p95</th>
-                  <th className="py-2 pr-4 font-semibold">Cost a check</th>
-                  <th className="py-2 font-semibold">Gate</th>
-                </tr>
-              </thead>
-              <tbody>
-                {skills.map((run) => (
-                  <tr key={`${run.lessonId}-${run.split}`} className="border-b border-board-edge">
-                    <td className="py-2 pr-4">
-                      {run.lessonId}
-                      <span className="ml-1 text-chalk-dim">({run.split})</span>
-                    </td>
-                    <td className="py-2 pr-4">
-                      {run.rightSamples} right, {run.mistakeSamples} wrong
-                    </td>
-                    <td className="py-2 pr-4">
-                      {percent(run.falsePassRate)} <span className="text-chalk-dim">({run.falsePasses})</span>
-                    </td>
-                    <td className="py-2 pr-4">{percent(run.passWithinTwoViewsRate)}</td>
-                    <td className="py-2 pr-4">{percent(run.cannotTellRate)}</td>
-                    <td className="py-2 pr-4">{run.medianSeconds.toFixed(2)}s</td>
-                    <td className="py-2 pr-4">{run.p95Seconds.toFixed(2)}s</td>
-                    <td className="py-2 pr-4">₹{run.rupeesPerCheck.toFixed(4)}</td>
-                    <td className="py-2">
-                      <span className={run.gate.passed ? "font-semibold text-pass" : "font-semibold text-again"}>
-                        {run.gate.passed ? "passed" : "failed"}
-                      </span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            {skills.some((s) => !s.gate.passed) && (
-              <ul className="mt-3 space-y-1 text-sm text-again">
-                {skills
-                  .filter((s) => !s.gate.passed)
-                  .flatMap((s) => s.gate.reasons.map((reason) => `${s.lessonId}: ${reason}`))
-                  .map((line) => (
-                    <li key={line}>{line}</li>
-                  ))}
-              </ul>
-            )}
-          </div>
-        )}
-      </section>
-
-      <section className="mt-12">
-        <h2 className="text-xl font-semibold">Does it give right answers? Gate 1B</h2>
+        <h2 className="text-xl font-semibold">Does it give right answers?</h2>
         <p className="mt-1 text-sm text-chalk-dim">
           Questions asked about a screenshot, through the real answer path. Whether an answer is right is a
           judgement, so a person grades every one by hand. Nothing here is self scored.
@@ -182,14 +106,90 @@ export default async function ResultsPage() {
       </section>
 
       <section className="mt-12">
+        <h2 className="text-xl font-semibold">Can it see your work?</h2>
+        <p className="mt-1 text-sm text-chalk-dim">
+          Each skill is judged on its own. The bars: at most 5% of wrong work passed, at least 85% of right work
+          passed within two views, and a median check of 2 seconds or less.
+        </p>
+
+        {skills.length === 0 ? (
+          <div className="mt-4 rounded-workbench border border-again/40 bg-again-soft p-5">
+            <p className="font-semibold text-again">Not measured yet.</p>
+            <p className="mt-2 text-sm text-chalk-dim">
+              No labelled photos have been taken, so this has not been run. Running it without photos would mean
+              inventing results, and the runner refuses to do that. The capture studio lists every state that needs
+              photographing.
+            </p>
+            <Link href="/studio/capture" className="mt-3 inline-block text-sm font-medium text-chalk underline">
+              Open the capture studio
+            </Link>
+          </div>
+        ) : (
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <thead>
+                <tr className="border-b border-board-edge text-left">
+                  <th className="py-2 pr-4 font-semibold">Skill</th>
+                  <th className="py-2 pr-4 font-semibold">Samples</th>
+                  <th className="py-2 pr-4 font-semibold">Passed wrong work</th>
+                  <th className="py-2 pr-4 font-semibold">Passed right work</th>
+                  <th className="py-2 pr-4 font-semibold">Said cannot tell</th>
+                  <th className="py-2 pr-4 font-semibold">Median</th>
+                  <th className="py-2 pr-4 font-semibold">p95</th>
+                  <th className="py-2 pr-4 font-semibold">Cost a check</th>
+                  <th className="py-2 font-semibold">Clears the bar</th>
+                </tr>
+              </thead>
+              <tbody>
+                {skills.map((run) => (
+                  <tr key={`${run.lessonId}-${run.split}`} className="border-b border-board-edge">
+                    <td className="py-2 pr-4">
+                      {run.lessonId}
+                      <span className="ml-1 text-chalk-dim">({run.split})</span>
+                    </td>
+                    <td className="py-2 pr-4">
+                      {run.rightSamples} right, {run.mistakeSamples} wrong
+                    </td>
+                    <td className="py-2 pr-4">
+                      {percent(run.falsePassRate)} <span className="text-chalk-dim">({run.falsePasses})</span>
+                    </td>
+                    <td className="py-2 pr-4">{percent(run.passWithinTwoViewsRate)}</td>
+                    <td className="py-2 pr-4">{percent(run.cannotTellRate)}</td>
+                    <td className="py-2 pr-4">{run.medianSeconds.toFixed(2)}s</td>
+                    <td className="py-2 pr-4">{run.p95Seconds.toFixed(2)}s</td>
+                    <td className="py-2 pr-4">₹{run.rupeesPerCheck.toFixed(4)}</td>
+                    <td className="py-2">
+                      <span className={run.gate.passed ? "font-semibold text-pass" : "font-semibold text-again"}>
+                        {run.gate.passed ? "passed" : "failed"}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {skills.some((s) => !s.gate.passed) && (
+              <ul className="mt-3 space-y-1 text-sm text-again">
+                {skills
+                  .filter((s) => !s.gate.passed)
+                  .flatMap((s) => s.gate.reasons.map((reason) => `${s.lessonId}: ${reason}`))
+                  .map((line) => (
+                    <li key={line}>{line}</li>
+                  ))}
+              </ul>
+            )}
+          </div>
+        )}
+      </section>
+
+      <section className="mt-12">
         <h2 className="text-xl font-semibold">Where the samples came from</h2>
         <p className="mt-2 text-sm text-chalk-dim">
-          The photos and screenshots for Gate 1 are taken and labelled by the person building Koavo, using the
+          The photos and screenshots for the seeing test are taken and labelled by the person building Koavo, using the
           capture studio. Half of every state is held back and only ever measured, never used to tune wording or
           thresholds.
         </p>
         <p className="mt-2 text-sm text-chalk-dim">
-          The screenshots for Gate 1B are rendered from real code with real mistakes, by{" "}
+          The screenshots for the answers test are rendered from real code with real mistakes, by{" "}
           <code className="font-mono text-xs">eval/questions/make-screens.ts</code>. They are made rather than
           captured from anyone&apos;s machine, so the set is repeatable. The ten written first were used to choose the
           wording of the checks, so they are a tune set and cannot also be the gate.
@@ -200,7 +200,7 @@ export default async function ResultsPage() {
         <h2 className="text-xl font-semibold">What is not measured</h2>
         <ul className="mt-2 space-y-1 text-sm text-chalk-dim">
           <li>· How well the camera check does on a real paper boat, which needs the photos.</li>
-          <li>· Gate 1B graded by hand. The answers are run; the grading column is still empty.</li>
+          <li>· The answers test graded by hand. The answers are run; the grading column is still empty.</li>
           <li>· How many people finish a lesson without help from us.</li>
         </ul>
 
