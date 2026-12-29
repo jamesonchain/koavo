@@ -20,7 +20,7 @@ const audit = () => {
   const parse = (s) => { const m = s.match(/[\d.]+/g); return m ? m.slice(0,4).map(Number) : null; };
   const over = (fg, bg) => { const a = fg[3] ?? 1; return [0,1,2].map(i => fg[i]*a + bg[i]*(1-a)); };
   const bgOf = (el) => {
-    let n = el, acc = [19,51,42];
+    let n = el, acc = [23, 24, 27]; // the board behind everything
     const stack = [];
     while (n) { const c = parse(getComputedStyle(n).backgroundColor); if (c && (c[3] ?? 1) > 0) stack.push(c); n = n.parentElement; }
     for (let i = stack.length-1; i>=0; i--) acc = over(stack[i], acc);

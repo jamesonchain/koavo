@@ -8,7 +8,7 @@
   }
   body {
     @apply flex min-h-dvh flex-col bg-board text-chalk antialiased;
-    /* The faint grain of a real board, so the green is not a flat fill. It is
+    /* The faint grain of a real board, so the dark is not a flat fill. It is
        two repeating gradients, not an image, so it costs nothing to load. */
     /* Chalk dust, not a spotlight. Small soft patches that tile, so there is
        no hard circle edge anywhere on a wide screen. */

@@ -9,7 +9,7 @@ import { ChalkDoodle } from "@/components/chalk/ChalkDoodle";
  * The end of the board, not a sheet of paper stuck under it.
  *
  * A white footer under a dark page read as the browser having run out of
- * content. The darkest green on the site reads as the bottom of the board
+ * content. The darkest shade on the site reads as the bottom of the board
  * instead, which is what it is.
  */
 

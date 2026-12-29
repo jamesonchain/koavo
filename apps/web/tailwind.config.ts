@@ -3,10 +3,13 @@ import type { Config } from "tailwindcss";
 /**
  * A classroom chalkboard, not a dashboard.
  *
- * Deep board green behind everything, chalk white to write with, and three
+ * A near black board behind everything, chalk white to write with, and three
  * chalk colours that each belong to one field so a learner can tell them
  * apart without reading. One bright sheet of paper is the only white object,
  * which is what makes it read as the thing you are working on.
+ *
+ * Green is kept for one job only: correct. Nothing else on the page is green,
+ * so a pass cannot be mistaken for the background it sits on.
  *
  * Every colour here clears 4.5 to 1 against both board shades, measured in
  * docs/ACCESSIBILITY.md, so small print passes AA and not only headings.
@@ -17,7 +20,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        board: { DEFAULT: "#13332A", soft: "#1B4538", edge: "#2A5A49", deep: "#0D241D" },
+        board: { DEFAULT: "#17181B", soft: "#222429", edge: "#3A3D45", deep: "#0E0F11" },
         // The sheet of paper. The only white in the room.
         paper: { DEFAULT: "#FFFDF7", sunk: "#F4F0E6", edge: "#DED7C7", line: "#8A8477" },
         ink: { DEFAULT: "#1A1714", soft: "#4A443C", faint: "#6B655C" },
@@ -27,7 +30,7 @@ const config: Config = {
         screen: "#8CC6EC",
         camera: "#F2A3BD",
         voice: "#F3EFE3",
-        pass: { DEFAULT: "#8ED6A4", soft: "#1E4A38" },
+        pass: { DEFAULT: "#8ED6A4", soft: "#20362A" },
         again: { DEFAULT: "#F0C070", soft: "#3E3320" },
       },
       fontFamily: {

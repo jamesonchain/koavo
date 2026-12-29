@@ -4,29 +4,42 @@ What has been done, what has been measured, and what has not.
 
 ## Contrast, measured
 
-Every text colour was computed against every background it is actually used on,
-not eyeballed. AA wants 4.5 to 1 for normal text.
+Every text colour is computed against what is actually behind it, composited
+through any transparency, by `scripts/contrast-sweep.mjs`. It walks every page
+at laptop and phone width and reports anything under AA, which wants 4.5 to 1
+for normal text and 3 to 1 for large. A swatch table is not enough: six strings
+once sat at **4.47** because a faded chalk colour was laid over a board panel,
+and each colour on its own passed.
 
-The first measurement failed. `ink-faint`, which carries nearly all the small
-print, came out at **4.43** on paper and **4.06** on the sunk background. The
-three state colours were between 4.16 and 4.27 on their own soft backgrounds,
-which is exactly where small labels sit. All five were darkened until they
-cleared 4.5 on the worst background each is used on.
+Against the board, which is near black:
 
-| Colour | Was | Now | On paper | On its soft background |
-|---|---|---|---|---|
-| `ink-faint` | `#7A7268` | `#726B61` | 4.92 | 4.51 |
-| `chalk` | `#2F6FB5` | `#2C69AB` | 5.29 | 4.55 |
-| `pass` | `#2E7D4F` | `#2B764B` | 5.18 | 4.62 |
-| `again` | `#9A6212` | `#955F11` | 5.01 | 4.50 |
+| Colour | On board | On board soft | On board edge |
+|---|---|---|---|
+| `chalk` | 15.44 | 13.51 | 9.45 |
+| `chalk-dim` | 9.97 | 8.72 | 6.10 |
+| `code` yellow | 11.85 | 10.37 | 7.25 |
+| `screen` blue | 9.64 | 8.43 | 5.90 |
+| `camera` pink | 9.09 | 7.95 | 5.56 |
+| `pass` green | 10.40 | 9.10 | 6.36 |
+| `again` amber | 10.55 | 9.23 | 6.45 |
 
-Unchanged and already passing: `ink` at 16.70, `ink-soft` at 9.00, and paper on
-each of ink, pass, again and chalk, all 4.72 or better.
+State panels, where small labels sit: `pass` on `pass-soft` is **7.58**, `again`
+on `again-soft` is **7.34**, and chalk on either is 10.75 or better.
 
-**Borders.** `paper-edge` is 1.27 to 1 and stays that way: it groups cards
-decoratively, and nothing is understood only by seeing it. A form control's
-edge is different, because its boundary is how you know it is a field, so
-inputs, textareas and selects use `paper-line` at **3.01 to 1**.
+The sheet of paper: `ink` on paper is **17.55**, `ink-soft` **9.46**, and paper
+on the board **17.45**.
+
+The board was deep green until the last change. Every ratio above improved when
+it went near black, and green is now kept for one job only, which is telling you
+something is correct.
+
+**Borders.** `board-edge` groups panels decoratively and nothing is understood
+only by seeing it. A form control's edge is different, because its boundary is
+how you know it is a field.
+
+**Not measured.** The sweep reads the state each page opens in, plus the home
+page once its bug is fixed and the lesson coach on its first step. States that
+need a camera, a shared screen or a live answer are not in it.
 
 ## Colour is never the only signal
 
