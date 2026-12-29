@@ -99,7 +99,31 @@ export function readCodeRun(step: LessonStep, run: CodeRun, rules: readonly Mist
   }
 
   const failed = run.ran && run.outcomes.some((o) => !o.passed);
-  const mistakeId = failed ? findCodeMistake(run.source, rules) : undefined;
+  const inSource = run.ran ? findCodeMistake(run.source, rules) : undefined;
+
+  /*
+   * A browser repairs broken HTML before anybody can test it. Type
+   * <h1>James<h1> and the parser quietly closes the first heading and makes
+   * the second one a child, so every test about the heading passes and the
+   * learner is told they got it right while the page still holds the bug.
+   *
+   * So the source is read whether or not the tests failed, and a mistake this
+   * step actually wrote a fix for overrules them. The tests say what the page
+   * ended up as; the rules say what was typed. When they disagree about
+   * something the lesson teaches, what was typed wins, because that is the
+   * thing being learnt.
+   *
+   * Only mistakes this step lists count. An unclosed tag further down the file
+   * belongs to a step that has not been reached yet and must not fail this one.
+   */
+  const taught = inSource !== undefined && step.mistakes.some((mistake) => mistake.id === inSource);
+  const mistakeId = taught ? inSource : failed ? inSource : undefined;
+
+  if (taught) {
+    // Nothing on this step passed, whatever the repaired page tested as.
+    for (const check of step.checks) checks[check.id] = 0;
+    for (const outcome of run.outcomes) checks[outcome.checkId] = 0;
+  }
 
   return {
     source: "code",

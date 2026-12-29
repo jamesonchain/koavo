@@ -109,6 +109,9 @@ export function CodeEditor({
               <div
                 key={index}
                 data-code-line={index + 1}
+                // So a test can say which line the chalk is on, rather than
+                // reading a colour back out of a class name.
+                data-marked={markedLine === index + 1 ? "true" : undefined}
                 className={`relative leading-6 ${
                   markedLine === index + 1 ? "bg-[#B4531A]/10" : ""
                 }`}

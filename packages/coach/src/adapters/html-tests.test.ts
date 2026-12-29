@@ -152,11 +152,25 @@ test("end to end: correct code passes the step, and an unclosed tag is corrected
   const rightEvidence = readCodeRun(step, { ran: true, outcomes: runHtmlTests("heading", right), source: right.source });
   assert.deepEqual(decide({ step, evidence: rightEvidence, secondsOnStep: 12, seenMistakes: [] }), { kind: "pass" });
 
-  // A browser repairs an unclosed h1, so the DOM test still passes. The source
-  // rule is what catches it, which is why both exist.
+  // A browser repairs an unclosed h1, so every DOM test still passes and the
+  // learner would be told they got it right with the bug still on the page.
+  // The source rule is what catches it, which is why both exist.
   const wrong = page("<h1>Asha Kumar");
-  const wrongEvidence = readCodeRun(step, { ran: true, outcomes: runHtmlTests("heading", wrong), source: wrong.source });
-  assert.equal(wrongEvidence.mistakeId, undefined, "a repaired page has no failing test to explain");
+  const wrongRun = { ran: true, outcomes: runHtmlTests("heading", wrong), source: wrong.source };
+  assert.ok(wrongRun.outcomes.every((o) => o.passed), "the repaired page really does pass its tests");
+
+  const wrongEvidence = readCodeRun(step, wrongRun);
+  assert.equal(wrongEvidence.mistakeId, "tag-not-closed", "a repaired page still has the bug that was typed");
+  assert.deepEqual(
+    Object.values(wrongEvidence.checks),
+    [0, 0],
+    "a step the source says is wrong cannot have a passing check",
+  );
+  assert.equal(
+    decide({ step, evidence: wrongEvidence, secondsOnStep: 12, seenMistakes: [] }).kind,
+    "correct",
+    "the step must not pass",
+  );
 
   const reallyWrong = page("<h1>Asha <div>Kumar</h1>");
   const reallyWrongRun = {

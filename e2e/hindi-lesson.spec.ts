@@ -41,3 +41,49 @@ test("the check list is in Hindi too, not only the instruction", async ({ page }
   await expect(page.getByText("क्या पेज पर एच1 एलिमेंट है?")).toBeVisible({ timeout: 10_000 });
   await expect(page.getByRole("button", { name: "मुझे मदद चाहिए" })).toBeVisible();
 });
+
+/**
+ * The same repaired heading as in code-step.spec.ts, for a learner who reads
+ * Hindi. A correction that arrives in English, or one cut off mid sentence,
+ * is worse here than in English: there is nothing else on the screen they can
+ * fall back on to work out what went wrong.
+ */
+test("a repaired heading is corrected in Hindi, and stays on screen", async ({ page }) => {
+  const broken = [
+    "<!doctype html>",
+    "<html>",
+    "  <head>",
+    "    <title>About me</title>",
+    "  </head>",
+    "  <body>",
+    "    <h1>James<h1>",
+    "  </body>",
+    "</html>",
+  ].join("\n");
+
+  await page.goto("/");
+  await page.getByRole("button", { name: "हिन्दी" }).first().click();
+
+  await page.goto("/coach/first-web-page");
+  await expect(page.getByText("स्टेप 1 / 8")).toBeVisible();
+
+  await page.fill("#editor", broken);
+
+  const correction = page.locator("p.text-instruction").first();
+  await expect(correction).toHaveText(/[\u0900-\u097F]/, { timeout: 15_000 });
+  await expect(page.getByText("स्टेप 1 / 8")).toBeVisible();
+
+  const marked = page.locator("[data-marked='true']");
+  await expect(marked).toHaveCount(1);
+  await expect(marked).toContainText("<h1>James<h1>");
+
+  await expect(page.locator("li .text-pass")).toHaveCount(0);
+
+  const saidFirst = await correction.textContent();
+  await page.waitForTimeout(5000);
+  await expect(correction).toHaveText(saidFirst ?? "");
+  await expect(page.getByText("स्टेप 1 / 8")).toBeVisible();
+
+  await page.fill("#editor", broken.replace("<h1>James<h1>", "<h1>James</h1>"));
+  await expect(page.getByText("स्टेप 2 / 8")).toBeVisible({ timeout: 15_000 });
+});

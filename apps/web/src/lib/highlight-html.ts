@@ -133,6 +133,73 @@ function highlightLine(line: string, startsInStyle: boolean): { tokens: Token[];
   return { tokens, stillInStyle: inStyle };
 }
 
+/** Tag names that never carry a closing tag, so they can never be unclosed. */
+const voidTags = new Set([
+  "area", "base", "br", "col", "embed", "hr", "img", "input",
+  "link", "meta", "param", "source", "track", "wbr",
+]);
+
+/**
+ * Blanks out comments and the bodies of script and style, keeping every
+ * newline, so line numbers still line up afterwards.
+ *
+ * A `>` in a CSS selector, or a tag written inside a comment, is not a tag,
+ * and counting it as one is how the mark ends up on the wrong line.
+ */
+function blankNonMarkup(source: string): string {
+  const keepNewlines = (text: string) => text.replace(/[^\n]/g, " ");
+  return source
+    .replace(/<!--[\s\S]*?-->/g, keepNewlines)
+    .replace(/(<(script|style)\b[^>]*>)([\s\S]*?)(<\/\2\s*>)/gi, (_all, open: string, _name, body: string, close: string) =>
+      open + keepNewlines(body) + close,
+    );
+}
+
+/**
+ * The line that opens a tag which is never closed anywhere in the file.
+ *
+ * This used to ask, line by line, whether a line opened a tag it did not also
+ * close. On a normal page that is every line: `<html>` opens on line two and
+ * closes on the last one, so the mark landed on `<html>` and told the learner
+ * their problem was the document itself.
+ *
+ * It needs a stack over the whole file instead. A closing tag pops its match;
+ * whatever is left on the stack at the end was never closed. A close that does
+ * not match the top means the tag above it was abandoned, which is the
+ * `<h1>Asha <div>Kumar</h1>` case, and the div is what to mark.
+ */
+export function firstUnclosedTagLine(source: string): number | undefined {
+  const clean = blankNonMarkup(source);
+  const open: { name: string; line: number }[] = [];
+  const unclosed: number[] = [];
+  const tag = /<\s*(\/?)([a-zA-Z][\w-]*)\b[^>]*?(\/?)>/g;
+
+  let match: RegExpExecArray | null;
+  let line = 1;
+  let readTo = 0;
+  while ((match = tag.exec(clean)) !== null) {
+    for (let i = readTo; i < match.index; i += 1) if (clean[i] === "\n") line += 1;
+    readTo = match.index;
+
+    const [, closing, rawName, selfClosing] = match;
+    const name = (rawName ?? "").toLowerCase();
+    if (voidTags.has(name) || selfClosing === "/") continue;
+
+    if (closing === "/") {
+      // Everything above the match was left open by this close.
+      const at = open.map((entry) => entry.name).lastIndexOf(name);
+      if (at === -1) continue; // a close with nothing open is somebody else's bug
+      for (const abandoned of open.splice(at + 1)) unclosed.push(abandoned.line);
+      open.pop();
+    } else {
+      open.push({ name, line });
+    }
+  }
+
+  const everyUnclosed = [...unclosed, ...open.map((entry) => entry.line)];
+  return everyUnclosed.length === 0 ? undefined : Math.min(...everyUnclosed);
+}
+
 /**
  * Which line to put the chalk mark on, given what the learner typed and the
  * mistake the engine named. One based, or undefined when there is no one
@@ -148,16 +215,8 @@ export function lineForMistake(source: string, mistakeId: string | undefined): n
   };
 
   switch (mistakeId) {
-    case "tag-not-closed": {
-      // The line that opens a tag which never closes on that line.
-      const opens = /<([a-zA-Z][\w-]*)(?:\s[^>]*)?>/;
-      return findLine((line) => {
-        const match = opens.exec(line);
-        if (match?.[1] === undefined) return false;
-        if (["img", "br", "hr", "meta", "input", "link"].includes(match[1].toLowerCase())) return false;
-        return !line.includes(`</${match[1]}`);
-      });
-    }
+    case "tag-not-closed":
+      return firstUnclosedTagLine(source);
     case "missing-quote":
       return findLine((line) => (line.match(/"/g)?.length ?? 0) % 2 === 1);
     case "image-with-no-alt":

@@ -62,6 +62,16 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
   const [markedMistake, setMarkedMistake] = useState<string | undefined>(undefined);
   const [muted, setMuted] = useState(false);
   const stepStartedAt = useRef<number>(Date.now());
+  /*
+   * The step and the exact source last judged.
+   *
+   * Judging calls setState, state is in this effect's dependencies, so the
+   * effect ran again on the same unchanged source and judged it a second
+   * time. The second fix then interrupted the first one mid sentence, and a
+   * learner heard half of what they needed. Nothing is judged twice now
+   * unless either the step or what they typed has actually changed.
+   */
+  const lastJudged = useRef<string | undefined>(undefined);
   const speakerRef = useRef<Speaker | undefined>(undefined);
   const [languageId] = useLanguageChoice();
   const t = useMemo(() => textFor(languageId), [languageId]);
@@ -164,9 +174,12 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
   useEffect(() => {
     if (!step) return;
     const timer = setTimeout(() => {
+      const thisOne = `${step.id}\u0000${source}`;
+      if (lastJudged.current === thisOne) return;
       const run = runHtml(step.id, source);
       const engineStep = engineLesson.steps[state.stepIndex];
       if (!engineStep) return;
+      lastJudged.current = thisOne;
       const evidence = readCodeRun(engineStep, { ran: run.ran, outcomes: run.outcomes, source: run.source });
       const secondsOnStep = (Date.now() - stepStartedAt.current) / 1000;
 
@@ -274,7 +287,16 @@ export function CodeCoach({ lesson, fromMemory = false }: { lesson: LessonJson; 
               <ul className="mt-3 space-y-1 text-sm">
                 {step?.checks.map((check) => {
                   const outcome = outcomes.find((o) => o.checkId === check.id);
-                  const passed = outcome?.passed === true;
+                  /*
+                   * While a fix is on screen, no check is shown as passed.
+                   *
+                   * The browser repairs broken HTML before the tests see it,
+                   * so <h1>James<h1> ticks every check green while the coach
+                   * is saying the heading is not closed. Green ticks beside a
+                   * correction is the page arguing with itself, and the ticks
+                   * are the louder of the two.
+                   */
+                  const passed = mark.kind !== "again" && outcome?.passed === true;
                   return (
                     <li key={check.id} className="flex items-start gap-2">
                       <span aria-hidden className={passed ? "text-pass" : "text-chalk-dim"}>

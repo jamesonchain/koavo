@@ -61,6 +61,48 @@ test("a tag and its name are coloured apart from the text", () => {
   assert.ok(first?.some((token) => token.kind === "plain" && token.text === "Asha"));
 });
 
+/** The file a learner is given, with their line dropped into the body. */
+function wholePage(line: string): string {
+  return [
+    "<!doctype html>",
+    "<html>",
+    "  <head>",
+    "    <title>About me</title>",
+    "  </head>",
+    "  <body>",
+    `    ${line}`,
+    "  </body>",
+    "</html>",
+  ].join("\n");
+}
+
+test("an unclosed tag inside a whole page is marked, not the page itself", () => {
+  // html, head and body all open on one line and close on another, which is
+  // what made the mark land on line 2 and blame the document.
+  assert.equal(lineForMistake(wholePage("<h1>James<h1>"), "tag-not-closed"), 7);
+  assert.equal(lineForMistake(wholePage("<h1>James</h1>"), "tag-not-closed"), undefined);
+  assert.equal(lineForMistake(wholePage("<p>Hello"), "tag-not-closed"), 7);
+});
+
+test("a tag abandoned by a mismatched close is the one marked", () => {
+  // The div is never closed. The h1 is, so blaming the h1 would send the
+  // learner to a line that is fine.
+  assert.equal(lineForMistake(wholePage("<h1>Asha <div>Kumar</h1>"), "tag-not-closed"), 7);
+});
+
+test("tags written inside a comment or a style block are not tags", () => {
+  const commented = ["<body>", "  <!-- <h1>not real", "  -->", "  <p>fine</p>", "</body>"].join("\n");
+  assert.equal(lineForMistake(commented, "tag-not-closed"), undefined);
+
+  const styled = ["<body>", "  <style>", "    div > p { color: red; }", "  </style>", "</body>"].join("\n");
+  assert.equal(lineForMistake(styled, "tag-not-closed"), undefined);
+});
+
+test("the earliest unclosed tag is marked when there is more than one", () => {
+  const two = ["<body>", "  <p>one", "  <section>two", "</body>"].join("\n");
+  assert.equal(lineForMistake(two, "tag-not-closed"), 2);
+});
+
 test("the chalk mark lands on the line that is actually wrong", () => {
   assert.equal(lineForMistake("<h1>Asha</h1>\n<p>Hello", "tag-not-closed"), 2);
   assert.equal(lineForMistake('<p>ok</p>\n<img src="a.jpg">', "image-with-no-alt"), 2);

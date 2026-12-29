@@ -100,3 +100,60 @@ test("passing a step folds the sheet and ticks it", async ({ page }) => {
   // it are what a screen reader is given.
   await expect(page.getByText("steps passed")).toBeAttached();
 });
+
+/**
+ * A browser repairs <h1>James<h1> into a closed heading with a second one
+ * inside it, so every test about the heading goes green and the step used to
+ * pass with the bug still on the page.
+ *
+ * Three things have to hold at once, and each was separately broken: the step
+ * must not pass, the first correction must still be on screen five seconds
+ * later rather than being cut off by a second judging of the same code, and
+ * the chalk must be on the learner's own line rather than on <html>.
+ */
+const brokenPage = [
+  "<!doctype html>",
+  "<html>",
+  "  <head>",
+  "    <title>About me</title>",
+  "  </head>",
+  "  <body>",
+  "    <h1>James<h1>",
+  "  </body>",
+  "</html>",
+].join("\n");
+
+const fixedPage = brokenPage.replace("<h1>James<h1>", "<h1>James</h1>");
+
+test("a heading the browser repairs is still corrected, and the right line is marked", async ({ page }) => {
+  await page.goto("/coach/first-web-page");
+  await expect(page.getByText("Add a heading with your name in it.")).toBeVisible();
+
+  await page.fill(editor, brokenPage);
+
+  // The correction arrives and the step does not move on.
+  const correction = page.locator("p.text-instruction").first();
+  await expect(correction).toContainText(/closing tag|never closed|close/i, { timeout: 15_000 });
+  await expect(page.getByText("Step 1 of 8")).toBeVisible();
+  await expect(page.getByText("Checked and correct.")).toBeHidden();
+
+  // The chalk is on the line the learner typed, not on <html> or <body>.
+  const marked = page.locator("[data-marked='true']");
+  await expect(marked).toHaveCount(1);
+  await expect(marked).toContainText("<h1>James<h1>");
+
+  // No check may read as passed while a fix is on screen.
+  await expect(page.locator("li .text-pass")).toHaveCount(0);
+
+  // The same fix is still there five seconds on, not replaced by a second
+  // judging of code that never changed.
+  const saidFirst = await correction.textContent();
+  await page.waitForTimeout(5000);
+  await expect(correction).toHaveText(saidFirst ?? "");
+  await expect(page.getByText("Step 1 of 8")).toBeVisible();
+
+  // Adding the slash passes the step.
+  await page.fill(editor, fixedPage);
+  await expect(page.getByText("Checked and correct.")).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByText("Step 2 of 8")).toBeVisible();
+});
