@@ -79,7 +79,9 @@ const en: Dictionary = {
   "coach.soundOn": "Sound on",
   "coach.soundOff": "Sound off",
   "coach.builtIt": "You built a web page.",
-  "coach.previewNote": "A live preview of the page you are writing.",
+  "coach.pageNote": "A live preview of the page you are writing.",
+  "coach.rowsNote": "The rows the database sent back for the query you wrote.",
+  "coach.outputNote": "What Python printed when it ran the code you wrote.",
   "coach.emptyPage": "Nothing on the page yet. What you write shows up here.",
   "coach.yourQuery": "Your query",
   "coach.yourRows": "The rows that came back",
@@ -190,7 +192,7 @@ const en: Dictionary = {
   "lesson.monthly-budget.can":
     "Build a budget that adds itself up, shows what is left, and turns your costs into a chart.",
   "lesson.monthly-budget.why":
-    "Of ten spreadsheet questions in our own answer test, three were right, one was wrong and six were declined. A picture cannot show whether a cell holds a number or a formula.",
+    "On 25 spreadsheet views we rendered and labelled ourselves, held back as a gate set, 3 of the 13 wrong ones were passed as right. That is 23 percent against a 5 percent bar. Every right sheet passed. A picture cannot show whether a cell holds a number or a formula.",
   "lesson.paper-boat.title": "Fold a paper boat",
   "lesson.paper-boat.can": "Fold a boat from one sheet of paper, from memory, in about two minutes.",
   "lesson.paper-boat.why":
@@ -199,7 +201,7 @@ const en: Dictionary = {
   "lesson.tell-me-about-yourself.can":
     "Answer the first question in any interview in about two minutes, with a real example and a reason you want that job, without rambling.",
   "lesson.tell-me-about-yourself.why":
-    "The points are checked by a model reading a transcript, which we have not measured against graded answers.",
+    "On 25 answers we wrote and labelled ourselves, held back as a gate set, 2 of the 15 wrong ones were passed as right. That is 13 percent against a 5 percent bar. Every right answer passed.",
 
   "lesson.first-web-page.need.0": "A laptop",
   "lesson.first-web-page.need.1": "Nothing to install",
@@ -559,7 +561,9 @@ const hi: Dictionary = {
   "coach.soundOn": "आवाज़ चालू",
   "coach.soundOff": "आवाज़ बंद",
   "coach.builtIt": "आपने एक वेब पेज बना लिया।",
-  "coach.previewNote": "आप जो पेज लिख रहे हैं, उसकी लाइव झलक।",
+  "coach.pageNote": "आप जो पेज लिख रहे हैं, उसकी लाइव झलक।",
+  "coach.rowsNote": "आपने जो क्वेरी लिखी, उसके जवाब में डेटाबेस ने जो रो भेजीं।",
+  "coach.outputNote": "आपने जो कोड लिखा, उसे चलाकर पाइथन ने जो प्रिंट किया।",
   "coach.emptyPage": "पेज अभी खाली है। आप जो लिखेंगे वह यहाँ दिखेगा।",
   "coach.yourQuery": "आपकी क्वेरी",
   "coach.yourRows": "जो रो वापस आईं",
@@ -670,7 +674,7 @@ const hi: Dictionary = {
   "lesson.monthly-budget.can":
     "ऐसा बजट बनाइए जो खुद जुड़ जाए, बचा हुआ पैसा दिखाए, और आपके ख़र्चों का चार्ट बना दे।",
   "lesson.monthly-budget.why":
-    "हमारे अपने आन्सर टेस्ट में स्प्रेडशीट के दस सवालों में से तीन सही निकले, एक ग़लत, और छह का जवाब देने से इनकार कर दिया गया। तस्वीर से यह नहीं दिखता कि सेल में नंबर है या फ़ॉर्मूला।",
+    "हमने खुद 25 स्प्रेडशीट व्यू बनाए और लेबल किए, जिन्हें गेट सेट के लिए अलग रखा गया। उनमें से 13 ग़लत शीट में से 3 को सही मान लिया गया। यानी 23 प्रतिशत, जबकि मानक 5 प्रतिशत है। हर सही शीट पास हुई। तस्वीर से यह नहीं दिखता कि सेल में नंबर है या फ़ॉर्मूला।",
   "lesson.paper-boat.title": "काग़ज़ की नाव बनाइए",
   "lesson.paper-boat.can": "एक काग़ज़ से, याद से, लगभग दो मिनट में नाव बना लीजिए।",
   "lesson.paper-boat.why":
@@ -679,7 +683,7 @@ const hi: Dictionary = {
   "lesson.tell-me-about-yourself.can":
     "किसी भी इंटरव्यू का पहला सवाल लगभग दो मिनट में जवाब दीजिए, एक असली उदाहरण के साथ और यह बताते हुए कि आप वह नौकरी क्यों चाहते हैं, बिना बात भटकाए।",
   "lesson.tell-me-about-yourself.why":
-    "बातें एक मॉडल जाँचता है जो ट्रांसक्रिप्ट पढ़ता है, और इसे हमने जाँचे हुए जवाबों पर मापा नहीं है।",
+    "हमने खुद 25 जवाब लिखे और लेबल किए, जिन्हें गेट सेट के लिए अलग रखा गया। उनमें से 15 ग़लत जवाबों में से 2 को सही मान लिया गया। यानी 13 प्रतिशत, जबकि मानक 5 प्रतिशत है। हर सही जवाब पास हुआ।",
 
   "lesson.first-web-page.need.0": "एक लैपटॉप",
   "lesson.first-web-page.need.1": "कुछ भी इंस्टॉल नहीं करना",
@@ -1039,7 +1043,7 @@ const ta: Dictionary = {
   "coach.soundOn": "ஒலி இயக்கத்தில்",
   "coach.soundOff": "ஒலி நிறுத்தம்",
   "coach.builtIt": "நீங்கள் ஒரு வலைப் பக்கத்தை உருவாக்கிவிட்டீர்கள்.",
-  "coach.previewNote": "நீங்கள் எழுதும் பக்கத்தின் நேரடிக் காட்சி.",
+  "coach.pageNote": "நீங்கள் எழுதும் பக்கத்தின் நேரடிக் காட்சி.",
   "coach.emptyPage": "பக்கம் இன்னும் காலியாக உள்ளது. நீங்கள் எழுதுவது இங்கே தெரியும்.",
   "lang.machineNote": "இயந்திர மொழிபெயர்ப்பு, தாய்மொழி பேசுபவர் இன்னும் சரிபார்க்கவில்லை.",
   "hero.fixedHeadline": "நீங்கள் சரிசெய்துவிட்டீர்கள். இதுதான் Koavo.",

@@ -46,6 +46,9 @@ export interface Runtime {
   /** What to call the editor and the output panel, as text keys. */
   readonly editorLabelKey: string;
   readonly outputLabelKey: string;
+  /** Said to a screen reader under the output. A page, rows and printed text
+   *  are three different things, so each runtime names its own. */
+  readonly outputNoteKey: string;
   /** Whether this runtime has to be fetched before it can run anything. */
   readonly loads: boolean;
   mistakeRules(stepId: string): readonly MistakeRule[];
@@ -86,6 +89,7 @@ const html: Runtime = {
   startingSource: htmlStart,
   editorLabelKey: "coach.yourHtml",
   outputLabelKey: "coach.yourPage",
+  outputNoteKey: "coach.pageNote",
   loads: false,
   mistakeRules: () => htmlMistakeRules,
   run: async (stepId, source) => {
@@ -122,6 +126,7 @@ function sqlRuntime(): Runtime {
     startingSource: sqlStart,
     editorLabelKey: "coach.yourQuery",
     outputLabelKey: "coach.yourRows",
+    outputNoteKey: "coach.rowsNote",
     loads: true,
     mistakeRules: sqlMistakeRules,
     run: async (stepId, source) => {
@@ -168,6 +173,7 @@ function pythonRuntime(): Runtime {
     startingSource: pythonStart,
     editorLabelKey: "coach.yourPython",
     outputLabelKey: "coach.yourOutput",
+    outputNoteKey: "coach.outputNote",
     loads: true,
     mistakeRules: pythonMistakeRules,
     run: async (stepId, source) => {

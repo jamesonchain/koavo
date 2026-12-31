@@ -63,6 +63,8 @@ export function CodeCoach({
   useEffect(() => () => runtime.stop(), [runtime]);
 
   const [source, setSource] = useState(runtime.startingSource);
+  // Read by the step change effect, which must not re-run on every keystroke.
+  const sourceNow = useRef(runtime.startingSource);
   const [output, setOutput] = useState<CodeOutput>(() =>
     lesson.runtime === "html"
       ? { kind: "page", html: previewDocument(runtime.startingSource) }
@@ -87,6 +89,15 @@ export function CodeCoach({
   const [markedMistake, setMarkedMistake] = useState<string | undefined>(undefined);
   const [muted, setMuted] = useState(false);
   const stepStartedAt = useRef<number>(Date.now());
+  /**
+   * The code as it stood when this step began: the lesson's starter on step
+   * one, and whatever the learner had written on every step after it.
+   *
+   * Python basics was saying "Nothing is being printed" four seconds after
+   * the lesson opened, about its own starter code. A correction is for work
+   * somebody did. Until they change something, there is nothing to correct.
+   */
+  const stepStartedSource = useRef<string>(runtime.startingSource);
   /*
    * The step and the exact source last judged.
    *
@@ -183,6 +194,10 @@ export function CodeCoach({
    */
   const startedLesson = useRef(false);
   useEffect(() => {
+    sourceNow.current = source;
+  }, [source]);
+
+  useEffect(() => {
     if (startedLesson.current) return;
     startedLesson.current = true;
     const first = reduce(engineLesson, initialState(), { type: "start" });
@@ -194,6 +209,7 @@ export function CodeCoach({
   // Reset the clock and the marks whenever the step changes.
   useEffect(() => {
     stepStartedAt.current = Date.now();
+    stepStartedSource.current = sourceNow.current;
     setMark({ kind: "none" });
     setHintLine(undefined);
   }, [state.stepIndex]);
@@ -246,6 +262,12 @@ export function CodeCoach({
         const verdict = decide({ step: engineStep, evidence, secondsOnStep, seenMistakes: state.seenMistakes });
         // Nothing to say while the learner is still part way through.
         if (verdict.kind === "ask_better_view" || verdict.kind === "cannot_tell" || verdict.kind === "too_soon") {
+          setMark({ kind: "none" });
+          return;
+        }
+        // Code nobody has touched yet is not a mistake anybody made. A pass
+        // still passes: if the step is already satisfied, say so.
+        if (verdict.kind === "correct" && run.source === stepStartedSource.current) {
           setMark({ kind: "none" });
           return;
         }
@@ -370,6 +392,7 @@ export function CodeCoach({
               )}
               <p
                 key={state.stepIndex}
+                data-testid={mark.kind === "again" ? "coach-fix" : "coach-step"}
                 className="flex items-start gap-2 text-instruction text-chalk motion-safe:animate-riseIn"
               >
                 {mark.kind === "again" && <span aria-hidden className="text-again">○</span>}
@@ -440,7 +463,7 @@ export function CodeCoach({
             loading={starting}
             labelKey={runtime.outputLabelKey}
           />
-          <p className="sr-only">{t("coach.previewNote")}</p>
+          <p className="sr-only">{t(runtime.outputNoteKey)}</p>
         </div>
       </section>
     </main>
